@@ -7,6 +7,246 @@ const CATS = [
       { key: 'Intrattenimento', short: 'INT', color: '#ec4899', svg: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><rect x="10" y="18" width="44" height="30" rx="6"/><polygon points="28,25 42,33 28,41" fill="#fff"/></svg>' }
     ];
     const CAT_MAP = Object.fromEntries(CATS.map(c => [c.key, c]));
+
+    // ——— Trivial board ———
+    const BOARD_SIZE = 24; // caselle sul percorso
+    const DICE_FACES = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+    let boardPositions = []; // {catKey, isHq, angle, x, y}
+    let rollingDice = false;
+
+    function buildBoardPositions() {
+      // Pattern: 4 caselle per categoria, di cui 1 HQ (la 2ª di ogni blocco)
+      const order = CATS.map(c => c.key);
+      boardPositions = [];
+      for (let i = 0; i < BOARD_SIZE; i++) {
+        const catKey = order[i % order.length];
+        const isHq = (i % order.length) === Math.floor(order.length / 2) || (i % 4 === 1);
+        const angle = (i / BOARD_SIZE) * Math.PI * 2 - Math.PI / 2;
+        const r = 118; // in viewBox 320 center 160
+        boardPositions.push({
+          idx: i,
+          catKey,
+          isHq: (i % 4 === 0), // HQ every 4th = one per category sector start
+          angle,
+          x: 160 + Math.cos(angle) * r,
+          y: 160 + Math.sin(angle) * r
+        });
+      }
+      // Fix HQ: one HQ per category (indices 0,4,8,12,16,20)
+      boardPositions.forEach((p, i) => { p.isHq = (i % 4 === 0); });
+    }
+
+    function renderBoardSvg() {
+      buildBoardPositions();
+      const svg = document.getElementById('tpBoardSvg');
+      if (!svg) return;
+      let paths = '';
+      paths += `<defs>
+        <radialGradient id="tpPlate" cx="40%" cy="35%" r="70%">
+          <stop offset="0%" stop-color="#1e293b"/>
+          <stop offset="55%" stop-color="#0f172a"/>
+          <stop offset="100%" stop-color="#020617"/>
+        </radialGradient>
+        <radialGradient id="tpInner" cx="50%" cy="45%" r="55%">
+          <stop offset="0%" stop-color="#1e293b"/>
+          <stop offset="100%" stop-color="#020617"/>
+        </radialGradient>
+        <filter id="tpGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="1.2" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <linearGradient id="tpRim" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fde68a" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#92400e" stop-opacity="0.35"/>
+        </linearGradient>
+      </defs>`;
+      paths += `<circle cx="160" cy="160" r="152" fill="url(#tpRim)" opacity="0.9"/>`;
+      paths += `<circle cx="160" cy="160" r="148" fill="url(#tpPlate)" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>`;
+      paths += `<circle cx="160" cy="160" r="88" fill="url(#tpInner)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>`;
+      boardPositions.forEach((p, i) => {
+        const cat = CAT_MAP[p.catKey] || CATS[0];
+        const a0 = p.angle - (Math.PI * 2 / BOARD_SIZE) / 2;
+        const a1 = p.angle + (Math.PI * 2 / BOARD_SIZE) / 2;
+        const r0 = 92, r1 = 145;
+        const x0 = 160 + Math.cos(a0) * r0, y0 = 160 + Math.sin(a0) * r0;
+        const x1 = 160 + Math.cos(a0) * r1, y1 = 160 + Math.sin(a0) * r1;
+        const x2 = 160 + Math.cos(a1) * r1, y2 = 160 + Math.sin(a1) * r1;
+        const x3 = 160 + Math.cos(a1) * r0, y3 = 160 + Math.sin(a1) * r0;
+        const d = `M${x0},${y0} L${x1},${y1} A${r1},${r1} 0 0 1 ${x2},${y2} L${x3},${y3} A${r0},${r0} 0 0 0 ${x0},${y0} Z`;
+        const op = p.isHq ? 0.95 : 0.78;
+        paths += `<path class="tp-space ${p.isHq ? 'hq' : ''}" data-idx="${i}" d="${d}" fill="${cat.color}" fill-opacity="${op}" stroke="rgba(0,0,0,0.4)" stroke-width="1.2" filter="url(#tpGlow)"/>`;
+        // specular edge
+        const mx = 160 + Math.cos(p.angle) * ((r0 + r1) / 2);
+        const my = 160 + Math.sin(p.angle) * ((r0 + r1) / 2);
+        if (p.isHq) {
+          paths += `<circle cx="${mx}" cy="${my}" r="7" fill="#fde68a" fill-opacity="0.9" stroke="#0f172a" stroke-width="1"/>`;
+          paths += `<text x="${mx}" y="${my + 2.5}" text-anchor="middle" font-size="5.5" font-weight="900" fill="#0f172a">HQ</text>`;
+        }
+      });
+      boardPositions.forEach(p => {
+        const ix = 160 + Math.cos(p.angle) * 88;
+        const iy = 160 + Math.sin(p.angle) * 88;
+        const ox = 160 + Math.cos(p.angle) * 145;
+        const oy = 160 + Math.sin(p.angle) * 145;
+        paths += `<line x1="${ix}" y1="${iy}" x2="${ox}" y2="${oy}" stroke="rgba(0,0,0,0.18)" stroke-width="0.6"/>`;
+      });
+      // center ring highlight
+      paths += `<circle cx="160" cy="160" r="86" fill="none" stroke="rgba(253,224,71,0.2)" stroke-width="2"/>`;
+      svg.innerHTML = paths;
+
+      const leg = document.getElementById('tpLegend');
+      if (leg) {
+        const counts = categoryCounts(activePack);
+        leg.innerHTML = CATS.map(c =>
+          `<div class="tp-legend-item"><span class="tp-legend-swatch" style="background:${c.color}"></span>${c.short} <small style="opacity:.75">(${counts[c.key]||0})</small></div>`
+        ).join('');
+      }
+    }
+
+
+    function boardSpaceToPercent(pos) {
+      // convert svg coords to % of board container
+      return { left: (pos.x / 320) * 100, top: (pos.y / 320) * 100 };
+    }
+
+    function renderBoardTokens() {
+      const box = document.getElementById('tpTokens');
+      if (!box || !players.length) return;
+      if (!boardPositions.length) buildBoardPositions();
+      box.innerHTML = players.map((p, i) => {
+        const idx = ((p.boardPos || 0) % BOARD_SIZE + BOARD_SIZE) % BOARD_SIZE;
+        const pos = boardPositions[idx];
+        const pct = boardSpaceToPercent(pos);
+        // slight offset so tokens don't fully overlap
+        const ox = (i - (players.length - 1) / 2) * 3;
+        const oy = (i - (players.length - 1) / 2) * 3;
+        const active = i === currentPlayerIdx ? 'active' : '';
+        return `<div class="tp-token ${active}" data-pi="${i}" style="left:calc(${pct.left}% + ${ox}px);top:calc(${pct.top}% + ${oy}px);background:${p.color}"></div>`;
+      }).join('');
+      // hub wedges for current player
+      const cp = players[currentPlayerIdx];
+      const hub = document.getElementById('tpHubWedges');
+      if (hub && cp) {
+        hub.innerHTML = CATS.map(c => {
+          const on = cp.earned.has(c.key) ? 'on' : '';
+          return `<span class="${on}" style="background:${c.color};color:${c.color}"></span>`;
+        }).join('');
+      }
+      // highlight current space
+      document.querySelectorAll('.tp-space').forEach(el => {
+        el.classList.toggle('hl', Number(el.dataset.idx) === ((cp && cp.boardPos) || 0) % BOARD_SIZE);
+      });
+    }
+
+    function setBoardModeUI(on) {
+      document.body.classList.toggle('board-mode', !!on);
+      const bs = document.getElementById('boardStage');
+      const ws = document.getElementById('wheelStage');
+      if (bs) bs.classList.toggle('hidden', !on);
+      if (ws) ws.classList.toggle('hidden', !!on);
+      if (on) {
+        renderBoardSvg();
+        renderBoardTokens();
+        const btn = document.getElementById('rollDiceBtn');
+        if (btn) btn.disabled = false;
+        const hint = document.getElementById('boardHint');
+        if (hint) {
+          const cp = players[currentPlayerIdx];
+          hint.textContent = cp ? `Turno di ${cp.name} — lancia i dadi` : 'Lancia i dadi';
+        }
+      }
+    }
+
+    async function rollDice() {
+      if (rollingDice || gameMode !== 'board') return;
+      if (players[currentPlayerIdx]?.isBot) return;
+      const btn = document.getElementById('rollDiceBtn');
+      if (btn) btn.disabled = true;
+      rollingDice = true;
+      const result = await animateDiceRoll();
+      await movePlayerOnBoard(currentPlayerIdx, result);
+      rollingDice = false;
+    }
+
+async function botRollAndPlay() {
+      if (gameMode !== 'board') return;
+      const btn = document.getElementById('rollDiceBtn');
+      if (btn) btn.disabled = true;
+      rollingDice = true;
+      if (typeof showToast === 'function') showToast('🤖 OrbitaBot lancia i dadi…');
+      const result = await animateDiceRoll();
+      await movePlayerOnBoard(currentPlayerIdx, result);
+      rollingDice = false;
+    }
+
+    function setDiceFace(el, value) {
+      if (!el) return;
+      el.classList.remove('rolling', 'settle', 'show-1', 'show-2', 'show-3', 'show-4', 'show-5', 'show-6');
+      void el.offsetWidth;
+      el.classList.add('settle', 'show-' + value);
+    }
+
+    async function animateDiceRoll() {
+      const d1 = document.getElementById('dice1');
+      const d2 = document.getElementById('dice2');
+      [d1, d2].forEach(d => {
+        if (!d) return;
+        d.classList.remove('settle', 'show-1', 'show-2', 'show-3', 'show-4', 'show-5', 'show-6');
+        d.classList.add('rolling');
+      });
+      try { ensureAudio(); } catch (_) {}
+      sfxDice();
+      try { navigator.vibrate?.(30); } catch (_) {}
+      await new Promise(r => setTimeout(r, 720));
+      const v1 = 1 + Math.floor(Math.random() * 6);
+      const v2 = 1 + Math.floor(Math.random() * 6);
+      setDiceFace(d1, v1);
+      setDiceFace(d2, v2);
+      sfxDiceLand(v1);
+      try { navigator.vibrate?.([20, 40, 20]); } catch (_) {}
+      const totalEl = document.getElementById('diceTotal');
+      const steps = v1;
+      if (totalEl) {
+        totalEl.textContent = `+${steps}`;
+        totalEl.style.transform = 'scale(1.2)';
+        setTimeout(() => { totalEl.style.transform = ''; }, 300);
+      }
+      await new Promise(r => setTimeout(r, 420));
+      return steps;
+    }
+
+
+
+    async function movePlayerOnBoard(pi, steps) {
+      const p = players[pi];
+      if (!p) return;
+      if (!boardPositions.length) buildBoardPositions();
+      const start = p.boardPos || 0;
+      // animate step by step
+      for (let s = 1; s <= steps; s++) {
+        p.boardPos = (start + s) % BOARD_SIZE;
+        renderBoardTokens();
+        sfxBoardStep();
+        await new Promise(r => setTimeout(r, 180));
+      }
+      const space = boardPositions[p.boardPos];
+      const cat = CAT_MAP[space.catKey];
+      const msg = document.getElementById('boardMoveMsg');
+      if (msg) {
+        msg.innerHTML = space.isHq
+          ? `🏁 <b>HQ ${cat ? cat.short : space.catKey}</b> — risposta corretta = nucleo!`
+          : `Casella <b>${space.catKey}</b>`;
+      }
+      // highlight
+      document.querySelectorAll('.tp-space').forEach(el => {
+        el.classList.toggle('hl', Number(el.dataset.idx) === p.boardPos);
+      });
+      await new Promise(r => setTimeout(r, 450));
+      // open question for this category
+      window._boardHq = !!space.isHq;
+      openTradingCard(space.catKey);
+    }
+
     const PLAYER_COLORS = ['#06b6d4', '#ec4899', '#f59e0b', '#10b981'];
 
     const ACH_DEFS = [
@@ -76,7 +316,30 @@ const CATS = [
       return filtered.length ? filtered : all;
     }
 
-    function packCategories(pack = activePack) {
+    
+    
+    function renderCatCountStrip() {
+      const el = document.getElementById('catCountStrip');
+      if (!el) return;
+      const counts = categoryCounts(activePack);
+      const total = Object.values(counts).reduce((a, b) => a + b, 0);
+      el.innerHTML = CATS.map(c =>
+        `<span class="cat-count-pill" style="border-color:${c.color}55;background:${c.color}22">
+          ${c.short}<b>${counts[c.key] || 0}</b>
+        </span>`
+      ).join('') + `<span class="cat-count-pill">TOT <b>${total}</b></span>`;
+    }
+function categoryCounts(pack = activePack) {
+      const counts = {};
+      CATS.forEach(c => { counts[c.key] = 0; });
+      packQuestions(pack).forEach(q => {
+        if (counts[q.categoria] != null) counts[q.categoria]++;
+        else counts[q.categoria] = 1;
+      });
+      return counts;
+    }
+
+function packCategories(pack = activePack) {
       const qs = packQuestions(pack);
       const keys = new Set(qs.map(q => q.categoria));
       const list = CATS.filter(c => keys.has(c.key));
@@ -89,21 +352,24 @@ const CATS = [
       if (recentIds.length > RECENT_COOLDOWN) recentIds.shift();
     }
 
-    function pickQuestion(catKey, playerDiff) {
-      const pool = packQuestions(activePack);
+    function pickQuestion(catKey, playerDiff, opts = {}) {
+      const lockCat = opts.lockCat !== false; // board always locks
+      const poolBase = packQuestions(activePack);
       const recentSet = new Set(recentIds);
       const diffOk = (q) => playerDiff === 'mista' || q.difficolta === playerDiff;
 
-      // tiers: ideal → relax cooldown → relax diff → relax used → any in cat → any pack
+      let pool = poolBase;
+      if (lockCat && catKey) {
+        const catPool = poolBase.filter(q => q.categoria === catKey);
+        if (catPool.length) pool = catPool;
+      }
+
       const tiers = [
-        (q) => q.categoria === catKey && diffOk(q) && !usedIds.has(q.id) && !recentSet.has(q.id),
-        (q) => q.categoria === catKey && diffOk(q) && !usedIds.has(q.id),
-        (q) => q.categoria === catKey && !usedIds.has(q.id) && !recentSet.has(q.id),
-        (q) => q.categoria === catKey && !usedIds.has(q.id),
-        (q) => q.categoria === catKey && !recentSet.has(q.id),
-        (q) => q.categoria === catKey,
         (q) => diffOk(q) && !usedIds.has(q.id) && !recentSet.has(q.id),
+        (q) => diffOk(q) && !usedIds.has(q.id),
+        (q) => !usedIds.has(q.id) && !recentSet.has(q.id),
         (q) => !usedIds.has(q.id),
+        (q) => !recentSet.has(q.id),
         () => true
       ];
 
@@ -112,12 +378,15 @@ const CATS = [
         cand = pool.filter(test);
         if (cand.length) break;
       }
-      if (!cand.length) cand = pool.length ? pool : allQuestions();
+      if (!cand.length) {
+        // fallback: any in category from full vault
+        cand = allQuestions().filter(q => !catKey || q.categoria === catKey);
+      }
+      if (!cand.length) cand = allQuestions();
 
-      // light balance: prefer under-drawn categories within cand by random weighted
-      const q = cand[Math.floor(Math.random() * cand.length)];
-      return q;
+      return cand[Math.floor(Math.random() * cand.length)];
     }
+
 
     function saveAlbum() { localStorage.setItem('orbita_album', JSON.stringify([...unlockedAlbum])); updateAlbumBadge(); checkAlbumAch(); }
     function saveCustom() { localStorage.setItem('orbita_custom_q', JSON.stringify(customQuestions)); }
@@ -219,6 +488,34 @@ const CATS = [
       for (let i = 0; i < 6; i++) setTimeout(() => beep(180 + i * 50, 0.04, 'square', 0.04), i * 70);
       setTimeout(() => beep(520, 0.1, 'triangle', 0.08), 450);
     }
+    /** Lancio dadi: rattling + impatto */
+    function sfxDice() {
+      if (!soundOn) return;
+      // rattling while rolling
+      for (let i = 0; i < 10; i++) {
+        const f = 120 + Math.random() * 280;
+        setTimeout(() => beep(f, 0.035, 'square', 0.035 + Math.random() * 0.02), i * 55);
+        setTimeout(() => beep(f * 1.4, 0.02, 'triangle', 0.025), i * 55 + 20);
+      }
+      // soft whoosh
+      setTimeout(() => beep(90, 0.12, 'sine', 0.05), 40);
+    }
+    function sfxDiceLand(value) {
+      if (!soundOn) return;
+      // solid thunk + pitched ping by face value
+      beep(80, 0.08, 'sine', 0.1);
+      setTimeout(() => beep(160, 0.06, 'triangle', 0.08), 40);
+      setTimeout(() => beep(280 + value * 40, 0.1, 'square', 0.05), 90);
+      setTimeout(() => beep(420 + value * 30, 0.12, 'triangle', 0.06), 150);
+    }
+    function sfxBoardStep() {
+      beep(190 + Math.random() * 40, 0.04, 'triangle', 0.045);
+    }
+    function sfxHqLand() {
+      beep(440, 0.08, 'sine', 0.07);
+      setTimeout(() => beep(660, 0.1, 'triangle', 0.08), 70);
+      setTimeout(() => beep(880, 0.14, 'sine', 0.06), 150);
+    }
     function sfxWin() {
       [523,659,784,1046,1318].forEach((f,i) => setTimeout(() => beep(f, 0.15, 'triangle', 0.1), i * 100));
       setTimeout(() => beep(1568, 0.25, 'sine', 0.08), 550);
@@ -232,7 +529,8 @@ const CATS = [
         name: p.name, diff: p.diff, color: p.color, score: p.score, streak: p.streak,
         earned: [...p.earned],
         pwr: p.pwr || { f5050: 0, time: 0, skip: 0 },
-        isBot: !!p.isBot, catCorrect: p.catCorrect || 0
+        isBot: !!p.isBot, catCorrect: p.catCorrect || 0,
+        boardPos: p.boardPos || 0
       }));
     }
     function saveGame() {
@@ -258,7 +556,8 @@ const CATS = [
       players = data.players.map(p => ({
         ...p, earned: new Set(p.earned || []),
         pwr: p.pwr || { f5050: 0, time: 0, skip: 0 },
-        isBot: !!p.isBot
+        isBot: !!p.isBot,
+        boardPos: p.boardPos || 0
       }));
       currentPlayerIdx = data.currentPlayerIdx || 0;
       usedIds = new Set(data.usedIds || []);
@@ -528,6 +827,7 @@ const CATS = [
       const data = loadSave(); if (!data) return;
       leaveMatch(); applySave(data); inMatch = true;
       setSoloClass(); renderPlayersStrip(); updateComboUI(); show('wheel');
+      setBoardModeUI(gameMode === 'board');
       startMatchTimer(true);
       if (data.pending) openTradingCard(null, data.pending);
       else if (data.turnDone) advanceTurn();
@@ -616,6 +916,10 @@ const CATS = [
         document.getElementById('matchTimeGrid').classList.toggle('hidden', gameMode !== 'timed');
         const bdg = document.getElementById('botDiffGrid');
         if (bdg) bdg.classList.toggle('hidden', gameMode !== 'bot');
+        // board can combine with bot if player sets bot later - board is board
+        if (gameMode === 'board' && typeof showToast === 'function') {
+          showToast('🎲 Modalità Trivial: dadi + tabellone, 6 nuclei HQ');
+        }
       });
     });
     document.querySelectorAll('#packGrid .pack-btn').forEach(btn => {
@@ -623,6 +927,7 @@ const CATS = [
         document.querySelectorAll('#packGrid .pack-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         activePack = btn.dataset.pack || 'all';
+        renderCatCountStrip();
         const n = packQuestions(activePack).length;
         if (typeof showToast === 'function') showToast('Mazzo: ' + (btn.textContent.trim().split('\n')[0] || activePack) + ' · ' + n + ' domande');
       });
@@ -781,6 +1086,14 @@ const CATS = [
     function botMaybeSpin() {
       if (!currentIsBot()) return;
       if (document.getElementById('wheelScreen').classList.contains('hidden')) return;
+      if (gameMode === 'board') {
+        setTimeout(() => {
+          if (currentIsBot() && gameMode === 'board' && !document.getElementById('wheelScreen').classList.contains('hidden')) {
+            botRollAndPlay();
+          }
+        }, 700);
+        return;
+      }
       setTimeout(() => {
         if (currentIsBot() && !document.getElementById('wheelScreen').classList.contains('hidden')) {
           const sb = document.getElementById('spinBtn');
@@ -806,22 +1119,32 @@ const CATS = [
           name: (document.getElementById(`pname_${i}`).value || `Giocatore ${i+1}`).trim(),
           diff: document.getElementById(`pdiff_${i}`).value,
           color: PLAYER_COLORS[i], score: 0, streak: 0, earned: new Set(),
-          pwr: { f5050: 0, time: 0, skip: 0 }, isBot: false
+          pwr: { f5050: 0, time: 0, skip: 0 }, isBot: false, boardPos: 0
         });
       }
       if (gameMode === 'bot') {
         players.push({
           name: 'OrbitaBot', diff: 'mista', color: '#a855f7',
           score: 0, streak: 0, earned: new Set(),
-          pwr: { f5050: 1, time: 1, skip: 0 }, isBot: true
+          pwr: { f5050: 1, time: 1, skip: 0 }, isBot: true, boardPos: 0
         });
       }
       currentPlayerIdx = 0; usedIds = new Set(); recentIds = [];
       window._quickCat = null;
       leaveMatch(); inMatch = true;
-      clearSave(); renderPlayersStrip(); updateComboUI(); show('wheel'); saveGame();
+      if (gameMode === 'board') winGoal = 6;
+      clearSave(); renderPlayersStrip(); updateComboUI(); show('wheel');
+      setBoardModeUI(gameMode === 'board');
+      saveGame();
       startMatchTimer();
-      botMaybeSpin();
+      if (gameMode === 'board') {
+        renderBoardTokens();
+        const btn = document.getElementById('rollDiceBtn');
+        if (btn) btn.disabled = !!players[0]?.isBot;
+        if (players[0]?.isBot) setTimeout(() => botRollAndPlay(), 600);
+      } else {
+        botMaybeSpin();
+      }
     });
 
 
@@ -1086,7 +1409,7 @@ const CATS = [
 
     function openTradingCard(catKey, saved = null) {
       const cp = players[currentPlayerIdx];
-      const q = saved ? saved.q : pickQuestion(catKey, cp.diff);
+      const q = saved ? saved.q : pickQuestion(catKey, cp.diff, { lockCat: true });
       if (!q) return;
       if (!saved) markQuestionUsed(q.id);
       currentQuestion = q;
@@ -1176,7 +1499,19 @@ const CATS = [
         const pts = 10 + Math.round(Math.max(0, timeLeft)) + cp.streak * 5;
         cp.score += pts;
         cp.catCorrect = (cp.catCorrect || 0) + 1;
-        const isNew = !cp.earned.has(q.categoria); cp.earned.add(q.categoria);
+        let isNew = false;
+        if (gameMode === 'board') {
+          if (window._boardHq) {
+            isNew = !cp.earned.has(q.categoria);
+            cp.earned.add(q.categoria);
+          }
+        } else {
+          isNew = !cp.earned.has(q.categoria);
+          cp.earned.add(q.categoria);
+        }
+        if (gameMode === 'board' && window._boardHq && isNew && typeof showToast === 'function') {
+          showToast('💎 Nucleo HQ: ' + q.categoria);
+        }
         unlockedAlbum.add(q.id); saveAlbum();
         stats.correct++; recordCatResult(q.categoria, true); saveStats();
         grantPowerUp(cp);
@@ -1303,7 +1638,9 @@ const CATS = [
       } else {
         currentPlayerIdx = (currentPlayerIdx + 1) % players.length;
         currentQuestion = null;
-        renderPlayersStrip(); updateComboUI(); show('wheel'); saveGame();
+        renderPlayersStrip(); updateComboUI(); show('wheel');
+        setBoardModeUI(gameMode === 'board');
+        saveGame();
         botMaybeSpin();
       }
     }
@@ -1613,7 +1950,7 @@ const CATS = [
       players = [{
         name: 'Tu', diff: 'mista', color: PLAYER_COLORS[0],
         score: 0, streak: 0, earned: new Set(),
-        pwr: { f5050: 0, time: 0, skip: 0 }, isBot: false
+        pwr: { f5050: 0, time: 0, skip: 0 }, isBot: false, boardPos: 0
       }];
       currentPlayerIdx = 0;
       usedIds = new Set();
@@ -1676,7 +2013,7 @@ const CATS = [
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_BUILD = 'v7.4';
+    const APP_BUILD = 'v7.8';
     function detectDevice() {
       const ua = navigator.userAgent || '';
       const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -1763,6 +2100,7 @@ const CATS = [
       deferredPrompt = null;
       showInstallButtons(false);
       renderDevicePill();
+    renderCatCountStrip();
       if (typeof showToast === 'function') showToast('✅ App installata su questo dispositivo');
     });
 
@@ -1843,7 +2181,8 @@ const CATS = [
       }
       const reg = await navigator.serviceWorker.getRegistration();
       if (!reg) {
-        await registerSW();
+        await document.getElementById('rollDiceBtn')?.addEventListener('click', () => { rollDice(); });
+    registerSW();
         if (typeof showToast === 'function') showToast('SW registrato');
         return;
       }
@@ -1879,6 +2218,8 @@ const CATS = [
     document.getElementById('applyUpdateBtn')?.addEventListener('click', applyUpdate);
 
     renderDevicePill();
+    renderCatCountStrip();
+    document.getElementById('rollDiceBtn')?.addEventListener('click', () => { rollDice(); });
     registerSW();
     if (typeof renderHistory === 'function') renderHistory();
     checkResumeBanner();

@@ -115,6 +115,7 @@
         <button type="button" class="mode-btn active" data-mode="classic">Classica<small>A turni</small></button>
         <button type="button" class="mode-btn" data-mode="timed">A tempo<small>3 / 5 / 8 min</small></button>
         <button type="button" class="mode-btn" data-mode="bot">Vs Bot IA<small>+ 1 avversario</small></button>
+        <button type="button" class="mode-btn" data-mode="board">Trivial<small>Dadi + tabellone</small></button>
       </div>
       <div class="rules-grid hidden" id="matchTimeGrid">
         <button type="button" class="rule-btn" data-match="180">3 min<small>Sprint</small></button>
@@ -141,6 +142,7 @@
         <button type="button" class="pack-btn" data-pack="cartoni">Cartoni<small>Anime & cartoon</small></button>
         <button type="button" class="pack-btn" data-pack="sport">Sport<small>Campo e cartoni</small></button>
       </div>
+      <div class="cat-count-strip" id="catCountStrip"></div>
       <p class="sub" style="margin-bottom:6px;font-weight:800;text-align:left;">Timer carta & obiettivi</p>
       <div class="rules-grid" id="timerGrid">
         <button class="rule-btn" data-timer="15">15 s<small>Veloce</small></button>
@@ -174,7 +176,30 @@
         <div class="race-track" id="liveRaceTrack"></div>
         <div id="liveTabelloneBody"></div>
       </div>
-      <div class="orbit-wrap">
+      <div id="boardStage" class="board-stage hidden">
+        <div class="board-layout">
+          <div class="tp-board" id="tpBoard" aria-label="Tabellone Trivial">
+            <svg id="tpBoardSvg" viewBox="0 0 320 320" width="100%" height="100%"></svg>
+            <div class="tp-hub" id="tpHub">
+              <span class="tp-hub-label">HUB</span>
+              <div class="tp-hub-wedges" id="tpHubWedges"></div>
+            </div>
+            <div class="tp-tokens" id="tpTokens"></div>
+          </div>
+          <div class="dice-panel">
+            <p class="sub" id="boardHint" style="font-weight:800;margin:0 0 8px;">Lancia i dadi e muoviti</p>
+            <div class="dice-row">
+              <div class="dice3d show-1" id="dice1" aria-hidden="true"><div class="face f1">⚀</div><div class="face f2">⚁</div><div class="face f3">⚂</div><div class="face f4">⚃</div><div class="face f5">⚄</div><div class="face f6">⚅</div></div>
+              <div class="dice3d show-2" id="dice2" aria-hidden="true"><div class="face f1">⚀</div><div class="face f2">⚁</div><div class="face f3">⚂</div><div class="face f4">⚃</div><div class="face f5">⚄</div><div class="face f6">⚅</div></div>
+            </div>
+            <div class="dice-total" id="diceTotal">—</div>
+            <button type="button" class="cta primary" id="rollDiceBtn">🎲 Lancia i dadi</button>
+            <p class="sub" id="boardMoveMsg" style="margin-top:10px;"></p>
+            <div class="tp-legend" id="tpLegend"></div>
+          </div>
+        </div>
+      </div>
+      <div class="orbit-wrap" id="wheelStage">
         <div class="wheel-container">
           <div class="wheel-pointer"></div>
           <svg class="wheel-svg" id="wheelSvg" viewBox="0 0 200 200">

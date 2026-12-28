@@ -2533,5 +2533,551 @@
       "Floyd Mayweather"
     ],
     "risposta_corretta": "Muhammad Ali"
+  },
+  {
+    "id": "geo_b_21",
+    "categoria": "Geografia",
+    "difficolta": "bambini",
+    "domanda": "Qual è il continente più grande?",
+    "opzioni": [
+      "Asia",
+      "Europa",
+      "Africa",
+      "America"
+    ],
+    "risposta_corretta": "Asia"
+  },
+  {
+    "id": "geo_b_22",
+    "categoria": "Geografia",
+    "difficolta": "bambini",
+    "domanda": "In quale paese si trova la Torre di Pisa?",
+    "opzioni": [
+      "Italia",
+      "Francia",
+      "Spagna",
+      "Grecia"
+    ],
+    "risposta_corretta": "Italia"
+  },
+  {
+    "id": "geo_b_23",
+    "categoria": "Geografia",
+    "difficolta": "bambini",
+    "domanda": "Qual è la capitale della Spagna?",
+    "opzioni": [
+      "Madrid",
+      "Barcellona",
+      "Lisbona",
+      "Valencia"
+    ],
+    "risposta_corretta": "Madrid"
+  },
+  {
+    "id": "geo_b_24",
+    "categoria": "Geografia",
+    "difficolta": "bambini",
+    "domanda": "Il Nilo è un…",
+    "opzioni": [
+      "Fiume",
+      "Monte",
+      "Deserto",
+      "Mare"
+    ],
+    "risposta_corretta": "Fiume"
+  },
+  {
+    "id": "geo_b_25",
+    "categoria": "Geografia",
+    "difficolta": "bambini",
+    "domanda": "Quale oceano bagna la costa ovest degli USA?",
+    "opzioni": [
+      "Pacifico",
+      "Atlantico",
+      "Indiano",
+      "Artico"
+    ],
+    "risposta_corretta": "Pacifico"
+  },
+  {
+    "id": "geo_a_21",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Qual è la capitale dell'Australia?",
+    "opzioni": [
+      "Canberra",
+      "Sydney",
+      "Melbourne",
+      "Perth"
+    ],
+    "risposta_corretta": "Canberra"
+  },
+  {
+    "id": "geo_a_22",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Lo Stretto di Gibilterra separa Europa e…",
+    "opzioni": [
+      "Africa",
+      "Asia",
+      "America",
+      "Oceania"
+    ],
+    "risposta_corretta": "Africa"
+  },
+  {
+    "id": "geo_a_23",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Qual è il lago più grande d'Italia?",
+    "opzioni": [
+      "Garda",
+      "Como",
+      "Maggiore",
+      "Trasimenio"
+    ],
+    "risposta_corretta": "Garda"
+  },
+  {
+    "id": "geo_a_24",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "In quale paese si trova Machu Picchu?",
+    "opzioni": [
+      "Perù",
+      "Messico",
+      "Cile",
+      "Bolivia"
+    ],
+    "risposta_corretta": "Perù"
+  },
+  {
+    "id": "geo_a_25",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale città è bagnata dal fiume Senna?",
+    "opzioni": [
+      "Parigi",
+      "Londra",
+      "Berlino",
+      "Roma"
+    ],
+    "risposta_corretta": "Parigi"
+  },
+  {
+    "id": "geo_a_26",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Il Kilimanjaro si trova in…",
+    "opzioni": [
+      "Tanzania",
+      "Kenya",
+      "Etiopia",
+      "Sudafrica"
+    ],
+    "risposta_corretta": "Tanzania"
+  },
+  {
+    "id": "geo_a_27",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Qual è la capitale del Canada?",
+    "opzioni": [
+      "Ottawa",
+      "Toronto",
+      "Montreal",
+      "Vancouver"
+    ],
+    "risposta_corretta": "Ottawa"
+  },
+  {
+    "id": "sto_b_21",
+    "categoria": "Storia",
+    "difficolta": "bambini",
+    "domanda": "Chi ha dipinto la Gioconda?",
+    "opzioni": [
+      "Leonardo da Vinci",
+      "Michelangelo",
+      "Raffaello",
+      "Donatello"
+    ],
+    "risposta_corretta": "Leonardo da Vinci"
+  },
+  {
+    "id": "sto_b_22",
+    "categoria": "Storia",
+    "difficolta": "bambini",
+    "domanda": "I Romani parlavano principalmente…",
+    "opzioni": [
+      "Latino",
+      "Greco",
+      "Etrusco",
+      "Francese"
+    ],
+    "risposta_corretta": "Latino"
+  },
+  {
+    "id": "sto_b_23",
+    "categoria": "Storia",
+    "difficolta": "bambini",
+    "domanda": "In che anno è caduto il Muro di Berlino?",
+    "opzioni": [
+      "1989",
+      "1969",
+      "1999",
+      "1979"
+    ],
+    "risposta_corretta": "1989"
+  },
+  {
+    "id": "sto_a_21",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Chi era Giulio Cesare?",
+    "opzioni": [
+      "Condottiero e politico romano",
+      "Faraone egizio",
+      "Re di Francia",
+      "Filosofo greco"
+    ],
+    "risposta_corretta": "Condottiero e politico romano"
+  },
+  {
+    "id": "sto_a_22",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "La Rivoluzione francese inizia nel…",
+    "opzioni": [
+      "1789",
+      "1689",
+      "1889",
+      "1492"
+    ],
+    "risposta_corretta": "1789"
+  },
+  {
+    "id": "sto_a_23",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Chi ha scoperto l'America nel 1492?",
+    "opzioni": [
+      "Cristoforo Colombo",
+      "Amerigo Vespucci",
+      "Marco Polo",
+      "Magellano"
+    ],
+    "risposta_corretta": "Cristoforo Colombo"
+  },
+  {
+    "id": "sto_a_24",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "L'Impero romano d'Occidente cade ufficialmente nel…",
+    "opzioni": [
+      "476 d.C.",
+      "1453",
+      "800",
+      "313"
+    ],
+    "risposta_corretta": "476 d.C."
+  },
+  {
+    "id": "sto_a_25",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Chi era Cleopatra?",
+    "opzioni": [
+      "Regina d'Egitto",
+      "Imperatrice romana",
+      "Principessa greca",
+      "Sacerdotessa"
+    ],
+    "risposta_corretta": "Regina d'Egitto"
+  },
+  {
+    "id": "sci_b_21",
+    "categoria": "Scienza",
+    "difficolta": "bambini",
+    "domanda": "Quanti pianeti ci sono nel Sistema Solare?",
+    "opzioni": [
+      "8",
+      "7",
+      "9",
+      "10"
+    ],
+    "risposta_corretta": "8"
+  },
+  {
+    "id": "sci_b_22",
+    "categoria": "Scienza",
+    "difficolta": "bambini",
+    "domanda": "L'acqua bolle a… (a livello del mare)",
+    "opzioni": [
+      "100°C",
+      "90°C",
+      "80°C",
+      "120°C"
+    ],
+    "risposta_corretta": "100°C"
+  },
+  {
+    "id": "sci_b_23",
+    "categoria": "Scienza",
+    "difficolta": "bambini",
+    "domanda": "Quale animale è un mammifero?",
+    "opzioni": [
+      "Delfino",
+      "Squalo",
+      "Salmone",
+      "Polpo"
+    ],
+    "risposta_corretta": "Delfino"
+  },
+  {
+    "id": "sci_a_21",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Simbolo chimico dell'oro?",
+    "opzioni": [
+      "Au",
+      "Ag",
+      "Fe",
+      "Or"
+    ],
+    "risposta_corretta": "Au"
+  },
+  {
+    "id": "sci_a_22",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Chi formulò la teoria della relatività?",
+    "opzioni": [
+      "Einstein",
+      "Newton",
+      "Galileo",
+      "Tesla"
+    ],
+    "risposta_corretta": "Einstein"
+  },
+  {
+    "id": "sci_a_23",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Il DNA si trova principalmente nel…",
+    "opzioni": [
+      "Nucleo cellulare",
+      "Citoplasma",
+      "Membrana",
+      "Mitocondrio solo"
+    ],
+    "risposta_corretta": "Nucleo cellulare"
+  },
+  {
+    "id": "sci_a_24",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale gas respiriamo in maggior quantità dall'aria?",
+    "opzioni": [
+      "Azoto",
+      "Ossigeno",
+      "Anidride carbonica",
+      "Elio"
+    ],
+    "risposta_corretta": "Azoto"
+  },
+  {
+    "id": "sci_a_25",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "La velocità della luce nel vuoto è circa…",
+    "opzioni": [
+      "300.000 km/s",
+      "30.000 km/s",
+      "3.000 km/s",
+      "300 km/s"
+    ],
+    "risposta_corretta": "300.000 km/s"
+  },
+  {
+    "id": "art_b_21",
+    "categoria": "Arte",
+    "difficolta": "bambini",
+    "domanda": "I colori primari della pittura sono…",
+    "opzioni": [
+      "Rosso, giallo, blu",
+      "Verde, arancio, viola",
+      "Nero e bianco",
+      "Rosa e marrone"
+    ],
+    "risposta_corretta": "Rosso, giallo, blu"
+  },
+  {
+    "id": "art_b_22",
+    "categoria": "Arte",
+    "difficolta": "bambini",
+    "domanda": "Michelangelo ha scolpito…",
+    "opzioni": [
+      "Il David",
+      "La Gioconda",
+      "La Notte stellata",
+      "Guernica"
+    ],
+    "risposta_corretta": "Il David"
+  },
+  {
+    "id": "art_b_23",
+    "categoria": "Arte",
+    "difficolta": "bambini",
+    "domanda": "Van Gogh è famoso per…",
+    "opzioni": [
+      "I girasoli",
+      "Le ninfee",
+      "Le menine",
+      "I nénuphar di Monet solo"
+    ],
+    "risposta_corretta": "I girasoli"
+  },
+  {
+    "id": "art_a_21",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Chi ha dipinto la Cappella Sistina (volta)?",
+    "opzioni": [
+      "Michelangelo",
+      "Leonardo",
+      "Botticelli",
+      "Caravaggio"
+    ],
+    "risposta_corretta": "Michelangelo"
+  },
+  {
+    "id": "art_a_22",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Il movimento impressionista nasce in…",
+    "opzioni": [
+      "Francia",
+      "Italia",
+      "Spagna",
+      "Germania"
+    ],
+    "risposta_corretta": "Francia"
+  },
+  {
+    "id": "art_a_23",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Picasso è associato al…",
+    "opzioni": [
+      "Cubismo",
+      "Surrealismo",
+      "Futurismo",
+      "Barocco"
+    ],
+    "risposta_corretta": "Cubismo"
+  },
+  {
+    "id": "art_a_24",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "La Pietà di Michelangelo si trova a…",
+    "opzioni": [
+      "Città del Vaticano",
+      "Firenze",
+      "Milano",
+      "Parigi"
+    ],
+    "risposta_corretta": "Città del Vaticano"
+  },
+  {
+    "id": "art_a_25",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Chi ha composto Le quattro stagioni?",
+    "opzioni": [
+      "Vivaldi",
+      "Bach",
+      "Mozart",
+      "Beethoven"
+    ],
+    "risposta_corretta": "Vivaldi"
+  },
+  {
+    "id": "spo_b_21",
+    "categoria": "Sport",
+    "difficolta": "bambini",
+    "domanda": "Quanti giocatori in campo ha una squadra di calcio?",
+    "opzioni": [
+      "11",
+      "10",
+      "12",
+      "9"
+    ],
+    "risposta_corretta": "11"
+  },
+  {
+    "id": "spo_b_22",
+    "categoria": "Sport",
+    "difficolta": "bambini",
+    "domanda": "Il basket si gioca con…",
+    "opzioni": [
+      "Le mani",
+      "I piedi",
+      "Una mazza",
+      "Una racchetta"
+    ],
+    "risposta_corretta": "Le mani"
+  },
+  {
+    "id": "spo_a_21",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quanti set si giocano al massimo nel tennis maschile Slam?",
+    "opzioni": [
+      "5",
+      "3",
+      "7",
+      "4"
+    ],
+    "risposta_corretta": "5"
+  },
+  {
+    "id": "spo_a_22",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "La UEFA Champions League è una competizione di…",
+    "opzioni": [
+      "Calcio",
+      "Basket",
+      "Tennis",
+      "Rugby"
+    ],
+    "risposta_corretta": "Calcio"
+  },
+  {
+    "id": "int_a_21",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Chi ha diretto Pulp Fiction?",
+    "opzioni": [
+      "Quentin Tarantino",
+      "Martin Scorsese",
+      "Spielberg",
+      "Nolan"
+    ],
+    "risposta_corretta": "Quentin Tarantino"
+  },
+  {
+    "id": "int_b_21",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Come si chiama il cane di Topolino?",
+    "opzioni": [
+      "Pluto",
+      "Pippo",
+      "Paperino",
+      "Orazio"
+    ],
+    "risposta_corretta": "Pluto"
   }
 ]
