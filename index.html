@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070e" />
+  <meta name="description" content="Orbita Quiz Vault Powered — multiplayer con power-up, album e offline" />
+  <title>Orbita Quiz — Vault Powered</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <canvas id="fxCanvas"></canvas>
+  <div class="screen-flash" id="screenFlash"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="tabelloneFs" class="tabellone-fs hidden">
+    <div class="tabellone">
+      <div class="tabellone-header">
+        <span class="tabellone-title">Tabellone Live</span>
+        <span class="tabellone-live"><span class="dot"></span> LIVE</span>
+      </div>
+      <div class="race-track" id="fsRaceTrack"></div>
+      <div id="fsTabelloneBody"></div>
+    </div>
+    <button class="tabellone-fs-close" id="closeFsTb">Chiudi</button>
+  </div>
+
+  <div class="shell">
+    <header class="hud">
+      <div class="brand">
+        <img src="icon.svg" alt="Logo" />
+        <span>Orbita <span class="pwr">POWERED</span></span>
+        <span class="offline-pill" id="offlinePill">OFFLINE</span>
+      </div>
+      <div class="hud-actions">
+        <button class="icon-btn active-tab" id="tabPlay">Gioca</button>
+        <button class="icon-btn" id="tabAlbum">Album <span id="albumCountBadge">0/120</span></button>
+        <button class="icon-btn" id="tabAch">🏆</button>
+        <button class="icon-btn" id="tabEditor">Editor</button>
+        <button class="icon-btn" id="soundToggle" title="Suoni" aria-label="Attiva o disattiva suoni">🔊</button>
+        <button class="icon-btn" id="themeToggle" aria-label="Cambia tema chiaro o scuro">Tema</button>
+      </div>
+    </header>
+
+    <section id="step1Screen" class="stage">
+      <div class="step-dots"><span class="step-dot active"></span><span class="step-dot"></span><span class="step-dot"></span></div>
+      <h1 class="title">Quanti giocatori?</h1>
+      <p class="sub">Power-up · Album olografico · Achievement · Offline</p>
+      <div class="update-banner" id="updateBanner">
+        <span>🔄 Nuova versione disponibile</span>
+        <button type="button" class="cta primary" id="applyUpdateBtn" style="flex:none;padding:8px 14px;">Aggiorna ora</button>
+      </div>
+      <div class="sys-bar" id="sysBar">
+        <span class="dev-pill" id="devicePill">📱 Rilevamento…</span>
+        <div class="sys-actions">
+          <button type="button" id="checkUpdateBtn" aria-label="Cerca aggiornamenti app">Cerca aggiornamenti</button>
+          <button type="button" id="clearCacheBtn" aria-label="Pulisci cache dell app">Pulisci cache</button>
+          <button type="button" class="primary-sys hidden" id="installBtnTop">Installa app</button>
+        </div>
+      </div>
+      <div class="ios-hint" id="iosHint">
+        Su iPhone/iPad: tocca <b>Condividi</b> ⌲ poi <b>Aggiungi a Home</b> per installare Orbita Quiz.
+      </div>
+      <div id="resumeBanner" class="resume-banner hidden">
+        <p id="resumeText">Partita in corso salvata</p>
+        <div style="display:flex;gap:8px;">
+          <button class="cta primary" id="resumeBtn" style="flex:none;padding:8px 14px;">Riprendi</button>
+          <button class="cta" id="discardSaveBtn" style="flex:none;padding:8px 14px;">Scarta</button>
+        </div>
+      </div>
+      <div class="count-grid" id="countGrid">
+        <button class="count-btn active" data-count="1">1<small>Solo</small></button>
+        <button class="count-btn" data-count="2">2<small>Sfida</small></button>
+        <button class="count-btn" data-count="3">3<small>Trio</small></button>
+        <button class="count-btn" data-count="4">4<small>Party</small></button>
+      </div>
+      <button class="cta primary" id="toStep2Btn" style="width:100%;">Avanti: Nomi e Livelli</button>
+      <p class="sub" style="margin:14px 0 4px;">Oppure partita rapida (1 giocatore)</p>
+      <div class="quick-row" id="quickRow">
+        <button type="button" class="quick-chip" data-quick="all">Tutto</button>
+        <button type="button" class="quick-chip" data-quick="80s90s">80/90</button>
+        <button type="button" class="quick-chip" data-quick="cartoni">Cartoni</button>
+        <button type="button" class="quick-chip" data-quick="sport">Sport</button>
+        <button type="button" class="quick-chip" data-quick="Geografia">GEO</button>
+        <button type="button" class="quick-chip" data-quick="Storia">STO</button>
+        <button type="button" class="quick-chip" data-quick="Scienza">SCI</button>
+        <button type="button" class="quick-chip" data-quick="Arte">ART</button>
+        <button type="button" class="quick-chip" data-quick="Intrattenimento">INT</button>
+      </div>
+      <div id="historyBox" style="margin-top:14px;">
+        <p class="sub" style="margin-bottom:6px;text-align:left;font-weight:800;">Ultime partite</p>
+        <div class="history-list" id="historyList"></div>
+      </div>
+      <button class="cta hidden" id="installBtn" style="width:100%;margin-top:8px;">📲 Installa app</button>
+    </section>
+
+    <section id="step2Screen" class="stage hidden">
+      <div class="step-dots"><span class="step-dot"></span><span class="step-dot active"></span><span class="step-dot"></span></div>
+      <h1 class="title">Chi scende in campo?</h1>
+      <p class="sub">Nome e difficoltà individuale.</p>
+      <div class="players-form" id="playersForm"></div>
+      <div class="cta-row">
+        <button class="cta" id="backToStep1">Indietro</button>
+        <button class="cta primary" id="toStep3Btn">Avanti: Regole</button>
+      </div>
+    </section>
+
+    <section id="step3Screen" class="stage hidden">
+      <div class="step-dots"><span class="step-dot"></span><span class="step-dot"></span><span class="step-dot active"></span></div>
+      <h1 class="title">Imposta la partita</h1>
+      <p class="sub">Modalità, tema, timer e nuclei. Power-up con streak ≥ 2.</p>
+      <p class="sub" style="margin-bottom:6px;font-weight:800;text-align:left;">Modalità</p>
+      <div class="mode-grid" id="modeGrid">
+        <button type="button" class="mode-btn active" data-mode="classic">Classica<small>A turni</small></button>
+        <button type="button" class="mode-btn" data-mode="timed">A tempo<small>3 / 5 / 8 min</small></button>
+        <button type="button" class="mode-btn" data-mode="bot">Vs Bot IA<small>+ 1 avversario</small></button>
+      </div>
+      <div class="rules-grid hidden" id="matchTimeGrid">
+        <button type="button" class="rule-btn" data-match="180">3 min<small>Sprint</small></button>
+        <button type="button" class="rule-btn active" data-match="300">5 min<small>Standard</small></button>
+        <button type="button" class="rule-btn" data-match="480">8 min<small>Lunga</small></button>
+      </div>
+      <div class="diff-grid hidden" id="botDiffGrid">
+        <button type="button" class="diff-btn" data-botdiff="easy">Facile<small>~60% skill</small></button>
+        <button type="button" class="diff-btn active" data-botdiff="medium">Medio<small>~78% skill</small></button>
+        <button type="button" class="diff-btn" data-botdiff="hard">Difficile<small>~92% skill</small></button>
+      </div>
+      <p class="sub" style="margin-bottom:6px;font-weight:800;text-align:left;">Tema grafico</p>
+      <div class="theme-grid" id="themeGrid">
+        <button type="button" class="theme-btn active" data-theme="default"><div class="swatch" style="background:linear-gradient(90deg,#7c3aed,#06b6d4)"></div>Vault</button>
+        <button type="button" class="theme-btn" data-theme="aurora"><div class="swatch" style="background:linear-gradient(90deg,#10b981,#38bdf8)"></div>Aurora</button>
+        <button type="button" class="theme-btn" data-theme="sunset"><div class="swatch" style="background:linear-gradient(90deg,#f97316,#ec4899)"></div>Sunset</button>
+        <button type="button" class="theme-btn" data-theme="neon"><div class="swatch" style="background:linear-gradient(90deg,#22d3ee,#e879f9)"></div>Neon</button>
+        <button type="button" class="theme-btn" data-theme="system"><div class="swatch" style="background:linear-gradient(90deg,#94a3b8,#0f172a)"></div>Sistema</button>
+      </div>
+      <p class="sub" style="margin-bottom:6px;font-weight:800;text-align:left;">Mazzo / Pack</p>
+      <div class="pack-grid" id="packGrid">
+        <button type="button" class="pack-btn active" data-pack="all">Completo<small>Tutto il vault</small></button>
+        <button type="button" class="pack-btn" data-pack="80s90s">Anni 80/90<small>Vintage</small></button>
+        <button type="button" class="pack-btn" data-pack="cartoni">Cartoni<small>Anime & cartoon</small></button>
+        <button type="button" class="pack-btn" data-pack="sport">Sport<small>Campo e cartoni</small></button>
+      </div>
+      <p class="sub" style="margin-bottom:6px;font-weight:800;text-align:left;">Timer carta & obiettivi</p>
+      <div class="rules-grid" id="timerGrid">
+        <button class="rule-btn" data-timer="15">15 s<small>Veloce</small></button>
+        <button class="rule-btn active" data-timer="25">25 s<small>Bilanciato</small></button>
+        <button class="rule-btn" data-timer="40">40 s<small>Rilassato</small></button>
+      </div>
+      <div class="rules-grid" id="goalGrid">
+        <button class="rule-btn" data-goal="3">3 Nuclei<small>Rapida</small></button>
+        <button class="rule-btn active" data-goal="6">6 Nuclei<small>Completa</small></button>
+        <button class="rule-btn" data-goal="9">9 Nuclei<small>Maratona</small></button>
+      </div>
+      <div class="cta-row">
+        <button class="cta" id="backToStep2">Indietro</button>
+        <button class="cta primary" id="launchGameBtn">⚡ INIZIA</button>
+      </div>
+    </section>
+
+    <section id="wheelScreen" class="stage hidden">
+      <div class="match-timer" id="wheelMatchTimer">⏱ <span class="mt-val">5:00</span></div>
+      <div class="players-strip" id="wheelPlayersStrip"></div>
+      <p class="sub" id="turnBanner" style="font-weight:800;"></p>
+      <div class="combo-bar" id="wheelCombo"></div>
+      <div class="tabellone" id="liveTabellone">
+        <div class="tabellone-header">
+          <span class="tabellone-title">Tabellone Live</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button type="button" class="tb-fs-btn" id="openFsTb">⛶ Schermo intero</button>
+            <span class="tabellone-live"><span class="dot"></span> LIVE</span>
+          </div>
+        </div>
+        <div class="race-track" id="liveRaceTrack"></div>
+        <div id="liveTabelloneBody"></div>
+      </div>
+      <div class="orbit-wrap">
+        <div class="wheel-container">
+          <div class="wheel-pointer"></div>
+          <svg class="wheel-svg" id="wheelSvg" viewBox="0 0 200 200">
+            <path d="M100,100 L100,4 A96,96 0 0,1 183.1,52 Z" fill="#06b6d4"/>
+            <path d="M100,100 L183.1,52 A96,96 0 0,1 183.1,148 Z" fill="#f59e0b"/>
+            <path d="M100,100 L183.1,148 A96,96 0 0,1 100,196 Z" fill="#10b981"/>
+            <path d="M100,100 L100,196 A96,96 0 0,1 16.9,148 Z" fill="#a855f7"/>
+            <path d="M100,100 L16.9,148 A96,96 0 0,1 16.9,52 Z" fill="#f97316"/>
+            <path d="M100,100 L16.9,52 A96,96 0 0,1 100,4 Z" fill="#ec4899"/>
+            <g fill="#fff" font-size="9.5" font-weight="900" text-anchor="middle">
+              <text x="133" y="46" transform="rotate(30 133 46)">GEO</text>
+              <text x="164" y="103" transform="rotate(90 164 103)">STO</text>
+              <text x="133" y="162" transform="rotate(150 133 162)">SCI</text>
+              <text x="67" y="162" transform="rotate(210 67 162)">ART</text>
+              <text x="36" y="103" transform="rotate(270 36 103)">SPO</text>
+              <text x="67" y="46" transform="rotate(330 67 46)">INT</text>
+            </g>
+          </svg>
+          <button class="spin-core" id="spinBtn" aria-label="Gira la ruota categorie">GIRA</button>
+        </div>
+        <button class="cta" id="menuFromWheel" style="width:auto; padding:8px 18px; font-size:0.84rem;">Nuova configurazione</button>
+      </div>
+    </section>
+
+    <section id="cardScreen" class="stage hidden">
+      <div class="match-timer" id="cardMatchTimer">⏱ <span class="mt-val">5:00</span></div>
+      <div class="players-strip" id="cardPlayersStrip"></div>
+      <div class="combo-bar" id="cardCombo"></div>
+      <div class="power-row" id="powerRow">
+        <button class="pwr-btn" id="pwr5050" disabled>50/50 <span class="cnt" id="cnt5050">0</span></button>
+        <button class="pwr-btn" id="pwrTime" disabled>+10s <span class="cnt" id="cntTime">0</span></button>
+        <button class="pwr-btn" id="pwrSkip" disabled>Skip <span class="cnt" id="cntSkip">0</span></button>
+      </div>
+      <div class="tabellone compact" id="cardTabellone">
+        <div id="cardTabelloneBody"></div>
+      </div>
+      <div class="tc-scene flip-mode">
+        <div class="trading-card" id="tradingCard">
+          <div class="tc-inner">
+            <div class="tc-header">
+              <span class="tc-cat" id="tcCat">CATEGORIA</span>
+              <span class="tc-rarity" id="tcRarity">★ ULTRA HOLO</span>
+            </div>
+            <div class="tc-art" id="tcArt">
+              <span class="tc-diff-pill" id="tcDiff">BAMBINI</span>
+              <div id="tcIcon"></div>
+              <span class="tc-code" id="tcCode">#GEO-001</span>
+            </div>
+            <div class="tc-timer-track"><div class="tc-timer-fill" id="timerFill"></div></div>
+            <div class="tc-question" id="tcQuestion">...</div>
+            <div class="tc-options" id="tcOptions"></div>
+            <div class="tc-footer">
+              <span id="tcPlayer">Turno: Giocatore 1</span>
+              <span id="tcBonus">VAULT POWERED</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="feedback-bar" id="feedbackBar"></div>
+      <div class="cta-row">
+        <button class="cta" id="quitBtn">Esci</button>
+        <button class="cta primary hidden" id="nextTurnBtn">Prossimo Turno</button>
+      </div>
+      <p class="kbd-hint">Tastiera: A B C D · Spazio = prossimo</p>
+    </section>
+
+    <section id="albumScreen" class="stage hidden">
+      <h1 class="title">Album Trading Card</h1>
+      <p class="sub">Tocca ⬇ PNG per scaricare la carta sbloccata.</p>
+      <div class="album-stats">
+        <span id="albumProgress">Sbloccate: 0 / 120</span>
+        <select class="field-select" id="albumFilter" style="width:auto;">
+          <option value="all">Tutte</option>
+          <option value="Geografia">Geografia</option>
+          <option value="Storia">Storia</option>
+          <option value="Scienza">Scienza</option>
+          <option value="Arte">Arte</option>
+          <option value="Sport">Sport</option>
+          <option value="Intrattenimento">Intrattenimento</option>
+        </select>
+      </div>
+      <div class="album-grid" id="albumGrid"></div>
+    </section>
+
+    <section id="achScreen" class="stage hidden">
+      <h1 class="title">Achievement</h1>
+      <p class="sub">Traguardi sbloccati e salvati in locale.</p>
+      <div class="ach-grid" id="achGrid"></div>
+    </section>
+
+    <section id="editorScreen" class="stage hidden">
+      <h1 class="title">Editor & Backup JSON</h1>
+      <p class="sub">Aggiungi domande, esporta o importa un mazzo.</p>
+      <div class="stats-row" id="statsRow"></div>
+      <p class="sub" style="text-align:left;margin:8px 0 4px;font-weight:800;">Categorie (accuratezza)</p>
+      <div class="weak-list" id="weakBox"></div>
+      <div class="editor-grid">
+        <select class="field-select" id="edCat">
+          <option value="Geografia">Geografia</option>
+          <option value="Storia">Storia</option>
+          <option value="Scienza">Scienza</option>
+          <option value="Arte">Arte</option>
+          <option value="Sport">Sport</option>
+          <option value="Intrattenimento">Intrattenimento</option>
+        </select>
+        <select class="field-select" id="edDiff">
+          <option value="bambini">Bambini</option>
+          <option value="adulti">Adulti</option>
+        </select>
+      </div>
+      <input class="field-input" id="edQuestion" placeholder="Scrivi la domanda..." style="margin-bottom:8px;" />
+      <div class="editor-grid">
+        <input class="field-input" id="edOpt1" placeholder="Opzione 1 (Corretta)" />
+        <input class="field-input" id="edOpt2" placeholder="Opzione 2" />
+        <input class="field-input" id="edOpt3" placeholder="Opzione 3" />
+        <input class="field-input" id="edOpt4" placeholder="Opzione 4" />
+      </div>
+      <div class="cta-row">
+        <button class="cta primary" id="addQuestionBtn">Salva domanda</button>
+      </div>
+      <div class="cta-row">
+        <button class="cta" id="exportJsonBtn">Esporta JSON</button>
+        <label class="cta" style="text-align:center; cursor:pointer;">
+          Importa (merge) <input type="file" id="importJsonInput" accept="application/json" hidden />
+        </label>
+        <label class="cta" style="text-align:center; cursor:pointer;">
+          Sostituisci <input type="file" id="replaceJsonInput" accept="application/json" hidden />
+        </label>
+      </div>
+      <div class="cta-row">
+        <button class="cta danger" id="resetCustomBtn">Azzera custom</button>
+        <button class="cta" id="resetAlbumBtn">Reset Album</button>
+        <button class="cta danger" id="resetStatsBtn">Reset Stats</button>
+      </div>
+      <div class="feedback-bar" id="editorFeedback"></div>
+      <div class="custom-list" id="customList"></div>
+    </section>
+
+    <section id="endScreen" class="stage hidden" style="text-align:center;">
+      <h1 class="title" id="endTitle">Campione Orbitale!</h1>
+      <p class="sub" id="endSub"></p>
+      <div class="podium-wrap" id="podiumWrap"></div>
+      <div class="tabellone" id="endTabellone" style="text-align:left;">
+        <div class="tabellone-header">
+          <span class="tabellone-title">Classifica finale</span>
+          <button class="tb-toggle" id="endTbSort" type="button">Ordina: Nuclei</button>
+        </div>
+        <div id="endTabelloneBody"></div>
+      </div>
+      <div class="leaderboard hidden" id="leaderboard"></div>
+      <div class="cta-row">
+        <button class="cta" id="shareResultBtn">📸 Condividi</button>
+        <button class="cta primary" id="replayBtn">Nuova Partita</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

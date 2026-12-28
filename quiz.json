@@ -1,0 +1,2537 @@
+[
+  {
+    "id": "geo_b_01",
+    "categoria": "Geografia",
+    "difficolta": "bambini",
+    "domanda": "Qual è il pianeta del sistema solare famoso per i suoi grandi anelli?",
+    "opzioni": [
+      "Marte",
+      "Saturno",
+      "Giove",
+      "Venere"
+    ],
+    "risposta_corretta": "Saturno"
+  },
+  {
+    "id": "geo_b_02",
+    "categoria": "Geografia",
+    "difficolta": "bambini",
+    "domanda": "Qual è la capitale d'Italia?",
+    "opzioni": [
+      "Milano",
+      "Napoli",
+      "Roma",
+      "Firenze"
+    ],
+    "risposta_corretta": "Roma"
+  },
+  {
+    "id": "geo_b_03",
+    "categoria": "Geografia",
+    "difficolta": "bambini",
+    "domanda": "In quale continente vivono i canguri e i koala in libertà?",
+    "opzioni": [
+      "Europa",
+      "Africa",
+      "Oceania",
+      "Asia"
+    ],
+    "risposta_corretta": "Oceania"
+  },
+  {
+    "id": "geo_b_04",
+    "categoria": "Geografia",
+    "difficolta": "bambini",
+    "domanda": "Come si chiama il fiume più lungo che scorre interamente in Italia?",
+    "opzioni": [
+      "Tevere",
+      "Po",
+      "Arno",
+      "Adige"
+    ],
+    "risposta_corretta": "Po"
+  },
+  {
+    "id": "geo_b_05",
+    "categoria": "Geografia",
+    "difficolta": "bambini",
+    "domanda": "Quale paese ha la forma geografica che ricorda uno stivale?",
+    "opzioni": [
+      "Spagna",
+      "Grecia",
+      "Italia",
+      "Portogallo"
+    ],
+    "risposta_corretta": "Italia"
+  },
+  {
+    "id": "geo_b_06",
+    "categoria": "Geografia",
+    "difficolta": "bambini",
+    "domanda": "Qual è la capitale della Francia?",
+    "opzioni": [
+      "Lione",
+      "Parigi",
+      "Marsiglia",
+      "Nizza"
+    ],
+    "risposta_corretta": "Parigi"
+  },
+  {
+    "id": "geo_b_07",
+    "categoria": "Geografia",
+    "difficolta": "bambini",
+    "domanda": "Come si chiama il grande deserto caldo che si trova nel nord dell'Africa?",
+    "opzioni": [
+      "Gobi",
+      "Sahara",
+      "Atacama",
+      "Kalahari"
+    ],
+    "risposta_corretta": "Sahara"
+  },
+  {
+    "id": "geo_b_08",
+    "categoria": "Geografia",
+    "difficolta": "bambini",
+    "domanda": "Qual è l'isola più grande d'Italia?",
+    "opzioni": [
+      "Sardegna",
+      "Elba",
+      "Sicilia",
+      "Capri"
+    ],
+    "risposta_corretta": "Sicilia"
+  },
+  {
+    "id": "geo_b_09",
+    "categoria": "Geografia",
+    "difficolta": "bambini",
+    "domanda": "Dove vivono allo stato brado gli orsi polari?",
+    "opzioni": [
+      "Polo Sud (Antartide)",
+      "Polo Nord (Artide)",
+      "Deserto del Sahara",
+      "Foresta Amazzonica"
+    ],
+    "risposta_corretta": "Polo Nord (Artide)"
+  },
+  {
+    "id": "geo_b_10",
+    "categoria": "Geografia",
+    "difficolta": "bambini",
+    "domanda": "Qual è l'oceano più grande della Terra?",
+    "opzioni": [
+      "Oceano Atlantico",
+      "Oceano Indiano",
+      "Oceano Pacifico",
+      "Mar Mediterraneo"
+    ],
+    "risposta_corretta": "Oceano Pacifico"
+  },
+  {
+    "id": "geo_a_01",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Qual è lo stato sovrano più piccolo del mondo per superficie?",
+    "opzioni": [
+      "Principato di Monaco",
+      "Città del Vaticano",
+      "San Marino",
+      "Nauru"
+    ],
+    "risposta_corretta": "Città del Vaticano"
+  },
+  {
+    "id": "geo_a_02",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale stretto separa la Spagna dal Marocco?",
+    "opzioni": [
+      "Stretto di Messina",
+      "Stretto di Gibilterra",
+      "Stretto di Hormuz",
+      "Stretto del Bosforo"
+    ],
+    "risposta_corretta": "Stretto di Gibilterra"
+  },
+  {
+    "id": "geo_a_03",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Qual è la capitale del Canada?",
+    "opzioni": [
+      "Toronto",
+      "Vancouver",
+      "Ottawa",
+      "Montreal"
+    ],
+    "risposta_corretta": "Ottawa"
+  },
+  {
+    "id": "geo_a_04",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "In quale continente si trova la catena montuosa delle Ande?",
+    "opzioni": [
+      "Asia",
+      "America Meridionale",
+      "Africa",
+      "America Settentrionale"
+    ],
+    "risposta_corretta": "America Meridionale"
+  },
+  {
+    "id": "geo_a_05",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Qual è il lago d'acqua dolce più profondo del mondo?",
+    "opzioni": [
+      "Lago Tanganica",
+      "Lago Superiore",
+      "Lago Baikal",
+      "Lago Vittoria"
+    ],
+    "risposta_corretta": "Lago Baikal"
+  },
+  {
+    "id": "geo_a_06",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale capitale europea è attraversata dal fiume Moldava?",
+    "opzioni": [
+      "Budapest",
+      "Vienna",
+      "Praga",
+      "Varsavia"
+    ],
+    "risposta_corretta": "Praga"
+  },
+  {
+    "id": "geo_a_07",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Qual è la capitale dell'Australia?",
+    "opzioni": [
+      "Sydney",
+      "Melbourne",
+      "Canberra",
+      "Perth"
+    ],
+    "risposta_corretta": "Canberra"
+  },
+  {
+    "id": "geo_a_08",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale nazione conta il maggior numero di fusi orari (inclusi i territori d'oltremare)?",
+    "opzioni": [
+      "Russia",
+      "Stati Uniti",
+      "Francia",
+      "Cina"
+    ],
+    "risposta_corretta": "Francia"
+  },
+  {
+    "id": "geo_a_09",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Qual è la vetta più alta d'Africa?",
+    "opzioni": [
+      "Monte Kenya",
+      "Kilimangiaro",
+      "Atlante",
+      "Monte Ruwenzori"
+    ],
+    "risposta_corretta": "Kilimangiaro"
+  },
+  {
+    "id": "geo_a_10",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "In quale stato si trova la regione storica della Transilvania?",
+    "opzioni": [
+      "Ungheria",
+      "Bulgaria",
+      "Romania",
+      "Serbia"
+    ],
+    "risposta_corretta": "Romania"
+  },
+  {
+    "id": "sto_b_01",
+    "categoria": "Storia",
+    "difficolta": "bambini",
+    "domanda": "Chi costruì le famose grandi piramidi di Giza?",
+    "opzioni": [
+      "I Romani",
+      "Gli Antichi Egizi",
+      "I Greci",
+      "I Vichinghi"
+    ],
+    "risposta_corretta": "Gli Antichi Egizi"
+  },
+  {
+    "id": "sto_b_02",
+    "categoria": "Storia",
+    "difficolta": "bambini",
+    "domanda": "In quale anno Cristoforo Colombo arrivò in America?",
+    "opzioni": [
+      "1492",
+      "1500",
+      "1789",
+      "1861"
+    ],
+    "risposta_corretta": "1492"
+  },
+  {
+    "id": "sto_b_03",
+    "categoria": "Storia",
+    "difficolta": "bambini",
+    "domanda": "Come si chiamava l'anfiteatro più famoso dell'antica Roma?",
+    "opzioni": [
+      "Pantheon",
+      "Colosseo",
+      "Partenone",
+      "Foro Romano"
+    ],
+    "risposta_corretta": "Colosseo"
+  },
+  {
+    "id": "sto_b_04",
+    "categoria": "Storia",
+    "difficolta": "bambini",
+    "domanda": "Quali enormi rettili preistorici dominavano la Terra milioni di anni fa?",
+    "opzioni": [
+      "Mammut",
+      "Dinosauri",
+      "Tigri dai denti a sciabola",
+      "Pinguini giganti"
+    ],
+    "risposta_corretta": "Dinosauri"
+  },
+  {
+    "id": "sto_b_05",
+    "categoria": "Storia",
+    "difficolta": "bambini",
+    "domanda": "Secondo la leggenda, chi furono i due gemelli che fondarono Roma?",
+    "opzioni": [
+      "Romolo e Remo",
+      "Cesare e Augusto",
+      "Ulisse e Achille",
+      "Castore e Polluce"
+    ],
+    "risposta_corretta": "Romolo e Remo"
+  },
+  {
+    "id": "sto_b_06",
+    "categoria": "Storia",
+    "difficolta": "bambini",
+    "domanda": "Quale popolo antico organizzò i primi Giochi Olimpici?",
+    "opzioni": [
+      "I Romani",
+      "Gli Antichi Greci",
+      "Gli Egizi",
+      "I Celti"
+    ],
+    "risposta_corretta": "Gli Antichi Greci"
+  },
+  {
+    "id": "sto_b_07",
+    "categoria": "Storia",
+    "difficolta": "bambini",
+    "domanda": "Chi fu il primo uomo a camminare sulla Luna nel 1969?",
+    "opzioni": [
+      "Jurij Gagarin",
+      "Neil Armstrong",
+      "Buzz Aldrin",
+      "Samantha Cristoforetti"
+    ],
+    "risposta_corretta": "Neil Armstrong"
+  },
+  {
+    "id": "sto_b_08",
+    "categoria": "Storia",
+    "difficolta": "bambini",
+    "domanda": "Quale famoso animale di legno gigante usarono i Greci per entrare a Troia?",
+    "opzioni": [
+      "Un elefante",
+      "Un cavallo",
+      "Un leone",
+      "Un toro"
+    ],
+    "risposta_corretta": "Un cavallo"
+  },
+  {
+    "id": "sto_b_09",
+    "categoria": "Storia",
+    "difficolta": "bambini",
+    "domanda": "Come si chiamavano i guerrieri in armatura che vivevano nei castelli nel Medioevo?",
+    "opzioni": [
+      "Gladiatori",
+      "Cavalieri",
+      "Faraoni",
+      "Samurai"
+    ],
+    "risposta_corretta": "Cavalieri"
+  },
+  {
+    "id": "sto_b_10",
+    "categoria": "Storia",
+    "difficolta": "bambini",
+    "domanda": "Come si chiamava la regina più famosa dell'antico Egitto?",
+    "opzioni": [
+      "Nefertiti",
+      "Cleopatra",
+      "Elisabetta",
+      "Zenobia"
+    ],
+    "risposta_corretta": "Cleopatra"
+  },
+  {
+    "id": "sto_a_01",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "In quale anno cadde il Muro di Berlino?",
+    "opzioni": [
+      "1985",
+      "1989",
+      "1991",
+      "1979"
+    ],
+    "risposta_corretta": "1989"
+  },
+  {
+    "id": "sto_a_02",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Chi fu il primo imperatore romano?",
+    "opzioni": [
+      "Giulio Cesare",
+      "Augusto",
+      "Nerone",
+      "Traiano"
+    ],
+    "risposta_corretta": "Augusto"
+  },
+  {
+    "id": "sto_a_03",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Con quale evento storico iniziò tradizionalmente la Rivoluzione Francese il 14 luglio 1789?",
+    "opzioni": [
+      "La battaglia di Waterloo",
+      "La presa della Bastiglia",
+      "Il congresso di Vienna",
+      "L'incoronazione di Napoleone"
+    ],
+    "risposta_corretta": "La presa della Bastiglia"
+  },
+  {
+    "id": "sto_a_04",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Quale civiltà antica inventò la scrittura cuneiforme?",
+    "opzioni": [
+      "I Fenici",
+      "I Sumeri",
+      "Gli Assiri",
+      "Gli Etruschi"
+    ],
+    "risposta_corretta": "I Sumeri"
+  },
+  {
+    "id": "sto_a_05",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "In che anno è stato proclamato il Regno d'Italia?",
+    "opzioni": [
+      "1848",
+      "1861",
+      "1870",
+      "1946"
+    ],
+    "risposta_corretta": "1861"
+  },
+  {
+    "id": "sto_a_06",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "In quale anno si è svolto il referendum istituzionale che ha dato vita alla Repubblica Italiana?",
+    "opzioni": [
+      "1945",
+      "1946",
+      "1948",
+      "1950"
+    ],
+    "risposta_corretta": "1946"
+  },
+  {
+    "id": "sto_a_07",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Quale celebre condottiero cartaginese attraversò le Alpi con gli elefanti?",
+    "opzioni": [
+      "Scipione l'Africano",
+      "Annibale",
+      "Pirro",
+      "Asdrubale"
+    ],
+    "risposta_corretta": "Annibale"
+  },
+  {
+    "id": "sto_a_08",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Quale trattato del 1992 ha istituito formalmente l'Unione Europea?",
+    "opzioni": [
+      "Trattato di Roma",
+      "Trattato di Maastricht",
+      "Trattato di Lisbona",
+      "Trattato di Versailles"
+    ],
+    "risposta_corretta": "Trattato di Maastricht"
+  },
+  {
+    "id": "sto_a_09",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Chi inventò la stampa a caratteri mobili in Europa nel XV secolo?",
+    "opzioni": [
+      "Leonardo da Vinci",
+      "Johannes Gutenberg",
+      "Galileo Galilei",
+      "Aldo Manuzio"
+    ],
+    "risposta_corretta": "Johannes Gutenberg"
+  },
+  {
+    "id": "sto_a_10",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "In quale città è stata firmata la 'Magna Carta' nel 1215 (contea/luogo)?",
+    "opzioni": [
+      "Londra",
+      "Runnymede",
+      "Oxford",
+      "Canterbury"
+    ],
+    "risposta_corretta": "Runnymede"
+  },
+  {
+    "id": "sci_b_01",
+    "categoria": "Scienza",
+    "difficolta": "bambini",
+    "domanda": "Quale organo del corpo umano pompa il sangue in tutto il corpo?",
+    "opzioni": [
+      "Polmone",
+      "Cervello",
+      "Cuore",
+      "Stomaco"
+    ],
+    "risposta_corretta": "Cuore"
+  },
+  {
+    "id": "sci_b_02",
+    "categoria": "Scienza",
+    "difficolta": "bambini",
+    "domanda": "Quale gas respiriamo per rimanere in vita?",
+    "opzioni": [
+      "Azoto",
+      "Ossigeno",
+      "Elio",
+      "Anidride carbonica"
+    ],
+    "risposta_corretta": "Ossigeno"
+  },
+  {
+    "id": "sci_b_03",
+    "categoria": "Scienza",
+    "difficolta": "bambini",
+    "domanda": "Qual è il mammifero più grande che vive sul nostro pianeta?",
+    "opzioni": [
+      "Elefante africano",
+      "Balenottera azzurra",
+      "Giraffa",
+      "Orca"
+    ],
+    "risposta_corretta": "Balenottera azzurra"
+  },
+  {
+    "id": "sci_b_04",
+    "categoria": "Scienza",
+    "difficolta": "bambini",
+    "domanda": "A quanti gradi Celsius bolle l'acqua a livello del mare?",
+    "opzioni": [
+      "50 °C",
+      "90 °C",
+      "100 °C",
+      "120 °C"
+    ],
+    "risposta_corretta": "100 °C"
+  },
+  {
+    "id": "sci_b_05",
+    "categoria": "Scienza",
+    "difficolta": "bambini",
+    "domanda": "Come si chiama il satellite naturale della Terra?",
+    "opzioni": [
+      "Sole",
+      "Luna",
+      "Marte",
+      "Stella Polare"
+    ],
+    "risposta_corretta": "Luna"
+  },
+  {
+    "id": "sci_b_06",
+    "categoria": "Scienza",
+    "difficolta": "bambini",
+    "domanda": "Quante zampe ha un ragno?",
+    "opzioni": [
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "risposta_corretta": "8"
+  },
+  {
+    "id": "sci_b_07",
+    "categoria": "Scienza",
+    "difficolta": "bambini",
+    "domanda": "Qual è la stella più vicina alla Terra?",
+    "opzioni": [
+      "Sirio",
+      "Il Sole",
+      "Alpha Centauri",
+      "La Luna"
+    ],
+    "risposta_corretta": "Il Sole"
+  },
+  {
+    "id": "sci_b_08",
+    "categoria": "Scienza",
+    "difficolta": "bambini",
+    "domanda": "In cosa si trasforma un bruco dentro il bozzolo?",
+    "opzioni": [
+      "Ape",
+      "Farfalla",
+      "Coccinella",
+      "Formica"
+    ],
+    "risposta_corretta": "Farfalla"
+  },
+  {
+    "id": "sci_b_09",
+    "categoria": "Scienza",
+    "difficolta": "bambini",
+    "domanda": "Qual è l'animale terrestre più veloce del mondo?",
+    "opzioni": [
+      "Leone",
+      "Ghepardo",
+      "Cavallo",
+      "Struzzo"
+    ],
+    "risposta_corretta": "Ghepardo"
+  },
+  {
+    "id": "sci_b_10",
+    "categoria": "Scienza",
+    "difficolta": "bambini",
+    "domanda": "Quale vitamina si ottiene principalmente grazie alla luce del sole sulla pelle?",
+    "opzioni": [
+      "Vitamina A",
+      "Vitamina C",
+      "Vitamina D",
+      "Vitamina K"
+    ],
+    "risposta_corretta": "Vitamina D"
+  },
+  {
+    "id": "sci_a_01",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale gas costituisce la percentuale maggiore dell'atmosfera terrestre?",
+    "opzioni": [
+      "Ossigeno",
+      "Anidride carbonica",
+      "Azoto",
+      "Idrogeno"
+    ],
+    "risposta_corretta": "Azoto"
+  },
+  {
+    "id": "sci_a_02",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Qual è il simbolo chimico dell'oro nella tavola periodica?",
+    "opzioni": [
+      "Ag",
+      "Au",
+      "Fe",
+      "Or"
+    ],
+    "risposta_corretta": "Au"
+  },
+  {
+    "id": "sci_a_03",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale scienziato ha formulato la teoria della relatività?",
+    "opzioni": [
+      "Isaac Newton",
+      "Albert Einstein",
+      "Galileo Galilei",
+      "Nikola Tesla"
+    ],
+    "risposta_corretta": "Albert Einstein"
+  },
+  {
+    "id": "sci_a_04",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale organulo cellulare è noto come la centrale energetica della cellula?",
+    "opzioni": [
+      "Ribosoma",
+      "Mitocondrio",
+      "Lisosoma",
+      "Apparato di Golgi"
+    ],
+    "risposta_corretta": "Mitocondrio"
+  },
+  {
+    "id": "sci_a_05",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Qual è la velocità approssimativa della luce nel vuoto?",
+    "opzioni": [
+      "150.000 km/s",
+      "300.000 km/s",
+      "1.000.000 km/s",
+      "30.000 km/s"
+    ],
+    "risposta_corretta": "300.000 km/s"
+  },
+  {
+    "id": "sci_a_06",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Qual è l'osso più lungo del corpo umano?",
+    "opzioni": [
+      "Tibia",
+      "Omero",
+      "Femore",
+      "Radio"
+    ],
+    "risposta_corretta": "Femore"
+  },
+  {
+    "id": "sci_a_07",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale metallo è liquido a temperatura ambiente?",
+    "opzioni": [
+      "Gallio",
+      "Mercurio",
+      "Piombo",
+      "Stagno"
+    ],
+    "risposta_corretta": "Mercurio"
+  },
+  {
+    "id": "sci_a_08",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale scienziata vinse due premi Nobel in due discipline scientifiche diverse (Fisica e Chimica)?",
+    "opzioni": [
+      "Rosalind Franklin",
+      "Marie Curie",
+      "Rita Levi-Montalcini",
+      "Lise Meitner"
+    ],
+    "risposta_corretta": "Marie Curie"
+  },
+  {
+    "id": "sci_a_09",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quanti cromosomi possiede normalmente una cellula somatica umana?",
+    "opzioni": [
+      "23",
+      "44",
+      "46",
+      "48"
+    ],
+    "risposta_corretta": "46"
+  },
+  {
+    "id": "sci_a_10",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale pianeta del sistema solare è noto per ruotare praticamente 'sdraiato' sul proprio asse?",
+    "opzioni": [
+      "Nettuno",
+      "Urano",
+      "Venere",
+      "Marte"
+    ],
+    "risposta_corretta": "Urano"
+  },
+  {
+    "id": "art_b_01",
+    "categoria": "Arte",
+    "difficolta": "bambini",
+    "domanda": "Chi ha scritto le famose avventure del burattino di legno Pinocchio?",
+    "opzioni": [
+      "Gianni Rodari",
+      "Carlo Collodi",
+      "Fratelli Grimm",
+      "Hans Christian Andersen"
+    ],
+    "risposta_corretta": "Carlo Collodi"
+  },
+  {
+    "id": "art_b_02",
+    "categoria": "Arte",
+    "difficolta": "bambini",
+    "domanda": "Chi ha dipinto il celebre quadro della Gioconda (Monna Lisa)?",
+    "opzioni": [
+      "Michelangelo",
+      "Leonardo da Vinci",
+      "Raffaello",
+      "Van Gogh"
+    ],
+    "risposta_corretta": "Leonardo da Vinci"
+  },
+  {
+    "id": "art_b_03",
+    "categoria": "Arte",
+    "difficolta": "bambini",
+    "domanda": "Quali sono i tre colori primari?",
+    "opzioni": [
+      "Rosso, Verde, Blu",
+      "Rosso, Giallo, Blu",
+      "Giallo, Arancione, Viola",
+      "Bianco, Nero, Grigio"
+    ],
+    "risposta_corretta": "Rosso, Giallo, Blu"
+  },
+  {
+    "id": "art_b_04",
+    "categoria": "Arte",
+    "difficolta": "bambini",
+    "domanda": "Chi è l'autrice della saga di libri di Harry Potter?",
+    "opzioni": [
+      "J.K. Rowling",
+      "Astrid Lindgren",
+      "Suzanne Collins",
+      "Roald Dahl"
+    ],
+    "risposta_corretta": "J.K. Rowling"
+  },
+  {
+    "id": "art_b_05",
+    "categoria": "Arte",
+    "difficolta": "bambini",
+    "domanda": "Quale strumento musicale ha 88 tasti bianchi e neri?",
+    "opzioni": [
+      "Chitarra",
+      "Violino",
+      "Pianoforte",
+      "Flauto"
+    ],
+    "risposta_corretta": "Pianoforte"
+  },
+  {
+    "id": "art_b_06",
+    "categoria": "Arte",
+    "difficolta": "bambini",
+    "domanda": "Quale colore si ottiene mescolando il giallo e il blu?",
+    "opzioni": [
+      "Arancione",
+      "Viola",
+      "Verde",
+      "Marrone"
+    ],
+    "risposta_corretta": "Verde"
+  },
+  {
+    "id": "art_b_07",
+    "categoria": "Arte",
+    "difficolta": "bambini",
+    "domanda": "Quale famoso scrittore per bambini ha scritto 'La fabbrica di cioccolato'?",
+    "opzioni": [
+      "Roald Dahl",
+      "Gianni Rodari",
+      "Italo Calvino",
+      "Lewis Carroll"
+    ],
+    "risposta_corretta": "Roald Dahl"
+  },
+  {
+    "id": "art_b_08",
+    "categoria": "Arte",
+    "difficolta": "bambini",
+    "domanda": "Come si chiama la tecnica che usa pezzi di carta o stoffa incollati insieme?",
+    "opzioni": [
+      "Acquerello",
+      "Collage",
+      "Affresco",
+      "Scultura"
+    ],
+    "risposta_corretta": "Collage"
+  },
+  {
+    "id": "art_b_09",
+    "categoria": "Arte",
+    "difficolta": "bambini",
+    "domanda": "Chi ha scritto la fiaba di 'Cenerentola' (versione francese più celebre)?",
+    "opzioni": [
+      "Charles Perrault",
+      "Carlo Collodi",
+      "Omero",
+      "Dante"
+    ],
+    "risposta_corretta": "Charles Perrault"
+  },
+  {
+    "id": "art_b_10",
+    "categoria": "Arte",
+    "difficolta": "bambini",
+    "domanda": "Quante note ci sono nella scala musicale di base (da Do a Si)?",
+    "opzioni": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "risposta_corretta": "7"
+  },
+  {
+    "id": "art_a_01",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Chi ha scritto il romanzo 'Il nome della rosa'?",
+    "opzioni": [
+      "Italo Calvino",
+      "Umberto Eco",
+      "Primo Levi",
+      "Alberto Moravia"
+    ],
+    "risposta_corretta": "Umberto Eco"
+  },
+  {
+    "id": "art_a_02",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "In quale museo di Parigi è esposta la Gioconda?",
+    "opzioni": [
+      "Musée d'Orsay",
+      "Museo del Louvre",
+      "Centre Pompidou",
+      "Museo Rodin"
+    ],
+    "risposta_corretta": "Museo del Louvre"
+  },
+  {
+    "id": "art_a_03",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Quale pittore olandese ha realizzato 'La notte stellata'?",
+    "opzioni": [
+      "Rembrandt",
+      "Johannes Vermeer",
+      "Vincent van Gogh",
+      "Piet Mondrian"
+    ],
+    "risposta_corretta": "Vincent van Gogh"
+  },
+  {
+    "id": "art_a_04",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Chi è l'autore della tragedia 'Amleto'?",
+    "opzioni": [
+      "William Shakespeare",
+      "Dante Alighieri",
+      "Molière",
+      "Sofocle"
+    ],
+    "risposta_corretta": "William Shakespeare"
+  },
+  {
+    "id": "art_a_05",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Quale scultore rinascimentale ha realizzato la statua del David in marmo conservata a Firenze?",
+    "opzioni": [
+      "Donatello",
+      "Michelangelo Buonarroti",
+      "Gian Lorenzo Bernini",
+      "Benvenuto Cellini"
+    ],
+    "risposta_corretta": "Michelangelo Buonarroti"
+  },
+  {
+    "id": "art_a_06",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Quale architetto spagnolo ha progettato la Sagrada Família a Barcellona?",
+    "opzioni": [
+      "Santiago Calatrava",
+      "Antoni Gaudí",
+      "Rafael Moneo",
+      "Riccardo Bofill"
+    ],
+    "risposta_corretta": "Antoni Gaudí"
+  },
+  {
+    "id": "art_a_07",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Quale artista surrealista ha dipinto gli orologi molli ne 'La persistenza della memoria'?",
+    "opzioni": [
+      "René Magritte",
+      "Salvador Dalí",
+      "Joan Miró",
+      "Max Ernst"
+    ],
+    "risposta_corretta": "Salvador Dalí"
+  },
+  {
+    "id": "art_a_08",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "In quale città si trova la Cappella degli Scrovegni affrescata da Giotto?",
+    "opzioni": [
+      "Assisi",
+      "Firenze",
+      "Padova",
+      "Bologna"
+    ],
+    "risposta_corretta": "Padova"
+  },
+  {
+    "id": "art_a_09",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Chi ha composto la celebre opera lirica 'La Traviata'?",
+    "opzioni": [
+      "Giacomo Puccini",
+      "Giuseppe Verdi",
+      "Gioachino Rossini",
+      "Wolfgang Amadeus Mozart"
+    ],
+    "risposta_corretta": "Giuseppe Verdi"
+  },
+  {
+    "id": "art_a_10",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Quale scrittore ha creato il personaggio di Sherlock Holmes?",
+    "opzioni": [
+      "Agatha Christie",
+      "Arthur Conan Doyle",
+      "Edgar Allan Poe",
+      "Charles Dickens"
+    ],
+    "risposta_corretta": "Arthur Conan Doyle"
+  },
+  {
+    "id": "spo_b_01",
+    "categoria": "Sport",
+    "difficolta": "bambini",
+    "domanda": "Quanti giocatori di una stessa squadra scendono in campo in una partita di calcio?",
+    "opzioni": [
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "risposta_corretta": "11"
+  },
+  {
+    "id": "spo_b_02",
+    "categoria": "Sport",
+    "difficolta": "bambini",
+    "domanda": "In quale sport si usa una racchetta e una pallina gialla pelosa?",
+    "opzioni": [
+      "Tennis",
+      "Golf",
+      "Basket",
+      "Pallavolo"
+    ],
+    "risposta_corretta": "Tennis"
+  },
+  {
+    "id": "spo_b_03",
+    "categoria": "Sport",
+    "difficolta": "bambini",
+    "domanda": "Quanti sono gli anelli intrecciati nella bandiera olimpica?",
+    "opzioni": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "risposta_corretta": "5"
+  },
+  {
+    "id": "spo_b_04",
+    "categoria": "Sport",
+    "difficolta": "bambini",
+    "domanda": "In quale sport si deve fare canestro con un pallone arancione?",
+    "opzioni": [
+      "Pallamano",
+      "Pallacanestro",
+      "Rugby",
+      "Hockey"
+    ],
+    "risposta_corretta": "Pallacanestro"
+  },
+  {
+    "id": "spo_b_05",
+    "categoria": "Sport",
+    "difficolta": "bambini",
+    "domanda": "Ogni quanti anni si disputano i Giochi Olimpici estivi?",
+    "opzioni": [
+      "2 anni",
+      "3 anni",
+      "4 anni",
+      "5 anni"
+    ],
+    "risposta_corretta": "4 anni"
+  },
+  {
+    "id": "spo_b_06",
+    "categoria": "Sport",
+    "difficolta": "bambini",
+    "domanda": "In quale sport si nuota stile libero, dorso, rana e farfalla?",
+    "opzioni": [
+      "Pallanuoto",
+      "Nuoto",
+      "Tuffi",
+      "Canottaggio"
+    ],
+    "risposta_corretta": "Nuoto"
+  },
+  {
+    "id": "spo_b_07",
+    "categoria": "Sport",
+    "difficolta": "bambini",
+    "domanda": "Come si chiama il giocatore che nel calcio può toccare la palla con le mani in area?",
+    "opzioni": [
+      "Attaccante",
+      "Portiere",
+      "Difensore",
+      "Centrocampista"
+    ],
+    "risposta_corretta": "Portiere"
+  },
+  {
+    "id": "spo_b_08",
+    "categoria": "Sport",
+    "difficolta": "bambini",
+    "domanda": "Quale mezzo si usa nel Giro d'Italia?",
+    "opzioni": [
+      "Moto",
+      "Bicicletta",
+      "Auto da corsa",
+      "Sci"
+    ],
+    "risposta_corretta": "Bicicletta"
+  },
+  {
+    "id": "spo_b_09",
+    "categoria": "Sport",
+    "difficolta": "bambini",
+    "domanda": "Di che colore è la cintura più alta tradizionale nel judo o karate per i maestri base?",
+    "opzioni": [
+      "Bianca",
+      "Gialla",
+      "Nera",
+      "Verde"
+    ],
+    "risposta_corretta": "Nera"
+  },
+  {
+    "id": "spo_b_10",
+    "categoria": "Sport",
+    "difficolta": "bambini",
+    "domanda": "In quale sport si cerca di mandare la palla oltre una rete alta senza farla cadere nel proprio campo?",
+    "opzioni": [
+      "Pallavolo",
+      "Calcio",
+      "Golf",
+      "Baseball"
+    ],
+    "risposta_corretta": "Pallavolo"
+  },
+  {
+    "id": "spo_a_01",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quale nazione ha vinto il maggior numero di Mondiali di calcio maschile?",
+    "opzioni": [
+      "Germania",
+      "Italia",
+      "Brasile",
+      "Argentina"
+    ],
+    "risposta_corretta": "Brasile"
+  },
+  {
+    "id": "spo_a_02",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Qual è la distanza ufficiale esatta di una maratona?",
+    "opzioni": [
+      "40,000 km",
+      "42,195 km",
+      "45,500 km",
+      "38,200 km"
+    ],
+    "risposta_corretta": "42,195 km"
+  },
+  {
+    "id": "spo_a_03",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "In quale città si sono svolti i primi Giochi Olimpici dell'era moderna nel 1896?",
+    "opzioni": [
+      "Parigi",
+      "Londra",
+      "Atene",
+      "Roma"
+    ],
+    "risposta_corretta": "Atene"
+  },
+  {
+    "id": "spo_a_04",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quale tennista detiene il record maschile di titoli vinti al Roland Garros?",
+    "opzioni": [
+      "Roger Federer",
+      "Novak Djokovic",
+      "Rafael Nadal",
+      "Björn Borg"
+    ],
+    "risposta_corretta": "Rafael Nadal"
+  },
+  {
+    "id": "spo_a_05",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "In quale sport si assegna il trofeo noto come 'Insalatiera d'argento'?",
+    "opzioni": [
+      "Rugby (Sei Nazioni)",
+      "Tennis (Coppa Davis)",
+      "Ciclismo (Giro d'Italia)",
+      "Vela (America's Cup)"
+    ],
+    "risposta_corretta": "Tennis (Coppa Davis)"
+  },
+  {
+    "id": "spo_a_06",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quanti punti vale una 'meta' (try) nel rugby a 15?",
+    "opzioni": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "risposta_corretta": "5"
+  },
+  {
+    "id": "spo_a_07",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quale scuderia di Formula 1 ha vinto il maggior numero di campionati costruttori nella storia?",
+    "opzioni": [
+      "McLaren",
+      "Mercedes",
+      "Ferrari",
+      "Red Bull"
+    ],
+    "risposta_corretta": "Ferrari"
+  },
+  {
+    "id": "spo_a_08",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "In quale sport invernale si usa una pietra di granito liscia e delle scope?",
+    "opzioni": [
+      "Hockey",
+      "Curling",
+      "Biathlon",
+      "Slittino"
+    ],
+    "risposta_corretta": "Curling"
+  },
+  {
+    "id": "spo_a_09",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quante buche ci sono in un giro completo standard di golf?",
+    "opzioni": [
+      "9",
+      "12",
+      "18",
+      "24"
+    ],
+    "risposta_corretta": "18"
+  },
+  {
+    "id": "spo_a_10",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "In che anno l'Italia ha vinto il suo quarto Mondiale di calcio maschile?",
+    "opzioni": [
+      "1994",
+      "2002",
+      "2006",
+      "2010"
+    ],
+    "risposta_corretta": "2006"
+  },
+  {
+    "id": "int_b_01",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Come si chiama l'idraulico con il cappello rosso protagonista dei videogiochi Nintendo?",
+    "opzioni": [
+      "Luigi",
+      "Super Mario",
+      "Sonic",
+      "Crash Bandicoot"
+    ],
+    "risposta_corretta": "Super Mario"
+  },
+  {
+    "id": "int_b_02",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Quale animale è Simba nel film d'animazione 'Il Re Leone'?",
+    "opzioni": [
+      "Tigre",
+      "Leone",
+      "Giaguaro",
+      "Leopardo"
+    ],
+    "risposta_corretta": "Leone"
+  },
+  {
+    "id": "int_b_03",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Come si chiama il pupazzo di neve simpatico nel film 'Frozen'?",
+    "opzioni": [
+      "Sven",
+      "Olaf",
+      "Kristoff",
+      "Hans"
+    ],
+    "risposta_corretta": "Olaf"
+  },
+  {
+    "id": "int_b_04",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Di che colore è principalmente Pikachu nei Pokémon?",
+    "opzioni": [
+      "Rosso",
+      "Blu",
+      "Giallo",
+      "Verde"
+    ],
+    "risposta_corretta": "Giallo"
+  },
+  {
+    "id": "int_b_05",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Nel videogioco Minecraft, con cosa è costruito il mondo?",
+    "opzioni": [
+      "Sfere",
+      "Cubi / Blocchi",
+      "Triangoli",
+      "Cilindri"
+    ],
+    "risposta_corretta": "Cubi / Blocchi"
+  },
+  {
+    "id": "int_b_06",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Come si chiama il cowboy di pezza protagonista di 'Toy Story'?",
+    "opzioni": [
+      "Buzz Lightyear",
+      "Woody",
+      "Rex",
+      "Slinky"
+    ],
+    "risposta_corretta": "Woody"
+  },
+  {
+    "id": "int_b_07",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Quale pesciolino arancione si perde nell'oceano in un celebre film Pixar?",
+    "opzioni": [
+      "Dory",
+      "Nemo",
+      "Flounder",
+      "Sebastian"
+    ],
+    "risposta_corretta": "Nemo"
+  },
+  {
+    "id": "int_b_08",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Come si chiama l'amico peloso e marrone che abita nel Bosco dei Cento Acri e ama il miele?",
+    "opzioni": [
+      "Tigro",
+      "Winnie the Pooh",
+      "Pimpi",
+      "Ih-Oh"
+    ],
+    "risposta_corretta": "Winnie the Pooh"
+  },
+  {
+    "id": "int_b_09",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Quale supereroe si arrampica sui grattacieli lanciando ragnatele?",
+    "opzioni": [
+      "Batman",
+      "Spider-Man",
+      "Iron Man",
+      "Hulk"
+    ],
+    "risposta_corretta": "Spider-Man"
+  },
+  {
+    "id": "int_b_10",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Chi è il gatto robot blu del futuro che tira fuori gadget dalla tasca?",
+    "opzioni": [
+      "Garfield",
+      "Doraemon",
+      "Tom",
+      "Silvestro"
+    ],
+    "risposta_corretta": "Doraemon"
+  },
+  {
+    "id": "int_a_01",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale regista ha diretto i film 'Pulp Fiction' e 'Kill Bill'?",
+    "opzioni": [
+      "Martin Scorsese",
+      "Quentin Tarantino",
+      "Steven Spielberg",
+      "Christopher Nolan"
+    ],
+    "risposta_corretta": "Quentin Tarantino"
+  },
+  {
+    "id": "int_a_02",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale rock band britannica ha pubblicato l'album 'The Dark Side of the Moon' nel 1973?",
+    "opzioni": [
+      "The Beatles",
+      "Pink Floyd",
+      "Led Zeppelin",
+      "Queen"
+    ],
+    "risposta_corretta": "Pink Floyd"
+  },
+  {
+    "id": "int_a_03",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale serie TV ha per protagonisti un professore di chimica malato e un suo ex studente nella produzione di sostanze illegali?",
+    "opzioni": [
+      "Narcos",
+      "Breaking Bad",
+      "The Wire",
+      "Ozark"
+    ],
+    "risposta_corretta": "Breaking Bad"
+  },
+  {
+    "id": "int_a_04",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale film italiano di Roberto Benigni ha vinto 3 Premi Oscar nel 1999?",
+    "opzioni": [
+      "Nuovo Cinema Paradiso",
+      "La vita è bella",
+      "La grande bellezza",
+      "Il postino"
+    ],
+    "risposta_corretta": "La vita è bella"
+  },
+  {
+    "id": "int_a_05",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Come si chiama il pianeta deserto d'origine di Luke Skywalker in 'Star Wars'?",
+    "opzioni": [
+      "Hoth",
+      "Tatooine",
+      "Endor",
+      "Naboo"
+    ],
+    "risposta_corretta": "Tatooine"
+  },
+  {
+    "id": "int_a_06",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale regista ha diretto la trilogia de 'Il Signore degli Anelli'?",
+    "opzioni": [
+      "James Cameron",
+      "Peter Jackson",
+      "Ridley Scott",
+      "George Lucas"
+    ],
+    "risposta_corretta": "Peter Jackson"
+  },
+  {
+    "id": "int_a_07",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale cantante britannica ha pubblicato l'album '21' con brani come 'Rolling in the Deep'?",
+    "opzioni": [
+      "Amy Winehouse",
+      "Adele",
+      "Dua Lipa",
+      "Florence Welch"
+    ],
+    "risposta_corretta": "Adele"
+  },
+  {
+    "id": "int_a_08",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "In quale film di fantascienza il protagonista Neo deve scegliere tra pillola rossa e pillola blu?",
+    "opzioni": [
+      "Inception",
+      "Blade Runner",
+      "Matrix",
+      "Interstellar"
+    ],
+    "risposta_corretta": "Matrix"
+  },
+  {
+    "id": "int_a_09",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale compositore italiano ha firmato le celebri colonne sonore degli 'spaghetti western' di Sergio Leone?",
+    "opzioni": [
+      "Nino Rota",
+      "Ennio Morricone",
+      "Nicola Piovani",
+      "Ludovico Einaudi"
+    ],
+    "risposta_corretta": "Ennio Morricone"
+  },
+  {
+    "id": "int_a_10",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Come si chiama l'isola dove sono ambientate le avventure del telefilm 'Lost'?",
+    "opzioni": [
+      "Non ha un nome ufficiale (è un'isola misteriosa)",
+      "Isola di Nublar",
+      "Isola di Avalon",
+      "Isola di Berk"
+    ],
+    "risposta_corretta": "Non ha un nome ufficiale (è un'isola misteriosa)"
+  },
+  {
+    "id": "int_80_01",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale film di Steven Spielberg del 1982 racconta l'amicizia tra un bambino e un alieno?",
+    "opzioni": [
+      "Close Encounters",
+      "E.T. l'extra-terrestre",
+      "Incontri ravvicinati",
+      "Starman"
+    ],
+    "risposta_corretta": "E.T. l'extra-terrestre"
+  },
+  {
+    "id": "int_80_02",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Nel 1985 quale film di fantascienza ha reso famoso il DeLorean che viaggia nel tempo?",
+    "opzioni": [
+      "Terminator",
+      "Ritorno al futuro",
+      "Tron",
+      "Blade Runner"
+    ],
+    "risposta_corretta": "Ritorno al futuro"
+  },
+  {
+    "id": "int_80_03",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Come si chiama il topo di Disney famoso in tutto il mondo?",
+    "opzioni": [
+      "Topolino",
+      "Paperino",
+      "Pippo",
+      "Minni"
+    ],
+    "risposta_corretta": "Topolino"
+  },
+  {
+    "id": "int_80_04",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale cantante è stata chiamata la 'Regina del Pop' e ha pubblicato 'Like a Virgin' negli anni '80?",
+    "opzioni": [
+      "Madonna",
+      "Whitney Houston",
+      "Cyndi Lauper",
+      "Cher"
+    ],
+    "risposta_corretta": "Madonna"
+  },
+  {
+    "id": "int_80_05",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale gruppo britannico ha pubblicato l'album 'The Joshua Tree' nel 1987?",
+    "opzioni": [
+      "The Police",
+      "U2",
+      "Queen",
+      "Duran Duran"
+    ],
+    "risposta_corretta": "U2"
+  },
+  {
+    "id": "int_80_06",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "In quale film del 1980 Jack Nicholson interpreta Jack Torrance in un hotel infestato?",
+    "opzioni": [
+      "Carrie",
+      "Shining",
+      "Poltergeist",
+      "Halloween"
+    ],
+    "risposta_corretta": "Shining"
+  },
+  {
+    "id": "int_80_07",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Quale console Nintendo è diventata famosissima alla fine degli anni '80?",
+    "opzioni": [
+      "PlayStation",
+      "Nintendo Entertainment System (NES)",
+      "Xbox",
+      "Sega Dreamcast"
+    ],
+    "risposta_corretta": "Nintendo Entertainment System (NES)"
+  },
+  {
+    "id": "int_80_08",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale idraulico baffuto è il protagonista dei videogiochi Nintendo lanciati negli anni '80?",
+    "opzioni": [
+      "Sonic",
+      "Mario",
+      "Link",
+      "Donkey Kong"
+    ],
+    "risposta_corretta": "Mario"
+  },
+  {
+    "id": "int_90_01",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale sitcom americana degli anni '90 ha come protagonisti sei amici a New York?",
+    "opzioni": [
+      "Seinfeld",
+      "Friends",
+      "The Office",
+      "How I Met Your Mother"
+    ],
+    "risposta_corretta": "Friends"
+  },
+  {
+    "id": "int_90_02",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale film di James Cameron del 1997 è ambientato sul Titanic?",
+    "opzioni": [
+      "Abyss",
+      "Titanic",
+      "Avatar",
+      "True Lies"
+    ],
+    "risposta_corretta": "Titanic"
+  },
+  {
+    "id": "int_90_03",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale boy band ha portato al successo canzoni come 'I Want It That Way' alla fine degli anni '90?",
+    "opzioni": [
+      "NSYNC",
+      "Backstreet Boys",
+      "Westlife",
+      "Take That"
+    ],
+    "risposta_corretta": "Backstreet Boys"
+  },
+  {
+    "id": "int_90_04",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Nel 1999 quale film di fantascienza ha reso celebre la frase 'There is no spoon'?",
+    "opzioni": [
+      "Matrix",
+      "Fight Club",
+      "eXistenZ",
+      "Dark City"
+    ],
+    "risposta_corretta": "Matrix"
+  },
+  {
+    "id": "int_90_05",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Quale dinosauro è il protagonista del film 'Jurassic Park' (1993)?",
+    "opzioni": [
+      "T-Rex",
+      "Brontosauro",
+      "Stegosauro",
+      "Triceratopo"
+    ],
+    "risposta_corretta": "T-Rex"
+  },
+  {
+    "id": "int_90_06",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale cantante britannica ha pubblicato 'Baby One More Time' nel 1998?",
+    "opzioni": [
+      "Christina Aguilera",
+      "Britney Spears",
+      "Jessica Simpson",
+      "Avril Lavigne"
+    ],
+    "risposta_corretta": "Britney Spears"
+  },
+  {
+    "id": "int_90_07",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale serie TV italiana degli anni '90 ha come protagonista un maresciallo dei Carabinieri interpretato da Gigi Proietti?",
+    "opzioni": [
+      "Il maresciallo Rocca",
+      "Don Matteo",
+      "La piovra",
+      "Distretto di Polizia"
+    ],
+    "risposta_corretta": "Il maresciallo Rocca"
+  },
+  {
+    "id": "int_90_08",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale film d'animazione Disney del 1994 è ambientato nella savana africana e ha come protagonista Simba?",
+    "opzioni": [
+      "Aladdin",
+      "Il Re Leone",
+      "Pocahontas",
+      "Hercules"
+    ],
+    "risposta_corretta": "Il Re Leone"
+  },
+  {
+    "id": "int_80_09",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale cantante di 'Thriller' ha rivoluzionato i video musicali negli anni '80?",
+    "opzioni": [
+      "Prince",
+      "Michael Jackson",
+      "George Michael",
+      "David Bowie"
+    ],
+    "risposta_corretta": "Michael Jackson"
+  },
+  {
+    "id": "int_80_10",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Come si chiama il riccio blu velocissimo dei videogiochi SEGA degli anni '90?",
+    "opzioni": [
+      "Mario",
+      "Sonic",
+      "Pikachu",
+      "Crash"
+    ],
+    "risposta_corretta": "Sonic"
+  },
+  {
+    "id": "sto_80_01",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "In quale anno è caduto il Muro di Berlino?",
+    "opzioni": [
+      "1987",
+      "1989",
+      "1991",
+      "1985"
+    ],
+    "risposta_corretta": "1989"
+  },
+  {
+    "id": "sto_80_02",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Chi era il presidente degli Stati Uniti per gran parte degli anni '80, ex attore di Hollywood?",
+    "opzioni": [
+      "Jimmy Carter",
+      "Ronald Reagan",
+      "George H. W. Bush",
+      "Bill Clinton"
+    ],
+    "risposta_corretta": "Ronald Reagan"
+  },
+  {
+    "id": "sto_90_01",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "In quale anno si è dissolta ufficialmente l'Unione Sovietica?",
+    "opzioni": [
+      "1989",
+      "1990",
+      "1991",
+      "1993"
+    ],
+    "risposta_corretta": "1991"
+  },
+  {
+    "id": "sto_90_02",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Chi era il leader sovietico della 'perestroika' e della 'glasnost' negli anni '80?",
+    "opzioni": [
+      "Breznev",
+      "Gorbaciov",
+      "Eltsin",
+      "Andropov"
+    ],
+    "risposta_corretta": "Gorbaciov"
+  },
+  {
+    "id": "sto_90_03",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Chi è stato eletto presidente del Sudafrica nel 1994, simbolo della fine dell'apartheid?",
+    "opzioni": [
+      "Desmond Tutu",
+      "Nelson Mandela",
+      "Thabo Mbeki",
+      "Steve Biko"
+    ],
+    "risposta_corretta": "Nelson Mandela"
+  },
+  {
+    "id": "sto_80_03",
+    "categoria": "Storia",
+    "difficolta": "bambini",
+    "domanda": "Il Muro di Berlino divideva quale città tedesca?",
+    "opzioni": [
+      "Monaco",
+      "Berlino",
+      "Amburgo",
+      "Francoforte"
+    ],
+    "risposta_corretta": "Berlino"
+  },
+  {
+    "id": "spo_80_01",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quale nazionale ha vinto i Mondiali di calcio del 1982 in Spagna?",
+    "opzioni": [
+      "Germania Ovest",
+      "Italia",
+      "Brasile",
+      "Argentina"
+    ],
+    "risposta_corretta": "Italia"
+  },
+  {
+    "id": "spo_90_01",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Chi ha vinto i Mondiali di calcio del 1994 negli Stati Uniti?",
+    "opzioni": [
+      "Italia",
+      "Brasile",
+      "Germania",
+      "Argentina"
+    ],
+    "risposta_corretta": "Brasile"
+  },
+  {
+    "id": "spo_90_02",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quale cestista dei Chicago Bulls ha dominato l'NBA negli anni '90?",
+    "opzioni": [
+      "Magic Johnson",
+      "Michael Jordan",
+      "Larry Bird",
+      "Kobe Bryant"
+    ],
+    "risposta_corretta": "Michael Jordan"
+  },
+  {
+    "id": "spo_80_02",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quale tennista tedesco ha vinto Wimbledon per la prima volta nel 1985 a soli 17 anni?",
+    "opzioni": [
+      "Boris Becker",
+      "Stefan Edberg",
+      "Ivan Lendl",
+      "John McEnroe"
+    ],
+    "risposta_corretta": "Boris Becker"
+  },
+  {
+    "id": "spo_90_03",
+    "categoria": "Sport",
+    "difficolta": "bambini",
+    "domanda": "Di che colore è la maglia della nazionale italiana di calcio?",
+    "opzioni": [
+      "Rossa",
+      "Azzurra",
+      "Verde",
+      "Bianca"
+    ],
+    "risposta_corretta": "Azzurra"
+  },
+  {
+    "id": "sci_80_01",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Nel 1981 quale azienda ha presentato il primo IBM Personal Computer?",
+    "opzioni": [
+      "Apple",
+      "IBM",
+      "Microsoft",
+      "Commodore"
+    ],
+    "risposta_corretta": "IBM"
+  },
+  {
+    "id": "sci_80_02",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale computer home degli anni '80, con il suo caratteristico colore beige e tastiera, è stato amatissimo in Italia?",
+    "opzioni": [
+      "Commodore 64",
+      "Amiga 500",
+      "ZX Spectrum",
+      "Atari ST"
+    ],
+    "risposta_corretta": "Commodore 64"
+  },
+  {
+    "id": "sci_90_01",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Nel 1991 è nato il World Wide Web. Chi ne è considerato l'inventore?",
+    "opzioni": [
+      "Bill Gates",
+      "Tim Berners-Lee",
+      "Steve Jobs",
+      "Linus Torvalds"
+    ],
+    "risposta_corretta": "Tim Berners-Lee"
+  },
+  {
+    "id": "sci_90_02",
+    "categoria": "Scienza",
+    "difficolta": "bambini",
+    "domanda": "Come si chiama la rete mondiale che usiamo per navigare sui siti web?",
+    "opzioni": [
+      "Telefono",
+      "Internet",
+      "Radio",
+      "Televisione"
+    ],
+    "risposta_corretta": "Internet"
+  },
+  {
+    "id": "art_80_01",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Quale artista di street art e graffiti newyorkese, attivo negli anni '80, è famoso per le figure stilizzate e le corone?",
+    "opzioni": [
+      "Banksy",
+      "Jean-Michel Basquiat",
+      "Keith Haring",
+      "Andy Warhol"
+    ],
+    "risposta_corretta": "Keith Haring"
+  },
+  {
+    "id": "art_80_02",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Quale stile musicale e di moda degli anni '80 è legato a synth, colori fluo e look vistosi?",
+    "opzioni": [
+      "Grunge",
+      "New Wave",
+      "Punk",
+      "Disco"
+    ],
+    "risposta_corretta": "New Wave"
+  },
+  {
+    "id": "int_90_09",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale girl group ha portato al successo 'Wannabe' nel 1996?",
+    "opzioni": [
+      "Destiny's Child",
+      "Spice Girls",
+      "All Saints",
+      "TLC"
+    ],
+    "risposta_corretta": "Spice Girls"
+  },
+  {
+    "id": "int_90_10",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale film italiano di Roberto Benigni ha vinto l'Oscar nel 1999?",
+    "opzioni": [
+      "Il postino",
+      "La vita è bella",
+      "Mediterraneo",
+      "Cinema Paradiso"
+    ],
+    "risposta_corretta": "La vita è bella"
+  },
+  {
+    "id": "sto_90_04",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Nel 1992 a Maastricht è stato firmato il trattato che ha posto le basi di quale unione?",
+    "opzioni": [
+      "ONU",
+      "Unione Europea",
+      "NATO",
+      "OCSE"
+    ],
+    "risposta_corretta": "Unione Europea"
+  },
+  {
+    "id": "spo_90_04",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quale ciclista americano ha vinto il Tour de France per 7 volte consecutive (titoli poi revocati) a partire dal 1999?",
+    "opzioni": [
+      "Miguel Indurain",
+      "Lance Armstrong",
+      "Marco Pantani",
+      "Jan Ullrich"
+    ],
+    "risposta_corretta": "Lance Armstrong"
+  },
+  {
+    "id": "int_cart_01",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Come si chiama il gatto arancione pigro e lasagne-dipendente dei cartoni?",
+    "opzioni": [
+      "Silvestro",
+      "Garfield",
+      "Tom",
+      "Felix"
+    ],
+    "risposta_corretta": "Garfield"
+  },
+  {
+    "id": "int_cart_02",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Chi è il rivale perenne di Tom nei cartoni 'Tom & Jerry'?",
+    "opzioni": [
+      "Jerry",
+      "Spike",
+      "Butch",
+      "Nibbles"
+    ],
+    "risposta_corretta": "Jerry"
+  },
+  {
+    "id": "int_cart_03",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Come si chiama il cane di Topolino?",
+    "opzioni": [
+      "Pluto",
+      "Goofy",
+      "Bolt",
+      "Snoopy"
+    ],
+    "risposta_corretta": "Pluto"
+  },
+  {
+    "id": "int_cart_04",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Quale famiglia gialla è protagonista de 'I Simpson'?",
+    "opzioni": [
+      "I Griffin",
+      "I Simpson",
+      "I Flintstones",
+      "I Jetson"
+    ],
+    "risposta_corretta": "I Simpson"
+  },
+  {
+    "id": "int_cart_05",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Come si chiama la città in cui vivono i Simpson?",
+    "opzioni": [
+      "Quahog",
+      "Springfield",
+      "Shelbyville",
+      "Capital City"
+    ],
+    "risposta_corretta": "Springfield"
+  },
+  {
+    "id": "int_cart_06",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Quale Pokémon è di tipo Elettro e mascotte del franchise?",
+    "opzioni": [
+      "Charmander",
+      "Pikachu",
+      "Squirtle",
+      "Bulbasaur"
+    ],
+    "risposta_corretta": "Pikachu"
+  },
+  {
+    "id": "int_cart_07",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Come si chiama il ninja vestito di arancione protagonista di Naruto?",
+    "opzioni": [
+      "Sasuke",
+      "Naruto",
+      "Kakashi",
+      "Goku"
+    ],
+    "risposta_corretta": "Naruto"
+  },
+  {
+    "id": "int_cart_08",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale cartone giapponese ha come protagonista un ragazzo con i capelli spiky che cerca le Sfere del Drago?",
+    "opzioni": [
+      "One Piece",
+      "Dragon Ball",
+      "Bleach",
+      "Yu-Gi-Oh!"
+    ],
+    "risposta_corretta": "Dragon Ball"
+  },
+  {
+    "id": "int_cart_09",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Come si chiama il pirata cappello di paglia di One Piece?",
+    "opzioni": [
+      "Zoro",
+      "Monkey D. Luffy",
+      "Sanji",
+      "Shanks"
+    ],
+    "risposta_corretta": "Monkey D. Luffy"
+  },
+  {
+    "id": "int_cart_10",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale studio giapponese ha realizzato film come 'La città incantata' e 'Il mio vicino Totoro'?",
+    "opzioni": [
+      "Toei Animation",
+      "Studio Ghibli",
+      "Madhouse",
+      "Bones"
+    ],
+    "risposta_corretta": "Studio Ghibli"
+  },
+  {
+    "id": "int_cart_11",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Come si chiama il gatto bus del film 'Il mio vicino Totoro'?",
+    "opzioni": [
+      "Totoro",
+      "Catbus (Neko Bus)",
+      "Jiji",
+      "Calcifer"
+    ],
+    "risposta_corretta": "Catbus (Neko Bus)"
+  },
+  {
+    "id": "int_cart_12",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale serie animata degli anni '80 ha come eroe un robot gigante pilotato da Actarus?",
+    "opzioni": [
+      "Goldrake",
+      "Daitarn 3",
+      "Jeeg Robot",
+      "Mazinga"
+    ],
+    "risposta_corretta": "Goldrake"
+  },
+  {
+    "id": "int_cart_13",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Come si chiamano i quattro tartarughe ninja?",
+    "opzioni": [
+      "Leonardo, Michelangelo, Donatello, Raffaello",
+      "Mario, Luigi, Wario, Waluigi",
+      "Tom, Jerry, Spike, Tyke",
+      "Ash, Misty, Brock, Pikachu"
+    ],
+    "risposta_corretta": "Leonardo, Michelangelo, Donatello, Raffaello"
+  },
+  {
+    "id": "int_cart_14",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale cartone della Warner Bros. ha come protagonista un coyote che insegue un uccello velocissimo?",
+    "opzioni": [
+      "Speedy Gonzales",
+      "Wile E. Coyote e Beep Beep",
+      "Bugs Bunny",
+      "Daffy Duck"
+    ],
+    "risposta_corretta": "Wile E. Coyote e Beep Beep"
+  },
+  {
+    "id": "int_cart_15",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Come si chiama il coniglio grigio della Warner Bros. che mangia carote?",
+    "opzioni": [
+      "Bugs Bunny",
+      "Roger Rabbit",
+      "Thumper",
+      "Oswald"
+    ],
+    "risposta_corretta": "Bugs Bunny"
+  },
+  {
+    "id": "int_csport_01",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Come si chiama il cartone sul calcio ispirato a 'Captain Tsubasa', famoso in Italia come Holly e Benji?",
+    "opzioni": [
+      "Holly e Benji",
+      "Gol!",
+      "Captain Falcon",
+      "Kickers"
+    ],
+    "risposta_corretta": "Holly e Benji"
+  },
+  {
+    "id": "int_csport_02",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Nel cartone Holly e Benji, quale sport praticano i protagonisti?",
+    "opzioni": [
+      "Basket",
+      "Calcio",
+      "Tennis",
+      "Baseball"
+    ],
+    "risposta_corretta": "Calcio"
+  },
+  {
+    "id": "int_csport_03",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale manga/anime di basket ha come protagonista Hanamichi Sakuragi?",
+    "opzioni": [
+      "Kuroko's Basket",
+      "Slam Dunk",
+      "Haikyuu",
+      "Ace of Diamond"
+    ],
+    "risposta_corretta": "Slam Dunk"
+  },
+  {
+    "id": "int_csport_04",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale anime di pallavolo è diventato un successo mondiale negli anni 2010?",
+    "opzioni": [
+      "Haikyuu!!",
+      "Slam Dunk",
+      "Free!",
+      "Baby Steps"
+    ],
+    "risposta_corretta": "Haikyuu!!"
+  },
+  {
+    "id": "int_csport_05",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "In Holly e Benji, Holly è soprattutto un...?",
+    "opzioni": [
+      "Portiere",
+      "Attaccante",
+      "Arbitro",
+      "Allenatore"
+    ],
+    "risposta_corretta": "Attaccante"
+  },
+  {
+    "id": "int_csport_06",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale cartone italiano degli anni 2000 segue le avventure calcistiche di una squalo e della sua squadra?",
+    "opzioni": [
+      "Sharko",
+      "Spike Team",
+      "Gol!",
+      "I boghe e la palla"
+    ],
+    "risposta_corretta": "Spike Team"
+  },
+  {
+    "id": "spo_new_01",
+    "categoria": "Sport",
+    "difficolta": "bambini",
+    "domanda": "Quanti giocatori in campo ha una squadra di calcio (escluso l'arbitro)?",
+    "opzioni": [
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "risposta_corretta": "11"
+  },
+  {
+    "id": "spo_new_02",
+    "categoria": "Sport",
+    "difficolta": "bambini",
+    "domanda": "In quale sport si usa la racchetta e una pallina gialla?",
+    "opzioni": [
+      "Golf",
+      "Tennis",
+      "Hockey",
+      "Rugby"
+    ],
+    "risposta_corretta": "Tennis"
+  },
+  {
+    "id": "spo_new_03",
+    "categoria": "Sport",
+    "difficolta": "bambini",
+    "domanda": "Quanti canestri ci sono in un campo da basket?",
+    "opzioni": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "risposta_corretta": "2"
+  },
+  {
+    "id": "spo_new_04",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quanto dura un tempo di una partita di calcio regolamentare (senza recupero)?",
+    "opzioni": [
+      "40 minuti",
+      "45 minuti",
+      "30 minuti",
+      "60 minuti"
+    ],
+    "risposta_corretta": "45 minuti"
+  },
+  {
+    "id": "spo_new_05",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quale nazione ha vinto i Mondiali di calcio del 2006 in Germania?",
+    "opzioni": [
+      "Francia",
+      "Italia",
+      "Brasile",
+      "Germania"
+    ],
+    "risposta_corretta": "Italia"
+  },
+  {
+    "id": "spo_new_06",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "In quale città si trovano gli stadi San Siro e Giuseppe Meazza (stesso impianto)?",
+    "opzioni": [
+      "Roma",
+      "Torino",
+      "Milano",
+      "Napoli"
+    ],
+    "risposta_corretta": "Milano"
+  },
+  {
+    "id": "spo_new_07",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quanti Grand Slam esistono nel tennis professionistico annuale?",
+    "opzioni": [
+      "3",
+      "4",
+      "5",
+      "2"
+    ],
+    "risposta_corretta": "4"
+  },
+  {
+    "id": "spo_new_08",
+    "categoria": "Sport",
+    "difficolta": "bambini",
+    "domanda": "In quale sport si nuota in piscina a stile libero, dorso, rana e farfalla?",
+    "opzioni": [
+      "Pallanuoto",
+      "Nuoto",
+      "Tuffi",
+      "Canottaggio"
+    ],
+    "risposta_corretta": "Nuoto"
+  },
+  {
+    "id": "spo_new_09",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quale ciclista italiano è soprannominato 'Il Pirata'?",
+    "opzioni": [
+      "Fausto Coppi",
+      "Marco Pantani",
+      "Gino Bartali",
+      "Vincenzo Nibali"
+    ],
+    "risposta_corretta": "Marco Pantani"
+  },
+  {
+    "id": "spo_new_10",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "In quale sport si disputa la Champions League?",
+    "opzioni": [
+      "Basket",
+      "Calcio",
+      "Pallavolo",
+      "Rugby"
+    ],
+    "risposta_corretta": "Calcio"
+  },
+  {
+    "id": "spo_new_11",
+    "categoria": "Sport",
+    "difficolta": "bambini",
+    "domanda": "Con quale parte del corpo non si può toccare la palla nel calcio (tranne il portiere)?",
+    "opzioni": [
+      "Piede",
+      "Testa",
+      "Mano",
+      "Petto"
+    ],
+    "risposta_corretta": "Mano"
+  },
+  {
+    "id": "spo_new_12",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quale formula motoristica è considerata il top del motorsport a ruote scoperte?",
+    "opzioni": [
+      "MotoGP",
+      "Formula 1",
+      "Rally WRC",
+      "IndyCar"
+    ],
+    "risposta_corretta": "Formula 1"
+  },
+  {
+    "id": "spo_new_13",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quante giocatrici in campo ha una squadra di pallavolo?",
+    "opzioni": [
+      "5",
+      "6",
+      "7",
+      "11"
+    ],
+    "risposta_corretta": "6"
+  },
+  {
+    "id": "spo_new_14",
+    "categoria": "Sport",
+    "difficolta": "bambini",
+    "domanda": "Le Olimpiadi si svolgono ogni quanti anni?",
+    "opzioni": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "risposta_corretta": "4"
+  },
+  {
+    "id": "spo_new_15",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quale boxeur è rimasto famoso per la frase 'Flotta come una farfalla, pungilo come un'ape'?",
+    "opzioni": [
+      "Mike Tyson",
+      "Muhammad Ali",
+      "Rocky Marciano",
+      "Floyd Mayweather"
+    ],
+    "risposta_corretta": "Muhammad Ali"
+  }
+]
