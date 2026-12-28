@@ -8,33 +8,40 @@ const CATS = [
     ];
     const CAT_MAP = Object.fromEntries(CATS.map(c => [c.key, c]));
 
-    // ——— Trivial board ———
-    const BOARD_SIZE = 24; // caselle sul percorso
+    // ——— Trivial Pursuit board (Bet You Know It) ———
+    // Outer ring 42 caselle (classic PDF), 6 Sedi di Categoria (HQ) equidistanti, Tira Ancora
+    const BOARD_SIZE = 42; // caselle sul percorso esterno
     const DICE_FACES = ['⚀','⚁','⚂','⚃','⚄','⚅'];
-    let boardPositions = []; // {catKey, isHq, angle, x, y}
+    let boardPositions = []; // {catKey, isHq, kind, angle, x, y}
     let rollingDice = false;
+    // Bet You Know It: gettoni scommessa e stato
+    let betTokens = {};   // playerIdx -> number
+    let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
 
     function buildBoardPositions() {
-      // Pattern: 4 caselle per categoria, di cui 1 HQ (la 2ª di ogni blocco)
       const order = CATS.map(c => c.key);
       boardPositions = [];
       for (let i = 0; i < BOARD_SIZE; i++) {
         const catKey = order[i % order.length];
-        const isHq = (i % order.length) === Math.floor(order.length / 2) || (i % 4 === 1);
         const angle = (i / BOARD_SIZE) * Math.PI * 2 - Math.PI / 2;
-        const r = 118; // in viewBox 320 center 160
+        const r = 118;
+        // Classic: HQ (Sede di Categoria) every 7 (42/6). Tira Ancora between them.
+        let kind = 'normal';
+        if (i % 7 === 0) kind = 'hq';                       // Sede → spicchio
+        else if (i % 7 === 3 || i % 7 === 5) kind = 'rollagain'; // Tira Ancora
+        else if (i % 11 === 4) kind = 'trap';
+        else if (i % 13 === 6) kind = 'boost';
+        else if (i % 17 === 8) kind = 'wild';
         boardPositions.push({
-          idx: i,
-          catKey,
-          isHq: (i % 4 === 0), // HQ every 4th = one per category sector start
+          idx: i, catKey, kind,
+          isHq: kind === 'hq',
           angle,
           x: 160 + Math.cos(angle) * r,
           y: 160 + Math.sin(angle) * r
         });
       }
-      // Fix HQ: one HQ per category (indices 0,4,8,12,16,20)
-      boardPositions.forEach((p, i) => { p.isHq = (i % 4 === 0); });
     }
+
 
     function renderBoardSvg() {
       buildBoardPositions();
@@ -73,14 +80,17 @@ const CATS = [
         const x2 = 160 + Math.cos(a1) * r1, y2 = 160 + Math.sin(a1) * r1;
         const x3 = 160 + Math.cos(a1) * r0, y3 = 160 + Math.sin(a1) * r0;
         const d = `M${x0},${y0} L${x1},${y1} A${r1},${r1} 0 0 1 ${x2},${y2} L${x3},${y3} A${r0},${r0} 0 0 0 ${x0},${y0} Z`;
-        const op = p.isHq ? 0.95 : 0.78;
-        paths += `<path class="tp-space ${p.isHq ? 'hq' : ''}" data-idx="${i}" d="${d}" fill="${cat.color}" fill-opacity="${op}" stroke="rgba(0,0,0,0.4)" stroke-width="1.2" filter="url(#tpGlow)"/>`;
+        const op = p.kind === 'hq' ? 0.95 : p.kind === 'rollagain' ? 0.65 : p.kind === 'trap' ? 0.55 : p.kind === 'boost' ? 0.88 : p.kind === 'wild' ? 0.7 : 0.78;
+        const stroke = p.kind === 'trap' ? '#ef4444' : p.kind === 'boost' ? '#22c55e' : p.kind === 'wild' ? '#e879f9' : p.kind === 'rollagain' ? '#22d3ee' : 'rgba(0,0,0,0.4)';
+        paths += `<path class="tp-space ${p.isHq ? 'hq' : ''} kind-${p.kind}" data-idx="${i}" d="${d}" fill="${cat.color}" fill-opacity="${op}" stroke="${stroke}" stroke-width="${p.kind==='normal'?1.2:2}" filter="url(#tpGlow)"/>`;
         // specular edge
         const mx = 160 + Math.cos(p.angle) * ((r0 + r1) / 2);
         const my = 160 + Math.sin(p.angle) * ((r0 + r1) / 2);
         if (p.isHq) {
           paths += `<circle cx="${mx}" cy="${my}" r="7" fill="#fde68a" fill-opacity="0.9" stroke="#0f172a" stroke-width="1"/>`;
-          paths += `<text x="${mx}" y="${my + 2.5}" text-anchor="middle" font-size="5.5" font-weight="900" fill="#0f172a">HQ</text>`;
+          paths += `<text x="${mx}" y="${my + 2.5}" text-anchor="middle" font-size="5" font-weight="900" fill="#0f172a">SEDE</text>`;
+        } else if (p.kind === 'rollagain') {
+          paths += `<text x="${mx}" y="${my + 2}" text-anchor="middle" font-size="4.5" font-weight="800" fill="#22d3ee">↻</text>`;
         }
       });
       boardPositions.forEach(p => {
@@ -204,16 +214,19 @@ async function botRollAndPlay() {
       setDiceFace(d2, v2);
       sfxDiceLand(v1);
       try { navigator.vibrate?.([20, 40, 20]); } catch (_) {}
+      const steps = v1 + v2; // 2-12
+      const doubles = v1 === v2;
       const totalEl = document.getElementById('diceTotal');
-      const steps = v1;
       if (totalEl) {
-        totalEl.textContent = `+${steps}`;
-        totalEl.style.transform = 'scale(1.2)';
-        setTimeout(() => { totalEl.style.transform = ''; }, 300);
+        totalEl.textContent = doubles ? `${v1}+${v2}=${steps} ✨ DOPPIO!` : `${v1}+${v2}=${steps}`;
+        totalEl.style.transform = 'scale(1.15)';
+        setTimeout(() => { totalEl.style.transform = ''; }, 350);
       }
-      await new Promise(r => setTimeout(r, 420));
-      return steps;
+      if (doubles && typeof showToast === 'function') showToast('✨ Doppio! Turno extra se rispondi bene');
+      await new Promise(r => setTimeout(r, 480));
+      return { steps, v1, v2, doubles };
     }
+
 
 
 
@@ -222,30 +235,53 @@ async function botRollAndPlay() {
       if (!p) return;
       if (!boardPositions.length) buildBoardPositions();
       const start = p.boardPos || 0;
-      // animate step by step
       for (let s = 1; s <= steps; s++) {
         p.boardPos = (start + s) % BOARD_SIZE;
         renderBoardTokens();
         sfxBoardStep();
-        await new Promise(r => setTimeout(r, 180));
+        await new Promise(r => setTimeout(r, 160));
       }
       const space = boardPositions[p.boardPos];
       const cat = CAT_MAP[space.catKey];
       const msg = document.getElementById('boardMoveMsg');
-      if (msg) {
-        msg.innerHTML = space.isHq
-          ? `🏁 <b>HQ ${cat ? cat.short : space.catKey}</b> — risposta corretta = nucleo!`
-          : `Casella <b>${space.catKey}</b>`;
-      }
-      // highlight
+      let label = `Casella <b>${space.catKey}</b>`;
+      if (space.kind === 'hq') label = `🏁 <b>Sede di Categoria ${cat ? cat.short : space.catKey}</b> — spicchio se rispondi bene`;
+      if (space.kind === 'rollagain') label = `🔄 <b>Tira Ancora</b> — rilancia subito senza domanda`;
+      if (space.kind === 'trap') label = `⚠️ <b>Trappola</b> ${space.catKey} — errore = indietro di 2`;
+      if (space.kind === 'boost') label = `🚀 <b>Boost</b> ${space.catKey} — corretto = +1 casella`;
+      if (space.kind === 'wild') label = `🃏 <b>Wild</b> — domanda difficile a sorpresa`;
+      if (p.earned && p.earned.size >= 6) label += '<br/>💎 <b>Fase Finale:</b> raggiungi il mozzo e supera la sfida!';
+      if (msg) msg.innerHTML = label;
+      if (space.isHq) sfxHqLand();
+      else beep(320, 0.06, 'triangle', 0.04);
       document.querySelectorAll('.tp-space').forEach(el => {
         el.classList.toggle('hl', Number(el.dataset.idx) === p.boardPos);
       });
       await new Promise(r => setTimeout(r, 450));
-      // open question for this category
       window._boardHq = !!space.isHq;
-      openTradingCard(space.catKey);
+      window._boardKind = space.kind || 'normal';
+      window._boardFinal = !!(p.earned && p.earned.size >= 6);
+
+      // Casella "Tira Ancora": rilancia senza domanda (PDF §5)
+      if (space.kind === 'rollagain') {
+        if (typeof showToast === 'function') showToast('🔄 Tira Ancora! Rilancia il dado');
+        const btn = document.getElementById('rollDiceBtn');
+        if (btn) btn.disabled = false;
+        rollingDice = false;
+        return;
+      }
+
+      // wild / final: force adult difficulty temporarily
+      const prevDiff = p.diff;
+      if (space.kind === 'wild' || window._boardFinal) p.diff = 'adulti';
+      let catKey = space.catKey;
+      if (space.kind === 'wild') {
+        catKey = CATS[Math.floor(Math.random() * CATS.length)].key;
+      }
+      // Bet You Know It: apri scommesse prima della domanda
+      openBettingPhase(catKey, prevDiff);
     }
+
 
     const PLAYER_COLORS = ['#06b6d4', '#ec4899', '#f59e0b', '#10b981'];
 
@@ -253,7 +289,7 @@ async function botRollAndPlay() {
       { id: 'first_card', name: 'Prima carta', desc: 'Sblocca la prima carta', ico: '🃏' },
       { id: 'streak3', name: 'In fiamme', desc: 'Streak di 3 risposte corrette', ico: '🔥' },
       { id: 'streak5', name: 'Inarrestabile', desc: 'Streak di 5', ico: '⚡' },
-      { id: 'full_cat', name: 'Nucleo completo', desc: 'Prendi tutti e 6 i nuclei in una partita', ico: '🌌' },
+      { id: 'full_cat', name: 'Spicchi completi', desc: 'Prendi tutti e 6 gli spicchi in una partita', ico: '🌌' },
       { id: 'album10', name: 'Collezionista', desc: '10 carte in album', ico: '📚' },
       { id: 'album50', name: 'Archivista', desc: '50 carte in album', ico: '🏛️' },
       { id: 'album100', name: 'Vault Master', desc: '100 carte in album', ico: '👑' },
@@ -287,7 +323,7 @@ async function botRollAndPlay() {
     const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     let inMatch = false, turnToken = 0;
     const progressOf = p => window._quickCat ? (p.catCorrect || 0) : p.earned.size;
-    const goalUnit = () => window._quickCat ? 'corrette' : 'nuclei';
+    const goalUnit = () => window._quickCat ? 'corrette' : 'spicchi';
     function allQuestions() { return [...baseQuestions, ...customQuestions]; }
 
     function isPackMatch(q, pack) {
@@ -530,7 +566,7 @@ function packCategories(pack = activePack) {
         earned: [...p.earned],
         pwr: p.pwr || { f5050: 0, time: 0, skip: 0 },
         isBot: !!p.isBot, catCorrect: p.catCorrect || 0,
-        boardPos: p.boardPos || 0
+        boardPos: p.boardPos || 0, finalOk: !!p.finalOk
       }));
     }
     function saveGame() {
@@ -557,7 +593,7 @@ function packCategories(pack = activePack) {
         ...p, earned: new Set(p.earned || []),
         pwr: p.pwr || { f5050: 0, time: 0, skip: 0 },
         isBot: !!p.isBot,
-        boardPos: p.boardPos || 0
+        boardPos: p.boardPos || 0, finalOk: !!p.finalOk
       }));
       currentPlayerIdx = data.currentPlayerIdx || 0;
       usedIds = new Set(data.usedIds || []);
@@ -586,7 +622,7 @@ function packCategories(pack = activePack) {
       } else banner.classList.add('hidden');
     }
 
-    fetch('./quiz.json').then(r => r.json()).then(d => { baseQuestions = d; updateAlbumBadge(); checkAlbumAch(); }).catch(() => {});
+    fetch('./quiz.json').then(r => r.json()).then(d => { baseQuestions = d; updateAlbumBadge(); checkAlbumAch(); updateMazzoMeta(); }).catch(() => {});
     /* SW: registerSW() at boot */
 
     // Offline indicator
@@ -918,7 +954,7 @@ function packCategories(pack = activePack) {
         if (bdg) bdg.classList.toggle('hidden', gameMode !== 'bot');
         // board can combine with bot if player sets bot later - board is board
         if (gameMode === 'board' && typeof showToast === 'function') {
-          showToast('🎲 Modalità Trivial: dadi + tabellone, 6 nuclei HQ');
+          showToast('🎲 Bet You Know It: 42 caselle, Sedi, Tira Ancora, scommesse, 6 spicchi + finale');
         }
       });
     });
@@ -1016,7 +1052,7 @@ function packCategories(pack = activePack) {
         board: ranked.map(p => ({ name: p.name, color: p.color, nuclei: p.earned.size, score: p.score }))
       };
       document.getElementById('endTitle').textContent = `${winner.name} vince!`;
-      document.getElementById('endSub').textContent = `Tempo scaduto · ${winner.earned.size} nuclei · ${winner.score} pt`;
+      document.getElementById('endSub').textContent = `Tempo scaduto · ${winner.earned.size} spicchi · ${winner.score} pt`;
       show('end');
       if (typeof renderPodium === 'function') renderPodium();
       endSortMode = 'nuclei';
@@ -1131,6 +1167,8 @@ function packCategories(pack = activePack) {
       }
       currentPlayerIdx = 0; usedIds = new Set(); recentIds = [];
       window._quickCat = null;
+      betTokens = {}; currentBets = {};
+      players.forEach((_, i) => { betTokens[i] = 0; });
       leaveMatch(); inMatch = true;
       if (gameMode === 'board') winGoal = 6;
       clearSave(); renderPlayersStrip(); updateComboUI(); show('wheel');
@@ -1407,6 +1445,110 @@ function packCategories(pack = activePack) {
       setTimeout(() => { spinBtn.disabled = false; if (token === turnToken) openTradingCard(chosen.key); }, 1650);
     });
 
+    // ——— Bet You Know It: fase scommesse (PDF §7) ———
+    function openBettingPhase(catKey, prevDiff) {
+      currentBets = {};
+      const others = players
+        .map((p, i) => ({ p, i }))
+        .filter(({ i }) => i !== currentPlayerIdx && !p.isBot);
+      // Se solo 1 giocatore o tutti bot, salta scommesse
+      if (others.length === 0 || players.length < 2) {
+        if (prevDiff != null) players[currentPlayerIdx].diff = prevDiff;
+        openTradingCard(catKey);
+        return;
+      }
+      // Crea overlay scommesse
+      let overlay = document.getElementById('betOverlay');
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'betOverlay';
+        overlay.className = 'bet-overlay';
+        document.body.appendChild(overlay);
+      }
+      const cp = players[currentPlayerIdx];
+      const cat = CAT_MAP[catKey] || CATS[0];
+      overlay.innerHTML = `
+        <div class="bet-panel">
+          <h3>🎲 Bet You Know It</h3>
+          <p class="bet-sub">Categoria: <b style="color:${cat.color}">${catKey}</b><br>
+          Scommetti se <b style="color:${cp.color}">${cp.name}</b> risponderà correttamente</p>
+          <div class="bet-list" id="betList"></div>
+          <div class="bet-actions">
+            <button class="cta primary" id="betConfirmBtn">Conferma scommesse &amp; Mostra domanda</button>
+            <button class="cta" id="betSkipBtn">Salta scommesse</button>
+          </div>
+        </div>`;
+      overlay.classList.remove('hidden');
+      const list = document.getElementById('betList');
+      others.forEach(({ p, i }) => {
+        const row = document.createElement('div');
+        row.className = 'bet-row';
+        row.innerHTML = `
+          <span class="bet-name" style="color:${p.color}">${p.name}</span>
+          <div class="bet-btns">
+            <button class="bet-btn" data-idx="${i}" data-choice="correct">✅ Indovina</button>
+            <button class="bet-btn" data-idx="${i}" data-choice="wrong">❌ Sbaglia</button>
+          </div>
+          <span class="bet-tokens">${betTokens[i] || 0} 🎫</span>`;
+        list.appendChild(row);
+      });
+      list.querySelectorAll('.bet-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.idx);
+          const choice = btn.dataset.choice;
+          currentBets[idx] = choice;
+          list.querySelectorAll(`.bet-btn[data-idx="${idx}"]`).forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+        });
+      });
+      const finishBet = () => {
+        overlay.classList.add('hidden');
+        // restore only if we did not force adulti for wild/final
+        if (prevDiff != null && players[currentPlayerIdx].diff !== 'adulti') {
+          players[currentPlayerIdx].diff = prevDiff;
+        }
+        openTradingCard(catKey);
+        // restore after pick
+        if (prevDiff != null) players[currentPlayerIdx].diff = prevDiff;
+      };
+      document.getElementById('betConfirmBtn').onclick = finishBet;
+      document.getElementById('betSkipBtn').onclick = () => {
+        currentBets = {};
+        finishBet();
+      };
+    }
+
+    function resolveBets(wasCorrect) {
+      const results = [];
+      Object.entries(currentBets).forEach(([idxStr, choice]) => {
+        const idx = Number(idxStr);
+        const p = players[idx];
+        if (!p) return;
+        const win = (choice === 'correct' && wasCorrect) || (choice === 'wrong' && !wasCorrect);
+        if (win) {
+          betTokens[idx] = (betTokens[idx] || 0) + 1;
+          results.push(`${p.name} +1 🎫`);
+        } else if (choice) {
+          // opzionale: perde fiche, ma per semplicità solo guadagno
+          results.push(`${p.name} ✗`);
+        }
+      });
+      currentBets = {};
+      if (results.length && typeof showToast === 'function') {
+        showToast('Scommesse: ' + results.join(' · '));
+      }
+      // Aggiorna UI token se presente
+      renderBetTokens();
+    }
+
+    function renderBetTokens() {
+      // opzionale: mostra gettoni nel player strip
+      document.querySelectorAll('[data-bet-tokens]').forEach(el => {
+        const idx = Number(el.dataset.betTokens);
+        el.textContent = (betTokens[idx] || 0) + ' 🎫';
+      });
+    }
+
     function openTradingCard(catKey, saved = null) {
       const cp = players[currentPlayerIdx];
       const q = saved ? saved.q : pickQuestion(catKey, cp.diff, { lockCat: true });
@@ -1471,6 +1613,13 @@ function packCategories(pack = activePack) {
       answered = true;
       markCorrectOptions(q);
       players[currentPlayerIdx].streak = 0;
+      if (gameMode === 'board') {
+        const cp2 = players[currentPlayerIdx];
+        const back = window._boardKind === 'trap' ? 2 : 1;
+        cp2.boardPos = ((cp2.boardPos || 0) - back + BOARD_SIZE * 3) % BOARD_SIZE;
+        renderBoardTokens();
+        window._extraTurn = false;
+      }
       stats.wrong++; if (q) recordCatResult(q.categoria, false); saveStats();
       burst('#f59e0b', 22, { spread: 0.6 });
       flashScreen('err'); shakeScreen();
@@ -1478,6 +1627,7 @@ function packCategories(pack = activePack) {
       sfxWrong(); haptic(30);
       document.getElementById('feedbackBar').style.color = 'var(--err)';
       document.getElementById('feedbackBar').textContent = `Tempo scaduto! Era: ${q.risposta_corretta}`;
+      resolveBets(false);
       document.getElementById('nextTurnBtn').classList.remove('hidden');
       updateComboUI(); saveGame();
       if (typeof botMaybeNext === 'function') botMaybeNext();
@@ -1510,8 +1660,26 @@ function packCategories(pack = activePack) {
           cp.earned.add(q.categoria);
         }
         if (gameMode === 'board' && window._boardHq && isNew && typeof showToast === 'function') {
-          showToast('💎 Nucleo HQ: ' + q.categoria);
+          showToast('💎 Spicchio conquistato: ' + q.categoria);
         }
+        // Board advanced rules
+        if (gameMode === 'board') {
+          if (window._boardKind === 'boost') {
+            cp.boardPos = ((cp.boardPos || 0) + 1) % BOARD_SIZE;
+            renderBoardTokens();
+            if (typeof showToast === 'function') showToast('🚀 Boost +1 casella!');
+          }
+          if (window._lastDoubles) {
+            window._extraTurn = true;
+            if (typeof showToast === 'function') showToast('✨ Risposta ok: turno extra!');
+          }
+          if (window._boardFinal && cp.earned.size >= 6) {
+            // final challenge passed
+            window._finalCleared = true; cp.finalOk = true;
+            if (typeof showToast === 'function') showToast('👑 Sfida finale superata!');
+          }
+        }
+
         unlockedAlbum.add(q.id); saveAlbum();
         stats.correct++; recordCatResult(q.categoria, true); saveStats();
         grantPowerUp(cp);
@@ -1519,7 +1687,7 @@ function packCategories(pack = activePack) {
         const col = CAT_MAP[q.categoria]?.color || '#a855f7';
         burst(col, isNew ? 70 : 40, { spread: isNew ? 1.2 : 1 });
         if (cp.streak >= 3) { confettiRain(50); wowText('🔥 COMBO x' + cp.streak, '#fde047'); }
-        else if (isNew) wowText('✨ NUCLEO!', col);
+        else if (isNew) wowText('✨ SPICCHIO!', col);
         else wowText('+' + pts + ' pt', '#22c55e');
         flashScreen(isNew ? 'gold' : 'ok');
         const tc = document.getElementById('tradingCard');
@@ -1531,6 +1699,16 @@ function packCategories(pack = activePack) {
           : `Esatto! Carta in Album (+${pts} pt)`;
       } else {
         btn.classList.add('wrong'); cp.streak = 0;
+        if (gameMode === 'board') {
+          const back = window._boardKind === 'trap' ? 2 : 1;
+          cp.boardPos = ((cp.boardPos || 0) - back + BOARD_SIZE * 3) % BOARD_SIZE;
+          renderBoardTokens();
+          if (typeof showToast === 'function') {
+            showToast(window._boardKind === 'trap' ? '⚠️ Trappola: -2 caselle' : '↩️ Indietro di 1');
+          }
+          window._extraTurn = false;
+          window._lastDoubles = false;
+        }
         markCorrectOptions(q);
         stats.wrong++; recordCatResult(q.categoria, false); saveStats();
         burst('#ef4444', 28, { spread: 0.75 });
@@ -1542,6 +1720,8 @@ function packCategories(pack = activePack) {
         fb.style.color = 'var(--err)';
         fb.textContent = `Sbagliato! Era: ${q.risposta_corretta}`;
       }
+      // Bet You Know It: risolvi scommesse
+      resolveBets(chosen === q.risposta_corretta);
       renderPlayersStrip(); updateComboUI();
       document.getElementById('nextTurnBtn').classList.remove('hidden');
       flashTabellone();
@@ -1606,7 +1786,11 @@ function packCategories(pack = activePack) {
 
     document.getElementById('nextTurnBtn').addEventListener('click', advanceTurn);
     function advanceTurn() {
-      const winner = players.find(p => progressOf(p) >= winGoal);
+      const winner = players.find(p => {
+        if (gameMode === 'board') return p.earned.size >= 6 && p.finalOk;
+        return progressOf(p) >= winGoal;
+      });
+
       if (winner) {
         burst(winner.color, 90); confettiRain(100); fireworks(4); wowText('🏆 ' + winner.name + '!', winner.color); flashScreen('gold'); sfxWin();
         inMatch = false; turnToken++; stopMatchTimer();
@@ -1636,8 +1820,16 @@ function packCategories(pack = activePack) {
         if (sortBtn) sortBtn.textContent = 'Ordina: Nuclei';
         renderEndTabellone();
       } else {
-        currentPlayerIdx = (currentPlayerIdx + 1) % players.length;
         currentQuestion = null;
+        if (gameMode === 'board' && window._extraTurn) {
+          window._extraTurn = false;
+          window._lastDoubles = false;
+          if (typeof showToast === 'function') showToast('🔁 Turno extra!');
+        } else {
+          currentPlayerIdx = (currentPlayerIdx + 1) % players.length;
+          window._lastDoubles = false;
+          window._extraTurn = false;
+        }
         renderPlayersStrip(); updateComboUI(); show('wheel');
         setBoardModeUI(gameMode === 'board');
         saveGame();
@@ -1835,7 +2027,55 @@ function packCategories(pack = activePack) {
       };
     }
 
-    function importQuestions(parsed, mode) {
+    
+    function mazzoDownloadBlob(data, filename) {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename || 'orbita-mazzo.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function updateMazzoMeta() {
+      const el = document.getElementById('mazzoMeta');
+      if (!el) return;
+      const nBase = baseQuestions.length;
+      const nCustom = customQuestions.length;
+      const nAll = allQuestions().length;
+      el.innerHTML = `Mazzo base: <b>${nBase}</b> · Custom: <b>${nCustom}</b> · Totale in gioco: <b>${nAll}</b>`;
+      // keep href fresh for base file
+      const a = document.getElementById('downloadMazzoBtn');
+      if (a) a.setAttribute('download', 'orbita-mazzo-completo-' + nBase + 'q.json');
+    }
+
+    async function downloadBaseMazzo(ev) {
+      if (ev) ev.preventDefault();
+      try {
+        // Prefer live file; fallback to in-memory baseQuestions
+        let data = baseQuestions;
+        try {
+          const res = await fetch('./quiz.json', { cache: 'no-store' });
+          if (res.ok) data = await res.json();
+        } catch (_) {}
+        if (!Array.isArray(data) || !data.length) throw new Error('Mazzo vuoto');
+        mazzoDownloadBlob(data, 'orbita-mazzo-completo.json');
+        if (typeof showToast === 'function') showToast('⬇ Download mazzo: ' + data.length + ' domande');
+      } catch (e) {
+        if (typeof showToast === 'function') showToast('Errore download mazzo');
+      }
+    }
+
+    function downloadMergedMazzo() {
+      const data = allQuestions();
+      mazzoDownloadBlob(data, 'orbita-mazzo-base-e-custom.json');
+      if (typeof showToast === 'function') showToast('⬇ ' + data.length + ' domande (base+custom)');
+    }
+
+function importQuestions(parsed, mode) {
       if (!Array.isArray(parsed)) throw new Error('Il JSON deve essere un array di domande');
       if (parsed.length > 500) throw new Error('Massimo 500 domande per import');
       const mapped = [];
@@ -2013,7 +2253,7 @@ function packCategories(pack = activePack) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_BUILD = 'v7.8';
+    const APP_BUILD = 'v8.0';
     function detectDevice() {
       const ua = navigator.userAgent || '';
       const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -2215,6 +2455,9 @@ function packCategories(pack = activePack) {
     document.getElementById('checkUpdateBtn')?.addEventListener('click', manualUpdateCheck);
     document.getElementById('clearCacheBtn')?.addEventListener('click', clearAllCaches);
     document.getElementById('resetStatsBtn')?.addEventListener('click', () => { if (confirm('Azzerare tutte le statistiche?')) resetStats(); });
+    document.getElementById('downloadMazzoBtn')?.addEventListener('click', downloadBaseMazzo);
+    document.getElementById('downloadMazzoHome')?.addEventListener('click', downloadBaseMazzo);
+    document.getElementById('downloadMergedBtn')?.addEventListener('click', downloadMergedMazzo);
     document.getElementById('applyUpdateBtn')?.addEventListener('click', applyUpdate);
 
     renderDevicePill();

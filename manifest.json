@@ -1,7 +1,7 @@
 {
-  "name": "Orbita Quiz — Vault Powered",
+  "name": "Orbita Quiz — Bet You Know It",
   "short_name": "OrbitaQuiz",
-  "description": "PWA quiz multiplayer potenziato: power-up, album olografico, achievement, tilt 3D, offline.",
+  "description": "Trivial Pursuit Bet You Know It: 42 caselle, Sedi di Categoria, scommesse, spicchi, offline PWA.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#05070e",

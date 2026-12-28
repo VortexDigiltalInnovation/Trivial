@@ -3079,5 +3079,785 @@
       "Orazio"
     ],
     "risposta_corretta": "Pluto"
+  },
+  {
+    "id": "geo_x01",
+    "categoria": "Geografia",
+    "difficolta": "bambini",
+    "domanda": "Qual è la capitale della Germania?",
+    "opzioni": [
+      "Berlino",
+      "Monaco",
+      "Amburgo",
+      "Francoforte"
+    ],
+    "risposta_corretta": "Berlino"
+  },
+  {
+    "id": "geo_x02",
+    "categoria": "Geografia",
+    "difficolta": "bambini",
+    "domanda": "In quale continente si trova l'Egitto?",
+    "opzioni": [
+      "Africa",
+      "Asia",
+      "Europa",
+      "America"
+    ],
+    "risposta_corretta": "Africa"
+  },
+  {
+    "id": "geo_x03",
+    "categoria": "Geografia",
+    "difficolta": "bambini",
+    "domanda": "Il Vesuvio è un…",
+    "opzioni": [
+      "Vulcano",
+      "Fiume",
+      "Lago",
+      "Deserto"
+    ],
+    "risposta_corretta": "Vulcano"
+  },
+  {
+    "id": "geo_x04",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale paese ha come capitale Reykjavík?",
+    "opzioni": [
+      "Islanda",
+      "Norvegia",
+      "Finlandia",
+      "Danimarca"
+    ],
+    "risposta_corretta": "Islanda"
+  },
+  {
+    "id": "geo_x05",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Lo stato più piccolo del mondo è…",
+    "opzioni": [
+      "Città del Vaticano",
+      "Monaco",
+      "San Marino",
+      "Liechtenstein"
+    ],
+    "risposta_corretta": "Città del Vaticano"
+  },
+  {
+    "id": "geo_x06",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale catena montuosa separa Europa e Asia?",
+    "opzioni": [
+      "Urali",
+      "Alpi",
+      "Ande",
+      "Caucaso"
+    ],
+    "risposta_corretta": "Urali"
+  },
+  {
+    "id": "geo_x07",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Il deserto del Sahara si trova principalmente in…",
+    "opzioni": [
+      "Africa",
+      "Asia",
+      "Australia",
+      "America"
+    ],
+    "risposta_corretta": "Africa"
+  },
+  {
+    "id": "geo_x08",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Qual è il fiume più lungo d'Italia?",
+    "opzioni": [
+      "Po",
+      "Tevere",
+      "Adige",
+      "Arno"
+    ],
+    "risposta_corretta": "Po"
+  },
+  {
+    "id": "geo_x09",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale città è nota come Big Apple?",
+    "opzioni": [
+      "New York",
+      "Los Angeles",
+      "Chicago",
+      "Boston"
+    ],
+    "risposta_corretta": "New York"
+  },
+  {
+    "id": "geo_x10",
+    "categoria": "Geografia",
+    "difficolta": "bambini",
+    "domanda": "Le isole Canarie appartengono a…",
+    "opzioni": [
+      "Spagna",
+      "Portogallo",
+      "Italia",
+      "Francia"
+    ],
+    "risposta_corretta": "Spagna"
+  },
+  {
+    "id": "sto_x01",
+    "categoria": "Storia",
+    "difficolta": "bambini",
+    "domanda": "Chi costruì le piramidi di Giza?",
+    "opzioni": [
+      "Gli antichi egizi",
+      "I romani",
+      "I greci",
+      "I maya"
+    ],
+    "risposta_corretta": "Gli antichi egizi"
+  },
+  {
+    "id": "sto_x02",
+    "categoria": "Storia",
+    "difficolta": "bambini",
+    "domanda": "Roma fu fondata secondo la leggenda da…",
+    "opzioni": [
+      "Romolo",
+      "Remo",
+      "Cesare",
+      "Nerone"
+    ],
+    "risposta_corretta": "Romolo"
+  },
+  {
+    "id": "sto_x03",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "In che anno iniziò la Prima guerra mondiale?",
+    "opzioni": [
+      "1914",
+      "1918",
+      "1939",
+      "1929"
+    ],
+    "risposta_corretta": "1914"
+  },
+  {
+    "id": "sto_x04",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Chi era Napoleone Bonaparte?",
+    "opzioni": [
+      "Imperatore francese",
+      "Re d'Inghilterra",
+      "Zar russo",
+      "Papa"
+    ],
+    "risposta_corretta": "Imperatore francese"
+  },
+  {
+    "id": "sto_x05",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "La Magna Carta fu firmata in…",
+    "opzioni": [
+      "Inghilterra",
+      "Francia",
+      "Spagna",
+      "Italia"
+    ],
+    "risposta_corretta": "Inghilterra"
+  },
+  {
+    "id": "sto_x06",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Chi inventò la stampa a caratteri mobili in Europa?",
+    "opzioni": [
+      "Gutenberg",
+      "Galileo",
+      "Leonardo",
+      "Newton"
+    ],
+    "risposta_corretta": "Gutenberg"
+  },
+  {
+    "id": "sto_x07",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Il Titanic affondò nel…",
+    "opzioni": [
+      "1912",
+      "1905",
+      "1920",
+      "1898"
+    ],
+    "risposta_corretta": "1912"
+  },
+  {
+    "id": "sto_x08",
+    "categoria": "Storia",
+    "difficolta": "bambini",
+    "domanda": "I gladiatori combattevano nell'antica…",
+    "opzioni": [
+      "Roma",
+      "Atene",
+      "Cartagine",
+      "Troia"
+    ],
+    "risposta_corretta": "Roma"
+  },
+  {
+    "id": "sto_x09",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Chi era Martin Luther King Jr.?",
+    "opzioni": [
+      "Leader per i diritti civili",
+      "Presidente USA",
+      "Astronauta",
+      "Scrittore inglese"
+    ],
+    "risposta_corretta": "Leader per i diritti civili"
+  },
+  {
+    "id": "sto_x10",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "L'Unità d'Italia è ufficialmente del…",
+    "opzioni": [
+      "1861",
+      "1848",
+      "1870",
+      "1815"
+    ],
+    "risposta_corretta": "1861"
+  },
+  {
+    "id": "sci_x01",
+    "categoria": "Scienza",
+    "difficolta": "bambini",
+    "domanda": "Cosa usano le piante per fare la fotosintesi?",
+    "opzioni": [
+      "Luce solare",
+      "Solo acqua",
+      "Solo terreno",
+      "Vento"
+    ],
+    "risposta_corretta": "Luce solare"
+  },
+  {
+    "id": "sci_x02",
+    "categoria": "Scienza",
+    "difficolta": "bambini",
+    "domanda": "Quante zampe ha un ragno?",
+    "opzioni": [
+      "8",
+      "6",
+      "4",
+      "10"
+    ],
+    "risposta_corretta": "8"
+  },
+  {
+    "id": "sci_x03",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "H2O è la formula di…",
+    "opzioni": [
+      "Acqua",
+      "Perossido",
+      "Ossigeno",
+      "Idrogeno"
+    ],
+    "risposta_corretta": "Acqua"
+  },
+  {
+    "id": "sci_x04",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale pianeta è famoso per i suoi anelli?",
+    "opzioni": [
+      "Saturno",
+      "Marte",
+      "Venere",
+      "Mercurio"
+    ],
+    "risposta_corretta": "Saturno"
+  },
+  {
+    "id": "sci_x05",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "L'unità di misura della forza è…",
+    "opzioni": [
+      "Newton",
+      "Watt",
+      "Joule",
+      "Pascal"
+    ],
+    "risposta_corretta": "Newton"
+  },
+  {
+    "id": "sci_x06",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale sangue è il donatore universale (gruppo)?",
+    "opzioni": [
+      "0 negativo",
+      "AB positivo",
+      "A positivo",
+      "B negativo"
+    ],
+    "risposta_corretta": "0 negativo"
+  },
+  {
+    "id": "sci_x07",
+    "categoria": "Scienza",
+    "difficolta": "bambini",
+    "domanda": "Il Sole è una…",
+    "opzioni": [
+      "Stella",
+      "Pianeta",
+      "Luna",
+      "Cometa"
+    ],
+    "risposta_corretta": "Stella"
+  },
+  {
+    "id": "sci_x08",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Chi propose la teoria dell'evoluzione per selezione naturale?",
+    "opzioni": [
+      "Darwin",
+      "Mendel",
+      "Pasteur",
+      "Linneo"
+    ],
+    "risposta_corretta": "Darwin"
+  },
+  {
+    "id": "sci_x09",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Il pH 7 indica una sostanza…",
+    "opzioni": [
+      "Neutra",
+      "Acida",
+      "Basica",
+      "Salina"
+    ],
+    "risposta_corretta": "Neutra"
+  },
+  {
+    "id": "sci_x10",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale particella ha carica negativa?",
+    "opzioni": [
+      "Elettrone",
+      "Protone",
+      "Neutrone",
+      "Fotone"
+    ],
+    "risposta_corretta": "Elettrone"
+  },
+  {
+    "id": "art_x01",
+    "categoria": "Arte",
+    "difficolta": "bambini",
+    "domanda": "La Gioconda è esposta al…",
+    "opzioni": [
+      "Louvre",
+      "Uffizi",
+      "Prado",
+      "British Museum"
+    ],
+    "risposta_corretta": "Louvre"
+  },
+  {
+    "id": "art_x02",
+    "categoria": "Arte",
+    "difficolta": "bambini",
+    "domanda": "Uno strumento a corde è…",
+    "opzioni": [
+      "Chitarra",
+      "Flauto",
+      "Tromba",
+      "Tamburo"
+    ],
+    "risposta_corretta": "Chitarra"
+  },
+  {
+    "id": "art_x03",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Il David di Donatello è in…",
+    "opzioni": [
+      "Bronzo",
+      "Marmo",
+      "Legno",
+      "Terracotta"
+    ],
+    "risposta_corretta": "Bronzo"
+  },
+  {
+    "id": "art_x04",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Monet è un pittore…",
+    "opzioni": [
+      "Impressionista",
+      "Cubista",
+      "Barocco",
+      "Espressionista"
+    ],
+    "risposta_corretta": "Impressionista"
+  },
+  {
+    "id": "art_x05",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "La Scala di Milano è un teatro di…",
+    "opzioni": [
+      "Opera",
+      "Cinema",
+      "Cabaret",
+      "Balletto solo"
+    ],
+    "risposta_corretta": "Opera"
+  },
+  {
+    "id": "art_x06",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Chi ha scritto la Divina Commedia?",
+    "opzioni": [
+      "Dante Alighieri",
+      "Petrarca",
+      "Boccaccio",
+      "Manzoni"
+    ],
+    "risposta_corretta": "Dante Alighieri"
+  },
+  {
+    "id": "art_x07",
+    "categoria": "Arte",
+    "difficolta": "bambini",
+    "domanda": "Quanti tasti neri e bianchi ha un pianoforte standard?",
+    "opzioni": [
+      "88",
+      "76",
+      "61",
+      "100"
+    ],
+    "risposta_corretta": "88"
+  },
+  {
+    "id": "art_x08",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Il Barocco è uno stile artistico del…",
+    "opzioni": [
+      "XVII secolo",
+      "XV secolo",
+      "XIX secolo",
+      "XII secolo"
+    ],
+    "risposta_corretta": "XVII secolo"
+  },
+  {
+    "id": "art_x09",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Frida Kahlo era un'artista…",
+    "opzioni": [
+      "Messicana",
+      "Spagnola",
+      "Italiana",
+      "Francese"
+    ],
+    "risposta_corretta": "Messicana"
+  },
+  {
+    "id": "art_x10",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Beethoven compose la…",
+    "opzioni": [
+      "Nona Sinfonia",
+      "Boléro",
+      "Le quattro stagioni",
+      "Carmen"
+    ],
+    "risposta_corretta": "Nona Sinfonia"
+  },
+  {
+    "id": "spo_x01",
+    "categoria": "Sport",
+    "difficolta": "bambini",
+    "domanda": "Quanti punti vale un canestro libero a basket?",
+    "opzioni": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "risposta_corretta": "1"
+  },
+  {
+    "id": "spo_x02",
+    "categoria": "Sport",
+    "difficolta": "bambini",
+    "domanda": "Il calcio olimpico si gioca ogni…",
+    "opzioni": [
+      "4 anni",
+      "2 anni",
+      "1 anno",
+      "3 anni"
+    ],
+    "risposta_corretta": "4 anni"
+  },
+  {
+    "id": "spo_x03",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quante buche ha un percorso di golf standard?",
+    "opzioni": [
+      "18",
+      "9",
+      "12",
+      "15"
+    ],
+    "risposta_corretta": "18"
+  },
+  {
+    "id": "spo_x04",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Il Tour de France è una gara di…",
+    "opzioni": [
+      "Ciclismo",
+      "Atletica",
+      "Motociclismo",
+      "Nuoto"
+    ],
+    "risposta_corretta": "Ciclismo"
+  },
+  {
+    "id": "spo_x05",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Chi ha vinto più mondiali di F1 (record storico Schumacher/Hamilton)?",
+    "opzioni": [
+      "7 titoli",
+      "5 titoli",
+      "3 titoli",
+      "10 titoli"
+    ],
+    "risposta_corretta": "7 titoli"
+  },
+  {
+    "id": "spo_x06",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "In rugby, quanti punti vale una meta (senza trasformazioni)?",
+    "opzioni": [
+      "5",
+      "3",
+      "4",
+      "6"
+    ],
+    "risposta_corretta": "5"
+  },
+  {
+    "id": "spo_x07",
+    "categoria": "Sport",
+    "difficolta": "bambini",
+    "domanda": "Il nuoto si pratica in…",
+    "opzioni": [
+      "Piscina o mare",
+      "Campo",
+      "Pista",
+      "Palazzetto di ghiaccio"
+    ],
+    "risposta_corretta": "Piscina o mare"
+  },
+  {
+    "id": "spo_x08",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Wimbledon si gioca su…",
+    "opzioni": [
+      "Erba",
+      "Terra rossa",
+      "Cemento",
+      "Sintetico"
+    ],
+    "risposta_corretta": "Erba"
+  },
+  {
+    "id": "spo_x09",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quanti giocatori in campo per squadra a pallavolo?",
+    "opzioni": [
+      "6",
+      "5",
+      "7",
+      "11"
+    ],
+    "risposta_corretta": "6"
+  },
+  {
+    "id": "spo_x10",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Il Marathon olimpico misura circa…",
+    "opzioni": [
+      "42,195 km",
+      "40 km",
+      "21 km",
+      "50 km"
+    ],
+    "risposta_corretta": "42,195 km"
+  },
+  {
+    "id": "int_x01",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Chi è il migliore amico di SpongeBob?",
+    "opzioni": [
+      "Patrick",
+      "Squiddi",
+      "Mr. Krabs",
+      "Gary"
+    ],
+    "risposta_corretta": "Patrick"
+  },
+  {
+    "id": "int_x02",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Harry Potter frequenta la scuola di…",
+    "opzioni": [
+      "Hogwarts",
+      "Beauxbatons",
+      "Durmstrang",
+      "Ilvermorny"
+    ],
+    "risposta_corretta": "Hogwarts"
+  },
+  {
+    "id": "int_x03",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Chi interpreta Iron Man nel MCU?",
+    "opzioni": [
+      "Robert Downey Jr.",
+      "Chris Evans",
+      "Chris Hemsworth",
+      "Mark Ruffalo"
+    ],
+    "risposta_corretta": "Robert Downey Jr."
+  },
+  {
+    "id": "int_x04",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Il film 'Il Padrino' è del regista…",
+    "opzioni": [
+      "Francis Ford Coppola",
+      "Scorsese",
+      "Spielberg",
+      "Tarantino"
+    ],
+    "risposta_corretta": "Francis Ford Coppola"
+  },
+  {
+    "id": "int_x05",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale gruppo ha cantato 'Bohemian Rhapsody'?",
+    "opzioni": [
+      "Queen",
+      "The Beatles",
+      "ABBA",
+      "Pink Floyd"
+    ],
+    "risposta_corretta": "Queen"
+  },
+  {
+    "id": "int_x06",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "In Star Wars, chi è il maestro di Luke?",
+    "opzioni": [
+      "Yoda",
+      "Vader",
+      "Solo",
+      "Palpatine"
+    ],
+    "risposta_corretta": "Yoda"
+  },
+  {
+    "id": "int_x07",
+    "categoria": "Intrattenimento",
+    "difficolta": "bambini",
+    "domanda": "Come si chiama il leone in Il Re Leone?",
+    "opzioni": [
+      "Simba",
+      "Mufasa",
+      "Scar",
+      "Timon"
+    ],
+    "risposta_corretta": "Simba"
+  },
+  {
+    "id": "int_x08",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Netflix è un servizio di…",
+    "opzioni": [
+      "Streaming",
+      "Telefonia",
+      "Console",
+      "Radio"
+    ],
+    "risposta_corretta": "Streaming"
+  },
+  {
+    "id": "int_x09",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Chi ha creato i personaggi Disney Topolino?",
+    "opzioni": [
+      "Walt Disney",
+      "Pixar",
+      "Miyazaki",
+      "Hanna-Barbera"
+    ],
+    "risposta_corretta": "Walt Disney"
+  },
+  {
+    "id": "int_x10",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Il videogioco Minecraft è basato su…",
+    "opzioni": [
+      "Blocchi/voxel",
+      "Corse",
+      "Calcio",
+      "Carte"
+    ],
+    "risposta_corretta": "Blocchi/voxel"
   }
 ]
