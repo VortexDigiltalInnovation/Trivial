@@ -1,6 +1,11 @@
-# Orbita Quiz — Bet You Know It v8.1
+# Orbita Quiz — Bet You Know It v8.2
 
 PWA quiz multiplayer basata sulle meccaniche di **Trivial Pursuit: Bet You Know It**.
+
+## v8.2
+- Pedine, scommesse, turno del bot e turno extra col doppio corretti
+- 3 gettoni = 1 power-up
+- Rimosse le domande ripetute
 
 ## Novità v8.1 (da regole PDF)
 - **Tabellone classico**: 42 caselle esterne (come il PDF)
@@ -8,14 +13,14 @@ PWA quiz multiplayer basata sulle meccaniche di **Trivial Pursuit: Bet You Know 
 - Caselle **Tira Ancora** (rilancio senza domanda)
 - Sistema **scommesse Bet You Know It**: gli avversari scommettono se il giocatore di turno indovina o sbaglia e guadagnano gettoni 🎫
 - Terminologia aggiornata: spicchi (non più solo “nuclei”), Sedi di Categoria, Fase Finale
-- 6 categorie classiche + mazzo 297 domande
+- 6 categorie classiche + mazzo 439 domande (di cui 321 adulti/difficili)
 
 ## Modalità
 - **Board / Trivial**: movimento con dadi, Sedi, Tira Ancora, trappole, boost, wild, scommesse, 6 spicchi + sfida finale
 - Ruota classica, partite rapide per categoria, bot, timed, ecc.
 
 ## Download mazzo
-- Home e Editor: link **Scarica mazzo completo** (`quiz.json`, 297 domande)
+- Home e Editor: link **Scarica mazzo completo** (`quiz.json`, 439 domande (di cui 321 adulti/difficili))
 - Editor: **Base + custom** esporta anche le domande utente
 
 ## Installazione

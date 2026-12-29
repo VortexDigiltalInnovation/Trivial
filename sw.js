@@ -1,5 +1,5 @@
-/* Orbita Quiz SW v7.4 */
-const SW_VERSION = 'orbita-quiz-v8-0';
+/* Orbita Quiz SW v8.2 */
+const SW_VERSION = 'orbita-quiz-v8-2';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',

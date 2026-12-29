@@ -2600,19 +2600,6 @@
     "risposta_corretta": "Pacifico"
   },
   {
-    "id": "geo_a_21",
-    "categoria": "Geografia",
-    "difficolta": "adulti",
-    "domanda": "Qual è la capitale dell'Australia?",
-    "opzioni": [
-      "Canberra",
-      "Sydney",
-      "Melbourne",
-      "Perth"
-    ],
-    "risposta_corretta": "Canberra"
-  },
-  {
     "id": "geo_a_22",
     "categoria": "Geografia",
     "difficolta": "adulti",
@@ -2676,19 +2663,6 @@
       "Sudafrica"
     ],
     "risposta_corretta": "Tanzania"
-  },
-  {
-    "id": "geo_a_27",
-    "categoria": "Geografia",
-    "difficolta": "adulti",
-    "domanda": "Qual è la capitale del Canada?",
-    "opzioni": [
-      "Ottawa",
-      "Toronto",
-      "Montreal",
-      "Vancouver"
-    ],
-    "risposta_corretta": "Ottawa"
   },
   {
     "id": "sto_b_21",
@@ -3068,19 +3042,6 @@
     "risposta_corretta": "Quentin Tarantino"
   },
   {
-    "id": "int_b_21",
-    "categoria": "Intrattenimento",
-    "difficolta": "bambini",
-    "domanda": "Come si chiama il cane di Topolino?",
-    "opzioni": [
-      "Pluto",
-      "Pippo",
-      "Paperino",
-      "Orazio"
-    ],
-    "risposta_corretta": "Pluto"
-  },
-  {
     "id": "geo_x01",
     "categoria": "Geografia",
     "difficolta": "bambini",
@@ -3352,19 +3313,6 @@
       "Vento"
     ],
     "risposta_corretta": "Luce solare"
-  },
-  {
-    "id": "sci_x02",
-    "categoria": "Scienza",
-    "difficolta": "bambini",
-    "domanda": "Quante zampe ha un ragno?",
-    "opzioni": [
-      "8",
-      "6",
-      "4",
-      "10"
-    ],
-    "risposta_corretta": "8"
   },
   {
     "id": "sci_x03",
@@ -3859,5 +3807,1903 @@
       "Carte"
     ],
     "risposta_corretta": "Blocchi/voxel"
+  },
+  {
+    "id": "geo_h01",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale nazione africana non ha accesso al mare ed è completamente circondata dal Sudafrica?",
+    "opzioni": [
+      "Lesotho",
+      "Swaziland",
+      "Botswana",
+      "Zimbabwe"
+    ],
+    "risposta_corretta": "Lesotho"
+  },
+  {
+    "id": "geo_h02",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Qual è il nome del punto più profondo degli oceani, situato nella Fossa delle Marianne?",
+    "opzioni": [
+      "Challenger Deep",
+      "Milwaukee Deep",
+      "Peru-Chile Trench",
+      "Java Trench"
+    ],
+    "risposta_corretta": "Challenger Deep"
+  },
+  {
+    "id": "geo_h03",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale fiume europeo attraversa o forma il confine di 10 paesi?",
+    "opzioni": [
+      "Danubio",
+      "Reno",
+      "Volga",
+      "Elba"
+    ],
+    "risposta_corretta": "Danubio"
+  },
+  {
+    "id": "geo_h04",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale deserto è il più grande del mondo al di fuori delle regioni polari?",
+    "opzioni": [
+      "Sahara",
+      "Gobi",
+      "Arabia",
+      "Kalahari"
+    ],
+    "risposta_corretta": "Sahara"
+  },
+  {
+    "id": "geo_h05",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale città è considerata la più antica città abitata ininterrottamente al mondo?",
+    "opzioni": [
+      "Gerusalemme",
+      "Damasco",
+      "Gerico",
+      "Atene"
+    ],
+    "risposta_corretta": "Gerico"
+  },
+  {
+    "id": "geo_h06",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale paese ha più fusi orari di qualsiasi altro?",
+    "opzioni": [
+      "Russia",
+      "Francia",
+      "Stati Uniti",
+      "Cina"
+    ],
+    "risposta_corretta": "Francia"
+  },
+  {
+    "id": "geo_h07",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale catena montuosa separa l'Europa dall'Asia nella sua parte occidentale?",
+    "opzioni": [
+      "Urali",
+      "Caucaso",
+      "Alpi",
+      "Carpazi"
+    ],
+    "risposta_corretta": "Urali"
+  },
+  {
+    "id": "geo_h08",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Qual è l'unico paese al mondo il cui nome inizia con la lettera 'Q'?",
+    "opzioni": [
+      "Qatar",
+      "Quesada",
+      "Qom",
+      "nessuno"
+    ],
+    "risposta_corretta": "Qatar"
+  },
+  {
+    "id": "geo_h09",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale arcipelago italiano è il più settentrionale?",
+    "opzioni": [
+      "Isole Tremiti",
+      "Isole Eolie",
+      "Isole Pelagie",
+      "Arcipelago Toscano"
+    ],
+    "risposta_corretta": "Isole Tremiti"
+  },
+  {
+    "id": "geo_h10",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale stato degli USA non confina con nessuno stato degli USA contigui e non è un'isola?",
+    "opzioni": [
+      "Alaska",
+      "Hawaii",
+      "Maine",
+      "Washington"
+    ],
+    "risposta_corretta": "Alaska"
+  },
+  {
+    "id": "sto_h01",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "In quale anno è caduto l'Impero Romano d'Occidente secondo la datazione tradizionale?",
+    "opzioni": [
+      "476 d.C.",
+      "410 d.C.",
+      "395 d.C.",
+      "1453 d.C."
+    ],
+    "risposta_corretta": "476 d.C."
+  },
+  {
+    "id": "sto_h03",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Quale trattato pose fine alla Prima Guerra Mondiale?",
+    "opzioni": [
+      "Trattato di Versailles",
+      "Trattato di Trianon",
+      "Trattato di Brest-Litovsk",
+      "Patto di Locarno"
+    ],
+    "risposta_corretta": "Trattato di Versailles"
+  },
+  {
+    "id": "sto_h04",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Quale dinastia cinese costruì gran parte della Grande Muraglia come la conosciamo oggi?",
+    "opzioni": [
+      "Ming",
+      "Qin",
+      "Han",
+      "Qing"
+    ],
+    "risposta_corretta": "Ming"
+  },
+  {
+    "id": "sto_h05",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Chi comandò la flotta ottomana alla Battaglia di Lepanto del 1571?",
+    "opzioni": [
+      "Alì Pascià",
+      "Barbarossa",
+      "Solimano",
+      "Mehmed II"
+    ],
+    "risposta_corretta": "Alì Pascià"
+  },
+  {
+    "id": "sto_h06",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Quale evento è considerato l'inizio della Rivoluzione Francese?",
+    "opzioni": [
+      "Presa della Bastiglia",
+      "Giuramento della Pallacorda",
+      "Convocazione degli Stati Generali",
+      "Fuga a Varennes"
+    ],
+    "risposta_corretta": "Presa della Bastiglia"
+  },
+  {
+    "id": "sto_h07",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "In quale anno Cristoforo Colombo raggiunse le Americhe?",
+    "opzioni": [
+      "1492",
+      "1488",
+      "1500",
+      "1519"
+    ],
+    "risposta_corretta": "1492"
+  },
+  {
+    "id": "sto_h08",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Chi fu l'ultimo zar di Russia?",
+    "opzioni": [
+      "Nicola II",
+      "Alessandro III",
+      "Pietro il Grande",
+      "Paolo I"
+    ],
+    "risposta_corretta": "Nicola II"
+  },
+  {
+    "id": "sto_h09",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Quale battaglia del 1815 segnò la sconfitta definitiva di Napoleone?",
+    "opzioni": [
+      "Waterloo",
+      "Austerlitz",
+      "Lipsia",
+      "Borodino"
+    ],
+    "risposta_corretta": "Waterloo"
+  },
+  {
+    "id": "sto_h10",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Quale documento del 1215 limitò per la prima volta il potere del re inglese?",
+    "opzioni": [
+      "Magna Carta",
+      "Bill of Rights",
+      "Petition of Right",
+      "Habeas Corpus"
+    ],
+    "risposta_corretta": "Magna Carta"
+  },
+  {
+    "id": "sci_h01",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Qual è l'elemento chimico con numero atomico 79?",
+    "opzioni": [
+      "Oro",
+      "Argento",
+      "Platino",
+      "Mercurio"
+    ],
+    "risposta_corretta": "Oro"
+  },
+  {
+    "id": "sci_h02",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Chi formulò le tre leggi del moto planetario?",
+    "opzioni": [
+      "Keplero",
+      "Copernico",
+      "Galileo",
+      "Newton"
+    ],
+    "risposta_corretta": "Keplero"
+  },
+  {
+    "id": "sci_h03",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale particella subatomica ha carica elettrica nulla?",
+    "opzioni": [
+      "Neutrone",
+      "Protone",
+      "Elettrone",
+      "Positone"
+    ],
+    "risposta_corretta": "Neutrone"
+  },
+  {
+    "id": "sci_h05",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale scienziato è considerato il padre della genetica moderna?",
+    "opzioni": [
+      "Gregor Mendel",
+      "Charles Darwin",
+      "James Watson",
+      "Louis Pasteur"
+    ],
+    "risposta_corretta": "Gregor Mendel"
+  },
+  {
+    "id": "sci_h06",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale gas costituisce circa il 78% dell'atmosfera terrestre?",
+    "opzioni": [
+      "Azoto",
+      "Ossigeno",
+      "Argon",
+      "Anidride carbonica"
+    ],
+    "risposta_corretta": "Azoto"
+  },
+  {
+    "id": "sci_h07",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Qual è il nome del teorema che afferma che in un triangolo rettangolo il quadrato dell'ipotenusa è uguale alla somma dei quadrati dei cateti?",
+    "opzioni": [
+      "Teorema di Pitagora",
+      "Teorema di Talete",
+      "Teorema di Euclide",
+      "Teorema di Fermat"
+    ],
+    "risposta_corretta": "Teorema di Pitagora"
+  },
+  {
+    "id": "sci_h08",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale pianeta del sistema solare ha la densità più bassa e potrebbe teoricamente galleggiare sull'acqua?",
+    "opzioni": [
+      "Saturno",
+      "Giove",
+      "Urano",
+      "Nettuno"
+    ],
+    "risposta_corretta": "Saturno"
+  },
+  {
+    "id": "sci_h09",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Chi scoprì la penicillina?",
+    "opzioni": [
+      "Alexander Fleming",
+      "Louis Pasteur",
+      "Robert Koch",
+      "Edward Jenner"
+    ],
+    "risposta_corretta": "Alexander Fleming"
+  },
+  {
+    "id": "sci_h10",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale unità di misura si usa per la resistenza elettrica?",
+    "opzioni": [
+      "Ohm",
+      "Ampere",
+      "Volt",
+      "Watt"
+    ],
+    "risposta_corretta": "Ohm"
+  },
+  {
+    "id": "art_h01",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Chi dipinse 'La Notte Stellata'?",
+    "opzioni": [
+      "Vincent van Gogh",
+      "Claude Monet",
+      "Edvard Munch",
+      "Paul Cézanne"
+    ],
+    "risposta_corretta": "Vincent van Gogh"
+  },
+  {
+    "id": "art_h02",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "In quale museo si trova la 'Gioconda' di Leonardo da Vinci?",
+    "opzioni": [
+      "Louvre",
+      "Uffizi",
+      "Prado",
+      "Metropolitan"
+    ],
+    "risposta_corretta": "Louvre"
+  },
+  {
+    "id": "art_h03",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Quale movimento artistico è associato a Salvador Dalí?",
+    "opzioni": [
+      "Surrealismo",
+      "Cubismo",
+      "Espressionismo",
+      "Futurismo"
+    ],
+    "risposta_corretta": "Surrealismo"
+  },
+  {
+    "id": "art_h04",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Chi scrisse 'La Divina Commedia'?",
+    "opzioni": [
+      "Dante Alighieri",
+      "Petrarca",
+      "Boccaccio",
+      "Ariosto"
+    ],
+    "risposta_corretta": "Dante Alighieri"
+  },
+  {
+    "id": "art_h05",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Quale scultore realizzò il 'David' di Firenze?",
+    "opzioni": [
+      "Michelangelo",
+      "Donatello",
+      "Bernini",
+      "Canova"
+    ],
+    "risposta_corretta": "Michelangelo"
+  },
+  {
+    "id": "art_h06",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Quale compositore è autore della Nona Sinfonia con il coro finale 'Ode alla Gioia'?",
+    "opzioni": [
+      "Beethoven",
+      "Mozart",
+      "Bach",
+      "Haydn"
+    ],
+    "risposta_corretta": "Beethoven"
+  },
+  {
+    "id": "art_h07",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Chi dipinse il soffitto della Cappella Sistina?",
+    "opzioni": [
+      "Michelangelo",
+      "Raffaello",
+      "Botticelli",
+      "Giotto"
+    ],
+    "risposta_corretta": "Michelangelo"
+  },
+  {
+    "id": "art_h08",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Quale romanzo di Umberto Eco è ambientato in un'abbazia medievale?",
+    "opzioni": [
+      "Il nome della rosa",
+      "Il pendolo di Foucault",
+      "Baudolino",
+      "Il cimitero di Praga"
+    ],
+    "risposta_corretta": "Il nome della rosa"
+  },
+  {
+    "id": "art_h09",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Quale corrente letteraria è legata a Giacomo Leopardi?",
+    "opzioni": [
+      "Romanticismo",
+      "Illuminismo",
+      "Verismo",
+      "Futurismo"
+    ],
+    "risposta_corretta": "Romanticismo"
+  },
+  {
+    "id": "art_h10",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Chi compose l'opera 'La Bohème'?",
+    "opzioni": [
+      "Giacomo Puccini",
+      "Giuseppe Verdi",
+      "Gioachino Rossini",
+      "Vincenzo Bellini"
+    ],
+    "risposta_corretta": "Giacomo Puccini"
+  },
+  {
+    "id": "spo_h01",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quale nazione ha vinto più Coppe del Mondo di calcio maschile?",
+    "opzioni": [
+      "Brasile",
+      "Germania",
+      "Italia",
+      "Argentina"
+    ],
+    "risposta_corretta": "Brasile"
+  },
+  {
+    "id": "spo_h02",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "In quale città si sono svolti i primi Giochi Olimpici moderni del 1896?",
+    "opzioni": [
+      "Atene",
+      "Parigi",
+      "Londra",
+      "Roma"
+    ],
+    "risposta_corretta": "Atene"
+  },
+  {
+    "id": "spo_h03",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Chi detiene il record mondiale dei 100 metri piani maschili (alla data del 2024)?",
+    "opzioni": [
+      "Usain Bolt",
+      "Tyson Gay",
+      "Yohan Blake",
+      "Justin Gatlin"
+    ],
+    "risposta_corretta": "Usain Bolt"
+  },
+  {
+    "id": "spo_h04",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quale sport si gioca con una racchetta e un volano?",
+    "opzioni": [
+      "Badminton",
+      "Squash",
+      "Tennis",
+      "Racquetball"
+    ],
+    "risposta_corretta": "Badminton"
+  },
+  {
+    "id": "spo_h05",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quanti giocatori per squadra scendono in campo nel calcio a 11?",
+    "opzioni": [
+      "11",
+      "10",
+      "9",
+      "12"
+    ],
+    "risposta_corretta": "11"
+  },
+  {
+    "id": "spo_h06",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quale ciclista italiano ha vinto cinque Tour de France?",
+    "opzioni": [
+      "Nessuno",
+      "Fausto Coppi",
+      "Gino Bartali",
+      "Vincenzo Nibali"
+    ],
+    "risposta_corretta": "Nessuno"
+  },
+  {
+    "id": "spo_h07",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "In quale sport si usa il termine 'ace'?",
+    "opzioni": [
+      "Tennis",
+      "Pallavolo",
+      "Entrambi",
+      "Nessuno"
+    ],
+    "risposta_corretta": "Entrambi"
+  },
+  {
+    "id": "spo_h08",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quale squadra di Formula 1 ha vinto più titoli costruttori nella storia?",
+    "opzioni": [
+      "Ferrari",
+      "McLaren",
+      "Mercedes",
+      "Williams"
+    ],
+    "risposta_corretta": "Ferrari"
+  },
+  {
+    "id": "spo_h09",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Chi è considerato il miglior maratoneta della storia per i record stabiliti negli anni 2010-2020?",
+    "opzioni": [
+      "Eliud Kipchoge",
+      "Haile Gebrselassie",
+      "Kenenisa Bekele",
+      "Wilson Kipsang"
+    ],
+    "risposta_corretta": "Eliud Kipchoge"
+  },
+  {
+    "id": "spo_h10",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quale paese ha inventato il basket?",
+    "opzioni": [
+      "Stati Uniti",
+      "Canada",
+      "Inghilterra",
+      "Francia"
+    ],
+    "risposta_corretta": "Stati Uniti"
+  },
+  {
+    "id": "int_h01",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Chi ha diretto il film 'Il Padrino'?",
+    "opzioni": [
+      "Francis Ford Coppola",
+      "Martin Scorsese",
+      "Steven Spielberg",
+      "Stanley Kubrick"
+    ],
+    "risposta_corretta": "Francis Ford Coppola"
+  },
+  {
+    "id": "int_h02",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale attore interpreta Iron Man nel Marvel Cinematic Universe?",
+    "opzioni": [
+      "Robert Downey Jr.",
+      "Chris Evans",
+      "Chris Hemsworth",
+      "Mark Ruffalo"
+    ],
+    "risposta_corretta": "Robert Downey Jr."
+  },
+  {
+    "id": "int_h03",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale serie TV è ambientata a Hawkins, Indiana, e presenta il 'Upside Down'?",
+    "opzioni": [
+      "Stranger Things",
+      "Dark",
+      "The OA",
+      "Westworld"
+    ],
+    "risposta_corretta": "Stranger Things"
+  },
+  {
+    "id": "int_h04",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Chi ha composto la colonna sonora di 'Il Signore degli Anelli'?",
+    "opzioni": [
+      "Howard Shore",
+      "John Williams",
+      "Hans Zimmer",
+      "Ennio Morricone"
+    ],
+    "risposta_corretta": "Howard Shore"
+  },
+  {
+    "id": "int_h05",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale film di Quentin Tarantino è ambientato principalmente in una sola casa durante un matrimonio?",
+    "opzioni": [
+      "Kill Bill",
+      "Pulp Fiction",
+      "Django Unchained",
+      "Inglourious Basterds"
+    ],
+    "risposta_corretta": "Kill Bill"
+  },
+  {
+    "id": "int_h06",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale cantante italiano ha vinto l'Eurovision Song Contest nel 2021?",
+    "opzioni": [
+      "Måneskin",
+      "Mahmood",
+      "Il Volo",
+      "Emma"
+    ],
+    "risposta_corretta": "Måneskin"
+  },
+  {
+    "id": "int_h07",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "In quale film appare la famosa battuta 'I'll be back'?",
+    "opzioni": [
+      "Terminator",
+      "Predator",
+      "RoboCop",
+      "Alien"
+    ],
+    "risposta_corretta": "Terminator"
+  },
+  {
+    "id": "int_h08",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Chi è l'autore della saga di Harry Potter?",
+    "opzioni": [
+      "J.K. Rowling",
+      "Stephen King",
+      "George R.R. Martin",
+      "Philip Pullman"
+    ],
+    "risposta_corretta": "J.K. Rowling"
+  },
+  {
+    "id": "int_h09",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale gruppo musicale ha pubblicato l'album 'The Dark Side of the Moon'?",
+    "opzioni": [
+      "Pink Floyd",
+      "The Beatles",
+      "Led Zeppelin",
+      "Queen"
+    ],
+    "risposta_corretta": "Pink Floyd"
+  },
+  {
+    "id": "int_h10",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale film ha vinto l'Oscar come miglior film nel 2020 (cerimonia 2020 per film 2019)?",
+    "opzioni": [
+      "Parasite",
+      "1917",
+      "Joker",
+      "Once Upon a Time in Hollywood"
+    ],
+    "risposta_corretta": "Parasite"
+  },
+  {
+    "id": "sto_h11",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Quale impero fu sconfitto nella Battaglia di Lepanto?",
+    "opzioni": [
+      "Ottomano",
+      "Spagnolo",
+      "Veneziano",
+      "Austro-Ungarico"
+    ],
+    "risposta_corretta": "Ottomano"
+  },
+  {
+    "id": "sci_h11",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale legge della termodinamica afferma che l'entropia di un sistema isolato non può diminuire?",
+    "opzioni": [
+      "Seconda",
+      "Prima",
+      "Terza",
+      "Zero"
+    ],
+    "risposta_corretta": "Seconda"
+  },
+  {
+    "id": "art_h11",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Chi dipinse 'Guernica'?",
+    "opzioni": [
+      "Pablo Picasso",
+      "Salvador Dalí",
+      "Joan Miró",
+      "Diego Rivera"
+    ],
+    "risposta_corretta": "Pablo Picasso"
+  },
+  {
+    "id": "spo_h11",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quale tennista ha vinto più titoli del Grande Slam in singolare maschile (era Open)?",
+    "opzioni": [
+      "Novak Djokovic",
+      "Roger Federer",
+      "Rafael Nadal",
+      "Pete Sampras"
+    ],
+    "risposta_corretta": "Novak Djokovic"
+  },
+  {
+    "id": "int_h11",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Chi ha diretto la trilogia de 'Il Signore degli Anelli'?",
+    "opzioni": [
+      "Peter Jackson",
+      "Steven Spielberg",
+      "Christopher Nolan",
+      "Ridley Scott"
+    ],
+    "risposta_corretta": "Peter Jackson"
+  },
+  {
+    "id": "geo_h12",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale paese ha la più alta densità di popolazione al mondo (escludendo microstati)?",
+    "opzioni": [
+      "Bangladesh",
+      "India",
+      "Singapore",
+      "Paesi Bassi"
+    ],
+    "risposta_corretta": "Bangladesh"
+  },
+  {
+    "id": "sto_h12",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Quale faraone è associato alla tomba quasi intatta scoperta da Howard Carter nel 1922?",
+    "opzioni": [
+      "Tutankhamon",
+      "Ramses II",
+      "Akhenaton",
+      "Cheope"
+    ],
+    "risposta_corretta": "Tutankhamon"
+  },
+  {
+    "id": "sci_h12",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale scienziato propose la teoria della relatività generale?",
+    "opzioni": [
+      "Albert Einstein",
+      "Isaac Newton",
+      "Niels Bohr",
+      "Max Planck"
+    ],
+    "risposta_corretta": "Albert Einstein"
+  },
+  {
+    "id": "art_h12",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Quale opera di Shakespeare inizia con la battuta 'To be, or not to be'?",
+    "opzioni": [
+      "Amleto",
+      "Macbeth",
+      "Otello",
+      "Re Lear"
+    ],
+    "risposta_corretta": "Amleto"
+  },
+  {
+    "id": "spo_h12",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "In quale anno l'Italia ha vinto la sua quarta Coppa del Mondo di calcio?",
+    "opzioni": [
+      "2006",
+      "1994",
+      "1982",
+      "1938"
+    ],
+    "risposta_corretta": "2006"
+  },
+  {
+    "id": "int_h12",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale film di Christopher Nolan racconta la storia di un sogno dentro un sogno?",
+    "opzioni": [
+      "Inception",
+      "Interstellar",
+      "The Prestige",
+      "Dunkirk"
+    ],
+    "risposta_corretta": "Inception"
+  },
+  {
+    "id": "geo_h13",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale lago è il più grande d'Europa per superficie (escludendo il Mar Caspio)?",
+    "opzioni": [
+      "Lago Ladoga",
+      "Lago Onega",
+      "Lago di Costanza",
+      "Lago di Ginevra"
+    ],
+    "risposta_corretta": "Lago Ladoga"
+  },
+  {
+    "id": "sto_h13",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Quale guerra fu combattuta principalmente tra 1618 e 1648 in Europa centrale?",
+    "opzioni": [
+      "Guerra dei Trent'anni",
+      "Guerra dei Cent'anni",
+      "Guerra di Successione Spagnola",
+      "Guerra dei Sette Anni"
+    ],
+    "risposta_corretta": "Guerra dei Trent'anni"
+  },
+  {
+    "id": "sci_h13",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale organo del corpo umano produce l'insulina?",
+    "opzioni": [
+      "Pancreas",
+      "Fegato",
+      "Rene",
+      "Tiroide"
+    ],
+    "risposta_corretta": "Pancreas"
+  },
+  {
+    "id": "art_h13",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Chi è l'autore del romanzo 'I Promessi Sposi'?",
+    "opzioni": [
+      "Alessandro Manzoni",
+      "Giovanni Verga",
+      "Italo Calvino",
+      "Luigi Pirandello"
+    ],
+    "risposta_corretta": "Alessandro Manzoni"
+  },
+  {
+    "id": "spo_h13",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quale sport olimpico si disputa su una pista di 400 metri?",
+    "opzioni": [
+      "Atletica leggera (corsa)",
+      "Ciclismo su pista",
+      "Pattinaggio di velocità",
+      "Tutte le precedenti in contesti diversi"
+    ],
+    "risposta_corretta": "Atletica leggera (corsa)"
+  },
+  {
+    "id": "int_h13",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale attore italiano ha vinto l'Oscar per 'La vita è bella'?",
+    "opzioni": [
+      "Roberto Benigni",
+      "Marcello Mastroianni",
+      "Sophia Loren",
+      "Federico Fellini"
+    ],
+    "risposta_corretta": "Roberto Benigni"
+  },
+  {
+    "id": "geo_h14",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale nazione europea non ha un esercito permanente dal 1949?",
+    "opzioni": [
+      "Costa Rica",
+      "Islanda",
+      "Liechtenstein",
+      "Andorra"
+    ],
+    "risposta_corretta": "Islanda"
+  },
+  {
+    "id": "geo_h15",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale capitale mondiale è situata alla latitudine più alta?",
+    "opzioni": [
+      "Reykjavík",
+      "Oslo",
+      "Helsinki",
+      "Mosca"
+    ],
+    "risposta_corretta": "Reykjavík"
+  },
+  {
+    "id": "geo_h16",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale stretto separa l'Europa dall'Africa?",
+    "opzioni": [
+      "Stretto di Gibilterra",
+      "Stretto di Bosforo",
+      "Stretto di Messina",
+      "Canale di Suez"
+    ],
+    "risposta_corretta": "Stretto di Gibilterra"
+  },
+  {
+    "id": "geo_h17",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale paese ha la forma più allungata da nord a sud nel mondo?",
+    "opzioni": [
+      "Cile",
+      "Norvegia",
+      "Vietnam",
+      "Argentina"
+    ],
+    "risposta_corretta": "Cile"
+  },
+  {
+    "id": "geo_h18",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale deserto è noto per le sue 'Porte dell'Inferno', un cratere di gas in fiamme?",
+    "opzioni": [
+      "Deserto del Karakum",
+      "Sahara",
+      "Gobi",
+      "Atacama"
+    ],
+    "risposta_corretta": "Deserto del Karakum"
+  },
+  {
+    "id": "geo_h19",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale città è soprannominata 'La Città Eterna'?",
+    "opzioni": [
+      "Roma",
+      "Atene",
+      "Gerusalemme",
+      "Istanbul"
+    ],
+    "risposta_corretta": "Roma"
+  },
+  {
+    "id": "geo_h20",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale paese africano è attraversato dall'equatore e dal meridiano di Greenwich?",
+    "opzioni": [
+      "Ghana",
+      "Gabon",
+      "Congo",
+      "Camerun"
+    ],
+    "risposta_corretta": "Ghana"
+  },
+  {
+    "id": "geo_h21",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale isola del Mediterraneo è divisa politicamente tra due stati?",
+    "opzioni": [
+      "Cipro",
+      "Sicilia",
+      "Corsica",
+      "Creta"
+    ],
+    "risposta_corretta": "Cipro"
+  },
+  {
+    "id": "geo_h22",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale montagna è la più alta d'Africa?",
+    "opzioni": [
+      "Kilimangiaro",
+      "Monte Kenya",
+      "Ruwenzori",
+      "Atlas"
+    ],
+    "risposta_corretta": "Kilimangiaro"
+  },
+  {
+    "id": "geo_h23",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale capitale è stata trasferita da Rio de Janeiro a una città progettata nel 1960?",
+    "opzioni": [
+      "Brasilia",
+      "Canberra",
+      "Islamabad",
+      "Abuja"
+    ],
+    "risposta_corretta": "Brasilia"
+  },
+  {
+    "id": "sto_h14",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Quale re francese fu chiamato 'Il Re Sole'?",
+    "opzioni": [
+      "Luigi XIV",
+      "Luigi XVI",
+      "Enrico IV",
+      "Francesco I"
+    ],
+    "risposta_corretta": "Luigi XIV"
+  },
+  {
+    "id": "sto_h15",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "In quale anno avvenne la caduta del Muro di Berlino?",
+    "opzioni": [
+      "1989",
+      "1991",
+      "1987",
+      "1990"
+    ],
+    "risposta_corretta": "1989"
+  },
+  {
+    "id": "sto_h16",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Chi fu il principale leader della Rivoluzione Russa del 1917?",
+    "opzioni": [
+      "Lenin",
+      "Stalin",
+      "Trotsky",
+      "Kerensky"
+    ],
+    "risposta_corretta": "Lenin"
+  },
+  {
+    "id": "sto_h17",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Quale civiltà costruì Machu Picchu?",
+    "opzioni": [
+      "Inca",
+      "Maya",
+      "Aztechi",
+      "Olmecchi"
+    ],
+    "risposta_corretta": "Inca"
+  },
+  {
+    "id": "sto_h18",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Quale battaglia del 1066 cambiò la storia dell'Inghilterra?",
+    "opzioni": [
+      "Hastings",
+      "Agincourt",
+      "Crécy",
+      "Bannockburn"
+    ],
+    "risposta_corretta": "Hastings"
+  },
+  {
+    "id": "sto_h19",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Chi scoprì la tomba di Tutankhamon?",
+    "opzioni": [
+      "Howard Carter",
+      "Heinrich Schliemann",
+      "Arthur Evans",
+      "Flinders Petrie"
+    ],
+    "risposta_corretta": "Howard Carter"
+  },
+  {
+    "id": "sto_h20",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Quale impero fu governato da Solimano il Magnifico?",
+    "opzioni": [
+      "Ottomano",
+      "Persiano",
+      "Bizantino",
+      "Mongolo"
+    ],
+    "risposta_corretta": "Ottomano"
+  },
+  {
+    "id": "sto_h21",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "In quale secolo visse Leonardo da Vinci?",
+    "opzioni": [
+      "XV-XVI",
+      "XIV",
+      "XVII",
+      "XIII"
+    ],
+    "risposta_corretta": "XV-XVI"
+  },
+  {
+    "id": "sto_h22",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Quale documento americano inizia con 'We the People'?",
+    "opzioni": [
+      "Costituzione degli Stati Uniti",
+      "Dichiarazione d'Indipendenza",
+      "Bill of Rights",
+      "Articoli della Confederazione"
+    ],
+    "risposta_corretta": "Costituzione degli Stati Uniti"
+  },
+  {
+    "id": "sto_h23",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Chi fu il primo presidente degli Stati Uniti?",
+    "opzioni": [
+      "George Washington",
+      "Thomas Jefferson",
+      "John Adams",
+      "Benjamin Franklin"
+    ],
+    "risposta_corretta": "George Washington"
+  },
+  {
+    "id": "sci_h14",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale pianeta è conosciuto come 'il Gigante Rosso'?",
+    "opzioni": [
+      "Giove",
+      "Marte",
+      "Saturno",
+      "Venere"
+    ],
+    "risposta_corretta": "Giove"
+  },
+  {
+    "id": "sci_h15",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale scienziato formulò la legge della gravitazione universale?",
+    "opzioni": [
+      "Isaac Newton",
+      "Galileo Galilei",
+      "Albert Einstein",
+      "Johannes Kepler"
+    ],
+    "risposta_corretta": "Isaac Newton"
+  },
+  {
+    "id": "sci_h16",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale gas è essenziale per la fotosintesi clorofilliana?",
+    "opzioni": [
+      "Anidride carbonica",
+      "Ossigeno",
+      "Azoto",
+      "Idrogeno"
+    ],
+    "risposta_corretta": "Anidride carbonica"
+  },
+  {
+    "id": "sci_h17",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Qual è l'unità di misura della forza nel Sistema Internazionale?",
+    "opzioni": [
+      "Newton",
+      "Joule",
+      "Watt",
+      "Pascal"
+    ],
+    "risposta_corretta": "Newton"
+  },
+  {
+    "id": "sci_h19",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Chi scoprì i raggi X?",
+    "opzioni": [
+      "Wilhelm Röntgen",
+      "Marie Curie",
+      "Henri Becquerel",
+      "Ernest Rutherford"
+    ],
+    "risposta_corretta": "Wilhelm Röntgen"
+  },
+  {
+    "id": "sci_h20",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale organo del corpo umano filtra il sangue e produce urina?",
+    "opzioni": [
+      "Rene",
+      "Fegato",
+      "Milza",
+      "Pancreas"
+    ],
+    "risposta_corretta": "Rene"
+  },
+  {
+    "id": "sci_h21",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale particella è scambiata nella forza nucleare debole?",
+    "opzioni": [
+      "Bosone W e Z",
+      "Fotone",
+      "Gluone",
+      "Gravitone"
+    ],
+    "risposta_corretta": "Bosone W e Z"
+  },
+  {
+    "id": "sci_h22",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale legge afferma che a temperatura costante, pressione e volume di un gas sono inversamente proporzionali?",
+    "opzioni": [
+      "Legge di Boyle",
+      "Legge di Charles",
+      "Legge di Gay-Lussac",
+      "Legge di Avogadro"
+    ],
+    "risposta_corretta": "Legge di Boyle"
+  },
+  {
+    "id": "sci_h23",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale vitamina è prodotta dalla pelle quando esposta al sole?",
+    "opzioni": [
+      "Vitamina D",
+      "Vitamina C",
+      "Vitamina A",
+      "Vitamina B12"
+    ],
+    "risposta_corretta": "Vitamina D"
+  },
+  {
+    "id": "art_h14",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Chi dipinse 'Il Bacio'?",
+    "opzioni": [
+      "Gustav Klimt",
+      "Edvard Munch",
+      "Egon Schiele",
+      "Pierre-Auguste Renoir"
+    ],
+    "risposta_corretta": "Gustav Klimt"
+  },
+  {
+    "id": "art_h15",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Quale scultore realizzò 'Il Pensatore'?",
+    "opzioni": [
+      "Auguste Rodin",
+      "Michelangelo",
+      "Donatello",
+      "Bernini"
+    ],
+    "risposta_corretta": "Auguste Rodin"
+  },
+  {
+    "id": "art_h16",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Chi scrisse 'Ulisse' (Ulysses)?",
+    "opzioni": [
+      "James Joyce",
+      "Virginia Woolf",
+      "T.S. Eliot",
+      "Marcel Proust"
+    ],
+    "risposta_corretta": "James Joyce"
+  },
+  {
+    "id": "art_h17",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Quale compositore è noto per le 'Quattro Stagioni'?",
+    "opzioni": [
+      "Antonio Vivaldi",
+      "Johann Sebastian Bach",
+      "George Frideric Handel",
+      "Wolfgang Amadeus Mozart"
+    ],
+    "risposta_corretta": "Antonio Vivaldi"
+  },
+  {
+    "id": "art_h18",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Chi dipinse 'La Persistenza della Memoria' (gli orologi molli)?",
+    "opzioni": [
+      "Salvador Dalí",
+      "René Magritte",
+      "Max Ernst",
+      "Joan Miró"
+    ],
+    "risposta_corretta": "Salvador Dalí"
+  },
+  {
+    "id": "art_h19",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Quale romanzo di Alessandro Manzoni è ambientato nel Seicento lombardo?",
+    "opzioni": [
+      "I Promessi Sposi",
+      "Il Cinque Maggio",
+      "Adelchi",
+      "Storia della Colonna Infame"
+    ],
+    "risposta_corretta": "I Promessi Sposi"
+  },
+  {
+    "id": "art_h20",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Chi compose 'La Traviata'?",
+    "opzioni": [
+      "Giuseppe Verdi",
+      "Giacomo Puccini",
+      "Gaetano Donizetti",
+      "Vincenzo Bellini"
+    ],
+    "risposta_corretta": "Giuseppe Verdi"
+  },
+  {
+    "id": "art_h21",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Quale movimento artistico è legato a Umberto Boccioni e Filippo Tommaso Marinetti?",
+    "opzioni": [
+      "Futurismo",
+      "Cubismo",
+      "Surrealismo",
+      "Espressionismo"
+    ],
+    "risposta_corretta": "Futurismo"
+  },
+  {
+    "id": "art_h22",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Chi dipinse 'I Girasoli'?",
+    "opzioni": [
+      "Vincent van Gogh",
+      "Claude Monet",
+      "Paul Gauguin",
+      "Henri Matisse"
+    ],
+    "risposta_corretta": "Vincent van Gogh"
+  },
+  {
+    "id": "art_h23",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Quale scrittore italiano vinse il Premio Nobel per la Letteratura nel 1926?",
+    "opzioni": [
+      "Grazia Deledda",
+      "Luigi Pirandello",
+      "Giosuè Carducci",
+      "Eugenio Montale"
+    ],
+    "risposta_corretta": "Grazia Deledda"
+  },
+  {
+    "id": "spo_h14",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quale nazione ha ospitato i Giochi Olimpici estivi del 2016?",
+    "opzioni": [
+      "Brasile",
+      "Cina",
+      "Regno Unito",
+      "Giappone"
+    ],
+    "risposta_corretta": "Brasile"
+  },
+  {
+    "id": "spo_h15",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Chi è il calciatore con più gol nella storia delle competizioni FIFA per club (al 2024)?",
+    "opzioni": [
+      "Cristiano Ronaldo",
+      "Lionel Messi",
+      "Pelé",
+      "Robert Lewandowski"
+    ],
+    "risposta_corretta": "Cristiano Ronaldo"
+  },
+  {
+    "id": "spo_h16",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "In quale sport si compete per la Coppa Davis?",
+    "opzioni": [
+      "Tennis",
+      "Golf",
+      "Vela",
+      "Scherma"
+    ],
+    "risposta_corretta": "Tennis"
+  },
+  {
+    "id": "spo_h17",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quale atleta italiano ha vinto l'oro olimpico nei 100 metri a Tokyo 2020?",
+    "opzioni": [
+      "Marcell Jacobs",
+      "Filippo Tortu",
+      "Lamont Marcell Jacobs",
+      "Nessuno"
+    ],
+    "risposta_corretta": "Marcell Jacobs"
+  },
+  {
+    "id": "spo_h18",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quante squadre partecipano alla fase a gironi della Champions League (formato classico pre-2024)?",
+    "opzioni": [
+      "32",
+      "24",
+      "16",
+      "36"
+    ],
+    "risposta_corretta": "32"
+  },
+  {
+    "id": "spo_h19",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quale sport combina sci di fondo e tiro a segno?",
+    "opzioni": [
+      "Biathlon",
+      "Pentathlon moderno",
+      "Combinata nordica",
+      "Salto con gli sci"
+    ],
+    "risposta_corretta": "Biathlon"
+  },
+  {
+    "id": "spo_h20",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Chi detiene il record di titoli di Formula 1 (piloti)?",
+    "opzioni": [
+      "Michael Schumacher e Lewis Hamilton (a pari merito)",
+      "Ayrton Senna",
+      "Alain Prost",
+      "Sebastian Vettel"
+    ],
+    "risposta_corretta": "Michael Schumacher e Lewis Hamilton (a pari merito)"
+  },
+  {
+    "id": "spo_h21",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "In quale città si disputa tradizionalmente il torneo di Wimbledon?",
+    "opzioni": [
+      "Londra",
+      "Parigi",
+      "New York",
+      "Melbourne"
+    ],
+    "risposta_corretta": "Londra"
+  },
+  {
+    "id": "spo_h22",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quale squadra di calcio italiana è soprannominata 'I Nerazzurri'?",
+    "opzioni": [
+      "Inter",
+      "Juventus",
+      "Milan",
+      "Atalanta"
+    ],
+    "risposta_corretta": "Inter"
+  },
+  {
+    "id": "spo_h23",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quale sport olimpico si pratica su una tavola e richiede un'onda?",
+    "opzioni": [
+      "Surf",
+      "Windsurf",
+      "Kitesurf",
+      "Tutte le precedenti"
+    ],
+    "risposta_corretta": "Surf"
+  },
+  {
+    "id": "int_h14",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Chi ha diretto 'Pulp Fiction'?",
+    "opzioni": [
+      "Quentin Tarantino",
+      "Martin Scorsese",
+      "David Fincher",
+      "Guy Ritchie"
+    ],
+    "risposta_corretta": "Quentin Tarantino"
+  },
+  {
+    "id": "int_h15",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale serie TV racconta le vicende di una famiglia criminale a New Jersey?",
+    "opzioni": [
+      "The Sopranos",
+      "Breaking Bad",
+      "The Wire",
+      "Boardwalk Empire"
+    ],
+    "risposta_corretta": "The Sopranos"
+  },
+  {
+    "id": "int_h16",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Chi interpreta Sherlock Holmes nella serie BBC del 2010?",
+    "opzioni": [
+      "Benedict Cumberbatch",
+      "Robert Downey Jr.",
+      "Johnny Lee Miller",
+      "Jeremy Brett"
+    ],
+    "risposta_corretta": "Benedict Cumberbatch"
+  },
+  {
+    "id": "int_h17",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale film di Pixar è ambientato in un mondo di mostri?",
+    "opzioni": [
+      "Monsters & Co.",
+      "Toy Story",
+      "Up",
+      "WALL-E"
+    ],
+    "risposta_corretta": "Monsters & Co."
+  },
+  {
+    "id": "int_h18",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Chi ha scritto la saga de 'Il Trono di Spade' (A Song of Ice and Fire)?",
+    "opzioni": [
+      "George R.R. Martin",
+      "J.R.R. Tolkien",
+      "Robert Jordan",
+      "Brandon Sanderson"
+    ],
+    "risposta_corretta": "George R.R. Martin"
+  },
+  {
+    "id": "int_h19",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale gruppo ha pubblicato l'album 'Abbey Road'?",
+    "opzioni": [
+      "The Beatles",
+      "The Rolling Stones",
+      "Pink Floyd",
+      "Led Zeppelin"
+    ],
+    "risposta_corretta": "The Beatles"
+  },
+  {
+    "id": "int_h20",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Chi ha diretto 'Inception'?",
+    "opzioni": [
+      "Christopher Nolan",
+      "Denis Villeneuve",
+      "Ridley Scott",
+      "James Cameron"
+    ],
+    "risposta_corretta": "Christopher Nolan"
+  },
+  {
+    "id": "int_h21",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale film italiano ha vinto l'Oscar come miglior film straniero nel 1999?",
+    "opzioni": [
+      "La vita è bella",
+      "Il postino",
+      "Nuovo Cinema Paradiso",
+      "Mediterraneo"
+    ],
+    "risposta_corretta": "La vita è bella"
+  },
+  {
+    "id": "int_h22",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Chi è l'attore principale di 'Breaking Bad'?",
+    "opzioni": [
+      "Bryan Cranston",
+      "Aaron Paul",
+      "Bob Odenkirk",
+      "Jonathan Banks"
+    ],
+    "risposta_corretta": "Bryan Cranston"
+  },
+  {
+    "id": "int_h23",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale film di animazione della Disney è basato sulla fiaba di Andersen 'La Sirenetta'?",
+    "opzioni": [
+      "La Sirenetta",
+      "Frozen",
+      "Tangled",
+      "Moana"
+    ],
+    "risposta_corretta": "La Sirenetta"
+  },
+  {
+    "id": "geo_h24",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale paese ha la più lunga linea costiera del mondo?",
+    "opzioni": [
+      "Canada",
+      "Norvegia",
+      "Indonesia",
+      "Russia"
+    ],
+    "risposta_corretta": "Canada"
+  },
+  {
+    "id": "sto_h24",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Quale trattato del 1919 ridisegnò i confini dell'Europa dopo la Prima Guerra Mondiale?",
+    "opzioni": [
+      "Trattato di Versailles",
+      "Trattato di Trianon",
+      "Trattato di Saint-Germain",
+      "Tutti i precedenti"
+    ],
+    "risposta_corretta": "Tutti i precedenti"
+  },
+  {
+    "id": "sci_h24",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale scienziato italiano è considerato il padre della radio?",
+    "opzioni": [
+      "Guglielmo Marconi",
+      "Alessandro Volta",
+      "Galileo Ferraris",
+      "Antonio Pacinotti"
+    ],
+    "risposta_corretta": "Guglielmo Marconi"
+  },
+  {
+    "id": "art_h24",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Chi scrisse 'Il Gattopardo'?",
+    "opzioni": [
+      "Giuseppe Tomasi di Lampedusa",
+      "Leonardo Sciascia",
+      "Andrea Camilleri",
+      "Luigi Pirandello"
+    ],
+    "risposta_corretta": "Giuseppe Tomasi di Lampedusa"
+  },
+  {
+    "id": "spo_h24",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quale nazione ha vinto più medaglie d'oro ai Giochi Olimpici estivi nella storia?",
+    "opzioni": [
+      "Stati Uniti",
+      "Unione Sovietica",
+      "Cina",
+      "Regno Unito"
+    ],
+    "risposta_corretta": "Stati Uniti"
+  },
+  {
+    "id": "int_h24",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale regista italiano è noto per film come 'La dolce vita' e '8½'?",
+    "opzioni": [
+      "Federico Fellini",
+      "Luchino Visconti",
+      "Michelangelo Antonioni",
+      "Pier Paolo Pasolini"
+    ],
+    "risposta_corretta": "Federico Fellini"
+  },
+  {
+    "id": "geo_h25",
+    "categoria": "Geografia",
+    "difficolta": "adulti",
+    "domanda": "Quale fiume è il più lungo d'Italia?",
+    "opzioni": [
+      "Po",
+      "Tevere",
+      "Adige",
+      "Arno"
+    ],
+    "risposta_corretta": "Po"
+  },
+  {
+    "id": "sto_h25",
+    "categoria": "Storia",
+    "difficolta": "adulti",
+    "domanda": "Quale evento del 14 luglio 1789 è considerato l'inizio simbolico della Rivoluzione Francese?",
+    "opzioni": [
+      "Presa della Bastiglia",
+      "Giuramento della Pallacorda",
+      "Dichiarazione dei diritti dell'uomo",
+      "Fuga del re"
+    ],
+    "risposta_corretta": "Presa della Bastiglia"
+  },
+  {
+    "id": "sci_h25",
+    "categoria": "Scienza",
+    "difficolta": "adulti",
+    "domanda": "Quale elemento chimico ha il simbolo 'Fe'?",
+    "opzioni": [
+      "Ferro",
+      "Fluoro",
+      "Francio",
+      "Fermio"
+    ],
+    "risposta_corretta": "Ferro"
+  },
+  {
+    "id": "art_h25",
+    "categoria": "Arte",
+    "difficolta": "adulti",
+    "domanda": "Chi dipinse 'La Nascita di Venere'?",
+    "opzioni": [
+      "Sandro Botticelli",
+      "Leonardo da Vinci",
+      "Raffaello",
+      "Tiziano"
+    ],
+    "risposta_corretta": "Sandro Botticelli"
+  },
+  {
+    "id": "spo_h25",
+    "categoria": "Sport",
+    "difficolta": "adulti",
+    "domanda": "Quanti Tour de France ha vinto ufficialmente Eddy Merckx?",
+    "opzioni": [
+      "5",
+      "4",
+      "6",
+      "7"
+    ],
+    "risposta_corretta": "5"
+  },
+  {
+    "id": "int_h25",
+    "categoria": "Intrattenimento",
+    "difficolta": "adulti",
+    "domanda": "Quale film di Stanley Kubrick è ambientato nello spazio e ha una famosa colonna sonora di Strauss?",
+    "opzioni": [
+      "2001: Odissea nello spazio",
+      "Arancia meccanica",
+      "Shining",
+      "Full Metal Jacket"
+    ],
+    "risposta_corretta": "2001: Odissea nello spazio"
   }
 ]

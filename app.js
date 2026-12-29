@@ -174,7 +174,8 @@ const CATS = [
       if (btn) btn.disabled = true;
       rollingDice = true;
       const result = await animateDiceRoll();
-      await movePlayerOnBoard(currentPlayerIdx, result);
+      window._lastDoubles = result.doubles;
+      await movePlayerOnBoard(currentPlayerIdx, result.steps);
       rollingDice = false;
     }
 
@@ -185,7 +186,8 @@ async function botRollAndPlay() {
       rollingDice = true;
       if (typeof showToast === 'function') showToast('🤖 OrbitaBot lancia i dadi…');
       const result = await animateDiceRoll();
-      await movePlayerOnBoard(currentPlayerIdx, result);
+      window._lastDoubles = result.doubles;
+      await movePlayerOnBoard(currentPlayerIdx, result.steps);
       rollingDice = false;
     }
 
@@ -235,6 +237,7 @@ async function botRollAndPlay() {
       if (!p) return;
       if (!boardPositions.length) buildBoardPositions();
       const start = p.boardPos || 0;
+      const token = turnToken;
       for (let s = 1; s <= steps; s++) {
         p.boardPos = (start + s) % BOARD_SIZE;
         renderBoardTokens();
@@ -250,7 +253,7 @@ async function botRollAndPlay() {
       if (space.kind === 'trap') label = `⚠️ <b>Trappola</b> ${space.catKey} — errore = indietro di 2`;
       if (space.kind === 'boost') label = `🚀 <b>Boost</b> ${space.catKey} — corretto = +1 casella`;
       if (space.kind === 'wild') label = `🃏 <b>Wild</b> — domanda difficile a sorpresa`;
-      if (p.earned && p.earned.size >= 6) label += '<br/>💎 <b>Fase Finale:</b> raggiungi il mozzo e supera la sfida!';
+      if (p.earned && p.earned.size >= 6) label += '<br/>💎 <b>Fase Finale:</b> rispondi alla sfida finale!';
       if (msg) msg.innerHTML = label;
       if (space.isHq) sfxHqLand();
       else beep(320, 0.06, 'triangle', 0.04);
@@ -262,24 +265,27 @@ async function botRollAndPlay() {
       window._boardKind = space.kind || 'normal';
       window._boardFinal = !!(p.earned && p.earned.size >= 6);
 
+      if (token !== turnToken) return;
       // Casella "Tira Ancora": rilancia senza domanda (PDF §5)
       if (space.kind === 'rollagain') {
         if (typeof showToast === 'function') showToast('🔄 Tira Ancora! Rilancia il dado');
         const btn = document.getElementById('rollDiceBtn');
         if (btn) btn.disabled = false;
         rollingDice = false;
+        if (p.isBot) {
+          if (btn) btn.disabled = true;
+          setTimeout(() => { if (token === turnToken) botRollAndPlay(); }, 700);
+        }
+        saveGame();
         return;
       }
 
-      // wild / final: force adult difficulty temporarily
-      const prevDiff = p.diff;
-      if (space.kind === 'wild' || window._boardFinal) p.diff = 'adulti';
       let catKey = space.catKey;
       if (space.kind === 'wild') {
         catKey = CATS[Math.floor(Math.random() * CATS.length)].key;
       }
       // Bet You Know It: apri scommesse prima della domanda
-      openBettingPhase(catKey, prevDiff);
+      openBettingPhase(catKey);
     }
 
 
@@ -576,6 +582,9 @@ function packCategories(pack = activePack) {
         usedIds: [...usedIds], questionTime, winGoal, wheelAngle, playerCount,
         gameMode, matchSeconds, matchLeft, botDiff, activePack, recentIds,
         quickCat: window._quickCat || null,
+        betTokens, pendingBet: window._pendingBet || null,
+        board: { hq: !!window._boardHq, kind: window._boardKind || 'normal', final: !!window._boardFinal,
+          doubles: !!window._lastDoubles, extra: !!window._extraTurn },
         turnDone: !!(currentQuestion && answered),
         pending: currentQuestion && !answered ? {
           q: currentQuestion, timeLeft,
@@ -608,6 +617,10 @@ function packCategories(pack = activePack) {
       activePack = data.activePack || 'all';
       window._quickCat = data.quickCat || null;
       currentQuestion = null; answered = false;
+      betTokens = data.betTokens || {};
+      const bd = data.board || {};
+      window._boardHq = !!bd.hq; window._boardKind = bd.kind || 'normal'; window._boardFinal = !!bd.final;
+      window._lastDoubles = !!bd.doubles; window._extraTurn = !!bd.extra;
       recentIds = Array.isArray(data.recentIds) ? data.recentIds.slice(-RECENT_COOLDOWN) : [];
       document.getElementById('wheelSvg').style.transform = `rotate(${wheelAngle}deg)`;
     }
@@ -827,11 +840,14 @@ function packCategories(pack = activePack) {
       editor: document.getElementById('editorScreen'), end: document.getElementById('endScreen')
     };
     function leaveMatch() {
-      inMatch = false; turnToken++; botThinking = false;
+      inMatch = false; turnToken++; botThinking = false; rollingDice = false;
+      window._pendingBet = null; window._extraTurn = false; window._lastDoubles = false;
+      document.getElementById('betOverlay')?.classList.add('hidden');
       currentQuestion = null;
       stopTimer(); stopMatchTimer();
     }
     function show(name) {
+      if (inMatch && rollingDice && !['wheel', 'card', 'end'].includes(name)) return;
       if (inMatch && !['wheel', 'card', 'end'].includes(name)) { saveGame(); leaveMatch(); }
       stopTimer();
       Object.values(screens).forEach(s => {
@@ -867,6 +883,7 @@ function packCategories(pack = activePack) {
       startMatchTimer(true);
       if (data.pending) openTradingCard(null, data.pending);
       else if (data.turnDone) advanceTurn();
+      else if (data.pendingBet) openBettingPhase(data.pendingBet);
       else botMaybeSpin();
     });
     document.getElementById('discardSaveBtn').addEventListener('click', () => { clearSave(); checkResumeBanner(); });
@@ -1446,14 +1463,13 @@ function packCategories(pack = activePack) {
     });
 
     // ——— Bet You Know It: fase scommesse (PDF §7) ———
-    function openBettingPhase(catKey, prevDiff) {
+    function openBettingPhase(catKey) {
       currentBets = {};
       const others = players
         .map((p, i) => ({ p, i }))
-        .filter(({ i }) => i !== currentPlayerIdx && !p.isBot);
+        .filter(({ p, i }) => i !== currentPlayerIdx && !p.isBot);
       // Se solo 1 giocatore o tutti bot, salta scommesse
       if (others.length === 0 || players.length < 2) {
-        if (prevDiff != null) players[currentPlayerIdx].diff = prevDiff;
         openTradingCard(catKey);
         return;
       }
@@ -1470,8 +1486,8 @@ function packCategories(pack = activePack) {
       overlay.innerHTML = `
         <div class="bet-panel">
           <h3>🎲 Bet You Know It</h3>
-          <p class="bet-sub">Categoria: <b style="color:${cat.color}">${catKey}</b><br>
-          Scommetti se <b style="color:${cp.color}">${cp.name}</b> risponderà correttamente</p>
+          <p class="bet-sub">Categoria: <b style="color:${cat.color}">${esc(catKey)}</b><br>
+          Scommetti se <b style="color:${cp.color}">${esc(cp.name)}</b> risponderà correttamente</p>
           <div class="bet-list" id="betList"></div>
           <div class="bet-actions">
             <button class="cta primary" id="betConfirmBtn">Conferma scommesse &amp; Mostra domanda</button>
@@ -1484,7 +1500,7 @@ function packCategories(pack = activePack) {
         const row = document.createElement('div');
         row.className = 'bet-row';
         row.innerHTML = `
-          <span class="bet-name" style="color:${p.color}">${p.name}</span>
+          <span class="bet-name" style="color:${p.color}">${esc(p.name)}</span>
           <div class="bet-btns">
             <button class="bet-btn" data-idx="${i}" data-choice="correct">✅ Indovina</button>
             <button class="bet-btn" data-idx="${i}" data-choice="wrong">❌ Sbaglia</button>
@@ -1501,15 +1517,11 @@ function packCategories(pack = activePack) {
           btn.classList.add('selected');
         });
       });
+      window._pendingBet = catKey; saveGame();
       const finishBet = () => {
         overlay.classList.add('hidden');
-        // restore only if we did not force adulti for wild/final
-        if (prevDiff != null && players[currentPlayerIdx].diff !== 'adulti') {
-          players[currentPlayerIdx].diff = prevDiff;
-        }
+        window._pendingBet = null;
         openTradingCard(catKey);
-        // restore after pick
-        if (prevDiff != null) players[currentPlayerIdx].diff = prevDiff;
       };
       document.getElementById('betConfirmBtn').onclick = finishBet;
       document.getElementById('betSkipBtn').onclick = () => {
@@ -1527,7 +1539,12 @@ function packCategories(pack = activePack) {
         const win = (choice === 'correct' && wasCorrect) || (choice === 'wrong' && !wasCorrect);
         if (win) {
           betTokens[idx] = (betTokens[idx] || 0) + 1;
-          results.push(`${p.name} +1 🎫`);
+          if (betTokens[idx] >= 3) {
+            betTokens[idx] -= 3;
+            const k = ['f5050', 'time', 'skip'][Math.floor(Math.random() * 3)];
+            p.pwr[k] = (p.pwr[k] || 0) + 1;
+            results.push(`${p.name}: 3 🎫 = 1 power-up`);
+          } else results.push(`${p.name} +1 🎫`);
         } else if (choice) {
           // opzionale: perde fiche, ma per semplicità solo guadagno
           results.push(`${p.name} ✗`);
@@ -1551,7 +1568,7 @@ function packCategories(pack = activePack) {
 
     function openTradingCard(catKey, saved = null) {
       const cp = players[currentPlayerIdx];
-      const q = saved ? saved.q : pickQuestion(catKey, cp.diff, { lockCat: true });
+      const q = saved ? saved.q : pickQuestion(catKey, gameMode === 'board' && (window._boardKind === 'wild' || window._boardFinal) ? 'adulti' : cp.diff, { lockCat: true });
       if (!q) return;
       if (!saved) markQuestionUsed(q.id);
       currentQuestion = q;
@@ -2253,7 +2270,7 @@ function importQuestions(parsed, mode) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_BUILD = 'v8.0';
+    const APP_BUILD = 'v8.2';
     function detectDevice() {
       const ua = navigator.userAgent || '';
       const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
