@@ -2153,6 +2153,11 @@ function packCategories(pack = activePack) {
 
     // Illustrazione della carta: soggetto scelto dall'argomento, sfondo dalla categoria
     const ART_TOPICS = [
+      [/topolino|\btopo\b/, '🐭'], [/pinocchio|burattino/, '🤥'], [/mitocondri/, '🔋'], [/\bcane\b/, '🐶'], [/gatto/, '🐱'],
+      [/leone|simba/, '🦁'], [/ragno|spider/, '🕷️'], [/farfalla|bruco/, '🦋'], [/\brana\b|girino/, '🐸'], [/cavallo/, '🐴'],
+      [/pesce|nemo|squalo/, '🐠'], [/pipistrello|batman/, '🦇'], [/biancaneve|cenerentola|principessa|fiaba/, '👸'],
+      [/pizza/, '🍕'], [/robot|goldrake/, '🤖'], [/drago/, '🐉'], [/harry potter|mago/, '🧙'], [/star wars|jedi|yoda/, '🌌'],
+      [/pokémon|pikachu/, '⚡'], [/simpson/, '🍩'], [/titanic/, '🚢'], [/alien|e\.t\./, '👽'],
       [/oceano|\bmare\b|stretto/, '🌊'], [/fium|lago/, '🏞️'], [/vulcan|etna|vesuvio/, '🌋'], [/montagn|vetta|monte |catena/, '🏔️'],
       [/desert|sahara/, '🏜️'], [/isol|arcipelag/, '🏝️'], [/capital|città|capoluogo/, '🏙️'], [/piramid|egizi|farao|cleopatra/, '🐫'],
       [/cuneiforme|scrittura|geroglif|document|carta/, '📜'], [/roman|colosseo|gladiator|cesare|augusto/, '🏛️'], [/guerra|battaglia/, '⚔️'],
@@ -2203,7 +2208,7 @@ function packCategories(pack = activePack) {
       grd.addColorStop(0.66, '#38bdf8'); grd.addColorStop(1, '#a78bfa');
       g.fillStyle = grd; g.fillRect(0, 0, 600, 840);
       g.fillStyle = '#0f172a'; roundRect(g, 18, 18, 564, 804, 28); g.fill();
-      g.fillStyle = ci.color; roundRect(g, 40, 44, 180, 36, 18); g.fill();
+      g.fillStyle = ci.color; g.font = 'bold 18px system-ui'; roundRect(g, 40, 44, Math.max(180, g.measureText(q.categoria.toUpperCase()).width + 30), 36, 18); g.fill();
       g.fillStyle = '#fff'; g.font = 'bold 18px system-ui'; g.fillText(q.categoria.toUpperCase(), 55, 68);
       g.fillStyle = '#fde047'; g.font = 'bold 16px system-ui';
       g.fillText((q.difficolta === 'adulti' || q.difficolta === 'esperto') ? '★ ULTRA RARE' : '✦ HOLO EDITION', 360, 68);
