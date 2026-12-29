@@ -1213,7 +1213,7 @@ function packCategories(pack = activePack) {
         winner: winner.name, color: winner.color, goal: winGoal,
         board: ranked.map(p => ({ name: p.name, color: p.color, nuclei: p.earned.size, score: p.score }))
       };
-      document.getElementById('endTitle').textContent = `${winner.name} vince!`;
+      document.getElementById('endTitle').textContent = winner.name === 'Tu' ? 'Hai vinto!' : `${winner.name} vince!`;
       document.getElementById('endSub').textContent = `Tempo scaduto · ${winner.earned.size} spicchi · ${winner.score} pt`;
       show('end');
       if (typeof renderPodium === 'function') renderPodium();
@@ -1530,7 +1530,7 @@ function packCategories(pack = activePack) {
       const who = players[currentPlayerIdx];
       if (who) document.querySelectorAll('.turn-banner').forEach(b => {
         b.style.background = who.color;
-        b.querySelector('span').textContent = `Tocca a ${who.name}`;
+        b.querySelector('span').textContent = who.name === 'Tu' ? 'Tocca a te' : `Tocca a ${who.name}`;
       });
       ['wheelPlayersStrip', 'cardPlayersStrip'].forEach(id => {
         const el = document.getElementById(id); if (!el) return; el.innerHTML = '';
@@ -1937,7 +1937,7 @@ function packCategories(pack = activePack) {
         sfxCorrect(); haptic(15);
         fb.style.color = 'var(--ok)';
         fb.textContent = isNew
-          ? `${cp.name} conquista ${q.categoria}! (+${pts} pt)`
+          ? `${cp.name === 'Tu' ? 'Hai conquistato' : cp.name + ' conquista'} ${q.categoria}! (+${pts} pt)`
           : `Esatto! Carta in Album (+${pts} pt)`;
       } else {
         btn.classList.add('wrong'); cp.streak = 0;
@@ -2050,7 +2050,7 @@ function packCategories(pack = activePack) {
           board: [...players].sort((a,b) => b.earned.size - a.earned.size || b.score - a.score)
             .map(p => ({ name: p.name, color: p.color, nuclei: p.earned.size, score: p.score }))
         };
-        document.getElementById('endTitle').textContent = `${winner.name} vince!`;
+        document.getElementById('endTitle').textContent = winner.name === 'Tu' ? 'Hai vinto!' : `${winner.name} vince!`;
         document.getElementById('endSub').textContent = `Obiettivo ${winGoal} ${goalUnit()} raggiunto.`;
         const lb = document.getElementById('leaderboard'); if (lb) { lb.innerHTML = '';
         lastEndSnapshot.board.forEach((p, i) => {

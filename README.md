@@ -25,14 +25,14 @@ PWA quiz multiplayer basata sulle meccaniche di **Trivial Pursuit: Bet You Know 
 - Caselle **Tira Ancora** (rilancio senza domanda)
 - Sistema **scommesse Bet You Know It**: gli avversari scommettono se il giocatore di turno indovina o sbaglia e guadagnano gettoni 🎫
 - Terminologia aggiornata: spicchi (non più solo “nuclei”), Sedi di Categoria, Fase Finale
-- 6 categorie classiche + mazzo 439 domande (di cui 321 adulti/difficili)
+- 6 categorie classiche + mazzo 1194 domande
 
 ## Modalità
 - **Board / Trivial**: movimento con dadi, Sedi, Tira Ancora, trappole, boost, wild, scommesse, 6 spicchi + sfida finale
 - Ruota classica, partite rapide per categoria, bot, timed, ecc.
 
 ## Download mazzo
-- Home e Editor: link **Scarica mazzo completo** (`quiz.json`, 439 domande (di cui 321 adulti/difficili))
+- Home e Editor: link **Scarica mazzo completo** (`quiz.json`, 1194 domande)
 - Editor: **Base + custom** esporta anche le domande utente
 
 ## Installazione
