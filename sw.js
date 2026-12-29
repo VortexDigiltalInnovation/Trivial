@@ -1,5 +1,5 @@
-/* Orbita Quiz SW v8.2 */
-const SW_VERSION = 'orbita-quiz-v8-2';
+/* Orbita Quiz SW v9.0 */
+const SW_VERSION = 'orbita-quiz-v9-0';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
@@ -8,7 +8,12 @@ const ASSETS = [
   './icon.svg',
   './quiz.json',
   './app.css',
-  './app.js'
+  './app.js',
+  './board3d.js',
+  './vendor/three.min.js',
+  './vendor/GLTFLoader.js',
+  './vendor/SkeletonUtils.js',
+  './vendor/robot.glb'
 ];
 
 self.addEventListener('install', (event) => {
@@ -57,6 +62,7 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('index.html') ||
     url.pathname.endsWith('quiz.json') ||
     url.pathname.endsWith('app.js') ||
+    url.pathname.endsWith('board3d.js') ||
     url.pathname.endsWith('app.css') ||
     url.pathname.endsWith('sw.js') ||
     url.pathname.endsWith('/') ||

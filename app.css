@@ -1625,3 +1625,16 @@ a.cta.primary { color: #fff; }
 /* Spicchi / Sedi labels on board */
 .tp-space.kind-hq { stroke-width: 3.5; }
 .tp-space.kind-rollagain { stroke-dasharray: 3 2; stroke: #22d3ee; }
+
+/* v9: tabellone 3D e dadi */
+.board-layout { grid-template-columns: 1fr !important; }
+.tp-board.is-3d { width: 100% !important; max-width: none !important; height: min(92vw, 62vh) !important; aspect-ratio: auto !important;
+  transform: none !important; animation: none !important; border-radius: 18px; background: radial-gradient(circle at 50% 40%, #1e1b4b, #020617) !important; box-shadow: none; overflow: hidden; }
+.tp-board.is-3d > :not(canvas) { display: none !important; }
+.tp-board.is-3d::before, .tp-board.is-3d::after { display: none; }
+.tp-board canvas { display: block; touch-action: pan-y; cursor: grab; }
+.die { width: 56px; height: 56px; padding: 7px; box-sizing: border-box; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+  place-items: center; border-radius: 12px; background: #f8fafc; box-shadow: 0 5px 0 #94a3b8; }
+.die i.pip { width: 10px; height: 10px; border-radius: 50%; background: #0f172a; }
+.die.rolling { animation: die-shake .25s linear infinite; }
+@keyframes die-shake { 25% { transform: rotate(14deg); } 75% { transform: rotate(-14deg); } }

@@ -103,6 +103,7 @@ const CATS = [
       // center ring highlight
       paths += `<circle cx="160" cy="160" r="86" fill="none" stroke="rgba(253,224,71,0.2)" stroke-width="2"/>`;
       svg.innerHTML = paths;
+      window.Board3D?.build(boardPositions, CATS);
 
       const leg = document.getElementById('tpLegend');
       if (leg) {
@@ -123,6 +124,7 @@ const CATS = [
       const box = document.getElementById('tpTokens');
       if (!box || !players.length) return;
       if (!boardPositions.length) buildBoardPositions();
+      window.Board3D?.update(players, currentPlayerIdx, players[currentPlayerIdx]?.earned);
       box.innerHTML = players.map((p, i) => {
         const idx = ((p.boardPos || 0) % BOARD_SIZE + BOARD_SIZE) % BOARD_SIZE;
         const pos = boardPositions[idx];
@@ -193,25 +195,23 @@ async function botRollAndPlay() {
 
     function setDiceFace(el, value) {
       if (!el) return;
-      el.classList.remove('rolling', 'settle', 'show-1', 'show-2', 'show-3', 'show-4', 'show-5', 'show-6');
-      void el.offsetWidth;
-      el.classList.add('settle', 'show-' + value);
+      const spots = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] }[value];
+      el.classList.remove('rolling');
+      el.innerHTML = Array.from({ length: 9 }, (_, i) => `<i class="${spots.includes(i) ? 'pip' : ''}"></i>`).join('');
+      el.setAttribute('aria-label', 'Dado: ' + value);
     }
 
     async function animateDiceRoll() {
       const d1 = document.getElementById('dice1');
       const d2 = document.getElementById('dice2');
-      [d1, d2].forEach(d => {
-        if (!d) return;
-        d.classList.remove('settle', 'show-1', 'show-2', 'show-3', 'show-4', 'show-5', 'show-6');
-        d.classList.add('rolling');
-      });
+      const v1 = 1 + Math.floor(Math.random() * 6);
+      const v2 = 1 + Math.floor(Math.random() * 6);
+      [d1, d2].forEach(d => d && d.classList.add('rolling'));
       try { ensureAudio(); } catch (_) {}
       sfxDice();
       try { navigator.vibrate?.(30); } catch (_) {}
-      await new Promise(r => setTimeout(r, 720));
-      const v1 = 1 + Math.floor(Math.random() * 6);
-      const v2 = 1 + Math.floor(Math.random() * 6);
+      document.getElementById('tpBoard')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      await Promise.all([window.Board3D?.roll(v1, v2), new Promise(r => setTimeout(r, 720))]);
       setDiceFace(d1, v1);
       setDiceFace(d2, v2);
       sfxDiceLand(v1);
@@ -242,7 +242,7 @@ async function botRollAndPlay() {
         p.boardPos = (start + s) % BOARD_SIZE;
         renderBoardTokens();
         sfxBoardStep();
-        await new Promise(r => setTimeout(r, 160));
+        await new Promise(r => setTimeout(r, 260));
       }
       const space = boardPositions[p.boardPos];
       const cat = CAT_MAP[space.catKey];
@@ -2270,7 +2270,7 @@ function importQuestions(parsed, mode) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_BUILD = 'v8.2';
+    const APP_BUILD = 'v9.0';
     function detectDevice() {
       const ua = navigator.userAgent || '';
       const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);

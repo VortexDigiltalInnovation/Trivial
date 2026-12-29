@@ -1,6 +1,10 @@
-# Orbita Quiz — Bet You Know It v8.2
+# Orbita Quiz — Bet You Know It v9.0
 
 PWA quiz multiplayer basata sulle meccaniche di **Trivial Pursuit: Bet You Know It**.
+
+## v9.0
+- Tabellone 3D (three.js, MIT) con pedine animate e dadi 3D
+- Personaggio RobotExpressive di Tomás Laulhé, modifiche di Don McCurdy (CC0)
 
 ## v8.2
 - Pedine, scommesse, turno del bot e turno extra col doppio corretti
