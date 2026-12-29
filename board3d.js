@@ -29,11 +29,12 @@ window.Board3D = (() => {
     const g = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: true, bevelSize: .025, bevelThickness: .025, bevelSegments: 2, curveSegments: 8 });
     g.rotateX(-Math.PI / 2); return mesh(g, mat(color));
   }
-  const symbol = (text, fg, ring) => tex(128, 128, x => {
-    x.lineWidth = 11; x.strokeStyle = fg;
-    if (ring) { x.beginPath(); x.arc(64, 64, 38, 0, TAU); x.stroke(); }
-    x.fillStyle = fg; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.font = `900 ${text.length > 1 ? 56 : 76}px Georgia, serif`; x.fillText(text, 64, 70);
+  const ICON = { Geografia: '🌍', Storia: '🏛️', Scienza: '🔬', Arte: '🎨', Sport: '⚽', Intrattenimento: '🎬',
+    rollagain: '🎲', trap: '⚠️', boost: '🚀', wild: '❓' };
+  const badge = (icon, hq) => tex(128, 128, x => {
+    x.fillStyle = hq ? '#ffd45a' : '#fffdf5'; x.beginPath(); x.arc(64, 64, 60, 0, TAU); x.fill();
+    x.lineWidth = hq ? 10 : 5; x.strokeStyle = GREEN; x.stroke();
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = GREEN; x.font = '72px sans-serif'; x.fillText(icon, 64, 70);
   });
 
   // dadi: cubo smussato, facce avorio con bordo oro
@@ -85,14 +86,10 @@ window.Board3D = (() => {
     });
     const edge = mat(GREEN);
     mesh(new THREE.BoxGeometry(2.9, .72, .14), [edge, edge, edge, edge, new THREE.MeshBasicMaterial({ map: plaque }), edge], 0, .66, z + .5);
-    // due carte col punto interrogativo
-    const face = tex(128, 180, x => {
-      x.fillStyle = CREAM; x.fillRect(0, 0, 128, 180); x.strokeStyle = GOLD; x.lineWidth = 9; x.strokeRect(9, 9, 110, 162);
-      x.fillStyle = GOLD; x.font = '700 112px Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('?', 64, 96);
-    });
-    [[-.28, .3, .12], [.28, -.2, .135]].forEach(([x, a, y]) => {
-      const c = decal(.62, .87, face); c.rotation.set(-Math.PI / 2, 0, a); c.position.set(x, y, 1.75);
-    });
+    const hint = decal(2.3, .58, tex(512, 128, x => {
+      x.fillStyle = CREAM; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '700 66px sans-serif'; x.fillText('Tocca i dadi', 256, 66);
+    }));
+    hint.rotation.x = -Math.PI / 2; hint.position.set(0, .125, 1.75);
   }
 
   function init() {
@@ -113,8 +110,17 @@ window.Board3D = (() => {
     Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7 }); scene.add(sun);
     die = [dieMesh(), dieMesh()];
     die.forEach((d, i) => { d.position.set(i ? .72 : -.72, .6, .65); d.quaternion.copy(restQuat(i + 1, 0)); });
-    let x0 = null;
-    renderer.domElement.addEventListener('pointerdown', e => { x0 = e.clientX; });
+    let x0 = null, start = null;
+    renderer.domElement.addEventListener('pointerdown', e => { x0 = e.clientX; start = [e.clientX, e.clientY]; });
+    renderer.domElement.addEventListener('pointerup', e => {
+      if (!start || Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 10 || rolling) return;
+      const b = renderer.domElement.getBoundingClientRect(), ray = new THREE.Raycaster(), hit = new THREE.Vector3();
+      ray.setFromCamera(new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), camera);
+      const onDie = ray.intersectObjects(die).length;
+      const inCenter = ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -.3), hit) && Math.hypot(hit.x, hit.z) < 2.4;
+      const btn = document.getElementById('rollDiceBtn');
+      if ((onDie || inCenter) && btn && !btn.classList.contains('hidden')) btn.click();
+    });
     ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, () => { x0 = null; }));
     renderer.domElement.addEventListener('pointermove', e => { if (x0 !== null) { pivot.rotation.y += (e.clientX - x0) * .008; x0 = e.clientX; } });
     clock = new THREE.Clock(); renderer.setAnimationLoop(frame);
@@ -140,7 +146,8 @@ window.Board3D = (() => {
       sector(R0, R1, sp.angle - half, sp.angle + half, h, sign ? CREAM : color);
       // le caselle speciali restano avorio con un filo di colore della categoria
       if (sign) sector(R1 - .28, R1 - .04, sp.angle - half * .8, sp.angle + half * .8, h + .012, color);
-      flat(decal(.62, .62, symbol(sp.isHq ? '★' : sign || '', sp.isHq ? CREAM : GREEN, !sign)), sp.angle, (R0 + R1) / 2 + (sign ? -.12 : .12), h + .035);
+      const ic = decal(.66, .66, badge(ICON[sign ? sp.kind : sp.catKey] || '❓', sp.isHq));
+      flat(ic, sp.angle, (R0 + R1) / 2 + (sign ? -.12 : .15), h + .04 + (i % 2) * .004); ic.rotation.z = 0;
       // corsia interna avorio con frecce nel verso di marcia
       sector(3.2, 3.88, sp.angle - half, sp.angle + half, .08, CREAM);
       if (i % 2 === 0) { const a = decal(.58, .29, arrow); flat(a, sp.angle, 3.55, .112); }
@@ -208,8 +215,8 @@ window.Board3D = (() => {
     const c = renderer.domElement;
     if (c.dataset.size !== w + 'x' + h) {
       c.dataset.size = w + 'x' + h; renderer.setSize(w, h); camera.aspect = w / h;
-      const d = 20.5 * Math.max(1, 1.08 / camera.aspect);
-      camera.position.set(0, d * .76, d * .65); camera.lookAt(0, 0, .2); camera.updateProjectionMatrix();
+      const d = Math.max(18.5, 20 / camera.aspect);
+      camera.position.set(0, d * .84, d * .54); camera.lookAt(0, 0, .25); camera.updateProjectionMatrix();
     }
     if (rolling) {
       rolling.t = Math.min(1, rolling.t + dt / 1.2);

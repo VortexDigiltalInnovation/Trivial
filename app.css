@@ -1665,3 +1665,17 @@ body { padding-bottom:calc(76px + env(safe-area-inset-bottom,0px)) !important; }
 .count-grid { grid-template-columns:repeat(3,1fr) !important; }
 .player-row { flex-wrap:wrap; }
 .player-row .p-team { flex:1 0 100%; min-height:44px; }
+
+/* v10.4: schermata tabellone corta, tabellone grande */
+:has(> #boardStage:not(.hidden)) > :not(#boardStage):not(#wheelPlayersStrip) { display:none !important; }
+:has(> #boardStage:not(.hidden)) { padding:6px !important; }
+:has(> #boardStage:not(.hidden)) > #wheelPlayersStrip { display:flex; overflow-x:auto; gap:6px; margin-bottom:6px; }
+:has(> #boardStage:not(.hidden)) > #wheelPlayersStrip > * { flex:1 0 118px; }
+.tp-board.is-3d { height:calc(100dvh - 290px) !important; min-height:340px; margin:0 !important; }
+.board-layout { gap:6px !important; }
+.dice-panel { padding:8px !important; }
+.dice-panel:has(#rollDiceBtn) #boardHint { margin:0 !important; }
+.board-layout:has(.is-3d) .dice-row, .board-layout:has(.is-3d) .tp-legend { display:none !important; }
+.board-layout:has(.is-3d) #rollDiceBtn { position:absolute !important; width:1px; height:1px; min-height:0; padding:0; overflow:hidden; clip-path:inset(50%); }
+.dice-total { font-size:1.2rem !important; margin:2px 0 !important; }
+.sym-key { list-style:none; display:grid; grid-template-columns:repeat(auto-fill,minmax(132px,1fr)); gap:6px; margin-top:10px; font-size:14px; text-align:left; }
