@@ -215,10 +215,22 @@ window.Board3D = (() => {
     const c = renderer.domElement;
     if (c.dataset.size !== w + 'x' + h) {
       c.dataset.size = w + 'x' + h; renderer.setSize(w, h); camera.aspect = w / h;
-      const d = Math.max(18.5, 20 / camera.aspect);
-      // in verticale si guarda quasi dall'alto, così il tavolo riempie di più
-      const tall = camera.aspect < .9;
-      camera.position.set(0, d * (tall ? .96 : .84), d * (tall ? .28 : .54)); camera.lookAt(0, 0, .25); camera.updateProjectionMatrix();
+      const tall = camera.aspect < .9, dir = new THREE.Vector3(0, tall ? .96 : .9, tall ? .28 : .44).normalize();
+      const pts = [];
+      for (let i = 0; i < 48; i++) {
+        const x = Math.cos(i * TAU / 48), z = Math.sin(i * TAU / 48);
+        pts.push(new THREE.Vector3(x * 5.95, 0, z * 5.95), new THREE.Vector3(x * 1.4, 3.5, z * 1.4));
+      }
+      let d = 22, mid = 0;
+      for (let k = 0; k < 8; k++) {
+        camera.position.copy(dir).multiplyScalar(d); camera.position.z += mid; camera.lookAt(0, 0, mid);
+        camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+        const q = pts.map(p => p.clone().project(camera)), xs = q.map(p => Math.abs(p.x)), ys = q.map(p => p.y);
+        const top = Math.max(...ys), low = Math.min(...ys);
+        mid -= (top + low) / 2 * d * .28;
+        d *= Math.max(Math.max(...xs), (top - low) / 2) / .98;
+      }
+      camera.position.copy(dir).multiplyScalar(d); camera.position.z += mid; camera.lookAt(0, 0, mid); camera.updateProjectionMatrix();
     }
     if (rolling) {
       rolling.t = Math.min(1, rolling.t + dt / 1.2);

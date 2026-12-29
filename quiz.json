@@ -6368,5 +6368,1266 @@
    "Queen"
   ],
   "risposta_corretta": "Queen"
+ },
+ {
+  "id": "geo_k_00",
+  "categoria": "Geografia",
+  "difficolta": "bambini",
+  "domanda": "In quale Paese si trova la Torre Eiffel?",
+  "opzioni": [
+   "Francia",
+   "Spagna",
+   "Germania",
+   "Inghilterra"
+  ],
+  "risposta_corretta": "Francia"
+ },
+ {
+  "id": "geo_k_02",
+  "categoria": "Geografia",
+  "difficolta": "bambini",
+  "domanda": "Dove vivono i pinguini imperatore?",
+  "opzioni": [
+   "Amazzonia",
+   "Africa",
+   "Europa",
+   "Antartide"
+  ],
+  "risposta_corretta": "Antartide"
+ },
+ {
+  "id": "geo_k_03",
+  "categoria": "Geografia",
+  "difficolta": "bambini",
+  "domanda": "Come si chiama una terra circondata dal mare da tutti i lati?",
+  "opzioni": [
+   "Penisola",
+   "Isola",
+   "Montagna",
+   "Pianura"
+  ],
+  "risposta_corretta": "Isola"
+ },
+ {
+  "id": "geo_k_04",
+  "categoria": "Geografia",
+  "difficolta": "bambini",
+  "domanda": "Qual è la più grande isola italiana?",
+  "opzioni": [
+   "Capri",
+   "Sardegna",
+   "Elba",
+   "Sicilia"
+  ],
+  "risposta_corretta": "Sicilia"
+ },
+ {
+  "id": "geo_k_05",
+  "categoria": "Geografia",
+  "difficolta": "bambini",
+  "domanda": "Quale vulcano si vede da Napoli?",
+  "opzioni": [
+   "Etna",
+   "Vesuvio",
+   "Stromboli",
+   "Monte Bianco"
+  ],
+  "risposta_corretta": "Vesuvio"
+ },
+ {
+  "id": "geo_k_06",
+  "categoria": "Geografia",
+  "difficolta": "bambini",
+  "domanda": "In quale città ci sono le gondole?",
+  "opzioni": [
+   "Bari",
+   "Torino",
+   "Bologna",
+   "Venezia"
+  ],
+  "risposta_corretta": "Venezia"
+ },
+ {
+  "id": "geo_k_07",
+  "categoria": "Geografia",
+  "difficolta": "bambini",
+  "domanda": "In quale Paese si trova la Grande Muraglia?",
+  "opzioni": [
+   "India",
+   "Cina",
+   "Giappone",
+   "Egitto"
+  ],
+  "risposta_corretta": "Cina"
+ },
+ {
+  "id": "geo_k_08",
+  "categoria": "Geografia",
+  "difficolta": "bambini",
+  "domanda": "Di che colore è di solito il mare sul mappamondo?",
+  "opzioni": [
+   "Nero",
+   "Rosso",
+   "Giallo",
+   "Azzurro"
+  ],
+  "risposta_corretta": "Azzurro"
+ },
+ {
+  "id": "geo_k_09",
+  "categoria": "Geografia",
+  "difficolta": "bambini",
+  "domanda": "Quale catena di montagne separa l'Italia dal resto d'Europa?",
+  "opzioni": [
+   "Appennini",
+   "Alpi",
+   "Pirenei",
+   "Ande"
+  ],
+  "risposta_corretta": "Alpi"
+ },
+ {
+  "id": "sto_k_00",
+  "categoria": "Storia",
+  "difficolta": "bambini",
+  "domanda": "Quali grandi rettili vissero milioni di anni fa?",
+  "opzioni": [
+   "Coccodrilli giganti di oggi",
+   "Dinosauri",
+   "Draghi",
+   "Mammut"
+  ],
+  "risposta_corretta": "Dinosauri"
+ },
+ {
+  "id": "sto_k_01",
+  "categoria": "Storia",
+  "difficolta": "bambini",
+  "domanda": "Come si chiamavano i combattenti nel Colosseo?",
+  "opzioni": [
+   "Vichinghi",
+   "Cavalieri",
+   "Pirati",
+   "Gladiatori"
+  ],
+  "risposta_corretta": "Gladiatori"
+ },
+ {
+  "id": "sto_k_02",
+  "categoria": "Storia",
+  "difficolta": "bambini",
+  "domanda": "Dove vivevano di solito i cavalieri e i re nel Medioevo?",
+  "opzioni": [
+   "Nelle tende",
+   "Nei castelli",
+   "Negli igloo",
+   "Nei grattacieli"
+  ],
+  "risposta_corretta": "Nei castelli"
+ },
+ {
+  "id": "sto_k_03",
+  "categoria": "Storia",
+  "difficolta": "bambini",
+  "domanda": "Quale animale allattò Romolo e Remo nella leggenda?",
+  "opzioni": [
+   "Una leonessa",
+   "Una mucca",
+   "Un'orsa",
+   "Una lupa"
+  ],
+  "risposta_corretta": "Una lupa"
+ },
+ {
+  "id": "sto_k_04",
+  "categoria": "Storia",
+  "difficolta": "bambini",
+  "domanda": "Che cosa usavano gli uomini primitivi per cuocere il cibo?",
+  "opzioni": [
+   "Il forno elettrico",
+   "Il fuoco",
+   "Il microonde",
+   "Il gas"
+  ],
+  "risposta_corretta": "Il fuoco"
+ },
+ {
+  "id": "sto_k_05",
+  "categoria": "Storia",
+  "difficolta": "bambini",
+  "domanda": "Con quale animale gigante di legno i Greci entrarono a Troia?",
+  "opzioni": [
+   "Un leone",
+   "Un elefante",
+   "Un toro",
+   "Un cavallo"
+  ],
+  "risposta_corretta": "Un cavallo"
+ },
+ {
+  "id": "sto_k_06",
+  "categoria": "Storia",
+  "difficolta": "bambini",
+  "domanda": "Di che cosa erano armati i cavalieri?",
+  "opzioni": [
+   "Fucile",
+   "Spada e scudo",
+   "Fionda laser",
+   "Cannocchiale"
+  ],
+  "risposta_corretta": "Spada e scudo"
+ },
+ {
+  "id": "sto_k_07",
+  "categoria": "Storia",
+  "difficolta": "bambini",
+  "domanda": "Come si chiama l'animale peloso preistorico simile a un elefante?",
+  "opzioni": [
+   "Tricheco",
+   "Rinoceronte",
+   "Bisonte",
+   "Mammut"
+  ],
+  "risposta_corretta": "Mammut"
+ },
+ {
+  "id": "sci_k_00",
+  "categoria": "Scienza",
+  "difficolta": "bambini",
+  "domanda": "Quante zampe ha un insetto?",
+  "opzioni": [
+   "Quattro",
+   "Sei",
+   "Otto",
+   "Dieci"
+  ],
+  "risposta_corretta": "Sei"
+ },
+ {
+  "id": "sci_k_01",
+  "categoria": "Scienza",
+  "difficolta": "bambini",
+  "domanda": "Quale animale produce il miele?",
+  "opzioni": [
+   "Mosca",
+   "Farfalla",
+   "Formica",
+   "Ape"
+  ],
+  "risposta_corretta": "Ape"
+ },
+ {
+  "id": "sci_k_02",
+  "categoria": "Scienza",
+  "difficolta": "bambini",
+  "domanda": "Che cosa serve a una pianta per crescere?",
+  "opzioni": [
+   "Sale e buio",
+   "Acqua e luce",
+   "Sabbia e ghiaccio",
+   "Latte e zucchero"
+  ],
+  "risposta_corretta": "Acqua e luce"
+ },
+ {
+  "id": "sci_k_03",
+  "categoria": "Scienza",
+  "difficolta": "bambini",
+  "domanda": "Che cosa diventa un bruco?",
+  "opzioni": [
+   "Uccello",
+   "Lumaca",
+   "Rana",
+   "Farfalla"
+  ],
+  "risposta_corretta": "Farfalla"
+ },
+ {
+  "id": "sci_k_04",
+  "categoria": "Scienza",
+  "difficolta": "bambini",
+  "domanda": "Quale animale è un mammifero che vive nel mare?",
+  "opzioni": [
+   "Squalo",
+   "Delfino",
+   "Tonno",
+   "Polpo"
+  ],
+  "risposta_corretta": "Delfino"
+ },
+ {
+  "id": "sci_k_05",
+  "categoria": "Scienza",
+  "difficolta": "bambini",
+  "domanda": "Con quale organo respiriamo?",
+  "opzioni": [
+   "Reni",
+   "Stomaco",
+   "Fegato",
+   "Polmoni"
+  ],
+  "risposta_corretta": "Polmoni"
+ },
+ {
+  "id": "sci_k_06",
+  "categoria": "Scienza",
+  "difficolta": "bambini",
+  "domanda": "Che cosa compare spesso in cielo dopo la pioggia con il sole?",
+  "opzioni": [
+   "Cometa",
+   "Arcobaleno",
+   "Eclissi",
+   "Aurora"
+  ],
+  "risposta_corretta": "Arcobaleno"
+ },
+ {
+  "id": "sci_k_07",
+  "categoria": "Scienza",
+  "difficolta": "bambini",
+  "domanda": "Quanti sensi si contano di solito?",
+  "opzioni": [
+   "Dieci",
+   "Tre",
+   "Quattro",
+   "Cinque"
+  ],
+  "risposta_corretta": "Cinque"
+ },
+ {
+  "id": "sci_k_08",
+  "categoria": "Scienza",
+  "difficolta": "bambini",
+  "domanda": "Che cosa attira il ferro?",
+  "opzioni": [
+   "Gomma",
+   "Calamita",
+   "Legno",
+   "Vetro"
+  ],
+  "risposta_corretta": "Calamita"
+ },
+ {
+  "id": "art_k_00",
+  "categoria": "Arte",
+  "difficolta": "bambini",
+  "domanda": "Quali sono i tre colori primari in pittura?",
+  "opzioni": [
+   "Nero, bianco, grigio",
+   "Verde, viola, rosa",
+   "Rosso, giallo, blu",
+   "Arancio, verde, marrone"
+  ],
+  "risposta_corretta": "Rosso, giallo, blu"
+ },
+ {
+  "id": "art_k_01",
+  "categoria": "Arte",
+  "difficolta": "bambini",
+  "domanda": "Che colore si ottiene mescolando rosso e giallo?",
+  "opzioni": [
+   "Arancione",
+   "Verde",
+   "Viola",
+   "Azzurro"
+  ],
+  "risposta_corretta": "Arancione"
+ },
+ {
+  "id": "art_k_02",
+  "categoria": "Arte",
+  "difficolta": "bambini",
+  "domanda": "Che colore si ottiene mescolando rosso e bianco?",
+  "opzioni": [
+   "Verde",
+   "Marrone",
+   "Rosa",
+   "Grigio"
+  ],
+  "risposta_corretta": "Rosa"
+ },
+ {
+  "id": "art_k_03",
+  "categoria": "Arte",
+  "difficolta": "bambini",
+  "domanda": "Quale strumento si suona soffiando?",
+  "opzioni": [
+   "Flauto",
+   "Chitarra",
+   "Tamburo",
+   "Violino"
+  ],
+  "risposta_corretta": "Flauto"
+ },
+ {
+  "id": "art_k_04",
+  "categoria": "Arte",
+  "difficolta": "bambini",
+  "domanda": "Come si chiama chi scolpisce le statue?",
+  "opzioni": [
+   "Pilota",
+   "Fornaio",
+   "Scultore",
+   "Giardiniere"
+  ],
+  "risposta_corretta": "Scultore"
+ },
+ {
+  "id": "art_k_05",
+  "categoria": "Arte",
+  "difficolta": "bambini",
+  "domanda": "Dove si possono ammirare quadri e statue?",
+  "opzioni": [
+   "Museo",
+   "Farmacia",
+   "Officina",
+   "Stadio"
+  ],
+  "risposta_corretta": "Museo"
+ },
+ {
+  "id": "art_k_06",
+  "categoria": "Arte",
+  "difficolta": "bambini",
+  "domanda": "Quante corde ha di solito una chitarra classica?",
+  "opzioni": [
+   "Dieci",
+   "Quattro",
+   "Sei",
+   "Due"
+  ],
+  "risposta_corretta": "Sei"
+ },
+ {
+  "id": "art_k_07",
+  "categoria": "Arte",
+  "difficolta": "bambini",
+  "domanda": "Chi dirige un'orchestra?",
+  "opzioni": [
+   "Il direttore",
+   "L'arbitro",
+   "Il capitano",
+   "Il regista"
+  ],
+  "risposta_corretta": "Il direttore"
+ },
+ {
+  "id": "spo_k_00",
+  "categoria": "Sport",
+  "difficolta": "bambini",
+  "domanda": "In quale sport si nuota in piscina?",
+  "opzioni": [
+   "Ciclismo",
+   "Sci",
+   "Nuoto",
+   "Scherma"
+  ],
+  "risposta_corretta": "Nuoto"
+ },
+ {
+  "id": "spo_k_01",
+  "categoria": "Sport",
+  "difficolta": "bambini",
+  "domanda": "Che cosa si usa per pedalare in una gara?",
+  "opzioni": [
+   "Bicicletta",
+   "Monopattino a motore",
+   "Canoa",
+   "Slitta"
+  ],
+  "risposta_corretta": "Bicicletta"
+ },
+ {
+  "id": "spo_k_02",
+  "categoria": "Sport",
+  "difficolta": "bambini",
+  "domanda": "Di che colore è il cartellino dell'espulsione nel calcio?",
+  "opzioni": [
+   "Blu",
+   "Verde",
+   "Rosso",
+   "Bianco"
+  ],
+  "risposta_corretta": "Rosso"
+ },
+ {
+  "id": "spo_k_03",
+  "categoria": "Sport",
+  "difficolta": "bambini",
+  "domanda": "Chi può toccare il pallone con le mani nel calcio?",
+  "opzioni": [
+   "Il portiere",
+   "L'attaccante",
+   "Il terzino",
+   "Nessuno"
+  ],
+  "risposta_corretta": "Il portiere"
+ },
+ {
+  "id": "spo_k_04",
+  "categoria": "Sport",
+  "difficolta": "bambini",
+  "domanda": "Su che cosa si scia?",
+  "opzioni": [
+   "Sull'asfalto",
+   "Sull'erba alta",
+   "Sulla neve",
+   "Sul fango"
+  ],
+  "risposta_corretta": "Sulla neve"
+ },
+ {
+  "id": "spo_k_05",
+  "categoria": "Sport",
+  "difficolta": "bambini",
+  "domanda": "Quanti cerchi ha il simbolo olimpico?",
+  "opzioni": [
+   "Cinque",
+   "Tre",
+   "Quattro",
+   "Sei"
+  ],
+  "risposta_corretta": "Cinque"
+ },
+ {
+  "id": "spo_k_06",
+  "categoria": "Sport",
+  "difficolta": "bambini",
+  "domanda": "In quale sport si tira con l'arco?",
+  "opzioni": [
+   "Golf",
+   "Judo",
+   "Tiro con l'arco",
+   "Rugby"
+  ],
+  "risposta_corretta": "Tiro con l'arco"
+ },
+ {
+  "id": "spo_k_07",
+  "categoria": "Sport",
+  "difficolta": "bambini",
+  "domanda": "Che cosa si indossa in testa per andare in bicicletta sicuri?",
+  "opzioni": [
+   "Casco",
+   "Cilindro",
+   "Corona",
+   "Sombrero"
+  ],
+  "risposta_corretta": "Casco"
+ },
+ {
+  "id": "int_k_00",
+  "categoria": "Intrattenimento",
+  "difficolta": "bambini",
+  "domanda": "Chi perse la scarpetta di cristallo?",
+  "opzioni": [
+   "Raperonzolo",
+   "Biancaneve",
+   "Cenerentola",
+   "Belle"
+  ],
+  "risposta_corretta": "Cenerentola"
+ },
+ {
+  "id": "int_k_01",
+  "categoria": "Intrattenimento",
+  "difficolta": "bambini",
+  "domanda": "Quanti sono i nani di Biancaneve?",
+  "opzioni": [
+   "Sette",
+   "Cinque",
+   "Sei",
+   "Otto"
+  ],
+  "risposta_corretta": "Sette"
+ },
+ {
+  "id": "int_k_02",
+  "categoria": "Intrattenimento",
+  "difficolta": "bambini",
+  "domanda": "Che animale mangia la nonna di Cappuccetto Rosso?",
+  "opzioni": [
+   "Volpe",
+   "Orso",
+   "Lupo",
+   "Tigre"
+  ],
+  "risposta_corretta": "Lupo"
+ },
+ {
+  "id": "int_k_03",
+  "categoria": "Intrattenimento",
+  "difficolta": "bambini",
+  "domanda": "Che cosa succede a Pinocchio quando dice bugie?",
+  "opzioni": [
+   "Gli si allunga il naso",
+   "Gli crescono i baffi",
+   "Diventa blu",
+   "Si addormenta"
+  ],
+  "risposta_corretta": "Gli si allunga il naso"
+ },
+ {
+  "id": "int_k_04",
+  "categoria": "Intrattenimento",
+  "difficolta": "bambini",
+  "domanda": "Di che colore sono i Puffi?",
+  "opzioni": [
+   "Gialli",
+   "Verdi",
+   "Blu",
+   "Rossi"
+  ],
+  "risposta_corretta": "Blu"
+ },
+ {
+  "id": "int_k_05",
+  "categoria": "Intrattenimento",
+  "difficolta": "bambini",
+  "domanda": "Di che colore è Peppa Pig?",
+  "opzioni": [
+   "Rosa",
+   "Verde",
+   "Viola",
+   "Azzurra"
+  ],
+  "risposta_corretta": "Rosa"
+ },
+ {
+  "id": "int_k_06",
+  "categoria": "Intrattenimento",
+  "difficolta": "bambini",
+  "domanda": "Chi è l'amico di Peter Pan che fa la magia con la polvere?",
+  "opzioni": [
+   "Uncino",
+   "Wendy",
+   "Trilli",
+   "Spugna"
+  ],
+  "risposta_corretta": "Trilli"
+ },
+ {
+  "id": "int_k_07",
+  "categoria": "Intrattenimento",
+  "difficolta": "bambini",
+  "domanda": "Quanti erano i porcellini della fiaba?",
+  "opzioni": [
+   "Tre",
+   "Due",
+   "Quattro",
+   "Sette"
+  ],
+  "risposta_corretta": "Tre"
+ },
+ {
+  "id": "int_f_00",
+  "categoria": "Intrattenimento",
+  "difficolta": "bambini",
+  "domanda": "Che animale è Doraemon?",
+  "opzioni": [
+   "Un gatto robot",
+   "Un cane robot",
+   "Un orso",
+   "Un procione"
+  ],
+  "risposta_corretta": "Un gatto robot"
+ },
+ {
+  "id": "int_f_01",
+  "categoria": "Intrattenimento",
+  "difficolta": "bambini",
+  "domanda": "Di che colore è Pikachu?",
+  "opzioni": [
+   "Viola",
+   "Blu",
+   "Verde",
+   "Giallo"
+  ],
+  "risposta_corretta": "Giallo"
+ },
+ {
+  "id": "int_f_02",
+  "categoria": "Intrattenimento",
+  "difficolta": "bambini",
+  "domanda": "Chi è il migliore amico di Pikachu nel cartone?",
+  "opzioni": [
+   "Goku",
+   "Nobita",
+   "Ash",
+   "Conan"
+  ],
+  "risposta_corretta": "Ash"
+ },
+ {
+  "id": "int_f_03",
+  "categoria": "Intrattenimento",
+  "difficolta": "bambini",
+  "domanda": "Che cosa mangia Braccio di Ferro per diventare forte?",
+  "opzioni": [
+   "Carote",
+   "Spinaci",
+   "Banane",
+   "Biscotti"
+  ],
+  "risposta_corretta": "Spinaci"
+ },
+ {
+  "id": "int_f_05",
+  "categoria": "Intrattenimento",
+  "difficolta": "bambini",
+  "domanda": "Di che animale è fatta la famiglia di Paperino?",
+  "opzioni": [
+   "Galline",
+   "Topi",
+   "Cani",
+   "Paperi"
+  ],
+  "risposta_corretta": "Paperi"
+ },
+ {
+  "id": "int_f_06",
+  "categoria": "Intrattenimento",
+  "difficolta": "bambini",
+  "domanda": "Come si chiama lo zio ricchissimo di Paperino?",
+  "opzioni": [
+   "Pippo",
+   "Gastone",
+   "Paperone",
+   "Archimede"
+  ],
+  "risposta_corretta": "Paperone"
+ },
+ {
+  "id": "int_f_07",
+  "categoria": "Intrattenimento",
+  "difficolta": "bambini",
+  "domanda": "Di che colore è la tuta di Super Mario insieme alla maglia rossa?",
+  "opzioni": [
+   "Verde",
+   "Blu",
+   "Gialla",
+   "Viola"
+  ],
+  "risposta_corretta": "Blu"
+ },
+ {
+  "id": "int_f_08",
+  "categoria": "Intrattenimento",
+  "difficolta": "bambini",
+  "domanda": "Quale supereroe lancia ragnatele?",
+  "opzioni": [
+   "Spider-Man",
+   "Batman",
+   "Superman",
+   "Hulk"
+  ],
+  "risposta_corretta": "Spider-Man"
+ },
+ {
+  "id": "int_f_09",
+  "categoria": "Intrattenimento",
+  "difficolta": "bambini",
+  "domanda": "Di che colore diventa Hulk?",
+  "opzioni": [
+   "Giallo",
+   "Blu",
+   "Rosso",
+   "Verde"
+  ],
+  "risposta_corretta": "Verde"
+ },
+ {
+  "id": "int_f_10",
+  "categoria": "Intrattenimento",
+  "difficolta": "bambini",
+  "domanda": "Come si chiama il cagnolino di Asterix e Obelix?",
+  "opzioni": [
+   "Rex",
+   "Pluto",
+   "Idefix",
+   "Snoopy"
+  ],
+  "risposta_corretta": "Idefix"
+ },
+ {
+  "id": "int_f_11",
+  "categoria": "Intrattenimento",
+  "difficolta": "bambini",
+  "domanda": "Che animale è Snoopy?",
+  "opzioni": [
+   "Un gatto",
+   "Un cane",
+   "Un coniglio",
+   "Un topo"
+  ],
+  "risposta_corretta": "Un cane"
+ },
+ {
+  "id": "int_f_12",
+  "categoria": "Intrattenimento",
+  "difficolta": "bambini",
+  "domanda": "Qual è il piatto preferito di Doraemon?",
+  "opzioni": [
+   "I dorayaki",
+   "La pizza",
+   "Il sushi",
+   "Le lasagne"
+  ],
+  "risposta_corretta": "I dorayaki"
+ },
+ {
+  "id": "int_f_13",
+  "categoria": "Intrattenimento",
+  "difficolta": "bambini",
+  "domanda": "Che animale è Garfield?",
+  "opzioni": [
+   "Una tigre",
+   "Un leone",
+   "Un cane",
+   "Un gatto"
+  ],
+  "risposta_corretta": "Un gatto"
+ },
+ {
+  "id": "int_f_14",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Chi è l'autore del manga Dragon Ball?",
+  "opzioni": [
+   "Masashi Kishimoto",
+   "Eiichiro Oda",
+   "Akira Toriyama",
+   "Go Nagai"
+  ],
+  "risposta_corretta": "Akira Toriyama"
+ },
+ {
+  "id": "int_f_15",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Chi ha creato One Piece?",
+  "opzioni": [
+   "Akira Toriyama",
+   "Eiichiro Oda",
+   "Tite Kubo",
+   "Hajime Isayama"
+  ],
+  "risposta_corretta": "Eiichiro Oda"
+ },
+ {
+  "id": "int_f_16",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Qual è il sogno di Naruto?",
+  "opzioni": [
+   "Diventare Hokage",
+   "Diventare il re dei pirati",
+   "Diventare Shinigami",
+   "Vincere il torneo Tenkaichi"
+  ],
+  "risposta_corretta": "Diventare Hokage"
+ },
+ {
+  "id": "int_f_17",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Quale studio ha prodotto La città incantata?",
+  "opzioni": [
+   "Pixar",
+   "Toei Animation",
+   "Madhouse",
+   "Studio Ghibli"
+  ],
+  "risposta_corretta": "Studio Ghibli"
+ },
+ {
+  "id": "int_f_18",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Chi ha creato il robot Mazinga Z?",
+  "opzioni": [
+   "Leiji Matsumoto",
+   "Osamu Tezuka",
+   "Go Nagai",
+   "Monkey Punch"
+  ],
+  "risposta_corretta": "Go Nagai"
+ },
+ {
+  "id": "int_f_19",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Chi è l'autore di Astro Boy?",
+  "opzioni": [
+   "Go Nagai",
+   "Osamu Tezuka",
+   "Rumiko Takahashi",
+   "Akira Toriyama"
+  ],
+  "risposta_corretta": "Osamu Tezuka"
+ },
+ {
+  "id": "int_f_20",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Chi ha creato Capitan Harlock?",
+  "opzioni": [
+   "Leiji Matsumoto",
+   "Go Nagai",
+   "Osamu Tezuka",
+   "Tsukasa Hojo"
+  ],
+  "risposta_corretta": "Leiji Matsumoto"
+ },
+ {
+  "id": "int_f_21",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Chi ha creato Lupin III?",
+  "opzioni": [
+   "Gosho Aoyama",
+   "Leiji Matsumoto",
+   "Go Nagai",
+   "Monkey Punch"
+  ],
+  "risposta_corretta": "Monkey Punch"
+ },
+ {
+  "id": "int_f_22",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Chi è l'autore di Detective Conan?",
+  "opzioni": [
+   "Rumiko Takahashi",
+   "Tsukasa Hojo",
+   "Gosho Aoyama",
+   "Masami Kurumada"
+  ],
+  "risposta_corretta": "Gosho Aoyama"
+ },
+ {
+  "id": "int_f_23",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Chi ha scritto e disegnato Lamù?",
+  "opzioni": [
+   "Naoko Takeuchi",
+   "Rumiko Takahashi",
+   "Riyoko Ikeda",
+   "Yumiko Igarashi"
+  ],
+  "risposta_corretta": "Rumiko Takahashi"
+ },
+ {
+  "id": "int_f_24",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Chi ha creato il fumetto italiano Corto Maltese?",
+  "opzioni": [
+   "Hugo Pratt",
+   "Milo Manara",
+   "Guido Crepax",
+   "Bonvi"
+  ],
+  "risposta_corretta": "Hugo Pratt"
+ },
+ {
+  "id": "int_f_25",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Chi ha creato Dylan Dog?",
+  "opzioni": [
+   "Hugo Pratt",
+   "Sergio Bonelli",
+   "Max Bunker",
+   "Tiziano Sclavi"
+  ],
+  "risposta_corretta": "Tiziano Sclavi"
+ },
+ {
+  "id": "int_f_26",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Quale casa editrice pubblica Tex?",
+  "opzioni": [
+   "Mondadori",
+   "Panini",
+   "Sergio Bonelli Editore",
+   "Astorina"
+  ],
+  "risposta_corretta": "Sergio Bonelli Editore"
+ },
+ {
+  "id": "int_f_27",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Chi sono le autrici che crearono Diabolik?",
+  "opzioni": [
+   "Le sorelle Fontana",
+   "Angela e Luciana Giussani",
+   "Le sorelle Bandiera",
+   "Le sorelle Lescano"
+  ],
+  "risposta_corretta": "Angela e Luciana Giussani"
+ },
+ {
+  "id": "int_f_28",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "In quale città vive Batman?",
+  "opzioni": [
+   "Gotham City",
+   "Metropolis",
+   "Central City",
+   "Springfield"
+  ],
+  "risposta_corretta": "Gotham City"
+ },
+ {
+  "id": "int_f_29",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Chi ha disegnato i Peanuts?",
+  "opzioni": [
+   "Quino",
+   "Bill Watterson",
+   "Jim Davis",
+   "Charles M. Schulz"
+  ],
+  "risposta_corretta": "Charles M. Schulz"
+ },
+ {
+  "id": "int_f_30",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Chi ha creato Mafalda?",
+  "opzioni": [
+   "Bonvi",
+   "Charles M. Schulz",
+   "Quino",
+   "Jacovitti"
+  ],
+  "risposta_corretta": "Quino"
+ },
+ {
+  "id": "int_sds_00",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Chi è l'autore di The Seven Deadly Sins?",
+  "opzioni": [
+   "Nakaba Suzuki",
+   "Hiro Mashima",
+   "Tite Kubo",
+   "Yuki Tabata"
+  ],
+  "risposta_corretta": "Nakaba Suzuki"
+ },
+ {
+  "id": "int_sds_01",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Chi è il capitano dei Seven Deadly Sins?",
+  "opzioni": [
+   "Gilthunder",
+   "Ban",
+   "Escanor",
+   "Meliodas"
+  ],
+  "risposta_corretta": "Meliodas"
+ },
+ {
+  "id": "int_sds_02",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Quale peccato rappresenta Meliodas?",
+  "opzioni": [
+   "Avidità",
+   "Superbia",
+   "Ira",
+   "Accidia"
+  ],
+  "risposta_corretta": "Ira"
+ },
+ {
+  "id": "int_sds_03",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Quale peccato rappresenta Ban?",
+  "opzioni": [
+   "Gola",
+   "Avidità",
+   "Invidia",
+   "Lussuria"
+  ],
+  "risposta_corretta": "Avidità"
+ },
+ {
+  "id": "int_sds_04",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Quale peccato rappresenta Diane?",
+  "opzioni": [
+   "Invidia",
+   "Ira",
+   "Gola",
+   "Superbia"
+  ],
+  "risposta_corretta": "Invidia"
+ },
+ {
+  "id": "int_sds_05",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Quale peccato rappresenta King?",
+  "opzioni": [
+   "Invidia",
+   "Avidità",
+   "Lussuria",
+   "Accidia"
+  ],
+  "risposta_corretta": "Accidia"
+ },
+ {
+  "id": "int_sds_06",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Quale peccato rappresenta Gowther?",
+  "opzioni": [
+   "Ira",
+   "Accidia",
+   "Lussuria",
+   "Gola"
+  ],
+  "risposta_corretta": "Lussuria"
+ },
+ {
+  "id": "int_sds_07",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Quale peccato rappresenta Merlin?",
+  "opzioni": [
+   "Invidia",
+   "Gola",
+   "Superbia",
+   "Avidità"
+  ],
+  "risposta_corretta": "Gola"
+ },
+ {
+  "id": "int_sds_08",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Quale peccato rappresenta Escanor?",
+  "opzioni": [
+   "Superbia",
+   "Ira",
+   "Accidia",
+   "Lussuria"
+  ],
+  "risposta_corretta": "Superbia"
+ },
+ {
+  "id": "int_sds_09",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Come si chiama il maialino parlante che accompagna Meliodas?",
+  "opzioni": [
+   "Chopper",
+   "Happy",
+   "Kon",
+   "Hawk"
+  ],
+  "risposta_corretta": "Hawk"
+ },
+ {
+  "id": "int_sds_10",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Come si chiama la principessa di Liones che cerca i Sins?",
+  "opzioni": [
+   "Veronica",
+   "Elaine",
+   "Elizabeth",
+   "Margaret"
+  ],
+  "risposta_corretta": "Elizabeth"
+ },
+ {
+  "id": "int_sds_11",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Come si chiama la taverna gestita da Meliodas?",
+  "opzioni": [
+   "Fairy Tail",
+   "Boar Hat",
+   "Baratie",
+   "Ichiraku"
+  ],
+  "risposta_corretta": "Boar Hat"
+ },
+ {
+  "id": "int_sds_12",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "A quale razza appartiene Diane?",
+  "opzioni": [
+   "Giganti",
+   "Fate",
+   "Demoni",
+   "Dee"
+  ],
+  "risposta_corretta": "Giganti"
+ },
+ {
+  "id": "int_sds_13",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "In quale momento del giorno Escanor raggiunge il massimo potere?",
+  "opzioni": [
+   "Tramonto",
+   "Mezzanotte",
+   "Alba",
+   "Mezzogiorno"
+  ],
+  "risposta_corretta": "Mezzogiorno"
+ },
+ {
+  "id": "int_sds_14",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Come si chiama la lancia spirituale di King?",
+  "opzioni": [
+   "Lostvayne",
+   "Rhitta",
+   "Chastiefol",
+   "Courechouse"
+  ],
+  "risposta_corretta": "Chastiefol"
+ },
+ {
+  "id": "int_sds_15",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Come si chiama l'ascia sacra di Escanor?",
+  "opzioni": [
+   "Chastiefol",
+   "Rhitta",
+   "Gideon",
+   "Aldan"
+  ],
+  "risposta_corretta": "Rhitta"
+ },
+ {
+  "id": "int_sds_16",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Quale dei Sins è immortale dopo aver bevuto dalla Fonte della giovinezza?",
+  "opzioni": [
+   "Ban",
+   "King",
+   "Gowther",
+   "Meliodas"
+  ],
+  "risposta_corretta": "Ban"
  }
 ]

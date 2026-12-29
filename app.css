@@ -1686,3 +1686,16 @@ body { padding-bottom:calc(76px + env(safe-area-inset-bottom,0px)) !important; }
 body:has(section:not(.hidden) > #boardStage:not(.hidden)):not(.show-bars) :is(.hud, .tabbar) { display:none !important; }
 body:has(section:not(.hidden) > #boardStage:not(.hidden)):not(.show-bars) { padding-top:env(safe-area-inset-top,0px) !important; padding-bottom:env(safe-area-inset-bottom,0px) !important; }
 body:not(.show-bars) .tp-board.is-3d { height:calc(100dvh - 170px - env(safe-area-inset-top,0px)) !important; }
+
+/* v10.6: meno spazi vuoti, legenda a colori */
+.sym-key { display:flex !important; flex-wrap:wrap; justify-content:center; gap:5px !important; margin-top:6px; }
+.sym-key li { padding:4px 9px; border-radius:999px; background:#f8f1de; color:#10251a; font-size:13px; font-weight:700; }
+.sym-key .k-geo { background:#1f9fd0; } .sym-key .k-sto, .sym-key .k-sede { background:#f2bb2b; }
+.sym-key .k-sci { background:#35c07f; } .sym-key .k-art { background:#9447e0; color:#fff; }
+.sym-key .k-spo { background:#f58a2c; } .sym-key .k-int { background:#f2568a; }
+#barsToggle { top:4px; right:4px; min-height:44px; }
+#boardMoveMsg:empty { display:none; }
+.dice-panel { margin:0 !important; }
+body:has(section:not(.hidden) > #boardStage:not(.hidden)) .shell { padding:4px !important; max-width:none !important; }
+:has(> #boardStage:not(.hidden)) { padding:2px !important; border:0 !important; }
+body:not(.show-bars) .tp-board.is-3d, .tp-board.is-3d { height:min(calc(100dvh - 190px), 108vw) !important; min-height:320px; }

@@ -1,5 +1,5 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v10-5';
+const SW_VERSION = 'sophia-v10-9';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
@@ -9,9 +9,9 @@ const ASSETS = [
   './icon-512.png',
   './icon-maskable.png',
   './quiz.json',
-  './app.css',
-  './app.js',
-  './board3d.js',
+  './app.css?v=106',
+  './app.js?v=106',
+  './board3d.js?v=106',
   './vendor/three.min.js',
 ];
 
@@ -69,7 +69,7 @@ self.addEventListener('fetch', (event) => {
 
   if (networkFirst) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then((res) => {
           if (res && res.ok) {
             const clone = res.clone();

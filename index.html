@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-maskable.png" />
-  <link rel="stylesheet" href="app.css" />
+  <link rel="stylesheet" href="app.css?v=106" />
 </head>
 <body>
   <canvas id="fxCanvas"></canvas>
@@ -206,8 +206,8 @@
             <p class="sub" id="boardMoveMsg" style="margin-top:10px;"></p>
             <div class="tp-legend" id="tpLegend"></div>
             <ul class="sym-key" aria-label="Legenda dei simboli">
-              <li>🌍 Geografia</li><li>🏛️ Storia</li><li>🔬 Scienza</li><li>🎨 Arte</li><li>⚽ Sport</li><li>🎬 Spettacolo</li>
-              <li>🎲 Tira ancora</li><li>🚀 Avanti di 1</li><li>⚠️ Trappola</li><li>❓ Difficile</li><li>🟡 Disco oro: sede</li>
+              <li class="k-geo">🌍 Geografia</li><li class="k-sto">🏛️ Storia</li><li class="k-sci">🔬 Scienza</li><li class="k-art">🎨 Arte</li><li class="k-spo">⚽ Sport</li><li class="k-int">🎬 Spettacolo</li>
+              <li>🎲 Tira ancora</li><li>🚀 Avanti di 1</li><li>⚠️ Trappola</li><li>❓ Difficile</li><li class="k-sede">🟡 Disco oro: sede</li>
             </ul>
           </div>
         </div>
@@ -376,7 +376,7 @@
   </div>
 
   <script src="vendor/three.min.js" defer></script>
-  <script src="board3d.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="board3d.js?v=106" defer></script>
+  <script src="app.js?v=106" defer></script>
 </body>
 </html>
