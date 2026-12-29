@@ -1,5 +1,7 @@
 # Orbita Quiz — Bet You Know It v9.0
 
+v10: stile Sophia dal logo, tabellone 3D ridisegnato, pedine da scacchi 3D, dadi smussati.
+
 PWA quiz multiplayer basata sulle meccaniche di **Trivial Pursuit: Bet You Know It**.
 
 ## v9.0

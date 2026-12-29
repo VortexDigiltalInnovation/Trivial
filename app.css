@@ -1638,3 +1638,14 @@ a.cta.primary { color: #fff; }
 .die i.pip { width: 10px; height: 10px; border-radius: 50%; background: #0f172a; }
 .die.rolling { animation: die-shake .25s linear infinite; }
 @keyframes die-shake { 25% { transform: rotate(14deg); } 75% { transform: rotate(-14deg); } }
+
+/* v10: stile Sophia (dal logo) */
+:root, body { --bg:#0c2117; --bg2:#163b2a; --glass:rgba(22,59,42,.9); --border:rgba(232,180,80,.32); --text:#f8f1de; --muted:#b9c7b5; --accent:#b44a20; --accent2:#e8b450; --gold:#e8b450; }
+body.light { --bg:#efe5cc; --bg2:#f8f1de; --glass:rgba(255,251,240,.95); --border:rgba(22,59,42,.22); --text:#163b2a; --muted:#4f6355; --accent2:#8a5a0c; --gold:#8a5a0c; }
+body, body.light, body[class*="theme-"] { background:linear-gradient(170deg,var(--bg2),var(--bg)) fixed; }
+.wordmark, h1, h2, h3 { font-family:Georgia,"Times New Roman",serif; letter-spacing:.02em; }
+.cta.primary { background:#b44a20; color:#fff8e8; box-shadow:0 4px 0 #6f2a10; }
+button, .cta { min-height:44px; }
+.tp-board.is-3d { height:min(100vw,66vh) !important; background:radial-gradient(circle at 50% 40%,#2f6247,#0c2117) !important; border:2px solid #d9982b; }
+.die { background:#f8f1de; box-shadow:0 5px 0 #d9982b; }
+.die i.pip { background:#163b2a; }

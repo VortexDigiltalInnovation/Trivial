@@ -1,19 +1,18 @@
-/* Orbita Quiz SW v9.0 */
-const SW_VERSION = 'orbita-quiz-v9-0';
+/* Orbita Quiz SW v10.0 */
+const SW_VERSION = 'sophia-v10-0';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable.png',
   './quiz.json',
   './app.css',
   './app.js',
   './board3d.js',
   './vendor/three.min.js',
-  './vendor/GLTFLoader.js',
-  './vendor/SkeletonUtils.js',
-  './vendor/robot.glb'
 ];
 
 self.addEventListener('install', (event) => {

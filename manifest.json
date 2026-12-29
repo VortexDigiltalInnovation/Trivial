@@ -1,17 +1,27 @@
 {
-  "name": "Orbita Quiz — Bet You Know It",
-  "short_name": "OrbitaQuiz",
+  "name": "Sophia",
+  "short_name": "Sophia",
   "description": "Trivial Pursuit Bet You Know It: 42 caselle, Sedi di Categoria, scommesse, spicchi, offline PWA.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#05070e",
-  "theme_color": "#7c3aed",
+  "background_color": "#10291e",
+  "theme_color": "#163b2a",
   "icons": [
     {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

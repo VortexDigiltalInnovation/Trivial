@@ -1,49 +1,98 @@
-/* Tabellone 3D: caselle, pedine animate (RobotExpressive, CC0) e dadi. */
+/* Tabellone 3D "Sophia": caselle, frecce, arco centrale, pedine e dadi. */
 window.Board3D = (() => {
-  let renderer, scene, camera, pivot, host, die = [], hubMesh = [], model = null, loading = false;
-  let spaces = [], tiles = [], last = null, dirty = null, clock, failed = false;
-  const pawns = [], R0 = 3.3, R1 = 5.4;
-  const UP = () => new THREE.Vector3(0, 1, 0);
-  // ordine facce di BoxGeometry: +x -x +y -y +z -z
+  let renderer, scene, camera, pivot, host, statics, failed = false, clock, rolling = null, die = [], wedges = [];
+  let spaces = [], last = null, heights = [];
+  const pawns = [], R0 = 4, R1 = 5.6, TAU = Math.PI * 2;
+  const GREEN = '#163b2a', CREAM = '#f8f1de', GOLD = '#d9982b', TERRA = '#b44a20';
+  const col = c => new THREE.Color(c).convertSRGBToLinear();
+  const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: col(c), roughness: .55, ...o });
+  const gold = () => mat(GOLD, { metalness: .55, roughness: .32 });
+  function mesh(g, m, x = 0, y = 0, z = 0, parent = statics) {
+    const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; parent.add(o); return o;
+  }
+  const cyl = (rt, rb, h, n = 64) => new THREE.CylinderGeometry(rt, rb, h, n);
+  function tex(w, h, draw) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'));
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t;
+  }
+  function decal(w, h, map, parent = statics) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map, transparent: true, roughness: .7 }));
+    m.receiveShadow = true; parent.add(m); return m;
+  }
+  function flat(o, angle, r, y) {
+    o.position.set(Math.cos(angle) * r, y, Math.sin(angle) * r);
+    o.rotation.set(-Math.PI / 2, 0, -angle - Math.PI / 2); return o;
+  }
+  function sector(ri, ro, a0, a1, h, color) {
+    const s = new THREE.Shape();
+    s.absarc(0, 0, ro, -a1, -a0, false); s.absarc(0, 0, ri, -a0, -a1, true);
+    const g = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: true, bevelSize: .025, bevelThickness: .025, bevelSegments: 2, curveSegments: 8 });
+    g.rotateX(-Math.PI / 2); return mesh(g, mat(color));
+  }
+  const symbol = (text, fg, ring) => tex(128, 128, x => {
+    x.lineWidth = 11; x.strokeStyle = fg;
+    if (ring) { x.beginPath(); x.arc(64, 64, 38, 0, TAU); x.stroke(); }
+    x.fillStyle = fg; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = `900 ${text.length > 1 ? 56 : 76}px Georgia, serif`; x.fillText(text, 64, 70);
+  });
+
+  // dadi: cubo smussato, facce avorio con bordo oro
   const FACE = [3, 4, 1, 6, 2, 5];
   const NORMAL = { 3: [1,0,0], 4: [-1,0,0], 1: [0,1,0], 6: [0,-1,0], 2: [0,0,1], 5: [0,0,-1] };
   const PIPS = { 1:[[1,1]], 2:[[0,0],[2,2]], 3:[[0,0],[1,1],[2,2]], 4:[[0,0],[2,0],[0,2],[2,2]],
     5:[[0,0],[2,0],[1,1],[0,2],[2,2]], 6:[[0,0],[2,0],[0,1],[2,1],[0,2],[2,2]] };
-
-  function canvasTex(w, h, draw) {
-    const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'));
-    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t;
-  }
   function dieMesh() {
-    const mats = FACE.map(v => new THREE.MeshStandardMaterial({ roughness: .35, map: canvasTex(128, 128, x => {
-      x.fillStyle = '#f8fafc'; x.fillRect(0, 0, 128, 128);
-      x.strokeStyle = '#94a3b8'; x.lineWidth = 6; x.strokeRect(0, 0, 128, 128);
-      x.fillStyle = v === 1 ? '#dc2626' : '#0f172a';
-      PIPS[v].forEach(([i, j]) => { x.beginPath(); x.arc(30 + i * 34, 30 + j * 34, 13, 0, 7); x.fill(); });
+    const g = new THREE.BoxGeometry(.95, .95, .95, 8, 8, 8), p = g.attributes.position, v = new THREE.Vector3(), c = new THREE.Vector3();
+    const k = .95 / 2 - .16;
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i); c.copy(v).clampScalar(-k, k); v.sub(c).setLength(.16).add(c); p.setXYZ(i, v.x, v.y, v.z);
+    }
+    g.computeVertexNormals();
+    const mats = FACE.map(n => new THREE.MeshStandardMaterial({ roughness: .3, map: tex(128, 128, x => {
+      x.fillStyle = CREAM; x.fillRect(0, 0, 128, 128);
+      x.strokeStyle = GOLD; x.lineWidth = 5; x.strokeRect(17, 17, 94, 94);
+      x.fillStyle = n === 1 ? TERRA : GREEN;
+      PIPS[n].forEach(([i, j]) => { x.beginPath(); x.arc(36 + i * 28, 36 + j * 28, n === 1 ? 17 : 11, 0, TAU); x.fill(); });
     }) }));
-    const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), mats); m.castShadow = true; return m;
+    return mesh(g, mats, 0, 0, 0, pivot);
   }
   function restQuat(v, yaw) {
-    const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(...NORMAL[v]), UP());
-    return new THREE.Quaternion().setFromAxisAngle(UP(), yaw).multiply(q);
+    const up = new THREE.Vector3(0, 1, 0);
+    return new THREE.Quaternion().setFromAxisAngle(up, yaw)
+      .multiply(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(...NORMAL[v]), up));
   }
 
-  function sector(a0, a1, height, color) {
-    const s = new THREE.Shape();
-    s.absarc(0, 0, R1, -a1, -a0, false); s.absarc(0, 0, R0, -a0, -a1, true);
-    const g = new THREE.ExtrudeGeometry(s, { depth: height, bevelEnabled: true, bevelSize: .03, bevelThickness: .04, bevelSegments: 1, curveSegments: 4 });
-    g.rotateX(-Math.PI / 2);
-    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color, roughness: .5, metalness: .15 }));
-    m.receiveShadow = m.castShadow = true; return m;
-  }
-  function label(text, angle, y) {
-    const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: canvasTex(128, 128, x => {
-      x.fillStyle = 'rgba(2,6,23,.75)'; x.beginPath(); x.arc(64, 64, 60, 0, 7); x.fill();
-      x.fillStyle = '#fde68a'; x.textAlign = 'center'; x.textBaseline = 'middle';
-      x.font = `900 ${text.length > 2 ? 38 : 72}px sans-serif`; x.fillText(text, 64, 68);
-    }) }));
-    m.scale.setScalar(.55);
-    m.position.set(Math.cos(angle) * (R1 - .45), y + .18, Math.sin(angle) * (R1 - .45)); return m;
+  function centerpiece() {
+    mesh(cyl(3.05, 3.05, .1), mat(TERRA), 0, .02);
+    mesh(cyl(2.35, 2.35, .14), mat(GREEN, { roughness: .9 }), 0, .04);
+    [2.35, 3.05].forEach(r => { mesh(new THREE.TorusGeometry(r, .045, 8, 96), gold(), 0, .11).rotation.x = Math.PI / 2; });
+    // arco con due colonne, sul fondo del tavolo
+    const z = -1.35, cream = mat(CREAM);
+    [-1.45, 1.45].forEach(x => {
+      mesh(new THREE.BoxGeometry(.6, .18, .6), cream, x, .2, z);
+      mesh(cyl(.17, .2, 1.5, 20), cream, x, 1.02, z);
+      mesh(new THREE.BoxGeometry(.52, .16, .52), cream, x, 1.82, z);
+    });
+    mesh(new THREE.TorusGeometry(1.45, .16, 12, 48, Math.PI), cream, 0, 1.88, z);
+    mesh(new THREE.BoxGeometry(.34, .46, .42), cream, 0, 3.32, z);
+    pawnShape(gold(), statics).position.set(0, 1.5, z);
+    mesh(cyl(.3, .42, 1.4, 24), mat(GREEN), 0, .8, z);
+    const plaque = tex(512, 128, x => {
+      x.fillStyle = GREEN; x.fillRect(0, 0, 512, 128);
+      x.strokeStyle = GOLD; x.lineWidth = 8; x.strokeRect(8, 8, 496, 112);
+      x.fillStyle = CREAM; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.font = '700 88px Georgia, "Times New Roman", serif'; x.fillText('SOPHIA', 256, 68);
+    });
+    const edge = mat(GREEN);
+    mesh(new THREE.BoxGeometry(2.9, .72, .14), [edge, edge, edge, edge, new THREE.MeshBasicMaterial({ map: plaque }), edge], 0, .66, z + .5);
+    // due carte col punto interrogativo
+    const face = tex(128, 180, x => {
+      x.fillStyle = CREAM; x.fillRect(0, 0, 128, 180); x.strokeStyle = GOLD; x.lineWidth = 9; x.strokeRect(9, 9, 110, 162);
+      x.fillStyle = GOLD; x.font = '700 112px Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('?', 64, 96);
+    });
+    [[-.28, .3, .12], [.28, -.2, .135]].forEach(([x, a, y]) => {
+      const c = decal(.62, .87, face); c.rotation.set(-Math.PI / 2, 0, a); c.position.set(x, y, 1.75);
+    });
   }
 
   function init() {
@@ -54,140 +103,124 @@ window.Board3D = (() => {
     catch (e) { failed = true; return false; }
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.outputEncoding = THREE.sRGBEncoding;
-    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     host.classList.add('is-3d'); host.appendChild(renderer.domElement);
     scene = new THREE.Scene(); pivot = new THREE.Group(); scene.add(pivot);
-    camera = new THREE.PerspectiveCamera(36, 1, .1, 100);
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, .85));
-    const sun = new THREE.DirectionalLight(0xffffff, .8); sun.position.set(5, 11, 6); sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024);
+    camera = new THREE.PerspectiveCamera(34, 1, .1, 100);
+    scene.add(new THREE.HemisphereLight(0xfff6e0, 0x2a3d30, .8));
+    const sun = new THREE.DirectionalLight(0xfff1d6, .85); sun.position.set(4, 11, 7); sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -.0005;
     Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7 }); scene.add(sun);
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(R1 + .3, R1 + .55, .6, 72), new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: .5, roughness: .4 }));
-    base.position.y = -.32; base.receiveShadow = true; pivot.add(base);
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(R1 + .25, .09, 10, 96), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: .7, roughness: .3 }));
-    rim.rotation.x = Math.PI / 2; pivot.add(rim);
     die = [dieMesh(), dieMesh()];
-    die.forEach((d, i) => { d.position.set(i ? .75 : -.75, .55, 0); d.quaternion.copy(restQuat(i + 1, 0)); pivot.add(d); });
+    die.forEach((d, i) => { d.position.set(i ? .72 : -.72, .6, .65); d.quaternion.copy(restQuat(i + 1, 0)); });
     let x0 = null;
     renderer.domElement.addEventListener('pointerdown', e => { x0 = e.clientX; });
-    addEventListener('pointerup', () => { x0 = null; });
-    addEventListener('pointercancel', () => { x0 = null; });
+    ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, () => { x0 = null; }));
     renderer.domElement.addEventListener('pointermove', e => { if (x0 !== null) { pivot.rotation.y += (e.clientX - x0) * .008; x0 = e.clientX; } });
     clock = new THREE.Clock(); renderer.setAnimationLoop(frame);
-    loadModel(); return true;
-  }
-
-  function loadModel() {
-    if (model || loading) return; loading = true;
-    new THREE.GLTFLoader().load('./vendor/robot.glb', g => { model = g; loading = false; if (last) update(...last); },
-      undefined, () => { loading = false; });
+    return true;
   }
 
   function build(list, cats) {
     if (!init()) return false;
-    spaces = list; tiles.forEach(t => pivot.remove(t)); tiles = [];
-    const half = Math.PI / list.length * .93;
-    list.forEach((sp, i) => {
-      const color = new THREE.Color((cats.find(c => c.key === sp.catKey) || cats[0]).color).convertSRGBToLinear();
-      const h = sp.isHq ? .42 : .2;
-      const g = new THREE.Group(); g.add(sector(sp.angle - half, sp.angle + half, h, color));
-      const text = sp.isHq ? 'SEDE' : { rollagain: '↻', trap: '!', boost: '+1', wild: '?' }[sp.kind];
-      if (text) g.add(label(text, sp.angle, h + .06));
-      g.userData.h = h; pivot.add(g); tiles[i] = g;
+    spaces = list; heights = []; wedges = [];
+    if (statics) pivot.remove(statics);
+    statics = new THREE.Group(); pivot.add(statics);
+    mesh(cyl(R1 + .3, R1 + .42, .55, 96), mat(GREEN), 0, -.3);
+    mesh(new THREE.TorusGeometry(R1 + .3, .06, 8, 128), gold(), 0, -.03).rotation.x = Math.PI / 2;
+    const step = TAU / list.length, half = step * .465;
+    const arrow = tex(128, 64, x => {
+      x.strokeStyle = x.fillStyle = GOLD; x.lineWidth = 9; x.beginPath(); x.moveTo(8, 32); x.lineTo(90, 32); x.stroke();
+      x.beginPath(); x.moveTo(120, 32); x.lineTo(84, 12); x.lineTo(84, 52); x.fill();
     });
-    hubMesh.forEach(m => pivot.remove(m.mesh)); hubMesh = [];
+    list.forEach((sp, i) => {
+      const color = (cats.find(c => c.key === sp.catKey) || cats[0]).color;
+      const sign = { rollagain: '↻', trap: '!', boost: '+1', wild: '?' }[sp.kind];
+      const h = heights[i] = sp.isHq ? .42 : .2;
+      sector(R0, R1, sp.angle - half, sp.angle + half, h, sign ? CREAM : color);
+      // le caselle speciali restano avorio con un filo di colore della categoria
+      if (sign) sector(R1 - .28, R1 - .04, sp.angle - half * .8, sp.angle + half * .8, h + .012, color);
+      flat(decal(.62, .62, symbol(sp.isHq ? '★' : sign || '', sp.isHq ? CREAM : GREEN, !sign)), sp.angle, (R0 + R1) / 2 + (sign ? -.12 : .12), h + .035);
+      // corsia interna avorio con frecce nel verso di marcia
+      sector(3.2, 3.88, sp.angle - half, sp.angle + half, .08, CREAM);
+      if (i % 2 === 0) { const a = decal(.58, .29, arrow); flat(a, sp.angle, 3.55, .112); }
+    });
+    centerpiece();
     cats.forEach((c, i) => {
-      const geo = new THREE.CylinderGeometry(2.6, 2.6, .16, 16, 1, false, i * Math.PI / 3 + .02, Math.PI / 3 - .04);
-      const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: new THREE.Color(c.color).convertSRGBToLinear(), roughness: .6, transparent: true }));
-      mesh.position.y = -.04; mesh.receiveShadow = true; pivot.add(mesh); hubMesh.push({ key: c.key, mesh });
+      const a = i * TAU / cats.length - Math.PI / 2;
+      const w = sector(2.42, 2.98, a + .03, a + TAU / cats.length - .03, .09, c.color);
+      w.material.transparent = true; wedges.push({ key: c.key, m: w.material });
     });
     return true;
   }
 
-  function makePawn(color) {
-    const group = new THREE.Group();
-    const c = new THREE.Color(color).convertSRGBToLinear();
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(.4, .07, 8, 32), new THREE.MeshBasicMaterial({ color: c }));
-    ring.rotation.x = Math.PI / 2; ring.position.y = .06; group.add(ring);
-    const body = THREE.SkeletonUtils.clone(model.scene);
-    body.scale.setScalar(.44);
-    body.traverse(o => {
-      if (!o.isMesh) return;
-      o.castShadow = true; o.frustumCulled = false;
-      if (o.material.name === 'Main') { o.material = o.material.clone(); o.material.color.copy(c); }
-    });
-    group.add(body); pivot.add(group);
-    const mixer = new THREE.AnimationMixer(body), acts = {};
-    ['Idle', 'Walking', 'Dance'].forEach(n => { acts[n] = mixer.clipAction(THREE.AnimationClip.findByName(model.animations, n)); });
-    acts.Idle.play();
-    return { group, body, ring, mixer, acts, now: 'Idle', from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, idx: -1, color };
+  // pedina da scacchi tornita, come nel logo
+  function pawnShape(m, parent) {
+    const g = new THREE.Group(); parent.add(g);
+    const pts = [[0,0],[.34,0],[.35,.09],[.27,.13],[.29,.18],[.19,.25],[.12,.52],[.22,.56],[.22,.61],[.1,.65],[0,.65]];
+    mesh(new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(...p)), 32), m, 0, 0, 0, g);
+    mesh(new THREE.SphereGeometry(.19, 24, 18), m, 0, .78, 0, g);
+    return g;
   }
-  function play(p, name) {
-    if (p.now === name) return;
-    p.acts[p.now].fadeOut(.15); p.acts[name].reset().fadeIn(.15).play(); p.now = name;
+  function makePawn(color) {
+    const group = pawnShape(mat(color, { roughness: .25, metalness: .2 }), pivot);
+    mesh(new THREE.TorusGeometry(.33, .035, 8, 32), gold(), 0, .1, 0, group).rotation.x = Math.PI / 2;
+    const ring = mesh(new THREE.TorusGeometry(.45, .05, 8, 40), new THREE.MeshBasicMaterial({ color: col(GOLD) }), 0, .04, 0, group);
+    ring.rotation.x = Math.PI / 2;
+    return { group, ring, color, from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, placed: false };
   }
 
   function update(players, current, earned) {
     last = [players, current, earned];
     if (!renderer || !spaces.length) return;
-    hubMesh.forEach(h => { h.mesh.material.opacity = earned && earned.has(h.key) ? 1 : .2; });
-    if (!model) return loadModel();
+    wedges.forEach(w => { w.m.opacity = earned && earned.has(w.key) ? 1 : .22; });
     while (pawns.length > players.length) pivot.remove(pawns.pop().group);
+    const at = q => (q.boardPos || 0) % spaces.length;
     players.forEach((pl, i) => {
       if (!pawns[i] || pawns[i].color !== pl.color) { if (pawns[i]) pivot.remove(pawns[i].group); pawns[i] = makePawn(pl.color); }
-      const p = pawns[i], idx = (pl.boardPos || 0) % spaces.length, a = spaces[idx].angle;
-      // pedine sulla stessa casella affiancate in senso radiale
-      const mates = players.map((q, j) => j).filter(j => ((players[j].boardPos || 0) % spaces.length) === idx);
-      const r = (R0 + R1) / 2 - .15 + (mates.indexOf(i) - (mates.length - 1) / 2) * .55;
-      const to = new THREE.Vector3(Math.cos(a) * r, tiles[idx].userData.h + .04, Math.sin(a) * r);
+      const p = pawns[i], idx = at(pl), a = spaces[idx].angle;
+      const mates = players.map((q, j) => j).filter(j => at(players[j]) === idx);
+      const r = (R0 + R1) / 2 + (mates.indexOf(i) - (mates.length - 1) / 2) * Math.min(.55, 1.2 / mates.length);
+      const to = new THREE.Vector3(Math.cos(a) * r, heights[idx] + .03, Math.sin(a) * r);
       p.ring.visible = i === current;
-      if (p.idx === -1) { p.group.position.copy(to); p.to.copy(to); p.body.rotation.y = -a + Math.PI / 2; }
-      else if (!to.equals(p.to)) {
-        p.from.copy(p.group.position); p.to.copy(to); p.t = 0;
-        p.body.rotation.y = Math.atan2(to.x - p.from.x, to.z - p.from.z);
-        play(p, 'Walking');
-      }
-      p.idx = idx;
+      if (!p.placed) { p.group.position.copy(to); p.to.copy(to); p.placed = true; }
+      else if (!to.equals(p.to)) { p.from.copy(p.group.position); p.to.copy(to); p.t = 0; }
     });
   }
 
   function roll(v1, v2) {
     if (!renderer) return Promise.resolve();
-    const spin = () => new THREE.Vector3(Math.random() - .5, Math.random() - .5, Math.random() - .5).normalize();
+    const axis = () => new THREE.Vector3(Math.random() - .5, Math.random() - .5, Math.random() - .5).normalize();
     return new Promise(done => {
-      dirty = { t: 0, done, d: [v1, v2].map((v, i) => ({ end: restQuat(v, (Math.random() - .5) * .5), axis: spin(), x: i ? .75 : -.75 })) };
+      const me = rolling = { t: 0, done, d: [v1, v2].map((v, i) => ({ end: restQuat(v, (Math.random() - .5) * .5), axis: axis(), x: i ? .72 : -.72 })) };
       // se la scheda non disegna, il gioco continua lo stesso
-      setTimeout(() => { if (dirty && dirty.done === done) { dirty.d.forEach((o, i) => die[i].quaternion.copy(o.end)); dirty = null; } done(); }, 1600);
+      setTimeout(() => { if (rolling === me) { me.d.forEach((o, i) => die[i].quaternion.copy(o.end)); rolling = null; } done(); }, 1600);
     });
   }
 
   function frame() {
-    const dt = Math.min(clock.getDelta(), .05);
-    const w = host.clientWidth, h = host.clientHeight;
+    const dt = Math.min(clock.getDelta(), .05), w = host.clientWidth, h = host.clientHeight;
     if (!w || !h) return;
     const c = renderer.domElement;
     if (c.dataset.size !== w + 'x' + h) {
       c.dataset.size = w + 'x' + h; renderer.setSize(w, h); camera.aspect = w / h;
-      const d = 19.5 * Math.max(1, 1.12 / camera.aspect);
-      camera.position.set(0, d * .72, d * .69); camera.lookAt(0, -.4, 0); camera.updateProjectionMatrix();
+      const d = 20.5 * Math.max(1, 1.08 / camera.aspect);
+      camera.position.set(0, d * .76, d * .65); camera.lookAt(0, 0, .2); camera.updateProjectionMatrix();
     }
-    if (dirty) {
-      dirty.t = Math.min(1, dirty.t + dt / 1.1);
-      const left = 1 - dirty.t;
-      dirty.d.forEach((o, i) => {
-        die[i].quaternion.setFromAxisAngle(o.axis, left * left * 16).multiply(o.end);
-        die[i].position.set(o.x + left * (i ? 1 : -1), .55 + Math.abs(Math.sin(dirty.t * Math.PI * 3)) * left * 2.4, left * 1.2);
+    if (rolling) {
+      rolling.t = Math.min(1, rolling.t + dt / 1.2);
+      const left = 1 - rolling.t;
+      rolling.d.forEach((o, i) => {
+        die[i].quaternion.setFromAxisAngle(o.axis, left * left * 18).multiply(o.end);
+        die[i].position.set(o.x + left * (i ? 1 : -1), .6 + Math.abs(Math.sin(rolling.t * Math.PI * 3)) * left * 2.6, .65 + left * 1.4);
       });
-      if (dirty.t === 1) { const f = dirty.done; dirty = null; f(); }
+      if (rolling.t === 1) { const f = rolling.done; rolling = null; f(); }
     }
     pawns.forEach(p => {
-      if (p.t < 1) {
-        p.t = Math.min(1, p.t + dt / .24);
-        p.group.position.lerpVectors(p.from, p.to, p.t);
-        p.group.position.y += Math.sin(p.t * Math.PI) * .35;
-        p.idleIn = .2;
-      } else if (p.idleIn > 0 && (p.idleIn -= dt) <= 0) play(p, 'Idle');
-      p.mixer.update(dt);
+      if (p.t >= 1) return;
+      p.t = Math.min(1, p.t + dt / .24);
+      p.group.position.lerpVectors(p.from, p.to, p.t);
+      p.group.position.y += Math.sin(p.t * Math.PI) * .7;
     });
     renderer.render(scene, camera);
   }
