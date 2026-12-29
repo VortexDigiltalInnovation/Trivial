@@ -216,7 +216,9 @@ window.Board3D = (() => {
     if (c.dataset.size !== w + 'x' + h) {
       c.dataset.size = w + 'x' + h; renderer.setSize(w, h); camera.aspect = w / h;
       const d = Math.max(18.5, 20 / camera.aspect);
-      camera.position.set(0, d * .84, d * .54); camera.lookAt(0, 0, .25); camera.updateProjectionMatrix();
+      // in verticale si guarda quasi dall'alto, così il tavolo riempie di più
+      const tall = camera.aspect < .9;
+      camera.position.set(0, d * (tall ? .96 : .84), d * (tall ? .28 : .54)); camera.lookAt(0, 0, .25); camera.updateProjectionMatrix();
     }
     if (rolling) {
       rolling.t = Math.min(1, rolling.t + dt / 1.2);

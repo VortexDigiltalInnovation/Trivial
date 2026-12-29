@@ -3,7 +3,7 @@
   "short_name": "Sophia",
   "description": "Trivial Pursuit Bet You Know It: 42 caselle, Sedi di Categoria, scommesse, spicchi, offline PWA.",
   "start_url": "./index.html",
-  "display": "standalone",
+  "display": "fullscreen",
   "background_color": "#10291e",
   "theme_color": "#163b2a",
   "icons": [
@@ -23,5 +23,9 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "display_override": [
+    "fullscreen",
+    "standalone"
   ]
 }

@@ -2505,3 +2505,16 @@ function importQuestions(parsed, mode) {
     checkResumeBanner();
     updateAlbumBadge();
     checkAlbumAch();
+
+/* partita a schermo intero: senza barre del telefono; ☰ richiama i menu */
+(() => {
+  const full = () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' })?.catch(() => {});
+  };
+  document.addEventListener('click', e => {
+    if (e.target.closest('#launchGameBtn, #tpBoard')) full();
+    if (e.target.closest('#barsToggle')) document.body.classList.toggle('show-bars');
+    else if (e.target.closest('.tabbar')) document.body.classList.remove('show-bars');
+  }, true);
+  document.addEventListener('pointerup', e => { if (e.target.closest?.('#tpBoard')) full(); }, true);
+})();
