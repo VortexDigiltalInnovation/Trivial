@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-maskable.png" />
-  <link rel="stylesheet" href="app.css?v=111" />
+  <link rel="stylesheet" href="app.css?v=114" />
 </head>
 <body>
   <canvas id="fxCanvas"></canvas>
@@ -135,6 +135,11 @@
         <button type="button" class="diff-btn active" data-botdiff="medium">Medio<small>~78% skill</small></button>
         <button type="button" class="diff-btn" data-botdiff="hard">Difficile<small>~92% skill</small></button>
       </div>
+      <p class="sub" style="margin-bottom:6px;font-weight:800;text-align:left;">Scommesse (modalità Trivial)</p>
+      <div class="rules-grid" id="betGrid">
+        <button type="button" class="rule-btn active" data-bets="on">Attive<small>Gli altri scommettono</small></button>
+        <button type="button" class="rule-btn" data-bets="off">Disattivate<small>Subito la domanda</small></button>
+      </div>
       <p class="sub" style="margin-bottom:6px;font-weight:800;text-align:left;">Tema grafico</p>
       <div class="theme-grid" id="themeGrid">
         <button type="button" class="theme-btn active" data-theme="default"><div class="swatch" style="background:linear-gradient(90deg,#7c3aed,#06b6d4)"></div>Vault</button>
@@ -207,7 +212,7 @@
             <div class="tp-legend" id="tpLegend"></div>
             <ul class="sym-key" aria-label="Legenda dei simboli">
               <li class="k-geo">🌍 Geografia</li><li class="k-sto">🏛️ Storia</li><li class="k-sci">🔬 Scienza</li><li class="k-art">🎨 Arte</li><li class="k-spo">⚽ Sport</li><li class="k-int">🎬 Spettacolo</li>
-              <li>🎲 Tira ancora</li><li>🚀 Avanti di 1</li><li>⚠️ Trappola</li><li>❓ Difficile</li><li class="k-sede">🟡 Disco oro: sede</li>
+              <li>🎲 Tira ancora</li><li>🚀 Avanti di 1</li><li>⚠️ Trappola</li><li>❓ Jolly</li><li>🔀 Divisa</li><li class="k-sede">🟡 Disco oro: sede</li>
             </ul>
           </div>
         </div>
@@ -273,6 +278,8 @@
         </div>
       </div>
       <div class="feedback-bar" id="feedbackBar"></div>
+      <div class="tc-explain hidden" id="tcExplain"></div>
+      <button type="button" class="report-btn" id="reportBtn">Segnala domanda</button>
       <div class="cta-row">
         <button class="cta" id="quitBtn">Esci</button>
         <button class="cta primary hidden" id="nextTurnBtn">Prossimo Turno</button>
@@ -328,6 +335,7 @@
           <option value="bambini">Bambini</option>
           <option value="ragazzi">Ragazzi 12-17</option>
           <option value="adulti">Adulti</option>
+          <option value="esperto">Esperto</option>
         </select>
       </div>
       <input class="field-input" id="edQuestion" placeholder="Scrivi la domanda..." style="margin-bottom:8px;" />
@@ -356,6 +364,9 @@
       </div>
       <div class="feedback-bar" id="editorFeedback"></div>
       <div class="custom-list" id="customList"></div>
+      <p class="sub" id="reportedTitle" style="font-weight:800;margin:14px 0 6px;">Domande segnalate (0)</p>
+      <div class="custom-list" id="reportedList"></div>
+      <button type="button" class="cta hidden" id="copyReportedBtn">Copia elenco</button>
     </section>
 
     <section id="endScreen" class="stage hidden" style="text-align:center;">
@@ -370,6 +381,7 @@
         <div id="endTabelloneBody"></div>
       </div>
       <div class="leaderboard hidden" id="leaderboard"></div>
+      <details class="recap hidden" id="recapBox"><summary id="recapTitle">Rivedi gli errori</summary><div id="recapList"></div></details>
       <div class="cta-row">
         <button class="cta" id="shareResultBtn">📸 Condividi</button>
         <button class="cta primary" id="replayBtn">Nuova Partita</button>
@@ -378,7 +390,7 @@
   </div>
 
   <script src="vendor/three.min.js" defer></script>
-  <script src="board3d.js?v=111" defer></script>
-  <script src="app.js?v=111" defer></script>
+  <script src="board3d.js?v=114" defer></script>
+  <script src="app.js?v=114" defer></script>
 </body>
 </html>

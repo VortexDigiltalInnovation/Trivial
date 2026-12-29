@@ -30,7 +30,7 @@ window.Board3D = (() => {
     g.rotateX(-Math.PI / 2); return mesh(g, mat(color));
   }
   const ICON = { Geografia: '🌍', Storia: '🏛️', Scienza: '🔬', Arte: '🎨', Sport: '⚽', Intrattenimento: '🎬',
-    rollagain: '🎲', trap: '⚠️', boost: '🚀', wild: '❓' };
+    rollagain: '🎲', trap: '⚠️', boost: '🚀', wild: '❓', split: '🔀' };
   const badge = (icon, hq) => tex(128, 128, x => {
     x.fillStyle = hq ? '#ffd45a' : '#fffdf5'; x.beginPath(); x.arc(64, 64, 60, 0, TAU); x.fill();
     x.lineWidth = hq ? 10 : 5; x.strokeStyle = GREEN; x.stroke();
@@ -141,7 +141,7 @@ window.Board3D = (() => {
     });
     list.forEach((sp, i) => {
       const color = (cats.find(c => c.key === sp.catKey) || cats[0]).color;
-      const sign = { rollagain: '↻', trap: '!', boost: '+1', wild: '?' }[sp.kind];
+      const sign = { rollagain: '↻', trap: '!', boost: '+1', wild: '★', split: '1|2' }[sp.kind];
       const h = heights[i] = sp.isHq ? .42 : .2;
       sector(R0, R1, sp.angle - half, sp.angle + half, h, sign ? CREAM : color);
       // le caselle speciali restano avorio con un filo di colore della categoria

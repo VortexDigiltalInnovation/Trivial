@@ -31,7 +31,8 @@ const CATS = [
         else if (i % 14 === 3) kind = 'rollagain'; // Tira Ancora
         else if (i % 11 === 4) kind = 'trap';
         else if (i % 13 === 6) kind = 'boost';
-        else if (i % 17 === 8) kind = 'wild';
+        else if ([8, 18, 25, 30, 39].includes(i)) kind = 'wild';   // Jolly: categoria a scelta
+        else if ([5, 12, 23, 33, 40].includes(i)) kind = 'split'; // Divisa: una di due categorie
         boardPositions.push({
           idx: i, catKey, kind,
           isHq: kind === 'hq',
@@ -81,7 +82,7 @@ const CATS = [
         const x3 = 160 + Math.cos(a1) * r0, y3 = 160 + Math.sin(a1) * r0;
         const d = `M${x0},${y0} L${x1},${y1} A${r1},${r1} 0 0 1 ${x2},${y2} L${x3},${y3} A${r0},${r0} 0 0 0 ${x0},${y0} Z`;
         const op = p.kind === 'hq' ? 0.95 : p.kind === 'rollagain' ? 0.65 : p.kind === 'trap' ? 0.55 : p.kind === 'boost' ? 0.88 : p.kind === 'wild' ? 0.7 : 0.78;
-        const stroke = p.kind === 'trap' ? '#ef4444' : p.kind === 'boost' ? '#22c55e' : p.kind === 'wild' ? '#e879f9' : p.kind === 'rollagain' ? '#22d3ee' : 'rgba(0,0,0,0.4)';
+        const stroke = p.kind === 'trap' ? '#ef4444' : p.kind === 'boost' ? '#22c55e' : p.kind === 'wild' ? '#e879f9' : p.kind === 'split' ? '#ffffff' : p.kind === 'rollagain' ? '#22d3ee' : 'rgba(0,0,0,0.4)';
         paths += `<path class="tp-space ${p.isHq ? 'hq' : ''} kind-${p.kind}" data-idx="${i}" d="${d}" fill="${cat.color}" fill-opacity="${op}" stroke="${stroke}" stroke-width="${p.kind==='normal'?1.2:2}" filter="url(#tpGlow)"/>`;
         // specular edge
         const mx = 160 + Math.cos(p.angle) * ((r0 + r1) / 2);
@@ -89,6 +90,8 @@ const CATS = [
         if (p.isHq) {
           paths += `<circle cx="${mx}" cy="${my}" r="7" fill="#fde68a" fill-opacity="0.9" stroke="#0f172a" stroke-width="1"/>`;
           paths += `<text x="${mx}" y="${my + 2.5}" text-anchor="middle" font-size="5" font-weight="900" fill="#0f172a">SEDE</text>`;
+        } else if (p.kind === 'split' || p.kind === 'wild') {
+          paths += `<text x="${mx}" y="${my + 2}" text-anchor="middle" font-size="5.5" font-weight="900" fill="#fff">${p.kind === 'split' ? '1|2' : '★'}</text>`;
         } else if (p.kind === 'rollagain') {
           paths += `<text x="${mx}" y="${my + 2}" text-anchor="middle" font-size="4.5" font-weight="800" fill="#22d3ee">↻</text>`;
         }
@@ -252,7 +255,8 @@ async function botRollAndPlay() {
       if (space.kind === 'rollagain') label = `🔄 <b>Tira Ancora</b> — rilancia subito senza domanda`;
       if (space.kind === 'trap') label = `⚠️ <b>Trappola</b> ${space.catKey} — errore = indietro di 2`;
       if (space.kind === 'boost') label = `🚀 <b>Boost</b> ${space.catKey} — corretto = +1 casella`;
-      if (space.kind === 'wild') label = `🃏 <b>Wild</b> — domanda difficile a sorpresa`;
+      if (space.kind === 'wild') label = `🃏 <b>Jolly</b> — scegli tu la categoria`;
+      if (space.kind === 'split') label = `🔀 <b>Casella divisa</b> — scegli tra due categorie`;
       if (p.earned && p.earned.size >= 6) label += '<br/>💎 <b>Fase Finale:</b> rispondi alla sfida finale!';
       if (msg) msg.innerHTML = label;
       if (space.isHq) sfxHqLand();
@@ -280,12 +284,48 @@ async function botRollAndPlay() {
         return;
       }
 
-      let catKey = space.catKey;
-      if (space.kind === 'wild') {
-        catKey = CATS[Math.floor(Math.random() * CATS.length)].key;
+      if (space.kind === 'wild' || space.kind === 'split') {
+        let options = CATS.map(c => c.key);
+        if (space.kind === 'split') {
+          const others = options.filter(k => k !== space.catKey);
+          options = [space.catKey, others[Math.floor(Math.random() * others.length)]];
+        }
+        openCategoryChoice(space.kind, options);
+        return;
       }
       // Bet You Know It: apri scommesse prima della domanda
-      openBettingPhase(catKey);
+      openBettingPhase(space.catKey);
+    }
+
+    // Caselle Jolly e Divise: il giocatore sceglie la categoria
+    function openCategoryChoice(kind, options) {
+      const cp = players[currentPlayerIdx];
+      if (cp.isBot) {
+        const missing = options.filter(k => !cp.earned.has(k));
+        const pool = missing.length ? missing : options;
+        openBettingPhase(pool[Math.floor(Math.random() * pool.length)]);
+        return;
+      }
+      let overlay = document.getElementById('betOverlay');
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'betOverlay';
+        overlay.className = 'bet-overlay';
+        document.body.appendChild(overlay);
+      }
+      overlay.innerHTML = `
+        <div class="bet-panel">
+          <h3>${kind === 'wild' ? 'Jolly' : 'Casella divisa'}</h3>
+          <p class="bet-sub"><b style="color:${cp.color}">${esc(cp.name)}</b>, scegli la categoria</p>
+          <div class="pick-grid">${options.map(k => `<button type="button" class="pick-btn" data-cat="${esc(k)}" style="background:${(CAT_MAP[k] || CATS[0]).color}">${esc(k)}</button>`).join('')}</div>
+        </div>`;
+      overlay.classList.remove('hidden');
+      window._pendingPick = { kind, options }; saveGame();
+      overlay.querySelectorAll('.pick-btn').forEach(b => b.addEventListener('click', () => {
+        overlay.classList.add('hidden');
+        window._pendingPick = null;
+        openBettingPhase(b.dataset.cat);
+      }));
     }
 
 
@@ -314,13 +354,11 @@ async function botRollAndPlay() {
     let achievements = new Set(JSON.parse(localStorage.getItem('orbita_ach') || '[]'));
     let soundOn = localStorage.getItem('orbita_sound') !== 'off';
 
-    let usedIds = new Set(), playerCount = 1, players = [], currentPlayerIdx = 0;
+    let playerCount = 1, players = [], currentPlayerIdx = 0;
     let questionTime = 25, winGoal = 6, wheelAngle = 0, timerId = null, timeLeft = 25;
     let currentQuestion = null, answered = false;
     let lastEndSnapshot = null;
     let activePack = 'all'; // all | 80s90s | cartoni | sport
-    let recentIds = []; // cooldown queue (anti-ripetizione)
-    const RECENT_COOLDOWN = 12; // non ripeterle nelle ultime N pescate globali
     let gameMode = 'classic'; // classic | timed | bot
     let matchSeconds = 300, matchLeft = 300, matchTimerId = null;
     let botThinking = false;
@@ -388,52 +426,56 @@ function packCategories(pack = activePack) {
       return list.length ? list : CATS;
     }
 
-    function markQuestionUsed(id) {
-      usedIds.add(id);
-      recentIds.push(id);
-      if (recentIds.length > RECENT_COOLDOWN) recentIds.shift();
+    // Cronologia permanente: resta anche tra una partita e l'altra
+    const SEEN_KEY = 'orbita_seen';
+    let seen = {};
+    try { seen = JSON.parse(localStorage.getItem(SEEN_KEY)) || {}; } catch { seen = {}; }
+    let seenSeq = Object.values(seen).reduce((m, v) => Math.max(m, v), 0);
+    // La chiave è il testo, così i doppioni con id diverso contano come la stessa domanda
+    const seenKey = q => String(q.gruppo || q.domanda || q.id).toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+
+    // Domande segnalate come sbagliate: non escono più
+    const REPORT_KEY = 'orbita_reported';
+    let reported = {};
+    try { reported = JSON.parse(localStorage.getItem(REPORT_KEY)) || {}; } catch { reported = {}; }
+    function saveReported() { try { localStorage.setItem(REPORT_KEY, JSON.stringify(reported)); } catch {} }
+
+    let betsOn = true;
+    try { betsOn = localStorage.getItem('orbita_bets') !== 'off'; } catch {}
+    let wrongLog = []; // errori della partita in corso, per il riepilogo
+
+    function markQuestionUsed(q) {
+      seen[seenKey(q)] = ++seenSeq;
+      try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch {}
     }
 
     function pickQuestion(catKey, playerDiff, opts = {}) {
       const lockCat = opts.lockCat !== false; // board always locks
       const poolBase = packQuestions(activePack);
-      const recentSet = new Set(recentIds);
       const diffOk = (q) => playerDiff === 'mista' || q.difficolta === playerDiff;
+      const catOk = (q) => !lockCat || !catKey || q.categoria === catKey;
 
-      let pool = poolBase;
-      if (lockCat && catKey) {
-        const catPool = poolBase.filter(q => q.categoria === catKey);
-        if (catPool.length) pool = catPool;
+      let pool = poolBase.filter(q => catOk(q) && diffOk(q));
+      // Pacchetto troppo stretto: stessa categoria e livello dal mazzo completo
+      if (!pool.length) pool = allQuestions().filter(q => catOk(q) && diffOk(q));
+      if (!pool.length) pool = allQuestions().filter(catOk);
+      if (!pool.length) pool = allQuestions();
+
+      const ok = pool.filter(q => !reported[q.id]);
+      if (ok.length) pool = ok;
+      else {
+        const rest = allQuestions().filter(q => !reported[q.id] && catOk(q));
+        if (rest.length) pool = rest;
       }
 
-      const tiers = [
-        (q) => diffOk(q) && !usedIds.has(q.id) && !recentSet.has(q.id),
-        (q) => diffOk(q) && !usedIds.has(q.id),
-        (q) => !usedIds.has(q.id) && !recentSet.has(q.id),
-        (q) => !usedIds.has(q.id),
-        (q) => !recentSet.has(q.id),
-        () => true
-      ];
-
-      if (playerDiff === 'bambini' || playerDiff === 'ragazzi') {
-        pool = pool.filter(diffOk);
-        if (!pool.length) pool = allQuestions().filter(q => diffOk(q) && (!catKey || q.categoria === catKey));
-      }
-
-      let cand = [];
-      for (const test of tiers) {
-        cand = pool.filter(test);
-        if (cand.length) break;
-      }
+      // Prima le domande mai uscite; finite quelle, le più vecchie
+      let cand = pool.filter(q => !seen[seenKey(q)]);
       if (!cand.length) {
-        // fallback: any in category from full vault
-        cand = allQuestions().filter(q => !catKey || q.categoria === catKey);
+        const byAge = [...pool].sort((a, b) => seen[seenKey(a)] - seen[seenKey(b)]);
+        cand = byAge.slice(0, Math.ceil(byAge.length / 4));
       }
-      if (!cand.length) cand = allQuestions();
-
       return cand[Math.floor(Math.random() * cand.length)];
     }
-
 
     function saveAlbum() { localStorage.setItem('orbita_album', JSON.stringify([...unlockedAlbum])); updateAlbumBadge(); checkAlbumAch(); }
     function saveCustom() { localStorage.setItem('orbita_custom_q', JSON.stringify(customQuestions)); }
@@ -607,10 +649,10 @@ function packCategories(pack = activePack) {
       if (!players.length) return;
       localStorage.setItem('orbita_save', JSON.stringify({
         players: serializePlayers(), currentPlayerIdx,
-        usedIds: [...usedIds], questionTime, winGoal, wheelAngle, playerCount,
-        gameMode, matchSeconds, matchLeft, botDiff, activePack, recentIds,
+        wrongLog, questionTime, winGoal, wheelAngle, playerCount,
+        gameMode, matchSeconds, matchLeft, botDiff, activePack,
         quickCat: window._quickCat || null,
-        betTokens, pendingBet: window._pendingBet || null,
+        betTokens, pendingBet: window._pendingBet || null, pendingPick: window._pendingPick || null,
         board: { hq: !!window._boardHq, kind: window._boardKind || 'normal', final: !!window._boardFinal,
           doubles: !!window._lastDoubles, extra: !!window._extraTurn },
         turnDone: !!(currentQuestion && answered),
@@ -633,7 +675,7 @@ function packCategories(pack = activePack) {
         boardPos: p.boardPos || 0, finalOk: !!p.finalOk
       }));
       currentPlayerIdx = data.currentPlayerIdx || 0;
-      usedIds = new Set(data.usedIds || []);
+      wrongLog = Array.isArray(data.wrongLog) ? data.wrongLog : [];
       questionTime = data.questionTime || 25;
       winGoal = data.winGoal || 6;
       wheelAngle = data.wheelAngle || 0;
@@ -649,7 +691,6 @@ function packCategories(pack = activePack) {
       const bd = data.board || {};
       window._boardHq = !!bd.hq; window._boardKind = bd.kind || 'normal'; window._boardFinal = !!bd.final;
       window._lastDoubles = !!bd.doubles; window._extraTurn = !!bd.extra;
-      recentIds = Array.isArray(data.recentIds) ? data.recentIds.slice(-RECENT_COOLDOWN) : [];
       document.getElementById('wheelSvg').style.transform = `rotate(${wheelAngle}deg)`;
     }
     function checkResumeBanner() {
@@ -869,12 +910,14 @@ function packCategories(pack = activePack) {
     };
     function leaveMatch() {
       inMatch = false; turnToken++; botThinking = false; rollingDice = false;
-      window._pendingBet = null; window._extraTurn = false; window._lastDoubles = false;
+      window._pendingBet = null; window._pendingPick = null; window._extraTurn = false; window._lastDoubles = false;
       document.getElementById('betOverlay')?.classList.add('hidden');
       currentQuestion = null;
       stopTimer(); stopMatchTimer();
     }
     function show(name) {
+      if (name === 'end') renderRecap();
+      if (name === 'editor') renderReported();
       if (inMatch && rollingDice && !['wheel', 'card', 'end'].includes(name)) return;
       if (inMatch && !['wheel', 'card', 'end'].includes(name)) { saveGame(); leaveMatch(); }
       stopTimer();
@@ -911,6 +954,7 @@ function packCategories(pack = activePack) {
       startMatchTimer(true);
       if (data.pending) openTradingCard(null, data.pending);
       else if (data.turnDone) advanceTurn();
+      else if (data.pendingPick) openCategoryChoice(data.pendingPick.kind, data.pendingPick.options);
       else if (data.pendingBet) openBettingPhase(data.pendingBet);
       else botMaybeSpin();
     });
@@ -942,6 +986,7 @@ function packCategories(pack = activePack) {
             <option value="bambini">Bambino</option>
             <option value="ragazzi">Ragazzi 12-17</option>
             <option value="adulti" selected>Adulti</option>
+            <option value="esperto">Esperto</option>
             <option value="mista">Misto</option>
           </select>
           <input class="p-input p-team" id="pteam_${i}" placeholder="Squadra: Anna, Luca* (* bambino, + ragazzo)" aria-label="Componenti della squadra ${i+1}" maxlength="60" />`;
@@ -1123,7 +1168,7 @@ function packCategories(pack = activePack) {
 
     function botPickAnswer(q) {
       const base = { easy: 0.58, medium: 0.78, hard: 0.92 }[botDiff] || 0.78;
-      const hardQ = q.difficolta === 'adulti';
+      const hardQ = q.difficolta === 'adulti' || q.difficolta === 'esperto';
       const skill = hardQ ? base * 0.9 : Math.min(0.97, base + 0.08);
       if (Math.random() < skill) return q.risposta_corretta;
       const wrongs = q.opzioni.filter(o => o !== q.risposta_corretta);
@@ -1200,7 +1245,7 @@ function packCategories(pack = activePack) {
       setTimeout(() => {
         const n = document.getElementById('nextTurnBtn');
         if (token === turnToken && n && !n.classList.contains('hidden')) n.click();
-      }, 900 + Math.random() * 500);
+      }, (currentQuestion?.spiegazione ? 4000 : 900) + Math.random() * 500);
     }
 
 
@@ -1226,9 +1271,9 @@ function packCategories(pack = activePack) {
           pwr: { f5050: 1, time: 1, skip: 0 }, isBot: true, boardPos: 0
         });
       }
-      currentPlayerIdx = 0; usedIds = new Set(); recentIds = [];
+      currentPlayerIdx = 0;
       window._quickCat = null;
-      betTokens = {}; currentBets = {};
+      betTokens = {}; currentBets = {}; wrongLog = [];
       players.forEach((_, i) => { betTokens[i] = 0; });
       leaveMatch(); inMatch = true;
       if (gameMode === 'board') winGoal = 6;
@@ -1517,8 +1562,8 @@ function packCategories(pack = activePack) {
       const others = players
         .map((p, i) => ({ p, i }))
         .filter(({ p, i }) => i !== currentPlayerIdx && !p.isBot);
-      // Se solo 1 giocatore o tutti bot, salta scommesse
-      if (others.length === 0 || players.length < 2) {
+      // Scommesse disattivate, un solo giocatore o tutti bot: si salta
+      if (!betsOn || others.length === 0 || players.length < 2) {
         openTradingCard(catKey);
         return;
       }
@@ -1541,6 +1586,7 @@ function packCategories(pack = activePack) {
           <div class="bet-actions">
             <button class="cta primary" id="betConfirmBtn">Conferma scommesse &amp; Mostra domanda</button>
             <button class="cta" id="betSkipBtn">Salta scommesse</button>
+            <button class="cta" id="betOffBtn">Disattiva scommesse</button>
           </div>
         </div>`;
       overlay.classList.remove('hidden');
@@ -1573,6 +1619,7 @@ function packCategories(pack = activePack) {
         openTradingCard(catKey);
       };
       document.getElementById('betConfirmBtn').onclick = finishBet;
+      document.getElementById('betOffBtn').onclick = () => { setBets(false); currentBets = {}; finishBet(); };
       document.getElementById('betSkipBtn').onclick = () => {
         currentBets = {};
         finishBet();
@@ -1617,16 +1664,16 @@ function packCategories(pack = activePack) {
 
     function openTradingCard(catKey, saved = null) {
       const cp = players[currentPlayerIdx];
-      const q = saved ? saved.q : pickQuestion(catKey, gameMode === 'board' && (window._boardKind === 'wild' || window._boardFinal) && cp.diff !== 'bambini' && cp.diff !== 'ragazzi' ? 'adulti' : cp.diff, { lockCat: true });
+      const q = saved ? saved.q : pickQuestion(catKey, gameMode === 'board' && window._boardFinal && cp.diff !== 'bambini' && cp.diff !== 'ragazzi' && cp.diff !== 'esperto' ? 'adulti' : cp.diff, { lockCat: true });
       if (!q) return;
-      if (!saved) markQuestionUsed(q.id);
+      if (!saved) markQuestionUsed(q);
       currentQuestion = q;
       answered = false;
 
       const ci = CAT_MAP[q.categoria] || CATS[0];
       document.getElementById('tcCat').textContent = q.categoria;
       document.getElementById('tcCat').style.background = ci.color;
-      document.getElementById('tcRarity').textContent = q.difficolta === 'adulti' ? '★ ULTRA RARE' : '✦ HOLO EDITION';
+      document.getElementById('tcRarity').textContent = (q.difficolta === 'adulti' || q.difficolta === 'esperto') ? '★ ULTRA RARE' : '✦ HOLO EDITION';
       document.getElementById('tcArt').style.setProperty('--card-glow', ci.color);
       document.getElementById('tcIcon').innerHTML = ci.svg;
       document.getElementById('tcDiff').textContent = q.difficolta.toUpperCase();
@@ -1635,6 +1682,8 @@ function packCategories(pack = activePack) {
       document.getElementById('tcPlayer').textContent = `Turno: ${cp.name}`;
       document.getElementById('feedbackBar').textContent = '';
       document.getElementById('nextTurnBtn').classList.add('hidden');
+      document.getElementById('tcExplain').classList.add('hidden');
+      updateReportBtn();
       resetTilt();
 
       const opts = document.getElementById('tcOptions'); opts.innerHTML = '';
@@ -1667,6 +1716,66 @@ function packCategories(pack = activePack) {
       if (typeof currentIsBot === 'function' && currentIsBot()) botPlayCard(q);
     }
 
+    function showExplain(q) {
+      const el = document.getElementById('tcExplain');
+      el.textContent = q?.spiegazione || '';
+      el.classList.toggle('hidden', !q?.spiegazione);
+    }
+    function logWrong(q, chosen) {
+      const p = players[currentPlayerIdx];
+      if (!p || p.isBot) return;
+      wrongLog.push({ player: p.name, domanda: q.domanda, data: chosen || 'tempo scaduto',
+        giusta: q.risposta_corretta, spiegazione: q.spiegazione || '' });
+    }
+    function renderRecap() {
+      const box = document.getElementById('recapBox');
+      box.classList.toggle('hidden', !wrongLog.length);
+      document.getElementById('recapTitle').textContent = `Rivedi gli errori (${wrongLog.length})`;
+      document.getElementById('recapList').innerHTML = wrongLog.map(w => `
+        <div class="recap-item">
+          <b>${esc(w.domanda)}</b>
+          <span>${esc(w.player)}: ${esc(w.data)}</span>
+          <span class="recap-ok">Risposta giusta: ${esc(w.giusta)}</span>
+          ${w.spiegazione ? `<small>${esc(w.spiegazione)}</small>` : ''}
+        </div>`).join('');
+    }
+    function updateReportBtn() {
+      const on = currentQuestion && reported[currentQuestion.id];
+      document.getElementById('reportBtn').textContent = on ? 'Segnalata: annulla' : 'Segnala domanda';
+    }
+    document.getElementById('reportBtn').addEventListener('click', () => {
+      const q = currentQuestion;
+      if (!q) return;
+      if (reported[q.id]) delete reported[q.id];
+      else reported[q.id] = { domanda: q.domanda, risposta: q.risposta_corretta };
+      saveReported(); updateReportBtn();
+    });
+    function renderReported() {
+      const ids = Object.keys(reported);
+      document.getElementById('reportedTitle').textContent = `Domande segnalate (${ids.length})`;
+      document.getElementById('copyReportedBtn').classList.toggle('hidden', !ids.length);
+      const list = document.getElementById('reportedList'); list.innerHTML = '';
+      ids.forEach(id => {
+        const row = document.createElement('div'); row.className = 'custom-item';
+        row.innerHTML = `<span>${esc(reported[id].domanda)} <small>(${esc(reported[id].risposta)})</small></span><button class="del-btn">Ripristina</button>`;
+        row.querySelector('button').onclick = () => { delete reported[id]; saveReported(); renderReported(); };
+        list.appendChild(row);
+      });
+    }
+    document.getElementById('copyReportedBtn').addEventListener('click', async (e) => {
+      const text = Object.entries(reported).map(([id, r]) => `${id}: ${r.domanda} (${r.risposta})`).join('\n');
+      try { await navigator.clipboard.writeText(text); e.target.textContent = 'Elenco copiato'; }
+      catch { prompt('Copia l\'elenco:', text); }
+    });
+    function setBets(on) {
+      betsOn = on;
+      try { localStorage.setItem('orbita_bets', on ? 'on' : 'off'); } catch {}
+      document.querySelectorAll('#betGrid .rule-btn').forEach(b => b.classList.toggle('active', (b.dataset.bets === 'on') === on));
+      document.getElementById('tcBonus').classList.toggle('hidden', !on);
+    }
+    document.querySelectorAll('#betGrid .rule-btn').forEach(b => b.addEventListener('click', () => setBets(b.dataset.bets === 'on')));
+    setBets(betsOn);
+
     function markCorrectOptions(q) {
       document.querySelectorAll('.tc-opt').forEach(b => {
         b.disabled = true;
@@ -1694,6 +1803,7 @@ function packCategories(pack = activePack) {
       document.getElementById('feedbackBar').style.color = 'var(--err)';
       document.getElementById('feedbackBar').textContent = `Tempo scaduto! Era: ${q.risposta_corretta}`;
       resolveBets(false);
+      logWrong(q); showExplain(q);
       document.getElementById('nextTurnBtn').classList.remove('hidden');
       updateComboUI(); saveGame();
       if (typeof botMaybeNext === 'function') botMaybeNext();
@@ -1788,6 +1898,8 @@ function packCategories(pack = activePack) {
       }
       // Bet You Know It: risolvi scommesse
       resolveBets(chosen === q.risposta_corretta);
+      if (chosen !== q.risposta_corretta) logWrong(q, chosen);
+      showExplain(q);
       renderPlayersStrip(); updateComboUI();
       document.getElementById('nextTurnBtn').classList.remove('hidden');
       flashTabellone();
@@ -1821,6 +1933,7 @@ function packCategories(pack = activePack) {
       document.querySelectorAll('.tc-opt').forEach(b => b.disabled = true);
       document.getElementById('feedbackBar').style.color = 'var(--muted)';
       document.getElementById('feedbackBar').textContent = 'Carta saltata.';
+      showExplain(currentQuestion);
       document.getElementById('nextTurnBtn').classList.remove('hidden');
       updatePowerButtons(); saveGame();
     });
@@ -1950,7 +2063,7 @@ function packCategories(pack = activePack) {
       g.fillStyle = ci.color; roundRect(g, 40, 44, 180, 36, 18); g.fill();
       g.fillStyle = '#fff'; g.font = 'bold 18px system-ui'; g.fillText(q.categoria.toUpperCase(), 55, 68);
       g.fillStyle = '#fde047'; g.font = 'bold 16px system-ui';
-      g.fillText(q.difficolta === 'adulti' ? '★ ULTRA RARE' : '✦ HOLO EDITION', 360, 68);
+      g.fillText((q.difficolta === 'adulti' || q.difficolta === 'esperto') ? '★ ULTRA RARE' : '✦ HOLO EDITION', 360, 68);
       const artGrd = g.createRadialGradient(300, 220, 20, 300, 220, 160);
       artGrd.addColorStop(0, ci.color); artGrd.addColorStop(1, '#090d16');
       g.fillStyle = artGrd; roundRect(g, 40, 100, 520, 200, 16); g.fill();
@@ -2062,7 +2175,7 @@ function packCategories(pack = activePack) {
 
     
     const VALID_CATS = new Set(['Geografia','Storia','Scienza','Arte','Sport','Intrattenimento']);
-    const VALID_DIFF = new Set(['bambini','ragazzi','adulti']);
+    const VALID_DIFF = new Set(['bambini','ragazzi','adulti','esperto']);
 
     function validateQuestion(q, idx) {
       const errors = [];
@@ -2260,8 +2373,7 @@ function importQuestions(parsed, mode) {
         pwr: { f5050: 0, time: 0, skip: 0 }, isBot: false, boardPos: 0
       }];
       currentPlayerIdx = 0;
-      usedIds = new Set();
-      recentIds = [];
+      wrongLog = [];
       questionTime = 25;
       gameMode = 'classic';
       clearSave();
