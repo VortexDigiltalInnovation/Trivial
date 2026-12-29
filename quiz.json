@@ -8175,5 +8175,3099 @@
    "Alfred Hitchcock"
   ],
   "risposta_corretta": "Alfred Hitchcock"
+ },
+ {
+  "id": "rag_001",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "Capitale dell'Australia?",
+  "opzioni": [
+   "Canberra",
+   "Sydney",
+   "Melbourne",
+   "Perth"
+  ],
+  "risposta_corretta": "Canberra"
+ },
+ {
+  "id": "rag_002",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "Il fiume che attraversa Londra è il",
+  "opzioni": [
+   "Tamigi",
+   "Senna",
+   "Reno",
+   "Danubio"
+  ],
+  "risposta_corretta": "Tamigi"
+ },
+ {
+  "id": "rag_003",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "Qual è il deserto caldo più grande del mondo?",
+  "opzioni": [
+   "Sahara",
+   "Gobi",
+   "Kalahari",
+   "Atacama"
+  ],
+  "risposta_corretta": "Sahara"
+ },
+ {
+  "id": "rag_004",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "In quale continente si trova il Perù?",
+  "opzioni": [
+   "America del Sud",
+   "America del Nord",
+   "Asia",
+   "Africa"
+  ],
+  "risposta_corretta": "America del Sud"
+ },
+ {
+  "id": "rag_005",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "La catena che separa Europa e Asia in Russia è",
+  "opzioni": [
+   "gli Urali",
+   "le Alpi",
+   "i Carpazi",
+   "le Ande"
+  ],
+  "risposta_corretta": "gli Urali"
+ },
+ {
+  "id": "rag_006",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "Qual è la regione italiana più estesa?",
+  "opzioni": [
+   "Sicilia",
+   "Piemonte",
+   "Lombardia",
+   "Sardegna"
+  ],
+  "risposta_corretta": "Sicilia"
+ },
+ {
+  "id": "rag_007",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "Quale Paese ha la forma di una lunga striscia tra Ande e Pacifico?",
+  "opzioni": [
+   "Cile",
+   "Uruguay",
+   "Paraguay",
+   "Ecuador"
+  ],
+  "risposta_corretta": "Cile"
+ },
+ {
+  "id": "rag_008",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "La capitale del Marocco è",
+  "opzioni": [
+   "Rabat",
+   "Casablanca",
+   "Marrakech",
+   "Fès"
+  ],
+  "risposta_corretta": "Rabat"
+ },
+ {
+  "id": "rag_009",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "Il monte Fuji si trova in",
+  "opzioni": [
+   "Giappone",
+   "Cina",
+   "Nepal",
+   "Corea del Sud"
+  ],
+  "risposta_corretta": "Giappone"
+ },
+ {
+  "id": "rag_010",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "Qual è l'oceano più esteso?",
+  "opzioni": [
+   "Pacifico",
+   "Atlantico",
+   "Indiano",
+   "Artico"
+  ],
+  "risposta_corretta": "Pacifico"
+ },
+ {
+  "id": "rag_011",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "Quale fiume attraversa Vienna e Budapest?",
+  "opzioni": [
+   "Danubio",
+   "Elba",
+   "Vistola",
+   "Po"
+  ],
+  "risposta_corretta": "Danubio"
+ },
+ {
+  "id": "rag_012",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "La Meseta è un altopiano della",
+  "opzioni": [
+   "Spagna",
+   "Francia",
+   "Grecia",
+   "Turchia"
+  ],
+  "risposta_corretta": "Spagna"
+ },
+ {
+  "id": "rag_013",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "Il lago più grande d'Italia è il lago di",
+  "opzioni": [
+   "Garda",
+   "Como",
+   "Maggiore",
+   "Trasimeno"
+  ],
+  "risposta_corretta": "Garda"
+ },
+ {
+  "id": "rag_014",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "La capitale della Norvegia è",
+  "opzioni": [
+   "Oslo",
+   "Bergen",
+   "Stoccolma",
+   "Helsinki"
+  ],
+  "risposta_corretta": "Oslo"
+ },
+ {
+  "id": "rag_015",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "L'isola di Creta appartiene a",
+  "opzioni": [
+   "Grecia",
+   "Italia",
+   "Cipro",
+   "Turchia"
+  ],
+  "risposta_corretta": "Grecia"
+ },
+ {
+  "id": "rag_016",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "Il canale di Panama collega Atlantico e",
+  "opzioni": [
+   "Pacifico",
+   "Indiano",
+   "Mar Rosso",
+   "Mediterraneo"
+  ],
+  "risposta_corretta": "Pacifico"
+ },
+ {
+  "id": "rag_017",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "Quale di questi Paesi non ha sbocco sul mare?",
+  "opzioni": [
+   "Austria",
+   "Croazia",
+   "Belgio",
+   "Portogallo"
+  ],
+  "risposta_corretta": "Austria"
+ },
+ {
+  "id": "rag_018",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "La linea immaginaria a 0 gradi di latitudine è",
+  "opzioni": [
+   "l'Equatore",
+   "il Tropico del Cancro",
+   "il meridiano di Greenwich",
+   "il Circolo polare"
+  ],
+  "risposta_corretta": "l'Equatore"
+ },
+ {
+  "id": "rag_019",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "Qual è il vulcano attivo più alto d'Italia?",
+  "opzioni": [
+   "Etna",
+   "Vesuvio",
+   "Stromboli",
+   "Vulcano"
+  ],
+  "risposta_corretta": "Etna"
+ },
+ {
+  "id": "rag_020",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "In che anno Colombo raggiunse l'America?",
+  "opzioni": [
+   "1492",
+   "1453",
+   "1519",
+   "1605"
+  ],
+  "risposta_corretta": "1492"
+ },
+ {
+  "id": "rag_021",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "La Rivoluzione francese iniziò nel",
+  "opzioni": [
+   "1789",
+   "1815",
+   "1848",
+   "1715"
+  ],
+  "risposta_corretta": "1789"
+ },
+ {
+  "id": "rag_022",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "L'Unità d'Italia fu proclamata nel",
+  "opzioni": [
+   "1861",
+   "1848",
+   "1870",
+   "1918"
+  ],
+  "risposta_corretta": "1861"
+ },
+ {
+  "id": "rag_023",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "La Prima guerra mondiale iniziò nel",
+  "opzioni": [
+   "1914",
+   "1918",
+   "1939",
+   "1905"
+  ],
+  "risposta_corretta": "1914"
+ },
+ {
+  "id": "rag_024",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "Il muro di Berlino cadde nel",
+  "opzioni": [
+   "1989",
+   "1961",
+   "1975",
+   "1991"
+  ],
+  "risposta_corretta": "1989"
+ },
+ {
+  "id": "rag_025",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "Chi guidò la spedizione dei Mille?",
+  "opzioni": [
+   "Garibaldi",
+   "Mazzini",
+   "Cavour",
+   "Vittorio Emanuele II"
+  ],
+  "risposta_corretta": "Garibaldi"
+ },
+ {
+  "id": "rag_026",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "L'Impero romano d'Occidente cadde nel",
+  "opzioni": [
+   "476",
+   "410",
+   "800",
+   "1453"
+  ],
+  "risposta_corretta": "476"
+ },
+ {
+  "id": "rag_027",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "Il 2 giugno 1946 gli italiani scelsero la",
+  "opzioni": [
+   "Repubblica",
+   "Monarchia",
+   "Costituzione europea",
+   "Federazione"
+  ],
+  "risposta_corretta": "Repubblica"
+ },
+ {
+  "id": "rag_028",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "Chi fu incoronato imperatore la notte di Natale dell'800?",
+  "opzioni": [
+   "Carlo Magno",
+   "Ottone I",
+   "Federico II",
+   "Clodoveo"
+  ],
+  "risposta_corretta": "Carlo Magno"
+ },
+ {
+  "id": "rag_029",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "La scrittura cuneiforme nacque presso i",
+  "opzioni": [
+   "Sumeri",
+   "Fenici",
+   "Egizi",
+   "Greci"
+  ],
+  "risposta_corretta": "Sumeri"
+ },
+ {
+  "id": "rag_030",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "La battaglia di Waterloo segnò la sconfitta di",
+  "opzioni": [
+   "Napoleone",
+   "Wellington",
+   "Luigi XVI",
+   "Bismarck"
+  ],
+  "risposta_corretta": "Napoleone"
+ },
+ {
+  "id": "rag_031",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "La Guerra fredda contrappose Stati Uniti e",
+  "opzioni": [
+   "Unione Sovietica",
+   "Cina imperiale",
+   "Germania",
+   "Giappone"
+  ],
+  "risposta_corretta": "Unione Sovietica"
+ },
+ {
+  "id": "rag_032",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "In quale città fu ucciso Francesco Ferdinando nel 1914?",
+  "opzioni": [
+   "Sarajevo",
+   "Vienna",
+   "Belgrado",
+   "Praga"
+  ],
+  "risposta_corretta": "Sarajevo"
+ },
+ {
+  "id": "rag_033",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "Le guerre puniche opposero Roma a",
+  "opzioni": [
+   "Cartagine",
+   "Sparta",
+   "Persia",
+   "Macedonia"
+  ],
+  "risposta_corretta": "Cartagine"
+ },
+ {
+  "id": "rag_034",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "Il primo uomo nello spazio fu",
+  "opzioni": [
+   "Jurij Gagarin",
+   "Neil Armstrong",
+   "Buzz Aldrin",
+   "John Glenn"
+  ],
+  "risposta_corretta": "Jurij Gagarin"
+ },
+ {
+  "id": "rag_035",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "La Riforma protestante fu avviata da",
+  "opzioni": [
+   "Martin Lutero",
+   "Calvino",
+   "Erasmo",
+   "Savonarola"
+  ],
+  "risposta_corretta": "Martin Lutero"
+ },
+ {
+  "id": "rag_036",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "La democrazia antica è nata soprattutto ad",
+  "opzioni": [
+   "Atene",
+   "Sparta",
+   "Roma",
+   "Tebe"
+  ],
+  "risposta_corretta": "Atene"
+ },
+ {
+  "id": "rag_037",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "L'uomo mise piede sulla Luna nel",
+  "opzioni": [
+   "1969",
+   "1961",
+   "1972",
+   "1957"
+  ],
+  "risposta_corretta": "1969"
+ },
+ {
+  "id": "rag_038",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "La Costituzione italiana entrò in vigore nel",
+  "opzioni": [
+   "1948",
+   "1946",
+   "1950",
+   "1945"
+  ],
+  "risposta_corretta": "1948"
+ },
+ {
+  "id": "rag_039",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Qual è il simbolo chimico dell'oro?",
+  "opzioni": [
+   "Au",
+   "Ag",
+   "Or",
+   "Go"
+  ],
+  "risposta_corretta": "Au"
+ },
+ {
+  "id": "rag_040",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Quale gas assorbono le piante nella fotosintesi?",
+  "opzioni": [
+   "Anidride carbonica",
+   "Ossigeno",
+   "Azoto",
+   "Idrogeno"
+  ],
+  "risposta_corretta": "Anidride carbonica"
+ },
+ {
+  "id": "rag_041",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Dove si trova soprattutto il DNA in una cellula animale?",
+  "opzioni": [
+   "Nel nucleo",
+   "Nella membrana",
+   "Nei ribosomi",
+   "Nel citoscheletro"
+  ],
+  "risposta_corretta": "Nel nucleo"
+ },
+ {
+  "id": "rag_042",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Quanto fa 2 elevato alla quinta?",
+  "opzioni": [
+   "32",
+   "10",
+   "25",
+   "64"
+  ],
+  "risposta_corretta": "32"
+ },
+ {
+  "id": "rag_043",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "L'unità di misura della forza è il",
+  "opzioni": [
+   "newton",
+   "joule",
+   "watt",
+   "pascal"
+  ],
+  "risposta_corretta": "newton"
+ },
+ {
+  "id": "rag_044",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Quale pianeta è il più vicino al Sole?",
+  "opzioni": [
+   "Mercurio",
+   "Venere",
+   "Marte",
+   "Terra"
+  ],
+  "risposta_corretta": "Mercurio"
+ },
+ {
+  "id": "rag_045",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "La formula dell'acqua è",
+  "opzioni": [
+   "H2O",
+   "CO2",
+   "O2",
+   "H2O2"
+  ],
+  "risposta_corretta": "H2O"
+ },
+ {
+  "id": "rag_046",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Quale organo produce l'insulina?",
+  "opzioni": [
+   "Pancreas",
+   "Fegato",
+   "Rene",
+   "Milza"
+  ],
+  "risposta_corretta": "Pancreas"
+ },
+ {
+  "id": "rag_047",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "La somma degli angoli interni di un triangolo è",
+  "opzioni": [
+   "180 gradi",
+   "90 gradi",
+   "270 gradi",
+   "360 gradi"
+  ],
+  "risposta_corretta": "180 gradi"
+ },
+ {
+  "id": "rag_048",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Il gas più abbondante nell'atmosfera è",
+  "opzioni": [
+   "azoto",
+   "ossigeno",
+   "argon",
+   "anidride carbonica"
+  ],
+  "risposta_corretta": "azoto"
+ },
+ {
+  "id": "rag_049",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Il passaggio da liquido a gas si chiama",
+  "opzioni": [
+   "evaporazione",
+   "condensazione",
+   "fusione",
+   "sublimazione"
+  ],
+  "risposta_corretta": "evaporazione"
+ },
+ {
+  "id": "rag_050",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Quale di questi è un mammifero?",
+  "opzioni": [
+   "Delfino",
+   "Squalo",
+   "Tartaruga",
+   "Pinguino"
+  ],
+  "risposta_corretta": "Delfino"
+ },
+ {
+  "id": "rag_051",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "In informatica 1 byte è composto da",
+  "opzioni": [
+   "8 bit",
+   "4 bit",
+   "10 bit",
+   "16 bit"
+  ],
+  "risposta_corretta": "8 bit"
+ },
+ {
+  "id": "rag_052",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Le \"centrali energetiche\" della cellula sono i",
+  "opzioni": [
+   "mitocondri",
+   "ribosomi",
+   "lisosomi",
+   "vacuoli"
+  ],
+  "risposta_corretta": "mitocondri"
+ },
+ {
+  "id": "rag_053",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Il pH di una soluzione neutra a 25 gradi è",
+  "opzioni": [
+   "7",
+   "0",
+   "5",
+   "14"
+  ],
+  "risposta_corretta": "7"
+ },
+ {
+  "id": "rag_054",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Quale numero è primo?",
+  "opzioni": [
+   "29",
+   "21",
+   "27",
+   "39"
+  ],
+  "risposta_corretta": "29"
+ },
+ {
+  "id": "rag_055",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "La teoria dell'evoluzione per selezione naturale è di",
+  "opzioni": [
+   "Darwin",
+   "Mendel",
+   "Pasteur",
+   "Linneo"
+  ],
+  "risposta_corretta": "Darwin"
+ },
+ {
+  "id": "rag_056",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Il suono non si propaga",
+  "opzioni": [
+   "nel vuoto",
+   "nell'acqua",
+   "nell'aria",
+   "nel ferro"
+  ],
+  "risposta_corretta": "nel vuoto"
+ },
+ {
+  "id": "rag_057",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Quante ossa ha circa un adulto?",
+  "opzioni": [
+   "206",
+   "106",
+   "306",
+   "406"
+  ],
+  "risposta_corretta": "206"
+ },
+ {
+  "id": "rag_058",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "La \"Notte stellata\" è di",
+  "opzioni": [
+   "Van Gogh",
+   "Monet",
+   "Picasso",
+   "Dalí"
+  ],
+  "risposta_corretta": "Van Gogh"
+ },
+ {
+  "id": "rag_059",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "Chi ha scolpito il David di Firenze del 1504?",
+  "opzioni": [
+   "Michelangelo",
+   "Donatello",
+   "Bernini",
+   "Canova"
+  ],
+  "risposta_corretta": "Michelangelo"
+ },
+ {
+  "id": "rag_060",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "\"Guernica\" è un'opera di",
+  "opzioni": [
+   "Picasso",
+   "Miró",
+   "Goya",
+   "Dalí"
+  ],
+  "risposta_corretta": "Picasso"
+ },
+ {
+  "id": "rag_061",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "La \"Nascita di Venere\" è di",
+  "opzioni": [
+   "Botticelli",
+   "Tiziano",
+   "Giotto",
+   "Caravaggio"
+  ],
+  "risposta_corretta": "Botticelli"
+ },
+ {
+  "id": "rag_062",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "Chi scrisse la Divina Commedia?",
+  "opzioni": [
+   "Dante",
+   "Petrarca",
+   "Boccaccio",
+   "Ariosto"
+  ],
+  "risposta_corretta": "Dante"
+ },
+ {
+  "id": "rag_063",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "Chi è l'autore dei Promessi sposi?",
+  "opzioni": [
+   "Manzoni",
+   "Verga",
+   "Leopardi",
+   "Foscolo"
+  ],
+  "risposta_corretta": "Manzoni"
+ },
+ {
+  "id": "rag_064",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "\"Romeo e Giulietta\" fu scritta da",
+  "opzioni": [
+   "Shakespeare",
+   "Molière",
+   "Goldoni",
+   "Goethe"
+  ],
+  "risposta_corretta": "Shakespeare"
+ },
+ {
+  "id": "rag_065",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "Gli orologi \"molli\" sono tipici di",
+  "opzioni": [
+   "Dalí",
+   "Magritte",
+   "Kandinskij",
+   "Klimt"
+  ],
+  "risposta_corretta": "Dalí"
+ },
+ {
+  "id": "rag_066",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "La cupola di Santa Maria del Fiore è di",
+  "opzioni": [
+   "Brunelleschi",
+   "Bramante",
+   "Palladio",
+   "Vasari"
+  ],
+  "risposta_corretta": "Brunelleschi"
+ },
+ {
+  "id": "rag_067",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "La Cappella Sistina si trova in",
+  "opzioni": [
+   "Vaticano",
+   "Firenze",
+   "Venezia",
+   "Assisi"
+  ],
+  "risposta_corretta": "Vaticano"
+ },
+ {
+  "id": "rag_068",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "Chi compose \"Le quattro stagioni\"?",
+  "opzioni": [
+   "Vivaldi",
+   "Mozart",
+   "Bach",
+   "Verdi"
+  ],
+  "risposta_corretta": "Vivaldi"
+ },
+ {
+  "id": "rag_069",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "L'opera \"Aida\" è di",
+  "opzioni": [
+   "Verdi",
+   "Puccini",
+   "Rossini",
+   "Bellini"
+  ],
+  "risposta_corretta": "Verdi"
+ },
+ {
+  "id": "rag_070",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "L'Impressionismo nacque in",
+  "opzioni": [
+   "Francia",
+   "Italia",
+   "Germania",
+   "Spagna"
+  ],
+  "risposta_corretta": "Francia"
+ },
+ {
+  "id": "rag_071",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "Chi scrisse \"Il fu Mattia Pascal\"?",
+  "opzioni": [
+   "Pirandello",
+   "Svevo",
+   "Calvino",
+   "Moravia"
+  ],
+  "risposta_corretta": "Pirandello"
+ },
+ {
+  "id": "rag_072",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "\"L'urlo\" è un dipinto di",
+  "opzioni": [
+   "Munch",
+   "Klimt",
+   "Schiele",
+   "Cézanne"
+  ],
+  "risposta_corretta": "Munch"
+ },
+ {
+  "id": "rag_073",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "L'architetto della Sagrada Família è",
+  "opzioni": [
+   "Gaudí",
+   "Le Corbusier",
+   "Renzo Piano",
+   "Wright"
+  ],
+  "risposta_corretta": "Gaudí"
+ },
+ {
+  "id": "rag_074",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "Chi ha scritto \"Il barone rampante\"?",
+  "opzioni": [
+   "Calvino",
+   "Eco",
+   "Rodari",
+   "Buzzati"
+  ],
+  "risposta_corretta": "Calvino"
+ },
+ {
+  "id": "rag_075",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "Quale poeta scrisse \"L'infinito\"?",
+  "opzioni": [
+   "Leopardi",
+   "Carducci",
+   "Pascoli",
+   "Ungaretti"
+  ],
+  "risposta_corretta": "Leopardi"
+ },
+ {
+  "id": "rag_076",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "I colori primari in pittura tradizionale sono rosso, blu e",
+  "opzioni": [
+   "giallo",
+   "verde",
+   "viola",
+   "arancione"
+  ],
+  "risposta_corretta": "giallo"
+ },
+ {
+  "id": "rag_077",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "La Pop Art è legata soprattutto a",
+  "opzioni": [
+   "Andy Warhol",
+   "Caravaggio",
+   "Renoir",
+   "Mondrian"
+  ],
+  "risposta_corretta": "Andy Warhol"
+ },
+ {
+  "id": "rag_078",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Quanti giocatori per squadra in campo nel calcio?",
+  "opzioni": [
+   "11",
+   "9",
+   "10",
+   "12"
+  ],
+  "risposta_corretta": "11"
+ },
+ {
+  "id": "rag_079",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Quanti in campo per squadra nella pallavolo?",
+  "opzioni": [
+   "6",
+   "5",
+   "7",
+   "8"
+  ],
+  "risposta_corretta": "6"
+ },
+ {
+  "id": "rag_080",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Quanti in campo per squadra nel basket?",
+  "opzioni": [
+   "5",
+   "6",
+   "7",
+   "4"
+  ],
+  "risposta_corretta": "5"
+ },
+ {
+  "id": "rag_081",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Le Olimpiadi estive si tengono ogni",
+  "opzioni": [
+   "4 anni",
+   "2 anni",
+   "3 anni",
+   "5 anni"
+  ],
+  "risposta_corretta": "4 anni"
+ },
+ {
+  "id": "rag_082",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "In quale sport si usa il termine \"ace\"?",
+  "opzioni": [
+   "Tennis",
+   "Nuoto",
+   "Judo",
+   "Ciclismo"
+  ],
+  "risposta_corretta": "Tennis"
+ },
+ {
+  "id": "rag_083",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "La maglia del leader del Giro d'Italia è",
+  "opzioni": [
+   "rosa",
+   "gialla",
+   "verde",
+   "rossa"
+  ],
+  "risposta_corretta": "rosa"
+ },
+ {
+  "id": "rag_084",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "La maglia del leader del Tour de France è",
+  "opzioni": [
+   "gialla",
+   "rosa",
+   "bianca a pois",
+   "azzurra"
+  ],
+  "risposta_corretta": "gialla"
+ },
+ {
+  "id": "rag_085",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "La maratona è lunga circa",
+  "opzioni": [
+   "42 km",
+   "21 km",
+   "10 km",
+   "50 km"
+  ],
+  "risposta_corretta": "42 km"
+ },
+ {
+  "id": "rag_086",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Quanto vale un canestro da oltre l'arco?",
+  "opzioni": [
+   "3 punti",
+   "2 punti",
+   "1 punto",
+   "4 punti"
+  ],
+  "risposta_corretta": "3 punti"
+ },
+ {
+  "id": "rag_087",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Wimbledon si gioca su",
+  "opzioni": [
+   "erba",
+   "terra rossa",
+   "cemento",
+   "sintetico"
+  ],
+  "risposta_corretta": "erba"
+ },
+ {
+  "id": "rag_088",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "L'Italia ha vinto i Mondiali di calcio maschile nel 2006 in",
+  "opzioni": [
+   "Germania",
+   "Francia",
+   "Sudafrica",
+   "Brasile"
+  ],
+  "risposta_corretta": "Germania"
+ },
+ {
+  "id": "rag_089",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Nel rugby a 15 la meta vale",
+  "opzioni": [
+   "5 punti",
+   "3 punti",
+   "7 punti",
+   "6 punti"
+  ],
+  "risposta_corretta": "5 punti"
+ },
+ {
+  "id": "rag_090",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "In quale sport gareggia Federica Pellegrini?",
+  "opzioni": [
+   "Nuoto",
+   "Scherma",
+   "Atletica",
+   "Sci"
+  ],
+  "risposta_corretta": "Nuoto"
+ },
+ {
+  "id": "rag_091",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Quanti anelli ha il simbolo olimpico?",
+  "opzioni": [
+   "5",
+   "4",
+   "6",
+   "7"
+  ],
+  "risposta_corretta": "5"
+ },
+ {
+  "id": "rag_092",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "La Ferrari di Formula 1 ha la sede a",
+  "opzioni": [
+   "Maranello",
+   "Monza",
+   "Imola",
+   "Modena città"
+  ],
+  "risposta_corretta": "Maranello"
+ },
+ {
+  "id": "rag_093",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Il judo è nato in",
+  "opzioni": [
+   "Giappone",
+   "Cina",
+   "Corea",
+   "Thailandia"
+  ],
+  "risposta_corretta": "Giappone"
+ },
+ {
+  "id": "rag_094",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Il \"fuorigioco\" è una regola tipica del",
+  "opzioni": [
+   "calcio",
+   "tennis",
+   "golf",
+   "nuoto"
+  ],
+  "risposta_corretta": "calcio"
+ },
+ {
+  "id": "rag_095",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Jannik Sinner pratica",
+  "opzioni": [
+   "il tennis",
+   "lo sci di fondo",
+   "la scherma",
+   "il golf"
+  ],
+  "risposta_corretta": "il tennis"
+ },
+ {
+  "id": "rag_096",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Quante buche ha un giro standard di golf?",
+  "opzioni": [
+   "18",
+   "9",
+   "12",
+   "21"
+  ],
+  "risposta_corretta": "18"
+ },
+ {
+  "id": "rag_097",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Il colore della cintura più bassa nel judo è",
+  "opzioni": [
+   "bianca",
+   "gialla",
+   "nera",
+   "verde"
+  ],
+  "risposta_corretta": "bianca"
+ },
+ {
+  "id": "rag_098",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Usain Bolt è celebre per le gare di",
+  "opzioni": [
+   "velocità",
+   "fondo",
+   "salto in alto",
+   "lancio del peso"
+  ],
+  "risposta_corretta": "velocità"
+ },
+ {
+  "id": "rag_099",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "Chi ha scritto la saga di Harry Potter?",
+  "opzioni": [
+   "J.K. Rowling",
+   "Suzanne Collins",
+   "Rick Riordan",
+   "Roald Dahl"
+  ],
+  "risposta_corretta": "J.K. Rowling"
+ },
+ {
+  "id": "rag_100",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "Il protagonista di \"Hunger Games\" è",
+  "opzioni": [
+   "Katniss Everdeen",
+   "Tris Prior",
+   "Hermione Granger",
+   "Bella Swan"
+  ],
+  "risposta_corretta": "Katniss Everdeen"
+ },
+ {
+  "id": "rag_101",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "In Minecraft il mostro verde che esplode è il",
+  "opzioni": [
+   "Creeper",
+   "Zombie",
+   "Enderman",
+   "Ghast"
+  ],
+  "risposta_corretta": "Creeper"
+ },
+ {
+  "id": "rag_102",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "\"Mario\" è la mascotte di",
+  "opzioni": [
+   "Nintendo",
+   "Sony",
+   "Sega",
+   "Microsoft"
+  ],
+  "risposta_corretta": "Nintendo"
+ },
+ {
+  "id": "rag_103",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "La PlayStation è prodotta da",
+  "opzioni": [
+   "Sony",
+   "Nintendo",
+   "Microsoft",
+   "Valve"
+  ],
+  "risposta_corretta": "Sony"
+ },
+ {
+  "id": "rag_104",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "I Måneskin hanno vinto l'Eurovision nel",
+  "opzioni": [
+   "2021",
+   "2019",
+   "2022",
+   "2023"
+  ],
+  "risposta_corretta": "2021"
+ },
+ {
+  "id": "rag_105",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "Lo stregone che guida la Compagnia dell’Anello è",
+  "opzioni": [
+   "Gandalf",
+   "Merlino",
+   "Silente",
+   "Saruman il Rosso"
+  ],
+  "risposta_corretta": "Gandalf"
+ },
+ {
+  "id": "rag_106",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "In \"Star Wars\" il maestro piccolo e verde è",
+  "opzioni": [
+   "Yoda",
+   "Chewbacca",
+   "Obi-Wan",
+   "Han Solo"
+  ],
+  "risposta_corretta": "Yoda"
+ },
+ {
+  "id": "rag_107",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "Il Festival della canzone italiana si tiene a",
+  "opzioni": [
+   "Sanremo",
+   "Venezia",
+   "Giffoni",
+   "Spoleto"
+  ],
+  "risposta_corretta": "Sanremo"
+ },
+ {
+  "id": "rag_108",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "Il manga \"One Piece\" è di",
+  "opzioni": [
+   "Eiichiro Oda",
+   "Masashi Kishimoto",
+   "Akira Toriyama",
+   "Hajime Isayama"
+  ],
+  "risposta_corretta": "Eiichiro Oda"
+ },
+ {
+  "id": "rag_109",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "Il ninja biondo protagonista di un celebre manga è",
+  "opzioni": [
+   "Naruto",
+   "Goku",
+   "Luffy",
+   "Ichigo"
+  ],
+  "risposta_corretta": "Naruto"
+ },
+ {
+  "id": "rag_110",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "\"Percy Jackson\" si ispira alla mitologia",
+  "opzioni": [
+   "greca",
+   "norrena",
+   "egizia",
+   "celtica"
+  ],
+  "risposta_corretta": "greca"
+ },
+ {
+  "id": "rag_111",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "Il supereroe di Gotham City è",
+  "opzioni": [
+   "Batman",
+   "Superman",
+   "Flash",
+   "Aquaman"
+  ],
+  "risposta_corretta": "Batman"
+ },
+ {
+  "id": "rag_112",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "Quante corde ha una chitarra classica?",
+  "opzioni": [
+   "6",
+   "4",
+   "5",
+   "8"
+  ],
+  "risposta_corretta": "6"
+ },
+ {
+  "id": "rag_113",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "In scacchi il pezzo che si muove a \"L\" è il",
+  "opzioni": [
+   "cavallo",
+   "alfiere",
+   "torre",
+   "re"
+  ],
+  "risposta_corretta": "cavallo"
+ },
+ {
+  "id": "rag_114",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "Il regista di \"Titanic\" è",
+  "opzioni": [
+   "James Cameron",
+   "Steven Spielberg",
+   "George Lucas",
+   "Tim Burton"
+  ],
+  "risposta_corretta": "James Cameron"
+ },
+ {
+  "id": "rag_115",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "In Fortnite la modalità più famosa è",
+  "opzioni": [
+   "Battaglia reale",
+   "Carriera allenatore",
+   "Corsa a tappe",
+   "Cattura Pokémon"
+  ],
+  "risposta_corretta": "Battaglia reale"
+ },
+ {
+  "id": "rag_116",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "Pikachu è un Pokémon di tipo",
+  "opzioni": [
+   "Elettro",
+   "Fuoco",
+   "Acqua",
+   "Erba"
+  ],
+  "risposta_corretta": "Elettro"
+ },
+ {
+  "id": "rag_117",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "\"Mercoledì\" è una serie dedicata a un membro della famiglia",
+  "opzioni": [
+   "Addams",
+   "Simpson",
+   "Cullen",
+   "Weasley"
+  ],
+  "risposta_corretta": "Addams"
+ },
+ {
+  "id": "rag_118",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "La band di \"Yellow Submarine\" è",
+  "opzioni": [
+   "i Beatles",
+   "i Queen",
+   "i Rolling Stones",
+   "gli U2"
+  ],
+  "risposta_corretta": "i Beatles"
+ },
+ {
+  "id": "rag_119",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "Nel cinema, il premio Oscar è assegnato a",
+  "opzioni": [
+   "Los Angeles",
+   "Cannes",
+   "Berlino",
+   "Londra"
+  ],
+  "risposta_corretta": "Los Angeles"
+ },
+ {
+  "id": "rag_120",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "Qual è la capitale del Portogallo?",
+  "opzioni": [
+   "Lisbona",
+   "Porto",
+   "Coimbra",
+   "Faro"
+  ],
+  "risposta_corretta": "Lisbona"
+ },
+ {
+  "id": "rag_121",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "La capitale dell'Egitto è",
+  "opzioni": [
+   "Il Cairo",
+   "Alessandria",
+   "Luxor",
+   "Giza"
+  ],
+  "risposta_corretta": "Il Cairo"
+ },
+ {
+  "id": "rag_122",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "Quale fiume attraversa Parigi?",
+  "opzioni": [
+   "Senna",
+   "Loira",
+   "Rodano",
+   "Garonna"
+  ],
+  "risposta_corretta": "Senna"
+ },
+ {
+  "id": "rag_123",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "La capitale dell'Argentina è",
+  "opzioni": [
+   "Buenos Aires",
+   "Córdoba",
+   "Rosario",
+   "Montevideo"
+  ],
+  "risposta_corretta": "Buenos Aires"
+ },
+ {
+  "id": "rag_124",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "Qual è la montagna più alta sopra il livello del mare?",
+  "opzioni": [
+   "Everest",
+   "K2",
+   "Kilimangiaro",
+   "Monte Bianco"
+  ],
+  "risposta_corretta": "Everest"
+ },
+ {
+  "id": "rag_125",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "Il Kilimangiaro si trova in",
+  "opzioni": [
+   "Tanzania",
+   "Kenya",
+   "Etiopia",
+   "Sudafrica"
+  ],
+  "risposta_corretta": "Tanzania"
+ },
+ {
+  "id": "rag_126",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "Qual è lo Stato più piccolo del mondo?",
+  "opzioni": [
+   "Città del Vaticano",
+   "Monaco",
+   "San Marino",
+   "Liechtenstein"
+  ],
+  "risposta_corretta": "Città del Vaticano"
+ },
+ {
+  "id": "rag_127",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "Il Madagascar si trova nell'oceano",
+  "opzioni": [
+   "Indiano",
+   "Atlantico",
+   "Pacifico",
+   "Artico"
+  ],
+  "risposta_corretta": "Indiano"
+ },
+ {
+  "id": "rag_128",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "La Sardegna ha come capoluogo",
+  "opzioni": [
+   "Cagliari",
+   "Sassari",
+   "Olbia",
+   "Nuoro"
+  ],
+  "risposta_corretta": "Cagliari"
+ },
+ {
+  "id": "rag_129",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "La capitale della Grecia è",
+  "opzioni": [
+   "Atene",
+   "Salonicco",
+   "Patrasso",
+   "Sparta"
+  ],
+  "risposta_corretta": "Atene"
+ },
+ {
+  "id": "rag_130",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "I fiordi più celebri d'Europa sono in",
+  "opzioni": [
+   "Norvegia",
+   "Danimarca",
+   "Polonia",
+   "Belgio"
+  ],
+  "risposta_corretta": "Norvegia"
+ },
+ {
+  "id": "rag_131",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "Il mare che bagna Venezia è l'",
+  "opzioni": [
+   "Adriatico",
+   "Ionio",
+   "Tirreno",
+   "Egeo"
+  ],
+  "risposta_corretta": "Adriatico"
+ },
+ {
+  "id": "rag_132",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "La capitale dell'Irlanda è",
+  "opzioni": [
+   "Dublino",
+   "Belfast",
+   "Cork",
+   "Edimburgo"
+  ],
+  "risposta_corretta": "Dublino"
+ },
+ {
+  "id": "rag_133",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "Quale Paese ha come moneta lo yen?",
+  "opzioni": [
+   "Giappone",
+   "Cina",
+   "Thailandia",
+   "Vietnam"
+  ],
+  "risposta_corretta": "Giappone"
+ },
+ {
+  "id": "rag_134",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "Le Cascate del Niagara sono tra Stati Uniti e",
+  "opzioni": [
+   "Canada",
+   "Messico",
+   "Cuba",
+   "Brasile"
+  ],
+  "risposta_corretta": "Canada"
+ },
+ {
+  "id": "rag_135",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "La capitale della Turchia è",
+  "opzioni": [
+   "Ankara",
+   "Istanbul",
+   "Smirne",
+   "Antalya"
+  ],
+  "risposta_corretta": "Ankara"
+ },
+ {
+  "id": "rag_136",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "L'Islanda è nota soprattutto per vulcani e",
+  "opzioni": [
+   "geyser",
+   "deserti di sabbia",
+   "foreste pluviali",
+   "barriere coralline"
+  ],
+  "risposta_corretta": "geyser"
+ },
+ {
+  "id": "rag_137",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "La Grande barriera corallina si trova in",
+  "opzioni": [
+   "Australia",
+   "Indonesia",
+   "Messico",
+   "Egitto"
+  ],
+  "risposta_corretta": "Australia"
+ },
+ {
+  "id": "rag_138",
+  "categoria": "Geografia",
+  "difficolta": "ragazzi",
+  "domanda": "Quale regione italiana ha per capoluogo Potenza?",
+  "opzioni": [
+   "Basilicata",
+   "Calabria",
+   "Molise",
+   "Puglia"
+  ],
+  "risposta_corretta": "Basilicata"
+ },
+ {
+  "id": "rag_139",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "Le piramidi di Giza furono costruite dagli",
+  "opzioni": [
+   "Egizi",
+   "Sumeri",
+   "Romani",
+   "Maya"
+  ],
+  "risposta_corretta": "Egizi"
+ },
+ {
+  "id": "rag_140",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "Secondo la tradizione Roma fu fondata nel",
+  "opzioni": [
+   "753 a.C.",
+   "509 a.C.",
+   "44 a.C.",
+   "1000 a.C."
+  ],
+  "risposta_corretta": "753 a.C."
+ },
+ {
+  "id": "rag_141",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "Giulio Cesare fu ucciso nel",
+  "opzioni": [
+   "44 a.C.",
+   "27 a.C.",
+   "14 d.C.",
+   "100 a.C."
+  ],
+  "risposta_corretta": "44 a.C."
+ },
+ {
+  "id": "rag_142",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "La Seconda guerra mondiale terminò nel",
+  "opzioni": [
+   "1945",
+   "1943",
+   "1918",
+   "1950"
+  ],
+  "risposta_corretta": "1945"
+ },
+ {
+  "id": "rag_143",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "L'eruzione che seppellì Pompei avvenne nel",
+  "opzioni": [
+   "79 d.C.",
+   "79 a.C.",
+   "476 d.C.",
+   "410 d.C."
+  ],
+  "risposta_corretta": "79 d.C."
+ },
+ {
+  "id": "rag_144",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "Chi era il re di Francia ghigliottinato nel 1793?",
+  "opzioni": [
+   "Luigi XVI",
+   "Luigi XIV",
+   "Carlo X",
+   "Enrico IV"
+  ],
+  "risposta_corretta": "Luigi XVI"
+ },
+ {
+  "id": "rag_145",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "La Magna Carta fu concessa in",
+  "opzioni": [
+   "Inghilterra",
+   "Francia",
+   "Spagna",
+   "Germania"
+  ],
+  "risposta_corretta": "Inghilterra"
+ },
+ {
+  "id": "rag_146",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "Il primo presidente degli Stati Uniti fu",
+  "opzioni": [
+   "George Washington",
+   "Abraham Lincoln",
+   "Thomas Jefferson",
+   "John Adams"
+  ],
+  "risposta_corretta": "George Washington"
+ },
+ {
+  "id": "rag_147",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "La Marcia su Roma avvenne nel",
+  "opzioni": [
+   "1922",
+   "1915",
+   "1933",
+   "1940"
+  ],
+  "risposta_corretta": "1922"
+ },
+ {
+  "id": "rag_148",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "Gli Aztechi vivevano soprattutto nell'attuale",
+  "opzioni": [
+   "Messico",
+   "Perù",
+   "Brasile",
+   "Cile"
+  ],
+  "risposta_corretta": "Messico"
+ },
+ {
+  "id": "rag_149",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "Il Rinascimento ebbe uno dei suoi centri principali a",
+  "opzioni": [
+   "Firenze",
+   "Oslo",
+   "Mosca",
+   "Lisbona"
+  ],
+  "risposta_corretta": "Firenze"
+ },
+ {
+  "id": "rag_150",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "La peste nera colpì l'Europa soprattutto nel secolo",
+  "opzioni": [
+   "XIV",
+   "X",
+   "XVIII",
+   "XII"
+  ],
+  "risposta_corretta": "XIV"
+ },
+ {
+  "id": "rag_151",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "Chi guidò la lotta non violenta per l'indipendenza dell'India?",
+  "opzioni": [
+   "Gandhi",
+   "Mandela",
+   "Mao",
+   "Ho Chi Minh"
+  ],
+  "risposta_corretta": "Gandhi"
+ },
+ {
+  "id": "rag_152",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "Nelson Mandela divenne presidente del",
+  "opzioni": [
+   "Sudafrica",
+   "Kenya",
+   "Ghana",
+   "Congo"
+  ],
+  "risposta_corretta": "Sudafrica"
+ },
+ {
+  "id": "rag_153",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "La scoperta della via marittima per l'India è legata a",
+  "opzioni": [
+   "Vasco da Gama",
+   "Magellano",
+   "Marco Polo",
+   "Amerigo Vespucci"
+  ],
+  "risposta_corretta": "Vasco da Gama"
+ },
+ {
+  "id": "rag_154",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "Marco Polo era un viaggiatore di",
+  "opzioni": [
+   "Venezia",
+   "Genova",
+   "Pisa",
+   "Amalfi"
+  ],
+  "risposta_corretta": "Venezia"
+ },
+ {
+  "id": "rag_155",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "La Rivoluzione industriale iniziò in",
+  "opzioni": [
+   "Gran Bretagna",
+   "Italia",
+   "Russia",
+   "Spagna"
+  ],
+  "risposta_corretta": "Gran Bretagna"
+ },
+ {
+  "id": "rag_156",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "La regina Cleopatra governò l'",
+  "opzioni": [
+   "Egitto",
+   "Assiria",
+   "Grecia continentale",
+   "Persia"
+  ],
+  "risposta_corretta": "Egitto"
+ },
+ {
+  "id": "rag_157",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "Nel 1917 la rivoluzione che abbatté lo zar avvenne in",
+  "opzioni": [
+   "Russia",
+   "Austria",
+   "Turchia",
+   "Cina"
+  ],
+  "risposta_corretta": "Russia"
+ },
+ {
+  "id": "rag_158",
+  "categoria": "Storia",
+  "difficolta": "ragazzi",
+  "domanda": "La festa della Liberazione in Italia è il",
+  "opzioni": [
+   "25 aprile",
+   "2 giugno",
+   "1 maggio",
+   "4 novembre"
+  ],
+  "risposta_corretta": "25 aprile"
+ },
+ {
+  "id": "rag_159",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Qual è il pianeta più grande del sistema solare?",
+  "opzioni": [
+   "Giove",
+   "Saturno",
+   "Urano",
+   "Nettuno"
+  ],
+  "risposta_corretta": "Giove"
+ },
+ {
+  "id": "rag_160",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Il simbolo chimico del ferro è",
+  "opzioni": [
+   "Fe",
+   "F",
+   "Ir",
+   "Fr"
+  ],
+  "risposta_corretta": "Fe"
+ },
+ {
+  "id": "rag_161",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Il sale da cucina è composto soprattutto da",
+  "opzioni": [
+   "cloruro di sodio",
+   "carbonato di calcio",
+   "solfato di rame",
+   "bicarbonato di sodio"
+  ],
+  "risposta_corretta": "cloruro di sodio"
+ },
+ {
+  "id": "rag_162",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "La velocità della luce nel vuoto è circa",
+  "opzioni": [
+   "300.000 km/s",
+   "3.000 km/s",
+   "30.000 km/s",
+   "1.000 km/s"
+  ],
+  "risposta_corretta": "300.000 km/s"
+ },
+ {
+  "id": "rag_163",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "L'unità di misura della resistenza elettrica è l'",
+  "opzioni": [
+   "ohm",
+   "ampere",
+   "volt",
+   "coulomb"
+  ],
+  "risposta_corretta": "ohm"
+ },
+ {
+  "id": "rag_164",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Quante sono le coppie di cromosomi in una cellula umana tipica?",
+  "opzioni": [
+   "23",
+   "46",
+   "21",
+   "32"
+  ],
+  "risposta_corretta": "23"
+ },
+ {
+  "id": "rag_165",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "I globuli rossi trasportano soprattutto",
+  "opzioni": [
+   "ossigeno",
+   "anticorpi",
+   "ormoni",
+   "enzimi digestivi"
+  ],
+  "risposta_corretta": "ossigeno"
+ },
+ {
+  "id": "rag_166",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Il teorema di Pitagora riguarda i triangoli",
+  "opzioni": [
+   "rettangoli",
+   "equilateri",
+   "ottusangoli",
+   "qualsiasi"
+  ],
+  "risposta_corretta": "rettangoli"
+ },
+ {
+  "id": "rag_167",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "L'area di un cerchio si calcola con",
+  "opzioni": [
+   "pi greco per r al quadrato",
+   "2 per pi greco per r",
+   "base per altezza",
+   "pi greco per il diametro"
+  ],
+  "risposta_corretta": "pi greco per r al quadrato"
+ },
+ {
+  "id": "rag_168",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Quale pianeta è noto come il pianeta rosso?",
+  "opzioni": [
+   "Marte",
+   "Venere",
+   "Mercurio",
+   "Giove"
+  ],
+  "risposta_corretta": "Marte"
+ },
+ {
+  "id": "rag_169",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "L'acqua pura al livello del mare bolle a",
+  "opzioni": [
+   "100 °C",
+   "90 °C",
+   "120 °C",
+   "80 °C"
+  ],
+  "risposta_corretta": "100 °C"
+ },
+ {
+  "id": "rag_170",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Lo zero assoluto è circa",
+  "opzioni": [
+   "-273 °C",
+   "-100 °C",
+   "0 °C",
+   "-373 °C"
+  ],
+  "risposta_corretta": "-273 °C"
+ },
+ {
+  "id": "rag_171",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Quale di questi è un anfibio?",
+  "opzioni": [
+   "Rana",
+   "Lucertola",
+   "Serpente",
+   "Coccodrillo"
+  ],
+  "risposta_corretta": "Rana"
+ },
+ {
+  "id": "rag_172",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "La radice quadrata di 144 è",
+  "opzioni": [
+   "12",
+   "14",
+   "11",
+   "72"
+  ],
+  "risposta_corretta": "12"
+ },
+ {
+  "id": "rag_173",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Quale scienziata studiò la radioattività e vinse due Nobel?",
+  "opzioni": [
+   "Marie Curie",
+   "Rita Levi-Montalcini",
+   "Ada Lovelace",
+   "Rosalind Franklin"
+  ],
+  "risposta_corretta": "Marie Curie"
+ },
+ {
+  "id": "rag_174",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Il satellite naturale della Terra è",
+  "opzioni": [
+   "la Luna",
+   "Titano",
+   "Europa",
+   "Fobos"
+  ],
+  "risposta_corretta": "la Luna"
+ },
+ {
+  "id": "rag_175",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "La pelle produce con il sole la vitamina",
+  "opzioni": [
+   "D",
+   "C",
+   "B12",
+   "K"
+  ],
+  "risposta_corretta": "D"
+ },
+ {
+  "id": "rag_176",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Un angolo retto misura",
+  "opzioni": [
+   "90 gradi",
+   "45 gradi",
+   "180 gradi",
+   "60 gradi"
+  ],
+  "risposta_corretta": "90 gradi"
+ },
+ {
+  "id": "rag_177",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "Le piante assorbono acqua soprattutto dalle",
+  "opzioni": [
+   "radici",
+   "foglie",
+   "corolle",
+   "cortecce"
+  ],
+  "risposta_corretta": "radici"
+ },
+ {
+  "id": "rag_178",
+  "categoria": "Scienza",
+  "difficolta": "ragazzi",
+  "domanda": "CPU è la sigla che indica il",
+  "opzioni": [
+   "processore",
+   "disco fisso",
+   "monitor",
+   "modem"
+  ],
+  "risposta_corretta": "processore"
+ },
+ {
+  "id": "rag_179",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "\"L'ultima cena\" di Milano è di",
+  "opzioni": [
+   "Leonardo da Vinci",
+   "Giotto",
+   "Raffaello",
+   "Mantegna"
+  ],
+  "risposta_corretta": "Leonardo da Vinci"
+ },
+ {
+  "id": "rag_180",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "\"La scuola di Atene\" è di",
+  "opzioni": [
+   "Raffaello",
+   "Michelangelo",
+   "Tiziano",
+   "Perugino"
+  ],
+  "risposta_corretta": "Raffaello"
+ },
+ {
+  "id": "rag_181",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "Le \"Ninfee\" sono un celebre soggetto di",
+  "opzioni": [
+   "Monet",
+   "Manet",
+   "Degas",
+   "Gauguin"
+  ],
+  "risposta_corretta": "Monet"
+ },
+ {
+  "id": "rag_182",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "Chi ha scritto l'\"Odissea\" secondo la tradizione?",
+  "opzioni": [
+   "Omero",
+   "Virgilio",
+   "Ovidio",
+   "Esiodo"
+  ],
+  "risposta_corretta": "Omero"
+ },
+ {
+  "id": "rag_183",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "L'\"Eneide\" è di",
+  "opzioni": [
+   "Virgilio",
+   "Orazio",
+   "Omero",
+   "Catullo"
+  ],
+  "risposta_corretta": "Virgilio"
+ },
+ {
+  "id": "rag_184",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "\"Pinocchio\" fu scritto da",
+  "opzioni": [
+   "Collodi",
+   "De Amicis",
+   "Salgari",
+   "Rodari"
+  ],
+  "risposta_corretta": "Collodi"
+ },
+ {
+  "id": "rag_185",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "Il libro \"Cuore\" è di",
+  "opzioni": [
+   "De Amicis",
+   "Collodi",
+   "Verga",
+   "Deledda"
+  ],
+  "risposta_corretta": "De Amicis"
+ },
+ {
+  "id": "rag_186",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "\"Il piccolo principe\" è di",
+  "opzioni": [
+   "Saint-Exupéry",
+   "Jules Verne",
+   "Victor Hugo",
+   "Camus"
+  ],
+  "risposta_corretta": "Saint-Exupéry"
+ },
+ {
+  "id": "rag_187",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "Chi compose la \"Nona sinfonia\" con l'Inno alla gioia?",
+  "opzioni": [
+   "Beethoven",
+   "Mozart",
+   "Haydn",
+   "Brahms"
+  ],
+  "risposta_corretta": "Beethoven"
+ },
+ {
+  "id": "rag_188",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "\"Il flauto magico\" è un'opera di",
+  "opzioni": [
+   "Mozart",
+   "Wagner",
+   "Verdi",
+   "Donizetti"
+  ],
+  "risposta_corretta": "Mozart"
+ },
+ {
+  "id": "rag_189",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "La \"Ragazza con l'orecchino di perla\" è di",
+  "opzioni": [
+   "Vermeer",
+   "Rembrandt",
+   "Rubens",
+   "Velázquez"
+  ],
+  "risposta_corretta": "Vermeer"
+ },
+ {
+  "id": "rag_190",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "Il Colosseo fu inaugurato sotto l'imperatore",
+  "opzioni": [
+   "Tito",
+   "Augusto",
+   "Nerone",
+   "Costantino"
+  ],
+  "risposta_corretta": "Tito"
+ },
+ {
+  "id": "rag_191",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "\"La persistenza della memoria\" mostra",
+  "opzioni": [
+   "orologi che si sciolgono",
+   "girasoli in un vaso",
+   "ninfee in uno stagno",
+   "una ballerina in posa"
+  ],
+  "risposta_corretta": "orologi che si sciolgono"
+ },
+ {
+  "id": "rag_192",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "Il romanzo \"1984\" è di",
+  "opzioni": [
+   "Orwell",
+   "Huxley",
+   "Bradbury",
+   "Kafka"
+  ],
+  "risposta_corretta": "Orwell"
+ },
+ {
+  "id": "rag_193",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "\"Il giro del mondo in 80 giorni\" è di",
+  "opzioni": [
+   "Jules Verne",
+   "Mark Twain",
+   "Jack London",
+   "Stevenson"
+  ],
+  "risposta_corretta": "Jules Verne"
+ },
+ {
+  "id": "rag_194",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "Grazia Deledda vinse il Nobel per la",
+  "opzioni": [
+   "letteratura",
+   "pace",
+   "medicina",
+   "fisica"
+  ],
+  "risposta_corretta": "letteratura"
+ },
+ {
+  "id": "rag_195",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "La Torre di Pisa è in realtà un",
+  "opzioni": [
+   "campanile",
+   "faro",
+   "castello",
+   "battistero"
+  ],
+  "risposta_corretta": "campanile"
+ },
+ {
+  "id": "rag_196",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "Il \"Bacio\" con fondo dorato è di",
+  "opzioni": [
+   "Klimt",
+   "Hayez",
+   "Chagall",
+   "Matisse"
+  ],
+  "risposta_corretta": "Klimt"
+ },
+ {
+  "id": "rag_197",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "Il mosaico bizantino è celebre nella città di",
+  "opzioni": [
+   "Ravenna",
+   "Torino",
+   "Bolzano",
+   "Ancona"
+  ],
+  "risposta_corretta": "Ravenna"
+ },
+ {
+  "id": "rag_198",
+  "categoria": "Arte",
+  "difficolta": "ragazzi",
+  "domanda": "Chi scrisse \"I Malavoglia\"?",
+  "opzioni": [
+   "Verga",
+   "Manzoni",
+   "Pirandello",
+   "Svevo"
+  ],
+  "risposta_corretta": "Verga"
+ },
+ {
+  "id": "rag_199",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Ogni quanti anni si giocano i Mondiali di calcio?",
+  "opzioni": [
+   "4",
+   "2",
+   "3",
+   "5"
+  ],
+  "risposta_corretta": "4"
+ },
+ {
+  "id": "rag_200",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Un tempo regolamentare di calcio dura",
+  "opzioni": [
+   "45 minuti",
+   "30 minuti",
+   "40 minuti",
+   "60 minuti"
+  ],
+  "risposta_corretta": "45 minuti"
+ },
+ {
+  "id": "rag_201",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Con il cartellino rosso il calciatore è",
+  "opzioni": [
+   "espulso",
+   "ammonito",
+   "sostituito e può rientrare",
+   "premiato"
+  ],
+  "risposta_corretta": "espulso"
+ },
+ {
+  "id": "rag_202",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Il rigore nel calcio si batte da circa",
+  "opzioni": [
+   "11 metri",
+   "9 metri",
+   "16 metri",
+   "7 metri"
+  ],
+  "risposta_corretta": "11 metri"
+ },
+ {
+  "id": "rag_203",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Un set di pallavolo, escluso il quinto, si vince a",
+  "opzioni": [
+   "25 punti",
+   "21 punti",
+   "15 punti",
+   "30 punti"
+  ],
+  "risposta_corretta": "25 punti"
+ },
+ {
+  "id": "rag_204",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Lo \"slam dunk\" è una",
+  "opzioni": [
+   "schiacciata a canestro",
+   "battuta nel tennis",
+   "virata nel nuoto",
+   "parata nel calcio"
+  ],
+  "risposta_corretta": "schiacciata a canestro"
+ },
+ {
+  "id": "rag_205",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "La Champions League è un torneo per",
+  "opzioni": [
+   "club europei",
+   "nazionali europee",
+   "club sudamericani",
+   "nazionali mondiali"
+  ],
+  "risposta_corretta": "club europei"
+ },
+ {
+  "id": "rag_206",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Il nome di Valentino Rossi è legato al",
+  "opzioni": [
+   "motociclismo",
+   "ciclismo",
+   "sci",
+   "canottaggio"
+  ],
+  "risposta_corretta": "motociclismo"
+ },
+ {
+  "id": "rag_207",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Alberto Tomba è stato un campione di",
+  "opzioni": [
+   "sci alpino",
+   "pattinaggio",
+   "bob",
+   "biathlon"
+  ],
+  "risposta_corretta": "sci alpino"
+ },
+ {
+  "id": "rag_208",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Nella scherma le armi sono fioretto, spada e",
+  "opzioni": [
+   "sciabola",
+   "lancia",
+   "pugnale",
+   "alabarda"
+  ],
+  "risposta_corretta": "sciabola"
+ },
+ {
+  "id": "rag_209",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Il Super Bowl assegna il titolo di",
+  "opzioni": [
+   "football americano",
+   "baseball",
+   "hockey",
+   "basket"
+  ],
+  "risposta_corretta": "football americano"
+ },
+ {
+  "id": "rag_210",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Marcell Jacobs ha vinto a Tokyo l'oro nei",
+  "opzioni": [
+   "100 metri",
+   "200 metri",
+   "400 metri",
+   "1500 metri"
+  ],
+  "risposta_corretta": "100 metri"
+ },
+ {
+  "id": "rag_211",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Lo stile di nuoto in cui si guarda verso l'alto è il",
+  "opzioni": [
+   "dorso",
+   "rana",
+   "delfino",
+   "crawl"
+  ],
+  "risposta_corretta": "dorso"
+ },
+ {
+  "id": "rag_212",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Il curling si pratica su",
+  "opzioni": [
+   "ghiaccio",
+   "erba",
+   "sabbia",
+   "acqua"
+  ],
+  "risposta_corretta": "ghiaccio"
+ },
+ {
+  "id": "rag_213",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Nel tennis il punteggio dopo 15 è",
+  "opzioni": [
+   "30",
+   "20",
+   "25",
+   "40"
+  ],
+  "risposta_corretta": "30"
+ },
+ {
+  "id": "rag_214",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "La NBA è il campionato di basket",
+  "opzioni": [
+   "nordamericano",
+   "europeo",
+   "asiatico",
+   "australiano"
+  ],
+  "risposta_corretta": "nordamericano"
+ },
+ {
+  "id": "rag_215",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "La regata con due o più vele appartiene alla",
+  "opzioni": [
+   "vela",
+   "canoa",
+   "canottaggio",
+   "pallanuoto"
+  ],
+  "risposta_corretta": "vela"
+ },
+ {
+  "id": "rag_216",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Nel ping pong un set si vince normalmente a",
+  "opzioni": [
+   "11 punti",
+   "21 punti",
+   "15 punti",
+   "25 punti"
+  ],
+  "risposta_corretta": "11 punti"
+ },
+ {
+  "id": "rag_217",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Lo stadio di San Siro si trova a",
+  "opzioni": [
+   "Milano",
+   "Torino",
+   "Roma",
+   "Napoli"
+  ],
+  "risposta_corretta": "Milano"
+ },
+ {
+  "id": "rag_218",
+  "categoria": "Sport",
+  "difficolta": "ragazzi",
+  "domanda": "Pelé era un calciatore del",
+  "opzioni": [
+   "Brasile",
+   "Portogallo",
+   "Argentina",
+   "Uruguay"
+  ],
+  "risposta_corretta": "Brasile"
+ },
+ {
+  "id": "rag_219",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "L'autore della saga \"Percy Jackson\" è",
+  "opzioni": [
+   "Rick Riordan",
+   "John Green",
+   "Christopher Paolini",
+   "Cornelia Funke"
+  ],
+  "risposta_corretta": "Rick Riordan"
+ },
+ {
+  "id": "rag_220",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "La casa di Harry Potter a Hogwarts è",
+  "opzioni": [
+   "Grifondoro",
+   "Serpeverde",
+   "Corvonero",
+   "Tassorosso"
+  ],
+  "risposta_corretta": "Grifondoro"
+ },
+ {
+  "id": "rag_221",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "Elsa è la protagonista del film",
+  "opzioni": [
+   "Frozen",
+   "Oceania",
+   "Encanto",
+   "Rapunzel"
+  ],
+  "risposta_corretta": "Frozen"
+ },
+ {
+  "id": "rag_222",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "Il personaggio blu e velocissimo di Sega è",
+  "opzioni": [
+   "Sonic",
+   "Mario",
+   "Crash",
+   "Kirby"
+  ],
+  "risposta_corretta": "Sonic"
+ },
+ {
+  "id": "rag_223",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "In \"The Legend of Zelda\" l'eroe si chiama",
+  "opzioni": [
+   "Link",
+   "Zelda",
+   "Ganon",
+   "Navi"
+  ],
+  "risposta_corretta": "Link"
+ },
+ {
+  "id": "rag_224",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "La famiglia gialla di Springfield è quella dei",
+  "opzioni": [
+   "Simpson",
+   "Griffin",
+   "Flintstones",
+   "Jetson"
+  ],
+  "risposta_corretta": "Simpson"
+ },
+ {
+  "id": "rag_225",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "SpongeBob vive in",
+  "opzioni": [
+   "un ananas",
+   "una conchiglia",
+   "un sottomarino",
+   "una grotta"
+  ],
+  "risposta_corretta": "un ananas"
+ },
+ {
+  "id": "rag_226",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "La piattaforma nota per i video brevi verticali è",
+  "opzioni": [
+   "TikTok",
+   "Wikipedia",
+   "LinkedIn",
+   "Dropbox"
+  ],
+  "risposta_corretta": "TikTok"
+ },
+ {
+  "id": "rag_227",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "Il creatore di \"Dragon Ball\" è",
+  "opzioni": [
+   "Akira Toriyama",
+   "Eiichiro Oda",
+   "Hayao Miyazaki",
+   "Go Nagai"
+  ],
+  "risposta_corretta": "Akira Toriyama"
+ },
+ {
+  "id": "rag_228",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "\"La città incantata\" è un film di",
+  "opzioni": [
+   "Hayao Miyazaki",
+   "Makoto Shinkai",
+   "Tim Burton",
+   "Pete Docter"
+  ],
+  "risposta_corretta": "Hayao Miyazaki"
+ },
+ {
+  "id": "rag_229",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "Lo strumento con tasti bianchi e neri è il",
+  "opzioni": [
+   "pianoforte",
+   "violino",
+   "flauto",
+   "sassofono"
+  ],
+  "risposta_corretta": "pianoforte"
+ },
+ {
+  "id": "rag_230",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "Il cantante soprannominato \"Re del pop\" è",
+  "opzioni": [
+   "Michael Jackson",
+   "Elvis Presley",
+   "Prince",
+   "Freddie Mercury"
+  ],
+  "risposta_corretta": "Michael Jackson"
+ },
+ {
+  "id": "rag_231",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "Freddie Mercury era il cantante dei",
+  "opzioni": [
+   "Queen",
+   "Beatles",
+   "Police",
+   "Coldplay"
+  ],
+  "risposta_corretta": "Queen"
+ },
+ {
+  "id": "rag_232",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "In scacchi il pezzo da difendere dallo scacco matto è il",
+  "opzioni": [
+   "re",
+   "cavallo",
+   "alfiere",
+   "pedone"
+  ],
+  "risposta_corretta": "re"
+ },
+ {
+  "id": "rag_233",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "L'eroe Marvel che si arrampica sui muri è",
+  "opzioni": [
+   "Spider-Man",
+   "Iron Man",
+   "Thor",
+   "Hulk"
+  ],
+  "risposta_corretta": "Spider-Man"
+ },
+ {
+  "id": "rag_234",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "In \"Toy Story\" il cowboy si chiama",
+  "opzioni": [
+   "Woody",
+   "Buzz",
+   "Rex",
+   "Andy"
+  ],
+  "risposta_corretta": "Woody"
+ },
+ {
+  "id": "rag_235",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "Il gioco di costruzioni con mattoncini nato in Danimarca è",
+  "opzioni": [
+   "LEGO",
+   "Meccano",
+   "Playmobil",
+   "Jenga"
+  ],
+  "risposta_corretta": "LEGO"
+ },
+ {
+  "id": "rag_236",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "\"Stranger Things\" è ambientata soprattutto negli anni",
+  "opzioni": [
+   "Ottanta",
+   "Cinquanta",
+   "Novanta",
+   "Venti"
+  ],
+  "risposta_corretta": "Ottanta"
+ },
+ {
+  "id": "rag_237",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "Nel gioco \"Among Us\" bisogna scoprire",
+  "opzioni": [
+   "l'impostore",
+   "il tesoro",
+   "la password",
+   "il drago"
+  ],
+  "risposta_corretta": "l'impostore"
+ },
+ {
+  "id": "rag_238",
+  "categoria": "Intrattenimento",
+  "difficolta": "ragazzi",
+  "domanda": "\"Tetris\" si gioca incastrando",
+  "opzioni": [
+   "pezzi che cadono",
+   "carte coperte",
+   "biglie colorate",
+   "lettere"
+  ],
+  "risposta_corretta": "pezzi che cadono"
  }
 ]

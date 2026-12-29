@@ -241,7 +241,7 @@ async function botRollAndPlay() {
       for (let s = 1; s <= steps; s++) {
         p.boardPos = (start + s) % BOARD_SIZE;
         renderBoardTokens();
-        sfxBoardStep();
+        sfxBoardStep(s, s === steps);
         await new Promise(r => setTimeout(r, 260));
       }
       const space = boardPositions[p.boardPos];
@@ -415,7 +415,7 @@ function packCategories(pack = activePack) {
         () => true
       ];
 
-      if (playerDiff === 'bambini') {
+      if (playerDiff === 'bambini' || playerDiff === 'ragazzi') {
         pool = pool.filter(diffOk);
         if (!pool.length) pool = allQuestions().filter(q => diffOk(q) && (!catKey || q.categoria === catKey));
       }
@@ -555,8 +555,31 @@ function packCategories(pack = activePack) {
       setTimeout(() => beep(280 + value * 40, 0.1, 'square', 0.05), 90);
       setTimeout(() => beep(420 + value * 30, 0.12, 'triangle', 0.06), 150);
     }
-    function sfxBoardStep() {
-      beep(190 + Math.random() * 40, 0.04, 'triangle', 0.045);
+    // "toc" di legno: fruscio filtrato + corpo grave
+    function knock(freq, vol) {
+      if (!soundOn) return;
+      try {
+        ensureAudio();
+        const t = audioCtx.currentTime, len = Math.floor(audioCtx.sampleRate * 0.03);
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+        const n = audioCtx.createBufferSource(), f = audioCtx.createBiquadFilter(), ng = audioCtx.createGain();
+        n.buffer = buf; f.type = 'bandpass'; f.frequency.value = freq * 3; f.Q.value = 2;
+        ng.gain.value = vol * 2;
+        n.connect(f); f.connect(ng); ng.connect(audioCtx.destination); n.start(t);
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(freq, t); o.frequency.exponentialRampToValueAtTime(freq * 0.6, t + 0.09);
+        g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+        o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + 0.1);
+      } catch (_) {}
+    }
+    // step = passo corrente: il tono sale; l'ultimo è più pieno
+    function sfxBoardStep(step = 1, last = false) {
+      setTimeout(() => {
+        knock((last ? 240 : 300) + (last ? 0 : step * 22), last ? 0.3 : 0.18);
+        if (last) haptic(25);
+      }, 220);
     }
     function sfxHqLand() {
       beep(440, 0.08, 'sine', 0.07);
@@ -905,8 +928,8 @@ function packCategories(pack = activePack) {
     }
     function setMember(p, turn) {
       const m = p.members[turn % p.members.length];
-      p.name = `${p.team} · ${m.replace('*', '')}`;
-      p.diff = m.includes('*') ? 'bambini' : p.teamDiff;
+      p.name = `${p.team} · ${m.replace(/[*+]/g, '')}`;
+      p.diff = m.includes('*') ? 'bambini' : m.includes('+') ? 'ragazzi' : p.teamDiff;
     }
     function buildPlayersForm() {
       const form = document.getElementById('playersForm'); form.innerHTML = '';
@@ -917,10 +940,11 @@ function packCategories(pack = activePack) {
           <input class="p-input" id="pname_${i}" value="Giocatore ${i+1}" maxlength="18" />
           <select class="field-select" id="pdiff_${i}" style="width:auto;">
             <option value="bambini">Bambino</option>
+            <option value="ragazzi">Ragazzi 12-17</option>
             <option value="adulti" selected>Adulti</option>
             <option value="mista">Misto</option>
           </select>
-          <input class="p-input p-team" id="pteam_${i}" placeholder="Squadra: Anna, Luca* (* = bambino)" aria-label="Componenti della squadra ${i+1}" maxlength="60" />`;
+          <input class="p-input p-team" id="pteam_${i}" placeholder="Squadra: Anna, Luca* (* bambino, + ragazzo)" aria-label="Componenti della squadra ${i+1}" maxlength="60" />`;
         form.appendChild(row);
       }
     }
@@ -1193,6 +1217,7 @@ function packCategories(pack = activePack) {
         const members = document.getElementById(`pteam_${i}`).value.split(',').map(x => x.trim()).filter(Boolean);
         if (members.length > 1) { const p = players[i]; Object.assign(p, { team: p.name, teamDiff: p.diff, members, turn: 0 }); setMember(p, 0); }
         else if (members[0]?.includes('*')) players[i].diff = 'bambini';
+        else if (members[0]?.includes('+')) players[i].diff = 'ragazzi';
       }
       if (gameMode === 'bot') {
         players.push({
@@ -1592,7 +1617,7 @@ function packCategories(pack = activePack) {
 
     function openTradingCard(catKey, saved = null) {
       const cp = players[currentPlayerIdx];
-      const q = saved ? saved.q : pickQuestion(catKey, gameMode === 'board' && (window._boardKind === 'wild' || window._boardFinal) && cp.diff !== 'bambini' ? 'adulti' : cp.diff, { lockCat: true });
+      const q = saved ? saved.q : pickQuestion(catKey, gameMode === 'board' && (window._boardKind === 'wild' || window._boardFinal) && cp.diff !== 'bambini' && cp.diff !== 'ragazzi' ? 'adulti' : cp.diff, { lockCat: true });
       if (!q) return;
       if (!saved) markQuestionUsed(q.id);
       currentQuestion = q;
@@ -2037,7 +2062,7 @@ function packCategories(pack = activePack) {
 
     
     const VALID_CATS = new Set(['Geografia','Storia','Scienza','Arte','Sport','Intrattenimento']);
-    const VALID_DIFF = new Set(['bambini','adulti']);
+    const VALID_DIFF = new Set(['bambini','ragazzi','adulti']);
 
     function validateQuestion(q, idx) {
       const errors = [];

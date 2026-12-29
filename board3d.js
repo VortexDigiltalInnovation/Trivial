@@ -169,8 +169,40 @@ window.Board3D = (() => {
     mesh(new THREE.SphereGeometry(.19, 24, 18), m, 0, .78, 0, g);
     return g;
   }
-  function makePawn(color) {
-    const group = pawnShape(mat(color, { roughness: .25, metalness: .2 }), pivot);
+  // segnalini da gioco da tavolo, uno diverso per ogni posto (muso verso +x)
+  const TOKENS = [
+    function cilindro(g, m) {
+      mesh(cyl(.4, .4, .07, 32), m, 0, .1, 0, g); mesh(cyl(.25, .23, .55, 32), m, 0, .41, 0, g);
+      mesh(cyl(.245, .24, .09, 32), gold(), 0, .2, 0, g);
+    },
+    function auto(g, m) {
+      mesh(new THREE.BoxGeometry(.82, .2, .4), m, 0, .26, 0, g); mesh(new THREE.BoxGeometry(.38, .2, .36), m, -.08, .46, 0, g);
+      [[-.26, .22], [.26, .22], [-.26, -.22], [.26, -.22]].forEach(([x, z]) => mesh(cyl(.12, .12, .08, 20), gold(), x, .17, z, g).rotation.x = Math.PI / 2);
+    },
+    function nave(g, m) {
+      mesh(new THREE.BoxGeometry(.56, .2, .34), m, -.08, .2, 0, g);
+      mesh(cyl(.001, .24, .3, 4), m, .34, .2, 0, g).rotation.z = -Math.PI / 2;
+      mesh(cyl(.02, .02, .65, 8), gold(), -.05, .6, 0, g); mesh(cyl(.001, .22, .45, 3), m, -.05, .62, 0, g);
+    },
+    function cane(g, m) {
+      mesh(new THREE.BoxGeometry(.5, .24, .26), m, -.06, .38, 0, g); mesh(new THREE.SphereGeometry(.18, 20, 16), m, .26, .62, 0, g);
+      mesh(new THREE.BoxGeometry(.18, .11, .14), m, .43, .58, 0, g);
+      [-.1, .1].forEach(z => mesh(cyl(.001, .07, .18, 10), gold(), .22, .82, z, g));
+      [[-.24, .09], [.13, .09], [-.24, -.09], [.13, -.09]].forEach(([x, z]) => mesh(cyl(.055, .055, .24, 10), m, x, .18, z, g));
+      mesh(cyl(.03, .045, .28, 8), m, -.37, .56, 0, g).rotation.z = .7;
+    },
+    function ditale(g, m) {
+      mesh(cyl(.22, .32, .55, 32), m, 0, .34, 0, g); mesh(new THREE.SphereGeometry(.22, 32, 12, 0, TAU, 0, Math.PI / 2), m, 0, .61, 0, g);
+      [.14, .22].forEach((y, k) => mesh(new THREE.TorusGeometry(.31 - k * .025, .025, 8, 32), gold(), 0, y, 0, g).rotation.x = Math.PI / 2);
+    },
+    function razzo(g, m) {
+      mesh(cyl(.18, .2, .55, 24), m, 0, .44, 0, g); mesh(cyl(.001, .18, .32, 24), gold(), 0, .87, 0, g);
+      [0, 1, 2].forEach(k => { const a = k * TAU / 3; mesh(new THREE.BoxGeometry(.2, .26, .05), gold(), Math.cos(a) * .24, .24, -Math.sin(a) * .24, g).rotation.y = a; });
+    }
+  ];
+  function makePawn(color, i) {
+    const group = new THREE.Group(); pivot.add(group);
+    TOKENS[i % TOKENS.length](group, mat(color, { roughness: .25, metalness: .45 }));
     mesh(new THREE.TorusGeometry(.33, .035, 8, 32), gold(), 0, .1, 0, group).rotation.x = Math.PI / 2;
     const ring = mesh(new THREE.TorusGeometry(.45, .05, 8, 40), new THREE.MeshBasicMaterial({ color: col(GOLD) }), 0, .04, 0, group);
     ring.rotation.x = Math.PI / 2;
@@ -184,7 +216,7 @@ window.Board3D = (() => {
     while (pawns.length > players.length) pivot.remove(pawns.pop().group);
     const at = q => (q.boardPos || 0) % spaces.length;
     players.forEach((pl, i) => {
-      if (!pawns[i] || pawns[i].color !== pl.color) { if (pawns[i]) pivot.remove(pawns[i].group); pawns[i] = makePawn(pl.color); }
+      if (!pawns[i] || pawns[i].color !== pl.color) { if (pawns[i]) pivot.remove(pawns[i].group); pawns[i] = makePawn(pl.color, i); }
       const p = pawns[i], idx = at(pl), a = spaces[idx].angle;
       const mates = players.map((q, j) => j).filter(j => at(players[j]) === idx);
       // fino a 6 sulla stessa casella: due file affiancate
@@ -194,6 +226,7 @@ window.Board3D = (() => {
       p.group.scale.setScalar(crowd ? .55 : 1);
       const to = new THREE.Vector3(Math.cos(a) * r - Math.sin(a) * side, heights[idx] + .03, Math.sin(a) * r + Math.cos(a) * side);
       p.ring.visible = i === current;
+      p.group.rotation.y = -a - Math.PI / 2; // rivolto nel verso di marcia
       if (!p.placed) { p.group.position.copy(to); p.to.copy(to); p.placed = true; }
       else if (!to.equals(p.to)) { p.from.copy(p.group.position); p.to.copy(to); p.t = 0; }
     });
