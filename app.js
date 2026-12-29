@@ -289,7 +289,7 @@ async function botRollAndPlay() {
     }
 
 
-    const PLAYER_COLORS = ['#06b6d4', '#ec4899', '#f59e0b', '#10b981'];
+    const PLAYER_COLORS = ['#06b6d4', '#ec4899', '#f59e0b', '#10b981', '#8b5cf6', '#f97316'];
 
     const ACH_DEFS = [
       { id: 'first_card', name: 'Prima carta', desc: 'Sblocca la prima carta', ico: '🃏' },
@@ -895,8 +895,12 @@ function packCategories(pack = activePack) {
         btn.classList.add('active'); playerCount = parseInt(btn.dataset.count, 10);
       });
     });
+    function nextMember(p) {
+      if (p?.members) p.name = `${p.team} · ${p.members[++p.turn % p.members.length]}`;
+    }
     function buildPlayersForm() {
       const form = document.getElementById('playersForm'); form.innerHTML = '';
+      if (gameMode === 'bot') playerCount = Math.min(playerCount, 5);
       for (let i = 0; i < playerCount; i++) {
         const row = document.createElement('div'); row.className = 'player-row';
         row.innerHTML = `<div class="avatar-dot" style="background:${PLAYER_COLORS[i]}">G${i+1}</div>
@@ -905,7 +909,8 @@ function packCategories(pack = activePack) {
             <option value="bambini">Bambini</option>
             <option value="adulti" ${i===0?'':'selected'}>Adulti</option>
             <option value="mista">Misto</option>
-          </select>`;
+          </select>
+          <input class="p-input p-team" id="pteam_${i}" placeholder="Squadra? Nomi separati da virgola" aria-label="Componenti della squadra ${i+1}" maxlength="60" />`;
         form.appendChild(row);
       }
     }
@@ -1174,10 +1179,13 @@ function packCategories(pack = activePack) {
           color: PLAYER_COLORS[i], score: 0, streak: 0, earned: new Set(),
           pwr: { f5050: 0, time: 0, skip: 0 }, isBot: false, boardPos: 0
         });
+        // squadra: un solo segnalino, i componenti rispondono a turno
+        const members = document.getElementById(`pteam_${i}`).value.split(',').map(x => x.trim()).filter(Boolean);
+        if (members.length > 1) { const p = players[i]; Object.assign(p, { team: p.name, members, turn: 0, name: `${p.name} · ${members[0]}` }); }
       }
       if (gameMode === 'bot') {
         players.push({
-          name: 'OrbitaBot', diff: 'mista', color: '#a855f7',
+          name: 'OrbitaBot', diff: 'mista', color: '#94a3b8',
           score: 0, streak: 0, earned: new Set(),
           pwr: { f5050: 1, time: 1, skip: 0 }, isBot: true, boardPos: 0
         });
@@ -1843,6 +1851,7 @@ function packCategories(pack = activePack) {
           window._lastDoubles = false;
           if (typeof showToast === 'function') showToast('🔁 Turno extra!');
         } else {
+          nextMember(players[currentPlayerIdx]);
           currentPlayerIdx = (currentPlayerIdx + 1) % players.length;
           window._lastDoubles = false;
           window._extraTurn = false;

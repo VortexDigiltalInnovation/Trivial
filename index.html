@@ -35,14 +35,16 @@
         <span class="offline-pill" id="offlinePill">OFFLINE</span>
       </div>
       <div class="hud-actions">
-        <button class="icon-btn active-tab" id="tabPlay">Gioca</button>
-        <button class="icon-btn" id="tabAlbum">Album <span id="albumCountBadge">0/120</span></button>
-        <button class="icon-btn" id="tabAch">🏆</button>
-        <button class="icon-btn" id="tabEditor">Editor</button>
         <button class="icon-btn" id="soundToggle" title="Suoni" aria-label="Attiva o disattiva suoni">🔊</button>
         <button class="icon-btn" id="themeToggle" aria-label="Cambia tema chiaro o scuro">Tema</button>
       </div>
     </header>
+    <nav class="tabbar" aria-label="Sezioni">
+        <button class="icon-btn active-tab" id="tabPlay">Gioca</button>
+        <button class="icon-btn" id="tabAlbum">Album <span id="albumCountBadge">0/120</span></button>
+        <button class="icon-btn" id="tabAch">🏆 <small>Trofei</small></button>
+        <button class="icon-btn" id="tabEditor">Editor</button>
+    </nav>
 
     <section id="step1Screen" class="stage">
       <div class="step-dots"><span class="step-dot active"></span><span class="step-dot"></span><span class="step-dot"></span></div>
@@ -78,6 +80,8 @@
         <button class="count-btn" data-count="2">2<small>Sfida</small></button>
         <button class="count-btn" data-count="3">3<small>Trio</small></button>
         <button class="count-btn" data-count="4">4<small>Party</small></button>
+        <button class="count-btn" data-count="5">5<small>Gruppo</small></button>
+        <button class="count-btn" data-count="6">6<small>8-12 a squadre</small></button>
       </div>
       <button class="cta primary" id="toStep2Btn" style="width:100%;">Avanti: Nomi e Livelli</button>
       <p class="sub" style="margin:14px 0 4px;">Oppure partita rapida (1 giocatore)</p>

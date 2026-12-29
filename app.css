@@ -1649,3 +1649,19 @@ button, .cta { min-height:44px; }
 .tp-board.is-3d { height:min(100vw,66vh) !important; background:radial-gradient(circle at 50% 40%,#2f6247,#0c2117) !important; border:2px solid #d9982b; }
 .die { background:#f8f1de; box-shadow:0 5px 0 #d9982b; }
 .die i.pip { background:#163b2a; }
+
+/* v10.1: barra in basso e schermata domanda compatta */
+.hud { display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important; align-items:center; justify-content:space-between; border-radius:16px !important; padding:8px 10px !important; gap:8px; }
+.hud-actions { flex-wrap:nowrap; }
+.hud .icon-btn { border-radius:12px; min-width:44px; }
+.tabbar { position:fixed; left:0; right:0; bottom:0; z-index:40; display:grid; grid-template-columns:repeat(4,1fr); gap:4px; padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px)); background:var(--bg2); border-top:1px solid var(--border); }
+.tabbar .icon-btn { min-height:52px; min-width:0; padding:4px; border:0; border-radius:14px; font-size:13px; }
+.tabbar .icon-btn small { display:block; font-size:12px; }
+.tabbar .active-tab { background:#b44a20 !important; color:#fff8e8; box-shadow:none; }
+body { padding-bottom:calc(76px + env(safe-area-inset-bottom,0px)) !important; }
+.tc-art { height:110px !important; min-height:0 !important; aspect-ratio:auto !important; }
+
+/* v10.2: fino a 6 segnalini e squadre */
+.count-grid { grid-template-columns:repeat(3,1fr) !important; }
+.player-row { flex-wrap:wrap; }
+.player-row .p-team { flex:1 0 100%; min-height:44px; }

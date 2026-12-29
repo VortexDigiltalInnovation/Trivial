@@ -180,8 +180,12 @@ window.Board3D = (() => {
       if (!pawns[i] || pawns[i].color !== pl.color) { if (pawns[i]) pivot.remove(pawns[i].group); pawns[i] = makePawn(pl.color); }
       const p = pawns[i], idx = at(pl), a = spaces[idx].angle;
       const mates = players.map((q, j) => j).filter(j => at(players[j]) === idx);
-      const r = (R0 + R1) / 2 + (mates.indexOf(i) - (mates.length - 1) / 2) * Math.min(.55, 1.2 / mates.length);
-      const to = new THREE.Vector3(Math.cos(a) * r, heights[idx] + .03, Math.sin(a) * r);
+      // fino a 6 sulla stessa casella: due file affiancate
+      const k = mates.indexOf(i), crowd = mates.length > 2, rows = Math.ceil(mates.length / 2);
+      const r = (R0 + R1) / 2 + (crowd ? (Math.floor(k / 2) - (rows - 1) / 2) * .48 : (k - (mates.length - 1) / 2) * .6);
+      const side = crowd ? (k % 2 ? .18 : -.18) : 0;
+      p.group.scale.setScalar(crowd ? .55 : 1);
+      const to = new THREE.Vector3(Math.cos(a) * r - Math.sin(a) * side, heights[idx] + .03, Math.sin(a) * r + Math.cos(a) * side);
       p.ring.visible = i === current;
       if (!p.placed) { p.group.position.copy(to); p.to.copy(to); p.placed = true; }
       else if (!to.equals(p.to)) { p.from.copy(p.group.position); p.to.copy(to); p.t = 0; }
