@@ -7629,5 +7629,551 @@
    "Meliodas"
   ],
   "risposta_corretta": "Ban"
+ },
+ {
+  "id": "geo_h_00",
+  "categoria": "Geografia",
+  "difficolta": "adulti",
+  "domanda": "Qual è la capitale del Kazakistan?",
+  "opzioni": [
+   "Astana",
+   "Almaty",
+   "Tashkent",
+   "Biškek"
+  ],
+  "risposta_corretta": "Astana"
+ },
+ {
+  "id": "geo_h_01",
+  "categoria": "Geografia",
+  "difficolta": "adulti",
+  "domanda": "Qual è il lago più profondo del mondo?",
+  "opzioni": [
+   "Superiore",
+   "Tanganica",
+   "Bajkal",
+   "Vittoria"
+  ],
+  "risposta_corretta": "Bajkal"
+ },
+ {
+  "id": "geo_h_02",
+  "categoria": "Geografia",
+  "difficolta": "adulti",
+  "domanda": "Quale Paese ha come capitale Ulan Bator?",
+  "opzioni": [
+   "Mongolia",
+   "Nepal",
+   "Bhutan",
+   "Uzbekistan"
+  ],
+  "risposta_corretta": "Mongolia"
+ },
+ {
+  "id": "geo_h_03",
+  "categoria": "Geografia",
+  "difficolta": "adulti",
+  "domanda": "Quale di questi Stati non ha sbocco sul mare?",
+  "opzioni": [
+   "Suriname",
+   "Uruguay",
+   "Paraguay",
+   "Ecuador"
+  ],
+  "risposta_corretta": "Paraguay"
+ },
+ {
+  "id": "geo_h_04",
+  "categoria": "Geografia",
+  "difficolta": "adulti",
+  "domanda": "Qual è la capitale della Nuova Zelanda?",
+  "opzioni": [
+   "Wellington",
+   "Auckland",
+   "Christchurch",
+   "Hamilton"
+  ],
+  "risposta_corretta": "Wellington"
+ },
+ {
+  "id": "geo_h_05",
+  "categoria": "Geografia",
+  "difficolta": "adulti",
+  "domanda": "Quale fiume attraversa Baghdad?",
+  "opzioni": [
+   "Giordano",
+   "Eufrate",
+   "Tigri",
+   "Indo"
+  ],
+  "risposta_corretta": "Tigri"
+ },
+ {
+  "id": "geo_h_06",
+  "categoria": "Geografia",
+  "difficolta": "adulti",
+  "domanda": "Qual è la montagna più alta dell'Africa?",
+  "opzioni": [
+   "Kilimangiaro",
+   "Monte Kenya",
+   "Ruwenzori",
+   "Atlante"
+  ],
+  "risposta_corretta": "Kilimangiaro"
+ },
+ {
+  "id": "sto_h_00",
+  "categoria": "Storia",
+  "difficolta": "adulti",
+  "domanda": "In quale anno cadde l'Impero romano d'Occidente?",
+  "opzioni": [
+   "568",
+   "410",
+   "395",
+   "476"
+  ],
+  "risposta_corretta": "476"
+ },
+ {
+  "id": "sto_h_01",
+  "categoria": "Storia",
+  "difficolta": "adulti",
+  "domanda": "In quale anno cadde Costantinopoli in mano agli Ottomani?",
+  "opzioni": [
+   "1492",
+   "1453",
+   "1204",
+   "1571"
+  ],
+  "risposta_corretta": "1453"
+ },
+ {
+  "id": "sto_h_02",
+  "categoria": "Storia",
+  "difficolta": "adulti",
+  "domanda": "Quale trattato del 843 divise l'Impero carolingio?",
+  "opzioni": [
+   "Cateau-Cambrésis",
+   "Worms",
+   "Utrecht",
+   "Verdun"
+  ],
+  "risposta_corretta": "Verdun"
+ },
+ {
+  "id": "sto_h_03",
+  "categoria": "Storia",
+  "difficolta": "adulti",
+  "domanda": "In quale anno fu firmata la Magna Carta?",
+  "opzioni": [
+   "1066",
+   "1215",
+   "1302",
+   "1415"
+  ],
+  "risposta_corretta": "1215"
+ },
+ {
+  "id": "sto_h_04",
+  "categoria": "Storia",
+  "difficolta": "adulti",
+  "domanda": "Chi fu il primo presidente della Repubblica italiana eletto dal Parlamento nel 1948?",
+  "opzioni": [
+   "Antonio Segni",
+   "Enrico De Nicola",
+   "Giovanni Gronchi",
+   "Luigi Einaudi"
+  ],
+  "risposta_corretta": "Luigi Einaudi"
+ },
+ {
+  "id": "sto_h_05",
+  "categoria": "Storia",
+  "difficolta": "adulti",
+  "domanda": "In quale anno si combatté la battaglia di Lepanto?",
+  "opzioni": [
+   "1529",
+   "1571",
+   "1588",
+   "1683"
+  ],
+  "risposta_corretta": "1571"
+ },
+ {
+  "id": "sto_h_06",
+  "categoria": "Storia",
+  "difficolta": "adulti",
+  "domanda": "Quale pace mise fine alla guerra dei Trent'anni?",
+  "opzioni": [
+   "Campoformio",
+   "Utrecht",
+   "Aquisgrana",
+   "Vestfalia"
+  ],
+  "risposta_corretta": "Vestfalia"
+ },
+ {
+  "id": "sci_h_00",
+  "categoria": "Scienza",
+  "difficolta": "adulti",
+  "domanda": "Qual è il simbolo chimico del tungsteno?",
+  "opzioni": [
+   "Tg",
+   "Tu",
+   "W",
+   "Ts"
+  ],
+  "risposta_corretta": "W"
+ },
+ {
+  "id": "sci_h_01",
+  "categoria": "Scienza",
+  "difficolta": "adulti",
+  "domanda": "Quanti cromosomi ha di norma una cellula somatica umana?",
+  "opzioni": [
+   "46",
+   "23",
+   "44",
+   "48"
+  ],
+  "risposta_corretta": "46"
+ },
+ {
+  "id": "sci_h_02",
+  "categoria": "Scienza",
+  "difficolta": "adulti",
+  "domanda": "Qual è l'unità di misura della resistenza elettrica?",
+  "opzioni": [
+   "Ampere",
+   "Volt",
+   "Ohm",
+   "Farad"
+  ],
+  "risposta_corretta": "Ohm"
+ },
+ {
+  "id": "sci_h_03",
+  "categoria": "Scienza",
+  "difficolta": "adulti",
+  "domanda": "Chi è ritenuto l'ideatore della tavola periodica?",
+  "opzioni": [
+   "Mendeleev",
+   "Lavoisier",
+   "Dalton",
+   "Avogadro"
+  ],
+  "risposta_corretta": "Mendeleev"
+ },
+ {
+  "id": "sci_h_04",
+  "categoria": "Scienza",
+  "difficolta": "adulti",
+  "domanda": "Quale particella ha carica elettrica negativa?",
+  "opzioni": [
+   "Neutrone",
+   "Protone",
+   "Elettrone",
+   "Fotone"
+  ],
+  "risposta_corretta": "Elettrone"
+ },
+ {
+  "id": "sci_h_05",
+  "categoria": "Scienza",
+  "difficolta": "adulti",
+  "domanda": "Qual è il numero atomico del carbonio?",
+  "opzioni": [
+   "6",
+   "8",
+   "12",
+   "14"
+  ],
+  "risposta_corretta": "6"
+ },
+ {
+  "id": "sci_h_06",
+  "categoria": "Scienza",
+  "difficolta": "adulti",
+  "domanda": "Quale ghiandola produce l'insulina?",
+  "opzioni": [
+   "Surrene",
+   "Tiroide",
+   "Pancreas",
+   "Ipofisi"
+  ],
+  "risposta_corretta": "Pancreas"
+ },
+ {
+  "id": "art_h_00",
+  "categoria": "Arte",
+  "difficolta": "adulti",
+  "domanda": "Chi dipinse La ronda di notte?",
+  "opzioni": [
+   "Vermeer",
+   "Rembrandt",
+   "Rubens",
+   "Frans Hals"
+  ],
+  "risposta_corretta": "Rembrandt"
+ },
+ {
+  "id": "art_h_01",
+  "categoria": "Arte",
+  "difficolta": "adulti",
+  "domanda": "Chi dipinse La nascita di Venere?",
+  "opzioni": [
+   "Mantegna",
+   "Tiziano",
+   "Giorgione",
+   "Botticelli"
+  ],
+  "risposta_corretta": "Botticelli"
+ },
+ {
+  "id": "art_h_02",
+  "categoria": "Arte",
+  "difficolta": "adulti",
+  "domanda": "Quale architetto progettò la Sagrada Família?",
+  "opzioni": [
+   "Le Corbusier",
+   "Gaudí",
+   "Calatrava",
+   "Gropius"
+  ],
+  "risposta_corretta": "Gaudí"
+ },
+ {
+  "id": "art_h_03",
+  "categoria": "Arte",
+  "difficolta": "adulti",
+  "domanda": "Chi dipinse Las Meninas?",
+  "opzioni": [
+   "Murillo",
+   "Goya",
+   "El Greco",
+   "Velázquez"
+  ],
+  "risposta_corretta": "Velázquez"
+ },
+ {
+  "id": "art_h_04",
+  "categoria": "Arte",
+  "difficolta": "adulti",
+  "domanda": "Chi scolpì l'Apollo e Dafne della Galleria Borghese?",
+  "opzioni": [
+   "Canova",
+   "Bernini",
+   "Michelangelo",
+   "Cellini"
+  ],
+  "risposta_corretta": "Bernini"
+ },
+ {
+  "id": "art_h_05",
+  "categoria": "Arte",
+  "difficolta": "adulti",
+  "domanda": "Chi compose le Quattro stagioni?",
+  "opzioni": [
+   "Albinoni",
+   "Bach",
+   "Corelli",
+   "Vivaldi"
+  ],
+  "risposta_corretta": "Vivaldi"
+ },
+ {
+  "id": "art_h_06",
+  "categoria": "Arte",
+  "difficolta": "adulti",
+  "domanda": "Chi dipinse L'urlo?",
+  "opzioni": [
+   "Klimt",
+   "Munch",
+   "Schiele",
+   "Kandinskij"
+  ],
+  "risposta_corretta": "Munch"
+ },
+ {
+  "id": "spo_h_00",
+  "categoria": "Sport",
+  "difficolta": "adulti",
+  "domanda": "In quale città si svolsero le prime Olimpiadi moderne nel 1896?",
+  "opzioni": [
+   "Atene",
+   "Parigi",
+   "Londra",
+   "Roma"
+  ],
+  "risposta_corretta": "Atene"
+ },
+ {
+  "id": "spo_h_01",
+  "categoria": "Sport",
+  "difficolta": "adulti",
+  "domanda": "Quale Paese vinse il primo Mondiale di calcio nel 1930?",
+  "opzioni": [
+   "Argentina",
+   "Brasile",
+   "Uruguay",
+   "Italia"
+  ],
+  "risposta_corretta": "Uruguay"
+ },
+ {
+  "id": "spo_h_02",
+  "categoria": "Sport",
+  "difficolta": "adulti",
+  "domanda": "Quanti giocatori per squadra sono in campo nel rugby a 15?",
+  "opzioni": [
+   "15",
+   "13",
+   "11",
+   "18"
+  ],
+  "risposta_corretta": "15"
+ },
+ {
+  "id": "spo_h_03",
+  "categoria": "Sport",
+  "difficolta": "adulti",
+  "domanda": "In quale anno Roma ha ospitato le Olimpiadi estive?",
+  "opzioni": [
+   "1964",
+   "1956",
+   "1960",
+   "1952"
+  ],
+  "risposta_corretta": "1960"
+ },
+ {
+  "id": "spo_h_04",
+  "categoria": "Sport",
+  "difficolta": "adulti",
+  "domanda": "Quante buche ha un percorso di golf regolamentare completo?",
+  "opzioni": [
+   "18",
+   "9",
+   "12",
+   "21"
+  ],
+  "risposta_corretta": "18"
+ },
+ {
+  "id": "spo_h_05",
+  "categoria": "Sport",
+  "difficolta": "adulti",
+  "domanda": "In quale sport si assegna la Coppa Davis?",
+  "opzioni": [
+   "Vela",
+   "Golf",
+   "Tennis",
+   "Polo"
+  ],
+  "risposta_corretta": "Tennis"
+ },
+ {
+  "id": "spo_h_06",
+  "categoria": "Sport",
+  "difficolta": "adulti",
+  "domanda": "Quale squadra italiana di calcio ha vinto più scudetti?",
+  "opzioni": [
+   "Juventus",
+   "Inter",
+   "Milan",
+   "Genoa"
+  ],
+  "risposta_corretta": "Juventus"
+ },
+ {
+  "id": "int_h_00",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Quale regista ha diretto 8½?",
+  "opzioni": [
+   "Ettore Scola",
+   "Michelangelo Antonioni",
+   "Pier Paolo Pasolini",
+   "Federico Fellini"
+  ],
+  "risposta_corretta": "Federico Fellini"
+ },
+ {
+  "id": "int_h_01",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Chi ha diretto 2001: Odissea nello spazio?",
+  "opzioni": [
+   "Ridley Scott",
+   "Stanley Kubrick",
+   "Steven Spielberg",
+   "George Lucas"
+  ],
+  "risposta_corretta": "Stanley Kubrick"
+ },
+ {
+  "id": "int_h_02",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Quale film italiano vinse l'Oscar nel 2014?",
+  "opzioni": [
+   "La vita è bella",
+   "Gomorra",
+   "Il capitale umano",
+   "La grande bellezza"
+  ],
+  "risposta_corretta": "La grande bellezza"
+ },
+ {
+  "id": "int_h_03",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Chi ha diretto Ladri di biciclette?",
+  "opzioni": [
+   "Roberto Rossellini",
+   "Vittorio De Sica",
+   "Luchino Visconti",
+   "Pietro Germi"
+  ],
+  "risposta_corretta": "Vittorio De Sica"
+ },
+ {
+  "id": "int_h_04",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Chi compose Il lago dei cigni?",
+  "opzioni": [
+   "Ravel",
+   "Stravinskij",
+   "Prokof'ev",
+   "Čajkovskij"
+  ],
+  "risposta_corretta": "Čajkovskij"
+ },
+ {
+  "id": "int_h_05",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Chi ha scritto Il nome della rosa?",
+  "opzioni": [
+   "Italo Calvino",
+   "Umberto Eco",
+   "Primo Levi",
+   "Leonardo Sciascia"
+  ],
+  "risposta_corretta": "Umberto Eco"
+ },
+ {
+  "id": "int_h_06",
+  "categoria": "Intrattenimento",
+  "difficolta": "adulti",
+  "domanda": "Chi ha diretto Psyco?",
+  "opzioni": [
+   "Roman Polanski",
+   "Orson Welles",
+   "Billy Wilder",
+   "Alfred Hitchcock"
+  ],
+  "risposta_corretta": "Alfred Hitchcock"
  }
 ]

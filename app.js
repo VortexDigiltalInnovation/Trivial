@@ -28,7 +28,7 @@ const CATS = [
         // Classic: HQ (Sede di Categoria) every 7 (42/6). Tira Ancora between them.
         let kind = 'normal';
         if (i % 7 === 0) kind = 'hq';                       // Sede → spicchio
-        else if (i % 7 === 3 || i % 7 === 5) kind = 'rollagain'; // Tira Ancora
+        else if (i % 14 === 3) kind = 'rollagain'; // Tira Ancora
         else if (i % 11 === 4) kind = 'trap';
         else if (i % 13 === 6) kind = 'boost';
         else if (i % 17 === 8) kind = 'wild';
@@ -1395,6 +1395,11 @@ function packCategories(pack = activePack) {
 
 
     function renderPlayersStrip() {
+      const who = players[currentPlayerIdx];
+      if (who) document.querySelectorAll('.turn-banner').forEach(b => {
+        b.style.background = who.color;
+        b.querySelector('span').textContent = `Tocca a ${who.name}`;
+      });
       ['wheelPlayersStrip', 'cardPlayersStrip'].forEach(id => {
         const el = document.getElementById(id); if (!el) return; el.innerHTML = '';
         players.forEach((p, idx) => {
@@ -1617,7 +1622,7 @@ function packCategories(pack = activePack) {
         opts.appendChild(b);
       });
 
-      renderPlayersStrip(); updateComboUI(); show('card');
+      renderPlayersStrip(); updateComboUI(); show('card'); window.scrollTo(0, 0);
       const card3d = document.getElementById('tradingCard');
       if (card3d) {
         card3d.classList.remove('reveal-3d', 'flip-3d', 'wow-glow', 'wow-bad');
@@ -2513,7 +2518,7 @@ function importQuestions(parsed, mode) {
   };
   document.addEventListener('click', e => {
     if (e.target.closest('#launchGameBtn, #tpBoard')) full();
-    if (e.target.closest('#barsToggle')) document.body.classList.toggle('show-bars');
+    if (e.target.closest('.bars-btn')) document.body.classList.toggle('show-bars');
     else if (e.target.closest('.tabbar')) document.body.classList.remove('show-bars');
   }, true);
   document.addEventListener('pointerup', e => { if (e.target.closest?.('#tpBoard')) full(); }, true);

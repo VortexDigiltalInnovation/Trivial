@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-maskable.png" />
-  <link rel="stylesheet" href="app.css?v=106" />
+  <link rel="stylesheet" href="app.css?v=111" />
 </head>
 <body>
   <canvas id="fxCanvas"></canvas>
@@ -185,7 +185,7 @@
         <div id="liveTabelloneBody"></div>
       </div>
       <div id="boardStage" class="board-stage hidden">
-        <button type="button" id="barsToggle" aria-label="Mostra o nascondi i menu">☰</button>
+        <div class="turn-banner" role="status"><span></span><button type="button" class="bars-btn" aria-label="Mostra o nascondi i menu">☰</button></div>
         <div class="board-layout">
           <div class="tp-board" id="tpBoard" aria-label="Tabellone Trivial">
             <svg id="tpBoardSvg" viewBox="0 0 320 320" width="100%" height="100%"></svg>
@@ -238,6 +238,7 @@
     </section>
 
     <section id="cardScreen" class="stage hidden">
+      <div class="turn-banner" role="status"><span></span><button type="button" class="bars-btn" aria-label="Mostra o nascondi i menu">☰</button></div>
       <div class="match-timer" id="cardMatchTimer">⏱ <span class="mt-val">5:00</span></div>
       <div class="players-strip" id="cardPlayersStrip"></div>
       <div class="combo-bar" id="cardCombo"></div>
@@ -376,7 +377,7 @@
   </div>
 
   <script src="vendor/three.min.js" defer></script>
-  <script src="board3d.js?v=106" defer></script>
-  <script src="app.js?v=106" defer></script>
+  <script src="board3d.js?v=111" defer></script>
+  <script src="app.js?v=111" defer></script>
 </body>
 </html>
