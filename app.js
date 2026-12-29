@@ -2151,6 +2151,49 @@ function packCategories(pack = activePack) {
       });
     });
 
+    // Illustrazione della carta: soggetto scelto dall'argomento, sfondo dalla categoria
+    const ART_TOPICS = [
+      [/oceano|\bmare\b|stretto/, '🌊'], [/fium|lago/, '🏞️'], [/vulcan|etna|vesuvio/, '🌋'], [/montagn|vetta|monte |catena/, '🏔️'],
+      [/desert|sahara/, '🏜️'], [/isol|arcipelag/, '🏝️'], [/capital|città|capoluogo/, '🏙️'], [/piramid|egizi|farao|cleopatra/, '🐫'],
+      [/cuneiforme|scrittura|geroglif|document|carta/, '📜'], [/roman|colosseo|gladiator|cesare|augusto/, '🏛️'], [/guerra|battaglia/, '⚔️'],
+      [/\bre\b|regina|imperator|zar/, '👑'], [/napoleon|rivoluzion|bastiglia/, '🗼'], [/colombo|magellan|navig|vichingh/, '⛵'],
+      [/luna|spazio|astronaut|gagarin/, '🚀'], [/pianet|saturno|giove|marte|solare/, '🪐'], [/sole|stella|galassia/, '🌟'],
+      [/atom|chimic|element|metallo|gas/, '⚗️'], [/cellul|dna|cromosom|genetic/, '🧬'], [/cuore|sangue/, '🫀'], [/cervello/, '🧠'],
+      [/dente|denti/, '🦷'], [/osso|femore|cranio/, '🦴'], [/elettric|pila|lampadin/, '💡'], [/balen|delfino/, '🐋'], [/dinosaur|mammut/, '🦕'],
+      [/pinguin/, '🐧'], [/elefant/, '🐘'], [/giraffa/, '🦒'], [/\bape\b|miele/, '🐝'], [/gioconda|dipins|pittor|quadro/, '🖼️'],
+      [/scolp|scultor|statua|david/, '🗿'], [/pianoforte|compos|musica|sinfonia|opera/, '🎼'], [/scrisse|scritto|romanzo|poema/, '📖'],
+      [/calcio/, '⚽'], [/tennis|wimbledon/, '🎾'], [/basket|canestro/, '🏀'], [/pallavolo/, '🏐'], [/nuot/, '🏊'], [/ciclis|tour|giro/, '🚴'],
+      [/formula|ferrari/, '🏎️'], [/golf/, '⛳'], [/olimpi|maratona/, '🏅'], [/film|regista|cinema|oscar/, '🎬'], [/serie/, '📺'],
+      [/cartone|manga|anime|fumett/, '💥'], [/videogioc/, '🎮']
+    ];
+    const ART_FALLBACK = { Geografia: ['🌍', '🧭', '🗺️'], Scienza: ['🔬', '🔭', '🧪'], Storia: ['🏰', '⏳', '🛡️'],
+      Arte: ['🎨', '🎭', '✒️'], Sport: ['🏆', '🥇', '🎯'], Intrattenimento: ['🍿', '🎤', '🎪'] };
+
+    function drawCardArt(g, q, color) {
+      let seed = [...q.id].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) >>> 0, 7);
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const text = (q.domanda + ' ' + q.risposta_corretta).toLowerCase();
+      const alt = ART_FALLBACK[q.categoria] || ['❓'];
+      const icon = (ART_TOPICS.find(t => t[0].test(text)) || [0, alt[seed % alt.length]])[1];
+      g.save();
+      roundRect(g, 40, 100, 520, 340, 18); g.clip();
+      const bg = g.createLinearGradient(40, 100, 560, 440);
+      bg.addColorStop(0, color); bg.addColorStop(1, '#090d16');
+      g.fillStyle = bg; g.fillRect(40, 100, 520, 340);
+      g.strokeStyle = 'rgba(255,255,255,0.16)'; g.fillStyle = 'rgba(255,255,255,0.13)'; g.lineWidth = 2;
+      if (q.categoria === 'Geografia') for (let r = 40; r < 320; r += 38) { g.beginPath(); g.ellipse(300, 270, r, r * 0.55, 0, 0, 7); g.stroke(); }
+      else if (q.categoria === 'Storia') for (let x = 60; x < 560; x += 72) { const h = 120 + rnd() * 140; g.fillRect(x, 440 - h, 30, h); g.fillRect(x - 8, 430 - h, 46, 10); }
+      else if (q.categoria === 'Sport') for (let k = -6; k < 12; k++) { g.beginPath(); g.moveTo(k * 60, 440); g.lineTo(k * 60 + 260, 100); g.lineWidth = 14; g.stroke(); }
+      else for (let k = 0; k < 46; k++) { g.beginPath(); g.arc(40 + rnd() * 520, 100 + rnd() * 340, 2 + rnd() * (q.categoria === 'Arte' ? 30 : 9), 0, 7); g.fill(); }
+      const halo = g.createRadialGradient(300, 270, 20, 300, 270, 150);
+      halo.addColorStop(0, 'rgba(255,255,255,0.45)'); halo.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = halo; g.fillRect(40, 100, 520, 340);
+      g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 24; g.shadowOffsetY = 12;
+      g.font = '150px system-ui'; g.fillText(icon, 300, 278);
+      g.restore();
+    }
+
     function downloadCardPng(q) {
       const ci = CAT_MAP[q.categoria] || CATS[0];
       const c = document.createElement('canvas'); c.width = 600; c.height = 840;
@@ -2164,21 +2207,16 @@ function packCategories(pack = activePack) {
       g.fillStyle = '#fff'; g.font = 'bold 18px system-ui'; g.fillText(q.categoria.toUpperCase(), 55, 68);
       g.fillStyle = '#fde047'; g.font = 'bold 16px system-ui';
       g.fillText((q.difficolta === 'adulti' || q.difficolta === 'esperto') ? '★ ULTRA RARE' : '✦ HOLO EDITION', 360, 68);
-      const artGrd = g.createRadialGradient(300, 220, 20, 300, 220, 160);
-      artGrd.addColorStop(0, ci.color); artGrd.addColorStop(1, '#090d16');
-      g.fillStyle = artGrd; roundRect(g, 40, 100, 520, 200, 16); g.fill();
-      g.strokeStyle = 'rgba(255,255,255,0.25)'; g.lineWidth = 3;
-      roundRect(g, 40, 100, 520, 200, 16); g.stroke();
-      g.fillStyle = '#fff'; g.font = 'bold 72px system-ui'; g.textAlign = 'center'; g.fillText('?', 300, 230);
-      g.textAlign = 'left'; g.fillStyle = 'rgba(255,255,255,0.7)'; g.font = 'bold 14px system-ui';
-      g.fillText('#' + q.id.toUpperCase(), 420, 280);
-      g.fillStyle = '#f8fafc'; g.font = 'bold 26px system-ui';
-      wrapText(g, q.domanda, 50, 360, 500, 34);
-      g.fillStyle = '#22c55e'; g.font = 'bold 20px system-ui';
-      g.fillText('✓ ' + q.risposta_corretta, 50, 560);
+      drawCardArt(g, q, ci.color);
+      g.textAlign = 'left'; g.fillStyle = '#f8fafc'; g.font = 'bold 28px system-ui';
+      wrapText(g, q.domanda, 50, 490, 500, 36);
+      g.fillStyle = '#22c55e'; g.font = 'bold 24px system-ui';
+      wrapText(g, '✓ ' + q.risposta_corretta, 50, 626, 500, 30);
+      g.fillStyle = '#cbd5e1'; g.font = '19px system-ui';
+      wrapText(g, q.spiegazione || '', 50, 696, 500, 26);
       g.fillStyle = '#64748b'; g.font = 'bold 14px system-ui';
-      g.fillText('Orbita Quiz · Vault Powered', 50, 780);
-      g.fillText(q.difficolta.toUpperCase(), 420, 780);
+      g.fillText('Orbita Quiz · #' + q.id.toUpperCase(), 50, 796);
+      g.fillText(q.difficolta.toUpperCase(), 450, 796);
       c.toBlob(blob => {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a'); a.href = url; a.download = `orbita-card-${q.id}.png`; a.click();
