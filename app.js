@@ -236,7 +236,37 @@ async function botRollAndPlay() {
 
 
     // Fermata in sede: non si passa oltre una sede di cui manca lo spicchio
+    const HQ_FIRST_ASK = 10, HQ_ASK_AGAIN = 5; // giri completi
+    let hqStop = false, hqRounds = 0, hqAskAt = HQ_FIRST_ASK;
+    function setHqStop(state = {}) {
+      hqStop = !!state.stop; hqRounds = state.rounds || 0; hqAskAt = state.askAt || HQ_FIRST_ASK;
+      const li = document.querySelector('.sym-key .k-sede');
+      if (li) li.textContent = hqStop ? '🟡 Disco oro: sede (se ti manca, ti fermi)' : '🟡 Disco oro: sede';
+    }
+    // dopo molti giri l'app propone di attivare la fermata in sede per chiudere la partita
+    function maybeAskHq(then) {
+      if (gameMode !== 'board' || hqStop || hqRounds < hqAskAt) return then();
+      const overlay = document.createElement('div');
+      overlay.className = 'bet-overlay';
+      overlay.id = 'hqOverlay';
+      overlay.innerHTML = `<div class="bet-panel" role="dialog" aria-modal="true">
+        <h3>Acceleriamo?</h3>
+        <p class="bet-sub">Siete a ${hqRounds} giri. Con la fermata in sede, chi passa su una sede di cui gli manca lo spicchio si ferma lì.</p>
+        <div class="bet-actions">
+          <button type="button" class="cta primary" data-hq="yes">Attiva la fermata in sede</button>
+          <button type="button" class="cta" data-hq="no">Non ancora (richiedi tra ${HQ_ASK_AGAIN} giri)</button>
+        </div></div>`;
+      document.body.appendChild(overlay);
+      const token = turnToken;
+      overlay.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        overlay.remove();
+        if (token !== turnToken) return;
+        setHqStop({ stop: b.dataset.hq === 'yes', rounds: hqRounds, askAt: hqRounds + HQ_ASK_AGAIN });
+        saveGame(); then();
+      }));
+    }
     function missingHq(p, pos) {
+      if (!hqStop) return false;
       const sp = boardPositions[pos];
       return !!(sp && sp.isHq && !p.earned.has(sp.catKey));
     }
@@ -696,6 +726,7 @@ function packCategories(pack = activePack) {
         wrongLog, questionTime, winGoal, wheelAngle, playerCount,
         gameMode, matchSeconds, matchLeft, botDiff, activePack,
         quickCat: window._quickCat || null,
+        hq: { stop: hqStop, rounds: hqRounds, askAt: hqAskAt },
         betTokens, pendingBet: window._pendingBet || null, pendingPick: window._pendingPick || null,
         board: { hq: !!window._boardHq, kind: window._boardKind || 'normal', final: !!window._boardFinal,
           doubles: !!window._lastDoubles, extra: !!window._extraTurn },
@@ -733,6 +764,7 @@ function packCategories(pack = activePack) {
       currentQuestion = null; answered = false;
       betTokens = data.betTokens || {};
       const bd = data.board || {};
+      setHqStop(data.hq);
       window._boardHq = !!bd.hq; window._boardKind = bd.kind || 'normal'; window._boardFinal = !!bd.final;
       window._lastDoubles = !!bd.doubles; window._extraTurn = !!bd.extra;
       document.getElementById('wheelSvg').style.transform = `rotate(${wheelAngle}deg)`;
@@ -1311,6 +1343,7 @@ function packCategories(pack = activePack) {
 
 
     document.getElementById('launchGameBtn').addEventListener('click', () => {
+      setHqStop();
       players = [];
       for (let i = 0; i < playerCount; i++) {
         players.push({
@@ -2073,13 +2106,14 @@ function packCategories(pack = activePack) {
         } else {
           nextMember(players[currentPlayerIdx]);
           currentPlayerIdx = (currentPlayerIdx + 1) % players.length;
+          if (gameMode === 'board' && currentPlayerIdx === 0) hqRounds++;
           window._lastDoubles = false;
           window._extraTurn = false;
         }
         renderPlayersStrip(); updateComboUI(); show('wheel');
         setBoardModeUI(gameMode === 'board');
         saveGame();
-        botMaybeSpin();
+        maybeAskHq(botMaybeSpin);
       }
     }
 

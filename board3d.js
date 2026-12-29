@@ -289,9 +289,9 @@ window.Board3D = (() => {
   }
   function makePawn(color, i) {
     const group = new THREE.Group(); pivot.add(group);
-    const body = new THREE.Group(); group.add(body); body.scale.setScalar(1.2); // più leggibili sul telefono
+    const body = new THREE.Group(); group.add(body); body.scale.setScalar(.85);
     TOKENS[i % TOKENS.length](body, enamel(color, scene)); shine(body, scene);
-    const ring = mesh(new THREE.TorusGeometry(.6, .055, 8, 48), new THREE.MeshBasicMaterial({ color: col(GOLD) }), 0, .04, 0, group);
+    const ring = mesh(new THREE.TorusGeometry(.43, .045, 8, 48), new THREE.MeshBasicMaterial({ color: col(GOLD) }), 0, .04, 0, group);
     ring.rotation.x = Math.PI / 2;
     return { group, ring, color, from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, placed: false };
   }
@@ -314,7 +314,7 @@ window.Board3D = (() => {
       const k = mates.indexOf(i), crowd = mates.length > 2, rows = Math.ceil(mates.length / 2);
       const r = (R0 + R1) / 2 + (crowd ? (Math.floor(k / 2) - (rows - 1) / 2) * .48 : (k - (mates.length - 1) / 2) * .6);
       const side = crowd ? (k % 2 ? .18 : -.18) : 0;
-      p.group.scale.setScalar(crowd ? .55 : 1);
+      p.group.scale.setScalar(crowd ? .7 : 1);
       const to = new THREE.Vector3(Math.cos(a) * r - Math.sin(a) * side, heights[idx] + .03, Math.sin(a) * r + Math.cos(a) * side);
       p.ring.visible = i === current;
       p.group.rotation.y = -a - Math.PI / 2; // rivolto nel verso di marcia
