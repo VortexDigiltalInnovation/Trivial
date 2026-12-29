@@ -1,5 +1,5 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v12';
+const SW_VERSION = 'sophia-v12-4';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
@@ -9,10 +9,15 @@ const ASSETS = [
   './icon-512.png',
   './icon-maskable.png',
   './quiz.json',
-  './app.css?v=114',
-  './app.js?v=114',
-  './board3d.js?v=114',
+  './app.css?v=116',
+  './app.js?v=117',
+  './board3d.js?v=117',
   './vendor/three.min.js',
+  './wow.js?v=116',
+  './wow.css?v=116',
+  './img/trophy.svg',
+  './img/fire.svg',
+  './img/laurel.svg',
 ];
 
 self.addEventListener('install', (event) => {

@@ -104,6 +104,7 @@ window.Board3D = (() => {
     host.classList.add('is-3d'); host.appendChild(renderer.domElement);
     scene = new THREE.Scene(); pivot = new THREE.Group(); scene.add(pivot);
     camera = new THREE.PerspectiveCamera(34, 1, .1, 100);
+    studio(renderer, scene);
     scene.add(new THREE.HemisphereLight(0xfff6e0, 0x2a3d30, .8));
     const sun = new THREE.DirectionalLight(0xfff1d6, .85); sun.position.set(4, 11, 7); sun.castShadow = true;
     sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -.0005;
@@ -147,7 +148,7 @@ window.Board3D = (() => {
       // le caselle speciali restano avorio con un filo di colore della categoria
       if (sign) sector(R1 - .28, R1 - .04, sp.angle - half * .8, sp.angle + half * .8, h + .012, color);
       const ic = decal(.66, .66, badge(ICON[sign ? sp.kind : sp.catKey] || '❓', sp.isHq));
-      flat(ic, sp.angle, (R0 + R1) / 2 + (sign ? -.12 : .15), h + .04 + (i % 2) * .004); ic.rotation.z = 0;
+      flat(ic, sp.angle, (R0 + R1) / 2, h + .04 + (i % 2) * .004); ic.rotation.z = 0;
       // corsia interna avorio con frecce nel verso di marcia
       sector(3.2, 3.88, sp.angle - half, sp.angle + half, .08, CREAM);
       if (i % 2 === 0) { const a = decal(.58, .29, arrow); flat(a, sp.angle, 3.55, .112); }
@@ -161,6 +162,23 @@ window.Board3D = (() => {
     return true;
   }
 
+  function studio(r, target) {
+    const env = tex(512, 256, x => {
+      const g = x.createLinearGradient(0, 0, 0, 256);
+      g.addColorStop(0, '#fffaf0'); g.addColorStop(.45, '#8fa596'); g.addColorStop(1, '#1c2b22');
+      x.fillStyle = g; x.fillRect(0, 0, 512, 256);
+      x.fillStyle = '#fff'; x.fillRect(60, 40, 90, 60); x.fillRect(330, 25, 40, 110);
+    });
+    env.mapping = THREE.EquirectangularReflectionMapping;
+    const pm = new THREE.PMREMGenerator(r);
+    target.userData.env = pm.fromEquirectangular(env).texture;
+    env.dispose(); pm.dispose();
+  }
+  const enamel = (color, sc) => new THREE.MeshPhysicalMaterial({ color: col(color), roughness: .22, metalness: .35,
+    clearcoat: 1, clearcoatRoughness: .08, envMap: sc.userData.env, envMapIntensity: .8 });
+  // oro, argento e vetri delle pedine prendono gli stessi riflessi
+  const shine = (g, sc) => g.traverse(o => { if (o.material && o.material.isMeshStandardMaterial) { o.material.envMap = sc.userData.env; o.material.envMapIntensity = .8; } });
+
   // pedina da scacchi tornita, come nel logo
   function pawnShape(m, parent) {
     const g = new THREE.Group(); parent.add(g);
@@ -170,41 +188,110 @@ window.Board3D = (() => {
     return g;
   }
   // segnalini da gioco da tavolo, uno diverso per ogni posto (muso verso +x)
+  const lathe = (pts, m, g, y = 0) => mesh(new THREE.LatheGeometry(pts.map(q => new THREE.Vector2(...q)), 48), m, 0, y, 0, g);
+  const hoop = (r, t, m, g, y) => { const o = mesh(new THREE.TorusGeometry(r, t, 12, 48), m, 0, y, 0, g); o.rotation.x = Math.PI / 2; return o; };
+  // sagoma vista di lato, estrusa con bordi arrotondati
+  function side(pts, depth, m, g, bevel = .035) {
+    const s = new THREE.Shape(); s.moveTo(...pts[0]);
+    pts.slice(1).forEach(q => q.length === 4 ? s.quadraticCurveTo(...q) : s.lineTo(...q));
+    const geo = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 4, curveSegments: 16 });
+    geo.translate(0, 0, -depth / 2); return mesh(geo, m, 0, 0, 0, g);
+  }
+  const dark = () => mat('#14211b', { roughness: .25, metalness: .3 });
+  // basetta comune: smalto del colore del giocatore e filetto oro
+  function base(g, m) {
+    lathe([[0, 0], [.42, 0], [.445, .025], [.44, .065], [.39, .1], [0, .1]], m, g);
+    hoop(.425, .022, gold(), g, .068);
+  }
   const TOKENS = [
     function cilindro(g, m) {
-      mesh(cyl(.4, .4, .07, 32), m, 0, .1, 0, g); mesh(cyl(.25, .23, .55, 32), m, 0, .41, 0, g);
-      mesh(cyl(.245, .24, .09, 32), gold(), 0, .2, 0, g);
+      base(g, m);
+      lathe([[0, .1], [.38, .11], [.41, .17], [.38, .18], [.34, .15], [.25, .15], [.225, .3], [.235, .55], [.27, .72], [.25, .745], [0, .76]], m, g);
+      lathe([[.24, .17], [.262, .17], [.245, .29], [.232, .29]], gold(), g);
+      mesh(new THREE.SphereGeometry(.04, 16, 12), gold(), 0, .23, .262, g);
     },
     function auto(g, m) {
-      mesh(new THREE.BoxGeometry(.82, .2, .4), m, 0, .26, 0, g); mesh(new THREE.BoxGeometry(.38, .2, .36), m, -.08, .46, 0, g);
-      [[-.26, .22], [.26, .22], [-.26, -.22], [.26, -.22]].forEach(([x, z]) => mesh(cyl(.12, .12, .08, 20), gold(), x, .17, z, g).rotation.x = Math.PI / 2);
+      base(g, m);
+      side([[-.42, .22], [-.44, .36, -.3, .37], [-.2, .38], [-.14, .58, .02, .57], [.14, .56, .2, .39], [.36, .36], [.46, .33, .43, .22]], .26, m, g, .05);
+      side([[-.12, .4], [-.08, .53, .02, .52], [.02, .4]], .38, dark(), g, .008);
+      side([[.06, .4], [.06, .515], [.12, .5, .15, .4]], .38, dark(), g, .008);
+      [-.25, .27].forEach(x => [-.19, .19].forEach(z => {
+        mesh(cyl(.115, .115, .09, 32), dark(), x, .215, z, g).rotation.x = Math.PI / 2;
+        mesh(cyl(.055, .055, .11, 24), gold(), x, .215, z, g).rotation.x = Math.PI / 2;
+      }));
+      [-.09, .09].forEach(z => mesh(new THREE.SphereGeometry(.035, 16, 12), gold(), .47, .31, z, g));
     },
     function nave(g, m) {
-      mesh(new THREE.BoxGeometry(.56, .2, .34), m, -.08, .2, 0, g);
-      mesh(cyl(.001, .24, .3, 4), m, .34, .2, 0, g).rotation.z = -Math.PI / 2;
-      mesh(cyl(.02, .02, .65, 8), gold(), -.05, .6, 0, g); mesh(cyl(.001, .22, .45, 3), m, -.05, .62, 0, g);
+      base(g, m);
+      side([[-.36, .16], [-.46, .36], [.5, .36], [.38, .17, .2, .16]], .24, m, g, .05);
+      mesh(new THREE.BoxGeometry(.5, .035, .28), gold(), -.02, .415, 0, g);
+      side([[-.24, .43], [-.24, .56], [.14, .56], [.2, .43]], .18, mat('#f8f1de'), g, .02);
+      [-.14, .04].forEach(x => {
+        mesh(cyl(.055, .065, .24, 24), m, x, .69, 0, g); mesh(cyl(.06, .06, .05, 24), gold(), x, .83, 0, g);
+      });
+      mesh(cyl(.012, .012, .34, 8), gold(), .3, .57, 0, g); mesh(new THREE.SphereGeometry(.028, 12, 8), gold(), .3, .75, 0, g);
     },
     function cane(g, m) {
-      mesh(new THREE.BoxGeometry(.5, .24, .26), m, -.06, .38, 0, g); mesh(new THREE.SphereGeometry(.18, 20, 16), m, .26, .62, 0, g);
-      mesh(new THREE.BoxGeometry(.18, .11, .14), m, .43, .58, 0, g);
-      [-.1, .1].forEach(z => mesh(cyl(.001, .07, .18, 10), gold(), .22, .82, z, g));
-      [[-.24, .09], [.13, .09], [-.24, -.09], [.13, -.09]].forEach(([x, z]) => mesh(cyl(.055, .055, .24, 10), m, x, .18, z, g));
-      mesh(cyl(.03, .045, .28, 8), m, -.37, .56, 0, g).rotation.z = .7;
+      base(g, m);
+      side([[-.34, .3], [-.37, .5], [-.42, .72], [-.36, .75], [-.27, .54], [.04, .52], [.1, .62], [.12, .76], [.15, .9], [.22, .76], [.3, .74],
+        [.34, .66], [.48, .63], [.5, .52, .4, .5], [.28, .49], [.24, .32], [.24, .13], [.13, .13], [.11, .29], [-.16, .29], [-.18, .13], [-.29, .13]], .2, m, g, .045);
+      [-.15, .15].forEach(z => mesh(new THREE.SphereGeometry(.028, 16, 12), dark(), .29, .66, z, g));
+      mesh(new THREE.SphereGeometry(.045, 16, 12), dark(), .52, .59, 0, g);
+      mesh(new THREE.BoxGeometry(.07, .05, .31), gold(), .14, .52, 0, g);
     },
     function ditale(g, m) {
-      mesh(cyl(.22, .32, .55, 32), m, 0, .34, 0, g); mesh(new THREE.SphereGeometry(.22, 32, 12, 0, TAU, 0, Math.PI / 2), m, 0, .61, 0, g);
-      [.14, .22].forEach((y, k) => mesh(new THREE.TorusGeometry(.31 - k * .025, .025, 8, 32), gold(), 0, y, 0, g).rotation.x = Math.PI / 2);
+      base(g, m);
+      const silver = mat('#e9e4d6', { metalness: .9, roughness: .22 });
+      lathe([[0, .1], [.33, .1], [.34, .16], [.3, .18], [.255, .55], [.23, .72], [.17, .8], [.08, .835], [0, .84]], m, g);
+      [.2, .29].forEach((y, k) => hoop(.305 - k * .012, .022, gold(), g, y));
+      for (let r = 0; r < 4; r++) for (let k = 0; k < 14; k++) {
+        const a = (k + r % 2 / 2) * TAU / 14, y = .39 + r * .09, q = .28 - r * .014;
+        mesh(new THREE.SphereGeometry(.022, 8, 6), silver, Math.cos(a) * q, y, Math.sin(a) * q, g);
+      }
     },
     function razzo(g, m) {
-      mesh(cyl(.18, .2, .55, 24), m, 0, .44, 0, g); mesh(cyl(.001, .18, .32, 24), gold(), 0, .87, 0, g);
-      [0, 1, 2].forEach(k => { const a = k * TAU / 3; mesh(new THREE.BoxGeometry(.2, .26, .05), gold(), Math.cos(a) * .24, .24, -Math.sin(a) * .24, g).rotation.y = a; });
+      base(g, m);
+      const ivory = mat('#f8f1de', { roughness: .3 });
+      lathe([[0, .16], [.11, .16], [.17, .26], [.21, .45], [.195, .62], [.155, .74]], ivory, g);
+      lathe([[.155, .74], [.11, .85], [.05, .94], [0, .98]], m, g);
+      hoop(.157, .02, gold(), g, .74); hoop(.12, .025, gold(), g, .17);
+      for (let k = 0; k < 3; k++) {
+        const f = new THREE.Group(); g.add(f); f.rotation.y = k * TAU / 3 - Math.PI / 2;
+        side([[.14, .46], [.34, .28, .36, .1], [.24, .13], [.13, .24]], .04, m, f, .015);
+      }
+      mesh(new THREE.TorusGeometry(.07, .018, 12, 32), gold(), 0, .52, .208, g);
+      mesh(new THREE.SphereGeometry(.062, 20, 14), dark(), 0, .52, .19, g);
     }
   ];
+  const NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo'];
+  // anteprima della pedina per la scelta a inizio partita
+  let shot; const thumbs = {};
+  function thumb(i, color) {
+    const key = i + color;
+    if (thumbs[key]) return thumbs[key];
+    if (!window.THREE || shot === null) return '';
+    try {
+      if (!shot) {
+        const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+        r.setSize(192, 192); r.outputEncoding = THREE.sRGBEncoding;
+        const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 20);
+        cam.position.set(1.0, 1.55, 2.55); cam.lookAt(0, .45, 0);
+        const sun = new THREE.DirectionalLight(0xfff1d6, .9); sun.position.set(3, 6, 4);
+        sc.add(new THREE.HemisphereLight(0xfff6e0, 0x2a3d30, .9), sun);
+        studio(r, sc); shot = { r, sc, cam };
+      }
+    } catch (e) { shot = null; return ''; }
+    const g = new THREE.Group(); shot.sc.add(g);
+    TOKENS[i](g, enamel(color, shot.sc)); shine(g, shot.sc);
+    g.rotation.y = -.35;
+    shot.r.render(shot.sc, shot.cam); shot.sc.remove(g);
+    return thumbs[key] = shot.r.domElement.toDataURL();
+  }
   function makePawn(color, i) {
     const group = new THREE.Group(); pivot.add(group);
-    TOKENS[i % TOKENS.length](group, mat(color, { roughness: .25, metalness: .45 }));
-    mesh(new THREE.TorusGeometry(.33, .035, 8, 32), gold(), 0, .1, 0, group).rotation.x = Math.PI / 2;
-    const ring = mesh(new THREE.TorusGeometry(.45, .05, 8, 40), new THREE.MeshBasicMaterial({ color: col(GOLD) }), 0, .04, 0, group);
+    const body = new THREE.Group(); group.add(body); body.scale.setScalar(1.2); // più leggibili sul telefono
+    TOKENS[i % TOKENS.length](body, enamel(color, scene)); shine(body, scene);
+    const ring = mesh(new THREE.TorusGeometry(.6, .055, 8, 48), new THREE.MeshBasicMaterial({ color: col(GOLD) }), 0, .04, 0, group);
     ring.rotation.x = Math.PI / 2;
     return { group, ring, color, from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, placed: false };
   }
@@ -216,7 +303,11 @@ window.Board3D = (() => {
     while (pawns.length > players.length) pivot.remove(pawns.pop().group);
     const at = q => (q.boardPos || 0) % spaces.length;
     players.forEach((pl, i) => {
-      if (!pawns[i] || pawns[i].color !== pl.color) { if (pawns[i]) pivot.remove(pawns[i].group); pawns[i] = makePawn(pl.color, i); }
+      const token = pl.token ?? i;
+      if (!pawns[i] || pawns[i].color !== pl.color || pawns[i].token !== token) {
+        if (pawns[i]) pivot.remove(pawns[i].group);
+        pawns[i] = makePawn(pl.color, token); pawns[i].token = token;
+      }
       const p = pawns[i], idx = at(pl), a = spaces[idx].angle;
       const mates = players.map((q, j) => j).filter(j => at(players[j]) === idx);
       // fino a 6 sulla stessa casella: due file affiancate
@@ -240,6 +331,15 @@ window.Board3D = (() => {
       // se la scheda non disegna, il gioco continua lo stesso
       setTimeout(() => { if (rolling === me) { me.d.forEach((o, i) => die[i].quaternion.copy(o.end)); rolling = null; } done(); }, 1600);
     });
+  }
+
+  const waves = [];
+  function wave(pos, color, size) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const m = new THREE.Mesh(new THREE.RingGeometry(.28, .4, 32),
+      new THREE.MeshBasicMaterial({ color, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+    m.rotation.x = -Math.PI / 2; m.position.copy(pos); m.position.y += .06;
+    pivot.add(m); waves.push({ m, t: 0, size });
   }
 
   function frame() {
@@ -272,15 +372,26 @@ window.Board3D = (() => {
         die[i].quaternion.setFromAxisAngle(o.axis, left * left * 18).multiply(o.end);
         die[i].position.set(o.x + left * (i ? 1 : -1), .6 + Math.abs(Math.sin(rolling.t * Math.PI * 3)) * left * 2.6, .65 + left * 1.4);
       });
-      if (rolling.t === 1) { const f = rolling.done; rolling = null; f(); }
+      if (rolling.t === 1) {
+        die.forEach(d => wave(new THREE.Vector3(d.position.x, .02, d.position.z), 0xe8b450, 3));
+        const f = rolling.done; rolling = null; f();
+      }
     }
     pawns.forEach(p => {
       if (p.t >= 1) return;
       p.t = Math.min(1, p.t + dt / .24);
       p.group.position.lerpVectors(p.from, p.to, p.t);
       p.group.position.y += Math.sin(p.t * Math.PI) * .7;
+      if (p.t === 1) wave(p.to, p.color, 2.4);
     });
+    for (let i = waves.length - 1; i >= 0; i--) {
+      const v = waves[i];
+      v.t += dt / .55;
+      v.m.scale.setScalar(1 + v.t * v.size);
+      v.m.material.opacity = Math.max(0, 1 - v.t);
+      if (v.t >= 1) { pivot.remove(v.m); v.m.geometry.dispose(); v.m.material.dispose(); waves.splice(i, 1); }
+    }
     renderer.render(scene, camera);
   }
-  return { build, update, roll };
+  return { build, update, roll, thumb, names: NAMES };
 })();

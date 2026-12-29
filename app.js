@@ -235,6 +235,11 @@ async function botRollAndPlay() {
 
 
 
+    // Fermata in sede: non si passa oltre una sede di cui manca lo spicchio
+    function missingHq(p, pos) {
+      const sp = boardPositions[pos];
+      return !!(sp && sp.isHq && !p.earned.has(sp.catKey));
+    }
     async function movePlayerOnBoard(pi, steps) {
       const p = players[pi];
       if (!p) return;
@@ -244,8 +249,13 @@ async function botRollAndPlay() {
       for (let s = 1; s <= steps; s++) {
         p.boardPos = (start + s) % BOARD_SIZE;
         renderBoardTokens();
-        sfxBoardStep(s, s === steps);
+        const stop = s < steps && missingHq(p, p.boardPos);
+        sfxBoardStep(s, stop || s === steps);
         await new Promise(r => setTimeout(r, 260));
+        if (stop) {
+          if (typeof showToast === 'function') showToast('Fermata in sede: ' + boardPositions[p.boardPos].catKey);
+          break;
+        }
       }
       const space = boardPositions[p.boardPos];
       const cat = CAT_MAP[space.catKey];
@@ -330,6 +340,40 @@ async function botRollAndPlay() {
 
 
     const PLAYER_COLORS = ['#06b6d4', '#ec4899', '#f59e0b', '#10b981', '#8b5cf6', '#f97316'];
+    const PICK_COLORS = [...PLAYER_COLORS, '#ef4444', '#a16207'];
+    const COLOR_NAMES = ['azzurro', 'rosa', 'giallo', 'verde', 'viola', 'arancione', 'rosso', 'marrone'];
+    const TOKEN_NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo'];
+    // scelte di ogni posto: restano anche tornando indietro nel menu
+    let looks = PLAYER_COLORS.map((color, i) => ({ color, token: i }));
+    try {
+      const saved = JSON.parse(localStorage.getItem('orbita_looks'));
+      if (Array.isArray(saved) && saved.length === looks.length) looks = saved;
+    } catch {}
+
+    // Se colore o pedina sono già di un altro, i due se li scambiano
+    function setLook(i, key, value) {
+      const other = looks.findIndex((l, j) => j !== i && l[key] === value);
+      if (other >= 0) looks[other][key] = looks[i][key];
+      looks[i][key] = value;
+      try { localStorage.setItem('orbita_looks', JSON.stringify(looks)); } catch {}
+      renderLooks();
+    }
+    function renderLooks() {
+      document.querySelectorAll('.look-box').forEach(box => {
+        const i = Number(box.dataset.player), look = looks[i];
+        box.innerHTML = `
+          <div class="look-row">${TOKEN_NAMES.map((name, t) => {
+            const img = window.Board3D?.thumb(t, look.color);
+            return `<button type="button" class="look-token ${t === look.token ? 'on' : ''}" data-token="${t}" aria-label="Pedina ${name}" aria-pressed="${t === look.token}">${img ? `<img src="${img}" alt="">` : ''}<small>${name}</small></button>`;
+          }).join('')}</div>
+          <div class="look-row">${PICK_COLORS.map((c, n) =>
+            `<button type="button" class="look-color ${c === look.color ? 'on' : ''}" data-color="${c}" style="background:${c}" aria-label="Colore ${COLOR_NAMES[n]}" aria-pressed="${c === look.color}"></button>`
+          ).join('')}</div>`;
+        box.querySelectorAll('.look-token').forEach(b => b.onclick = () => setLook(i, 'token', Number(b.dataset.token)));
+        box.querySelectorAll('.look-color').forEach(b => b.onclick = () => setLook(i, 'color', b.dataset.color));
+        box.parentElement.querySelector('.avatar-dot').style.background = look.color;
+      });
+    }
 
     const ACH_DEFS = [
       { id: 'first_card', name: 'Prima carta', desc: 'Sblocca la prima carta', ico: '🃏' },
@@ -491,8 +535,8 @@ function packCategories(pack = activePack) {
     function unlockAch(id) {
       if (achievements.has(id)) return;
       achievements.add(id); saveAch();
-      burst('#fde047', 45, { spread: 1.15 }); confettiRain(30); flashScreen('gold');
-      sfxWin();
+      burst('#e8b450', 24, { y: 80 });
+      sfxPower();
       const def = ACH_DEFS.find(a => a.id === id);
       if (def && typeof showToast === 'function') showToast(def.ico + ' Achievement: ' + def.name);
     }
@@ -638,7 +682,7 @@ function packCategories(pack = activePack) {
     // Save game
     function serializePlayers() {
       return players.map(p => ({
-        name: p.name, diff: p.diff, color: p.color, score: p.score, streak: p.streak,
+        name: p.name, diff: p.diff, color: p.color, token: p.token, score: p.score, streak: p.streak,
         earned: [...p.earned],
         pwr: p.pwr || { f5050: 0, time: 0, skip: 0 },
         isBot: !!p.isBot, catCorrect: p.catCorrect || 0,
@@ -725,6 +769,7 @@ function packCategories(pack = activePack) {
     function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
     resize(); window.addEventListener('resize', resize);
     function burst(color, count = 40, opts = {}) {
+      if (window.Wow?.calm) return;
       const cx = opts.x != null ? opts.x : window.innerWidth / 2;
       const cy = opts.y != null ? opts.y : window.innerHeight / 2;
       const gravity = opts.gravity != null ? opts.gravity : 0.18;
@@ -751,7 +796,8 @@ function packCategories(pack = activePack) {
       }
     }
     function confettiRain(duration = 80) {
-      const colors = ['#fde047', '#a855f7', '#06b6d4', '#ec4899', '#22c55e', '#f97316', '#fff'];
+      if (window.Wow?.calm) return;
+      const colors = ['#e8b450', '#f8f1de', ...CATS.map(c => c.color)];
       for (let i = 0; i < duration; i++) {
         const x = Math.random() * window.innerWidth;
         particles.push({
@@ -765,6 +811,20 @@ function packCategories(pack = activePack) {
           gravity: 0.08, glow: false
         });
       }
+    }
+    function cannons() {
+      if (window.Wow?.calm) return;
+      for (const [x, dir] of [[0, 1], [window.innerWidth, -1]]) {
+        for (let i = 0; i < 70; i++) {
+          particles.push({ x, y: window.innerHeight * .9, vx: dir * (2 + Math.random() * 9), vy: -(8 + Math.random() * 14),
+            life: 1.8, maxLife: 1.8, color: CATS[i % CATS.length].color, size: 5 + Math.random() * 7,
+            confetti: true, rot: Math.random() * 6, vr: (Math.random() - .5) * .4, gravity: .32 });
+        }
+      }
+    }
+    function celebrateWin(winner) {
+      window.Wow?.victory(winner.name, winner.color);
+      cannons(); setTimeout(cannons, 700); fireworks(3); sfxWin();
     }
     function fireworks(times = 3) {
       const colors = ['#fde047', '#ec4899', '#06b6d4', '#a855f7', '#22c55e'];
@@ -980,7 +1040,7 @@ function packCategories(pack = activePack) {
       if (gameMode === 'bot') playerCount = Math.min(playerCount, 5);
       for (let i = 0; i < playerCount; i++) {
         const row = document.createElement('div'); row.className = 'player-row';
-        row.innerHTML = `<div class="avatar-dot" style="background:${PLAYER_COLORS[i]}">G${i+1}</div>
+        row.innerHTML = `<div class="avatar-dot" style="background:${looks[i].color}">G${i+1}</div>
           <input class="p-input" id="pname_${i}" value="Giocatore ${i+1}" maxlength="18" />
           <select class="field-select" id="pdiff_${i}" style="width:auto;">
             <option value="bambini">Bambino</option>
@@ -989,11 +1049,12 @@ function packCategories(pack = activePack) {
             <option value="esperto">Esperto</option>
             <option value="mista">Misto</option>
           </select>
-          <input class="p-input p-team" id="pteam_${i}" placeholder="Squadra: Anna, Luca* (* bambino, + ragazzo)" aria-label="Componenti della squadra ${i+1}" maxlength="60" />`;
+          <input class="p-input p-team" id="pteam_${i}" placeholder="Squadra: Anna, Luca* (* bambino, + ragazzo)" aria-label="Componenti della squadra ${i+1}" maxlength="60" />
+          <div class="look-box" data-player="${i}"></div>`;
         form.appendChild(row);
       }
     }
-    document.getElementById('toStep2Btn').addEventListener('click', () => { buildPlayersForm(); show('step2'); });
+    document.getElementById('toStep2Btn').addEventListener('click', () => { buildPlayersForm(); renderLooks(); show('step2'); });
     document.getElementById('backToStep1').addEventListener('click', () => show('step1'));
     document.getElementById('toStep3Btn').addEventListener('click', () => show('step3'));
     document.getElementById('backToStep2').addEventListener('click', () => show('step2'));
@@ -1138,7 +1199,7 @@ function packCategories(pack = activePack) {
       const ranked = [...players].sort((a, b) => b.earned.size - a.earned.size || b.score - a.score);
       const winner = ranked[0];
       if (!winner) { show('step1'); return; }
-      burst(winner.color, 90); confettiRain(100); fireworks(4); wowText('🏆 ' + winner.name + '!', winner.color); flashScreen('gold'); sfxWin();
+      celebrateWin(winner);
       inMatch = false; turnToken++; botThinking = false;
       stats.games++; saveStats(); if (!winner.isBot) unlockAch('win_game');
         if (gameMode === 'bot' && winner && !winner.isBot) unlockAch('beat_bot');
@@ -1255,7 +1316,7 @@ function packCategories(pack = activePack) {
         players.push({
           name: (document.getElementById(`pname_${i}`).value || `Giocatore ${i+1}`).trim(),
           diff: document.getElementById(`pdiff_${i}`).value,
-          color: PLAYER_COLORS[i], score: 0, streak: 0, earned: new Set(),
+          color: looks[i].color, token: looks[i].token, score: 0, streak: 0, earned: new Set(),
           pwr: { f5050: 0, time: 0, skip: 0 }, isBot: false, boardPos: 0
         });
         // squadra: un solo segnalino, i componenti rispondono a turno
@@ -1267,6 +1328,7 @@ function packCategories(pack = activePack) {
       if (gameMode === 'bot') {
         players.push({
           name: 'OrbitaBot', diff: 'mista', color: '#94a3b8',
+          token: [0, 1, 2, 3, 4, 5].find(t => !players.some(p => p.token === t)) ?? 0,
           score: 0, streak: 0, earned: new Set(),
           pwr: { f5050: 1, time: 1, skip: 0 }, isBot: true, boardPos: 0
         });
@@ -1531,7 +1593,7 @@ function packCategories(pack = activePack) {
       for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
       return c;
     }
-    function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+    function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } window.Wow?.urgency(null); }
 
     // Wheel
     const spinBtn = document.getElementById('spinBtn');
@@ -1709,6 +1771,7 @@ function packCategories(pack = activePack) {
       updatePowerButtons();
       timerId = setInterval(() => {
         timeLeft -= 0.1;
+        window.Wow?.urgency(timeLeft);
         fill.style.transform = `scaleX(${Math.max(0, timeLeft / questionTime)})`;
         if (timeLeft <= 0) { stopTimer(); handleTimeout(q); }
       }, 100);
@@ -1840,7 +1903,7 @@ function packCategories(pack = activePack) {
         }
         // Board advanced rules
         if (gameMode === 'board') {
-          if (window._boardKind === 'boost') {
+          if (window._boardKind === 'boost' && !missingHq(cp, ((cp.boardPos || 0) + 1) % BOARD_SIZE)) {
             cp.boardPos = ((cp.boardPos || 0) + 1) % BOARD_SIZE;
             renderBoardTokens();
             if (typeof showToast === 'function') showToast('🚀 Boost +1 casella!');
@@ -1861,10 +1924,13 @@ function packCategories(pack = activePack) {
         grantPowerUp(cp);
         if (cp.earned.size >= 6) unlockAch('full_cat');
         const col = CAT_MAP[q.categoria]?.color || '#a855f7';
-        burst(col, isNew ? 70 : 40, { spread: isNew ? 1.2 : 1 });
-        if (cp.streak >= 3) { confettiRain(50); wowText('🔥 COMBO x' + cp.streak, '#fde047'); }
-        else if (isNew) wowText('✨ SPICCHIO!', col);
-        else wowText('+' + pts + ' pt', '#22c55e');
+        const r = btn.getBoundingClientRect();
+        if (!isNew) burst(col, 36, { x: r.left + r.width / 2, y: r.top + r.height / 2, spread: .8 });
+        window.Wow?.points(btn, pts);
+        if (isNew) {
+          window.Wow?.wedge(CATS, cp.earned, q.categoria, cp.name);
+          setTimeout(() => haptic(40), 750);
+        } else if (cp.streak >= 3) window.Wow?.combo(cp.streak);
         flashScreen(isNew ? 'gold' : 'ok');
         const tc = document.getElementById('tradingCard');
         if (tc) { tc.classList.remove('wow-glow'); void tc.offsetWidth; tc.classList.add('wow-glow'); }
@@ -1971,7 +2037,7 @@ function packCategories(pack = activePack) {
       });
 
       if (winner) {
-        burst(winner.color, 90); confettiRain(100); fireworks(4); wowText('🏆 ' + winner.name + '!', winner.color); flashScreen('gold'); sfxWin();
+        celebrateWin(winner);
         inMatch = false; turnToken++; stopMatchTimer();
         stats.games++; saveStats(); if (!winner.isBot) unlockAch('win_game'); clearSave();
         pushHistory({

@@ -4,6 +4,12 @@ v10: stile Sophia dal logo, tabellone 3D ridisegnato, pedine da scacchi 3D, dadi
 
 PWA quiz multiplayer basata sulle meccaniche di **Trivial Pursuit: Bet You Know It**.
 
+## v12.2
+- Fermata in sede: se passi su una sede di cui ti manca lo spicchio, ti fermi lì
+- Pedine 3D ridisegnate
+- Effetti scenici: spicchio, vittoria, combo, ultimi 5 secondi, onde d'urto sul tabellone 3D
+- Icone da game-icons.net (CC BY 3.0, autori Lorc, Delapouite e collaboratori)
+
 ## v9.0
 - Tabellone 3D (three.js, MIT) con pedine animate e dadi 3D
 - Personaggio RobotExpressive di Tomás Laulhé, modifiche di Don McCurdy (CC0)
