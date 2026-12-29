@@ -415,6 +415,11 @@ function packCategories(pack = activePack) {
         () => true
       ];
 
+      if (playerDiff === 'bambini') {
+        pool = pool.filter(diffOk);
+        if (!pool.length) pool = allQuestions().filter(q => diffOk(q) && (!catKey || q.categoria === catKey));
+      }
+
       let cand = [];
       for (const test of tiers) {
         cand = pool.filter(test);
@@ -896,7 +901,12 @@ function packCategories(pack = activePack) {
       });
     });
     function nextMember(p) {
-      if (p?.members) p.name = `${p.team} · ${p.members[++p.turn % p.members.length]}`;
+      if (p?.members) setMember(p, ++p.turn);
+    }
+    function setMember(p, turn) {
+      const m = p.members[turn % p.members.length];
+      p.name = `${p.team} · ${m.replace('*', '')}`;
+      p.diff = m.includes('*') ? 'bambini' : p.teamDiff;
     }
     function buildPlayersForm() {
       const form = document.getElementById('playersForm'); form.innerHTML = '';
@@ -906,11 +916,11 @@ function packCategories(pack = activePack) {
         row.innerHTML = `<div class="avatar-dot" style="background:${PLAYER_COLORS[i]}">G${i+1}</div>
           <input class="p-input" id="pname_${i}" value="Giocatore ${i+1}" maxlength="18" />
           <select class="field-select" id="pdiff_${i}" style="width:auto;">
-            <option value="bambini">Bambini</option>
-            <option value="adulti" ${i===0?'':'selected'}>Adulti</option>
+            <option value="bambini">Bambino</option>
+            <option value="adulti" selected>Adulti</option>
             <option value="mista">Misto</option>
           </select>
-          <input class="p-input p-team" id="pteam_${i}" placeholder="Squadra? Nomi separati da virgola" aria-label="Componenti della squadra ${i+1}" maxlength="60" />`;
+          <input class="p-input p-team" id="pteam_${i}" placeholder="Squadra: Anna, Luca* (* = bambino)" aria-label="Componenti della squadra ${i+1}" maxlength="60" />`;
         form.appendChild(row);
       }
     }
@@ -1181,7 +1191,8 @@ function packCategories(pack = activePack) {
         });
         // squadra: un solo segnalino, i componenti rispondono a turno
         const members = document.getElementById(`pteam_${i}`).value.split(',').map(x => x.trim()).filter(Boolean);
-        if (members.length > 1) { const p = players[i]; Object.assign(p, { team: p.name, members, turn: 0, name: `${p.name} · ${members[0]}` }); }
+        if (members.length > 1) { const p = players[i]; Object.assign(p, { team: p.name, teamDiff: p.diff, members, turn: 0 }); setMember(p, 0); }
+        else if (members[0]?.includes('*')) players[i].diff = 'bambini';
       }
       if (gameMode === 'bot') {
         players.push({
@@ -1576,7 +1587,7 @@ function packCategories(pack = activePack) {
 
     function openTradingCard(catKey, saved = null) {
       const cp = players[currentPlayerIdx];
-      const q = saved ? saved.q : pickQuestion(catKey, gameMode === 'board' && (window._boardKind === 'wild' || window._boardFinal) ? 'adulti' : cp.diff, { lockCat: true });
+      const q = saved ? saved.q : pickQuestion(catKey, gameMode === 'board' && (window._boardKind === 'wild' || window._boardFinal) && cp.diff !== 'bambini' ? 'adulti' : cp.diff, { lockCat: true });
       if (!q) return;
       if (!saved) markQuestionUsed(q.id);
       currentQuestion = q;
