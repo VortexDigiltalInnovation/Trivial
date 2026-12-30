@@ -27,5 +27,6 @@
   "display_override": [
     "fullscreen",
     "standalone"
-  ]
+  ],
+  "version": "12.18.0"
 }

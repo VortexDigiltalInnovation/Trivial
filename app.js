@@ -2575,7 +2575,8 @@ function importQuestions(parsed, mode) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_BUILD = 'v9.0';
+    const APP_VERSION = '12.18.0';
+    const APP_BUILD = 'v' + APP_VERSION;
     function detectDevice() {
       const ua = navigator.userAgent || '';
       const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -2587,11 +2588,11 @@ function importQuestions(parsed, mode) {
       const isTablet = isMobile && Math.min(screen.width, screen.height) >= 600;
       let label = '💻 Desktop';
       let icon = '💻';
-      if (isIOS && isTablet) { label = '📱 iPad'; icon = '📱'; }
-      else if (isIOS) { label = '📱 iPhone'; icon = '📱'; }
-      else if (isAndroid && isTablet) { label = '📱 Android tablet'; icon = '📱'; }
-      else if (isAndroid) { label = '📱 Android'; icon = '📱'; }
-      else if (isMobile) { label = '📱 Mobile'; icon = '📱'; }
+      if (isIOS && isTablet) { label = 'iPad'; icon = '📱'; }
+      else if (isIOS) { label = 'iPhone'; icon = '📱'; }
+      else if (isAndroid && isTablet) { label = 'Android tablet'; icon = '📱'; }
+      else if (isAndroid) { label = 'Android'; icon = '📱'; }
+      else if (isMobile) { label = 'Mobile'; icon = '📱'; }
       if (isStandalone) label += ' · App installata';
       return { isIOS, isAndroid, isMobile, isTablet, isStandalone, label, icon, ua };
     }
