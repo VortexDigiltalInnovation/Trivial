@@ -699,7 +699,7 @@ async function botRollAndPlay() {
     let currentQuestion = null, answered = false;
     let lastEndSnapshot = null;
     let activePack = 'all'; // all | 80s90s | cartoni | sport
-    let gameMode = 'classic'; // classic | timed | bot
+    let gameMode = 'board'; // board | classic | timed | bot
     let matchSeconds = 300, matchLeft = 300, matchTimerId = null;
     let botThinking = false;
     let botDiff = 'medium'; // easy | medium | hard
@@ -1159,13 +1159,16 @@ async function botRollAndPlay() {
       window._pendingBet = null; window._pendingPick = null; window._extraTurn = false; window._lastDoubles = false;
       document.getElementById('betOverlay')?.classList.add('hidden');
       currentQuestion = null;
+      window._dailyRun = null;
+      document.body.classList.remove('daily-run');
+      document.getElementById('nextTurnBtn').textContent = 'Prossimo Turno';
       stopTimer(); stopMatchTimer();
     }
     function show(name) {
       if (name === 'end') renderRecap();
       if (name === 'editor') renderReported();
       if (inMatch && rollingDice && !['wheel', 'card', 'end'].includes(name)) return;
-      if (inMatch && !['wheel', 'card', 'end'].includes(name)) { saveGame(); leaveMatch(); }
+      if (inMatch && !['wheel', 'card', 'end'].includes(name)) { if (!window._dailyRun) saveGame(); leaveMatch(); }
       stopTimer();
       Object.values(screens).forEach(s => {
         s.classList.remove('stage-out');
@@ -1241,7 +1244,14 @@ async function botRollAndPlay() {
         form.appendChild(row);
       }
     }
-    document.getElementById('toStep2Btn').addEventListener('click', () => { buildPlayersForm(); renderLooks(); show('step2'); });
+    document.getElementById('toStep2Btn').addEventListener('click', () => {
+      // il pulsante principale porta sempre a Trivial, anche dopo una partita rapida o la Daily
+      gameMode = 'board';
+      document.querySelectorAll('#modeGrid .mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === 'board'));
+      document.getElementById('matchTimeGrid').classList.add('hidden');
+      document.getElementById('botDiffGrid')?.classList.add('hidden');
+      buildPlayersForm(); renderLooks(); show('step2');
+    });
     document.getElementById('backToStep1').addEventListener('click', () => show('step1'));
     document.getElementById('toStep3Btn').addEventListener('click', () => show('step3'));
     document.getElementById('backToStep2').addEventListener('click', () => show('step2'));
@@ -1275,6 +1285,8 @@ async function botRollAndPlay() {
       if (pref !== 'system') {
         localStorage.setItem('orbita_theme', document.body.classList.contains('light') ? 'light' : 'dark');
       }
+      const bar = getComputedStyle(document.body).getPropertyValue('--bg').trim();
+      if (bar) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bar);
       document.querySelectorAll('#themeGrid .theme-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.theme === pref);
       });
@@ -2147,9 +2159,13 @@ async function botRollAndPlay() {
 
     function continueAfterCard() {
       if (!answered) return;
-      if (window._dailyRun) return;
       const cardScreen = document.getElementById('cardScreen');
       if (cardScreen && cardScreen.classList.contains('hidden')) return;
+      if (window._dailyRun) {
+        // un doppio tocco sulla risposta non deve saltare la spiegazione
+        if (Date.now() - (window._dailyAnsweredAt || 0) > 700) openDailyCard();
+        return;
+      }
       // evita doppi tap
       if (window._continuing) return;
       window._continuing = true;
@@ -2326,7 +2342,7 @@ async function botRollAndPlay() {
       if (btn && !btn.disabled) btn.click();
     });
 
-    document.getElementById('nextTurnBtn').addEventListener('click', advanceTurn);
+    document.getElementById('nextTurnBtn').addEventListener('click', () => window._dailyRun ? continueAfterCard() : advanceTurn());
     // Tocca la carta (retro) per proseguire
     document.getElementById('tradingCard')?.addEventListener('click', (e) => {
       const card = e.currentTarget;
@@ -2914,7 +2930,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_VERSION = '12.50.0';
+    const APP_VERSION = '12.52.0';
     const APP_BUILD = 'v' + APP_VERSION;
     function detectDevice() {
       return detectDeviceMod();
@@ -3166,6 +3182,11 @@ function importQuestions(parsed, mode, packOpts = {}) {
       document.getElementById('tcCode').textContent = `#${(q.id || '').toUpperCase()}`;
       document.getElementById('tcQuestion').textContent = q.domanda;
       document.getElementById('tcPlayer').textContent = 'Daily Challenge';
+      document.body.classList.add('daily-run');
+      document.querySelectorAll('.turn-banner').forEach(b => {
+        b.style.background = '#f8f1de';
+        b.querySelector('span').textContent = `Sfida del giorno · ${run.i + 1}/10`;
+      });
       document.getElementById('feedbackBar').textContent = '';
       document.getElementById('nextTurnBtn').classList.add('hidden');
       document.getElementById('tcExplain').classList.add('hidden');
@@ -3198,9 +3219,12 @@ function importQuestions(parsed, mode, packOpts = {}) {
       fb.style.color = ok ? 'var(--ok)' : 'var(--err)';
       fb.textContent = ok ? 'Corretto!' : `Era: ${q.risposta_corretta}`;
       if (ok) sfxCorrect(); else sfxWrong();
-      setTimeout(() => flipCardToBack(q, ok), 250);
+      setTimeout(() => { if (window._dailyRun === run) flipCardToBack(q, ok); }, 1200);
       run.i++;
-      setTimeout(() => { resetCardFlip(); openDailyCard(); }, 1600);
+      window._dailyAnsweredAt = Date.now();
+      const next = document.getElementById('nextTurnBtn');
+      next.textContent = run.i >= run.qs.length ? 'Vedi il risultato' : 'Prossima domanda';
+      next.classList.remove('hidden');
     }
 
     function finishDaily() {
@@ -3213,6 +3237,8 @@ function importQuestions(parsed, mode, packOpts = {}) {
       const better = !prev || prev.date !== todayKey() || correct > (prev.correct || 0);
       if (better) saveDailyResult({ score: correct, total, correct, ms });
       window._dailyRun = null;
+      document.body.classList.remove('daily-run');
+      document.getElementById('nextTurnBtn').textContent = 'Prossimo Turno';
       inMatch = false;
       document.getElementById('endTitle').textContent = correct >= 8 ? 'Daily Master!' : correct >= 5 ? 'Buona Daily!' : 'Daily completata';
       document.getElementById('endSub').textContent = `${correct}/${total} corrette · ${Math.round(ms/1000)}s` + (better ? ' · Nuovo record oggi' : '');

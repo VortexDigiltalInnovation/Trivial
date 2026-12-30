@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-maskable.png" />
-  <link rel="stylesheet" href="app.css?v=116" />
+  <link rel="stylesheet" href="app.css?v=118" />
   <link rel="stylesheet" href="wow.css?v=116" />
   <link rel="stylesheet" href="polish.css?v=5">
   <link rel="stylesheet" href="anim3d.css?v=2">
@@ -176,10 +176,10 @@
         <button class="count-btn" data-count="5">5<small>Gruppo</small></button>
         <button class="count-btn" data-count="6">6<small>8-12 a squadre</small></button>
       </div>
-      <button class="cta primary" id="toStep2Btn" style="width:100%;">Avanti: Nomi e Livelli</button>
+      <button class="cta primary" id="toStep2Btn" style="width:100%;">Gioca a Trivial<small>Dadi, tabellone e scommesse</small></button>
       <p class="sub" style="margin:14px 0 4px;">Oppure partita rapida (1 giocatore)</p>
       <div class="cta-row" style="margin:10px 0 6px;">
-        <button type="button" class="cta primary" id="dailyChallengeBtn" style="flex:1;">📅 Daily Challenge <span id="dailyBadge" class="daily-badge">Nuova</span></button>
+        <button type="button" class="cta" id="dailyChallengeBtn" style="flex:1;">📅 Daily Challenge <span id="dailyBadge" class="daily-badge">Nuova</span></button>
       </div>
       <div class="quick-row" id="quickRow">
         <button type="button" class="quick-chip" data-quick="all">Tutto</button>
@@ -216,10 +216,10 @@
       <p class="sub">Modalità, tema, timer e nuclei. Power-up con streak ≥ 2.</p>
       <p class="sub" style="margin-bottom:6px;font-weight:800;text-align:left;">Modalità</p>
       <div class="mode-grid" id="modeGrid">
-        <button type="button" class="mode-btn active" data-mode="classic">Classica<small>A turni</small></button>
+        <button type="button" class="mode-btn mode-main active" data-mode="board">Trivial<small>Dadi, tabellone, scommesse e spicchi</small></button>
+        <button type="button" class="mode-btn" data-mode="classic">Classica<small>A turni</small></button>
         <button type="button" class="mode-btn" data-mode="timed">A tempo<small>3 / 5 / 8 min</small></button>
         <button type="button" class="mode-btn" data-mode="bot">Vs Bot IA<small>+ 1 avversario</small></button>
-        <button type="button" class="mode-btn" data-mode="board">Trivial<small>Dadi + tabellone</small></button>
       </div>
       <div class="rules-grid hidden" id="matchTimeGrid">
         <button type="button" class="rule-btn" data-match="180">3 min<small>Sprint</small></button>
@@ -238,10 +238,10 @@
       </div>
       <p class="sub" style="margin-bottom:6px;font-weight:800;text-align:left;">Tema grafico</p>
       <div class="theme-grid" id="themeGrid">
-        <button type="button" class="theme-btn active" data-theme="default"><div class="swatch" style="background:linear-gradient(90deg,#7c3aed,#06b6d4)"></div>Vault</button>
-        <button type="button" class="theme-btn" data-theme="aurora"><div class="swatch" style="background:linear-gradient(90deg,#10b981,#38bdf8)"></div>Aurora</button>
-        <button type="button" class="theme-btn" data-theme="sunset"><div class="swatch" style="background:linear-gradient(90deg,#f97316,#ec4899)"></div>Sunset</button>
-        <button type="button" class="theme-btn" data-theme="neon"><div class="swatch" style="background:linear-gradient(90deg,#22d3ee,#e879f9)"></div>Neon</button>
+        <button type="button" class="theme-btn active" data-theme="default"><div class="swatch" style="background:linear-gradient(90deg,#163b2a,#e8b450)"></div>Sophia</button>
+        <button type="button" class="theme-btn" data-theme="aurora"><div class="swatch" style="background:linear-gradient(90deg,#0b2a5b,#22d3ee)"></div>Aurora</button>
+        <button type="button" class="theme-btn" data-theme="sunset"><div class="swatch" style="background:linear-gradient(90deg,#5a1430,#fb923c)"></div>Sunset</button>
+        <button type="button" class="theme-btn" data-theme="neon"><div class="swatch" style="background:linear-gradient(90deg,#08080f,#ff2bd6)"></div>Neon</button>
         <button type="button" class="theme-btn" data-theme="system"><div class="swatch" style="background:linear-gradient(90deg,#94a3b8,#0f172a)"></div>Sistema</button>
       </div>
       <p class="sub" style="margin-bottom:6px;font-weight:800;text-align:left;">Mazzo / Pack</p>
@@ -533,7 +533,7 @@
   <script src="vendor/three.min.js" defer></script>
   <script src="wow.js?v=116" defer></script>
   <script src="board3d.js?v=117" defer></script>
-  <script type="module" src="app.js?v=133"></script>
+  <script type="module" src="app.js?v=135"></script>
   <script src="gestures.js?v=1" defer></script>
 </body>
 </html>

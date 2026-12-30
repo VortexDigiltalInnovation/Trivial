@@ -1977,3 +1977,35 @@ body:not(.show-bars) .tp-board.is-3d,
 #feedbackBar {
   cursor: pointer;
 }
+
+/* v12.51: ogni tema ha i suoi colori */
+body { --accent-dark:#6f2a10; --on-accent:#fff8e8; --bar:#0c2117; --board:#2f6247; --card1:#1d4a35; --card2:#0b1c13; }
+body.theme-aurora:not(.light) { --bg:#06122b; --bg2:#0d2f63; --glass:rgba(13,42,90,.92); --border:rgba(56,213,238,.38); --text:#eef8ff; --muted:#a9c4e0; --accent:#0e7490; --accent-dark:#083f52; --accent2:#38d5ee; --gold:#7de8f8; --bar:#06122b; --board:#1b4f8f; --card1:#12386f; --card2:#071a3a; }
+body.theme-sunset:not(.light) { --bg:#2a0a1c; --bg2:#6b1d33; --glass:rgba(96,28,50,.92); --border:rgba(251,146,60,.45); --text:#fff3e9; --muted:#e8bfb4; --accent:#c2410c; --accent-dark:#7c2506; --accent2:#fdba74; --gold:#fdba74; --bar:#2a0a1c; --board:#9a3a3a; --card1:#72213a; --card2:#2e0b1c; }
+body.theme-neon:not(.light) { --bg:#000004; --bg2:#0d0618; --glass:rgba(12,8,24,.95); --border:rgba(255,43,214,.6); --text:#f5f3ff; --muted:#b4a9d6; --accent:#c0149f; --accent-dark:#22d3ee; --accent2:#22d3ee; --gold:#22d3ee; --bar:#000004; --board:#2a0b45; --card1:#150a2b; --card2:#000006; }
+.cta.primary { background:var(--accent) !important; color:var(--on-accent); box-shadow:0 4px 0 var(--accent-dark); }
+.tabbar { background:var(--bar); border-top-color:var(--border); }
+.tabbar .active-tab { background:var(--accent) !important; box-shadow:0 4px 0 var(--accent-dark); }
+body .tp-board.is-3d { background:radial-gradient(circle at 50% 40%,var(--board),var(--bg)) !important; border-color:var(--accent2); }
+#cardScreen .tc-inner { background:linear-gradient(165deg,var(--card1),var(--card2)) !important; border-color:var(--border); }
+body.theme-neon:not(.light) .stage { box-shadow:0 0 24px rgba(255,43,214,.25); }
+.turn-banner .bars-btn { background:var(--bg2); color:var(--text); }
+body.light .turn-banner .bars-btn { background:#163b2a; color:#f8f1de; }
+
+/* Trivial in primo piano */
+.mode-main { grid-column:1 / -1; min-height:76px; font-size:1.25rem; }
+#toStep2Btn { min-height:72px; font-size:1.3rem; }
+#toStep2Btn small { display:block; font-size:.8rem; font-weight:600; opacity:.85; }
+
+/* Sfida del giorno: niente aiuti vuoti */
+body.daily-run #cardScreen .power-row { display:none !important; }
+body.daily-run #cardScreen #nextTurnBtn:not(.hidden) { display:block !important; width:100%; margin-top:10px; }
+/* selezioni e titoli seguono il tema */
+body :is(.count-btn, .mode-btn, .rule-btn, .pack-btn, .diff-btn, .quick-chip).active { background:var(--accent) !important; color:var(--on-accent) !important; border-color:var(--accent2) !important; }
+body :is(.count-btn, .mode-btn, .rule-btn, .pack-btn, .diff-btn).active small { color:inherit; }
+body .step-dot.active { background:var(--accent2); }
+body .stage .title { background:none; -webkit-text-fill-color:currentColor; color:var(--gold); }
+/* v12.52: "Lancia i dadi" nello stile del tema */
+body .board-layout:has(.is-3d) #rollDiceBtn { width:100% !important; min-height:56px !important; border:0; border-radius:14px; background:var(--accent) !important; color:var(--on-accent) !important; box-shadow:0 4px 0 var(--accent-dark); font:800 1.1rem system-ui,sans-serif; cursor:pointer; }
+body .board-layout:has(.is-3d) #rollDiceBtn:disabled { opacity:.45; cursor:default; }
+body #diceCamBtn { background:var(--glass) !important; color:var(--text) !important; border:1px solid var(--border) !important; }
