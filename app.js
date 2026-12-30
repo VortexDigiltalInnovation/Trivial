@@ -235,19 +235,18 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
       if (help) help.textContent = 'Lancia i dadi nel riquadro: quando sono fermi, leggo e lancio da solo.';
       document.getElementById('diceLiveBadge')?.classList.remove('frozen');
       overlay.classList.remove('hidden');
-      updateDiceCamUI('?', '?', 0);
+      updateDiceCamUI(null, null, 0);
 
       try {
         try { await diceCam.ensureDiceModel(); } catch (_) {}
         await diceCam.startCamera(video);
         diceCam.startLiveDetect(video, canvas, (r) => {
           window._lastDiceMethod = r.method || 'cnn';
-          diceCam.setManualValues(r.v1, r.v2);
           updateDiceCamUI(r.v1, r.v2, r.confidence, r);
           const l = document.getElementById('diceLiveL');
           const rr = document.getElementById('diceLiveR');
-          if (l) l.textContent = r.v1;
-          if (rr) rr.textContent = r.v2;
+          if (l) l.textContent = r.v1 ?? '—';
+          if (rr) rr.textContent = r.v2 ?? '—';
           const badge = document.getElementById('diceLiveBadge');
           if (badge) {
             badge.classList.toggle('frozen', !!r.autoReady || diceCam.isLiveFrozen());
@@ -302,35 +301,40 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
       const el2 = document.getElementById('diceCamV2');
       const tot = document.getElementById('diceCamTotal');
       const confEl = document.getElementById('diceCamConf');
-      if (el1) el1.textContent = v1;
-      if (el2) el2.textContent = v2;
-      const n1 = Number(v1), n2 = Number(v2);
-      if (tot) {
-        tot.textContent = (Number.isFinite(n1) && Number.isFinite(n2))
-          ? ('Totale: ' + (n1 + n2))
-          : 'Totale: —';
-      }
-      if (confEl) {
-        const pct = Math.round((conf || 0) * 100);
-        const method = (window._lastDiceMethod === 'cnn') ? 'CNN' : (window._lastDiceMethod || '…');
-        const frozen = diceCam.isLiveFrozen && diceCam.isLiveFrozen();
-        if (v1 === '?' || v2 === '?') {
-          confEl.textContent = 'Analisi in corso…';
-        } else if (meta && meta.autoReady) {
-          confEl.textContent = `Dadi fermi · ${n1}+${n2} · auto-lancio`;
-        } else if (frozen) {
-          confEl.textContent = `Bloccato · ${method} · ~${pct}%`;
-        } else if (meta && meta.still) {
-          confEl.textContent = `Fermi… ${method} · ~${pct}% · stabilizzazione ${meta.stableCount || 0}`;
-        } else {
-          confEl.textContent = `In movimento · ${method} — aspetta che i dadi si fermino`;
-        }
-      }
+      const ok = v1 != null && v2 != null;
+      if (el1) el1.textContent = v1 ?? '?';
+      if (el2) el2.textContent = v2 ?? '?';
+      if (tot) tot.textContent = ok ? 'Totale: ' + (v1 + v2) : 'Totale: —';
+      document.getElementById('diceCamConfirm')?.toggleAttribute('disabled', !ok);
+      if (!confEl) return;
+      const pct = Math.round((conf || 0) * 100);
+      if (!ok) confEl.textContent = 'Non vedo due dadi: inquadrali interi, dall’alto, su un fondo di colore diverso.';
+      else if (meta && meta.autoReady) confEl.textContent = `Dadi fermi · ${v1}+${v2} · auto-lancio`;
+      else if (diceCam.isLiveFrozen()) confEl.textContent = 'Lettura bloccata: conferma o correggi.';
+      else if (meta && meta.still) confEl.textContent = `Fermi… ~${pct}%`;
+      else confEl.textContent = 'In movimento: aspetta che i dadi si fermino';
     }
 
     function wireDiceCameraUI() {
       document.getElementById('diceCamBtn')?.addEventListener('click', () => openDiceCamera());
       document.getElementById('diceCamClose')?.addEventListener('click', () => closeDiceCamera());
+      document.getElementById('diceCamSwitch')?.addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        const video = document.getElementById('diceCamVideo');
+        const help = document.getElementById('diceCamHelp');
+        btn.disabled = true;
+        try {
+          const ok = await diceCam.switchCamera(video);
+          if (help) help.textContent = ok
+            ? 'Lancia i dadi nel riquadro: quando sono fermi, leggo e lancio da solo.'
+            : 'Non trovo un\u2019altra fotocamera su questo dispositivo.';
+          const scan = document.getElementById('diceCamScan');
+          if (scan) scan.textContent = 'Blocca lettura';
+        } catch (_) {
+          if (help) help.textContent = 'La fotocamera non risponde: chiudi e riapri la finestra.';
+        }
+        btn.disabled = false;
+      });
       document.getElementById('diceCamScan')?.addEventListener('click', () => {
         const btn = document.getElementById('diceCamScan');
         const badge = document.getElementById('diceLiveBadge');
@@ -354,15 +358,21 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
           const die = Number(btn.dataset.die);
           const dir = Number(btn.dataset.dir);
           let { v1, v2 } = diceCam.getLastValues();
-          if (die === 1) v1 = Math.min(6, Math.max(1, v1 + dir));
-          else v2 = Math.min(6, Math.max(1, v2 + dir));
+          // Correzione a mano: ferma la lettura, altrimenti verrebbe sovrascritta
+          diceCam.setLiveFrozen(true);
+          const scan = document.getElementById('diceCamScan');
+          if (scan) scan.textContent = 'Riprendi LIVE';
+          if (die === 1) v1 = v1 == null ? 1 : Math.min(6, Math.max(1, v1 + dir));
+          else v2 = v2 == null ? 1 : Math.min(6, Math.max(1, v2 + dir));
           diceCam.setManualValues(v1, v2);
-          updateDiceCamUI(v1, v2, 1);
+          const now = diceCam.getLastValues();
+          updateDiceCamUI(v1 == null ? null : now.v1, v2 == null ? null : now.v2, 1);
           try { sfxClick(); } catch (_) {}
         });
       });
       document.getElementById('diceCamConfirm')?.addEventListener('click', async () => {
         const { v1, v2 } = diceCam.getLastValues();
+        if (v1 == null || v2 == null) return;
         closeDiceCamera();
         if (rollingDice || gameMode !== 'board') return;
         setDiceEnabled(false);
@@ -2904,7 +2914,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_VERSION = '12.48.0';
+    const APP_VERSION = '12.50.0';
     const APP_BUILD = 'v' + APP_VERSION;
     function detectDevice() {
       return detectDeviceMod();

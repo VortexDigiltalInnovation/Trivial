@@ -1,36 +1,76 @@
 /**
  * Lettura dadi da fotocamera (MVP offline).
- * Approccio: cattura frame → soglia → blob di "pip" → stima 1–6 per zona.
+ * Approccio: cattura frame → cerca due dadi (dice-detect.js) → conta i puntini.
  * L'utente può correggere prima di confermare.
  */
 
+import { findDice } from './dice-detect.js';
 import { loadDiceModel, predictDieGray, cropToGray32, isModelReady } from './dice-model/infer.js';
 
 let stream = null;
 let modelReady = false;
-let lastValues = { v1: 1, v2: 1, confidence: 0 };
+let lastValues = { v1: null, v2: null, confidence: 0 };
 
 export function isCameraSupported() {
   return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
 }
 
-export async function startCamera(videoEl) {
-  stopCamera();
-  const constraints = {
+const FACING_KEY = 'sophia-dice-facing';
+let facing = 'environment';
+try { if (localStorage.getItem(FACING_KEY) === 'user') facing = 'user'; } catch (_) {}
+let camRequest = 0;
+
+async function openStream(videoEl, mode, strict) {
+  const request = ++camRequest;
+  const next = await navigator.mediaDevices.getUserMedia({
     audio: false,
     video: {
-      facingMode: { ideal: 'environment' },
+      facingMode: strict ? { exact: mode } : { ideal: mode },
       width: { ideal: 1280 },
       height: { ideal: 720 },
     },
-  };
-  stream = await navigator.mediaDevices.getUserMedia(constraints);
-  videoEl.srcObject = stream;
+  });
+  // finestra chiusa (o altra richiesta) nel frattempo: non lasciare la camera accesa
+  if (request !== camRequest) {
+    next.getTracks().forEach((t) => t.stop());
+    return false;
+  }
+  stream = next;
+  videoEl.srcObject = next;
   await videoEl.play();
   return true;
 }
 
+export async function startCamera(videoEl) {
+  stopCamera();
+  return openStream(videoEl, facing, false);
+}
+
+/** Passa da fotocamera posteriore ad anteriore e viceversa */
+export async function switchCamera(videoEl) {
+  const previous = facing;
+  const next = facing === 'environment' ? 'user' : 'environment';
+  // Android: va liberata la camera attuale prima di aprire l'altra
+  stream?.getTracks().forEach((t) => t.stop());
+  stream = null;
+  liveHist.length = 0;
+  prevGraySmall = null;
+  setLiveFrozen(false);
+  try {
+    if (await openStream(videoEl, next, true)) {
+      facing = next;
+      try { localStorage.setItem(FACING_KEY, facing); } catch (_) {}
+    }
+    return true;
+  } catch (e) {
+    console.warn('switch camera', e);
+    await openStream(videoEl, previous, false);
+    return false;
+  }
+}
+
 export function stopCamera() {
+  camRequest++;
   stopLiveDetect();
   if (stream) {
     stream.getTracks().forEach((t) => t.stop());
@@ -49,50 +89,6 @@ export async function ensureDiceModel() {
   return modelReady;
 }
 
-/** Conta blob chiari (pip) in una regione della maschera binaria */
-function countPipsInRegion(bin, w, h, x0, y0, x1, y1) {
-  const visited = new Uint8Array(w * h);
-  let blobs = 0;
-  const minArea = Math.max(8, Math.floor((x1 - x0) * (y1 - y0) * 0.002));
-  const maxArea = Math.floor((x1 - x0) * (y1 - y0) * 0.12);
-
-  const stack = [];
-  for (let y = y0; y < y1; y++) {
-    for (let x = x0; x < x1; x++) {
-      const i = y * w + x;
-      if (!bin[i] || visited[i]) continue;
-      // flood fill
-      let area = 0;
-      stack.length = 0;
-      stack.push(i);
-      visited[i] = 1;
-      while (stack.length) {
-        const p = stack.pop();
-        area++;
-        const px = p % w;
-        const py = (p - px) / w;
-        for (const [dx, dy] of [
-          [1, 0],
-          [-1, 0],
-          [0, 1],
-          [0, -1],
-        ]) {
-          const nx = px + dx;
-          const ny = py + dy;
-          if (nx < x0 || ny < y0 || nx >= x1 || ny >= y1) continue;
-          const ni = ny * w + nx;
-          if (bin[ni] && !visited[ni]) {
-            visited[ni] = 1;
-            stack.push(ni);
-          }
-        }
-      }
-      if (area >= minArea && area <= maxArea) blobs++;
-    }
-  }
-  return blobs;
-}
-
 function clampDie(n) {
   if (!Number.isFinite(n) || n < 1) return 1;
   if (n > 6) return 6;
@@ -101,17 +97,14 @@ function clampDie(n) {
 
 /**
  * Analizza un frame del video.
- * Divide l'immagine in due metà (sinistra/destra) e conta i pip.
+ * Senza due dadi riconoscibili non restituisce nessun numero (v1 = v2 = null).
  */
 export function analyzeFrame(videoEl, canvasEl) {
-  const vw = videoEl.videoWidth || 640;
-  const vh = videoEl.videoHeight || 480;
-  if (!vw || !vh) {
-    return { v1: 1, v2: 1, confidence: 0, error: 'Nessun frame', method: 'none' };
-  }
+  const vw = videoEl.videoWidth;
+  const vh = videoEl.videoHeight;
+  if (!vw || !vh) return { v1: null, v2: null, confidence: 0, error: 'Nessun frame', method: 'none' };
 
-  const maxW = 520;
-  const scale = Math.min(1, maxW / vw);
+  const scale = Math.min(1, 400 / Math.max(vw, vh));
   const w = Math.max(48, Math.floor(vw * scale));
   const h = Math.max(36, Math.floor(vh * scale));
   canvasEl.width = w;
@@ -119,104 +112,29 @@ export function analyzeFrame(videoEl, canvasEl) {
   const ctx = canvasEl.getContext('2d', { willReadFrequently: true });
   ctx.drawImage(videoEl, 0, 0, w, h);
   const img = ctx.getImageData(0, 0, w, h);
-
-  // ROI: due metà con margini (dadi tipicamente a sinistra/destra nel frame)
-  const mx0 = Math.floor(w * 0.04);
-  const mx1 = Math.floor(w * 0.96);
-  const my0 = Math.floor(h * 0.12);
-  const my1 = Math.floor(h * 0.88);
-  const mid = Math.floor((mx0 + mx1) / 2);
-
-  if (isModelReady()) {
-    try {
-      const predictROI = (x0, y0, x1, y1) => {
-        // Multi-crop TTA: centro + 4 shift leggeri → media probabilità
-        const bw = x1 - x0, bh = y1 - y0;
-        const pads = [
-          [0, 0],
-          [bw * 0.04, bh * 0.03],
-          [-bw * 0.04, bh * 0.03],
-          [bw * 0.03, -bh * 0.04],
-          [-bw * 0.03, -bh * 0.04],
-        ];
-        const acc = new Float32Array(6);
-        let n = 0;
-        for (const [dx, dy] of pads) {
-          const xa = Math.max(0, Math.floor(x0 + dx));
-          const ya = Math.max(0, Math.floor(y0 + dy));
-          const xb = Math.min(w, Math.floor(x1 + dx));
-          const yb = Math.min(h, Math.floor(y1 + dy));
-          if (xb - xa < 8 || yb - ya < 8) continue;
-          const g = cropToGray32(img, xa, ya, xb, yb);
-          const p = predictDieGray(g);
-          for (let i = 0; i < 6; i++) acc[i] += p.probs[i];
-          n++;
-        }
-        if (!n) return { value: 1, confidence: 0, probs: [1,0,0,0,0,0] };
-        let best = 0, sum = 0;
-        for (let i = 0; i < 6; i++) { acc[i] /= n; sum += acc[i]; }
-        for (let i = 0; i < 6; i++) {
-          acc[i] /= sum || 1;
-          if (acc[i] > acc[best]) best = i;
-        }
-        return { value: best + 1, confidence: acc[best], probs: Array.from(acc) };
-      };
-
-      const p1 = predictROI(mx0, my0, mid - 6, my1);
-      const p2 = predictROI(mid + 6, my0, mx1, my1);
-      // Se confidenza bassa, prova split 45/55 (dadi non centrati)
-      let a = p1, b = p2;
-      if (Math.min(p1.confidence, p2.confidence) < 0.4) {
-        const mid2 = Math.floor(mx0 + (mx1 - mx0) * 0.45);
-        const q1 = predictROI(mx0, my0, mid2, my1);
-        const q2 = predictROI(mid2, my0, mx1, my1);
-        if (Math.min(q1.confidence, q2.confidence) > Math.min(p1.confidence, p2.confidence)) {
-          a = q1; b = q2;
-        }
-      }
-      const conf = Math.min(a.confidence, b.confidence);
-      lastValues = { v1: a.value, v2: b.value, confidence: conf };
-      return {
-        v1: a.value,
-        v2: b.value,
-        confidence: conf,
-        method: 'cnn',
-        probs: [a.probs, b.probs],
-      };
-    } catch (e) {
-      console.warn('cnn infer failed, fallback', e);
-    }
-  }
-
-  // Fallback blob counting
-  const data = img.data;
-  let sum = 0;
   const gray = new Uint8Array(w * h);
-  for (let i = 0, p = 0; i < data.length; i += 4, p++) {
-    const g = (data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114) | 0;
-    gray[p] = g;
-    sum += g;
+  for (let i = 0, p = 0; i < img.data.length; i += 4, p++) {
+    gray[p] = (img.data[i] * 0.299 + img.data[i + 1] * 0.587 + img.data[i + 2] * 0.114) | 0;
   }
-  const mean = sum / gray.length;
-  const thr = mean * 0.72;
-  const bin = new Uint8Array(w * h);
-  for (let i = 0; i < gray.length; i++) bin[i] = gray[i] < thr ? 1 : 0;
 
-  let c1 = countPipsInRegion(bin, w, h, mx0, my0, mid - 2, my1);
-  let c2 = countPipsInRegion(bin, w, h, mid + 2, my0, mx1, my1);
-  if (c1 + c2 < 2) {
-    for (let i = 0; i < bin.length; i++) bin[i] = bin[i] ? 0 : 1;
-    c1 = countPipsInRegion(bin, w, h, mx0, my0, mid - 2, my1);
-    c2 = countPipsInRegion(bin, w, h, mid + 2, my0, mx1, my1);
-  }
-  const clamp = (n) => Math.min(6, Math.max(1, Math.round(n) || 1));
-  const v1 = clamp(c1);
-  const v2 = clamp(c2);
-  let conf = 0.3;
-  if (c1 >= 1 && c1 <= 6) conf += 0.2;
-  if (c2 >= 1 && c2 <= 6) conf += 0.2;
-  lastValues = { v1, v2, confidence: conf };
-  return { v1, v2, confidence: conf, method: 'blob', raw: { c1, c2 } };
+  const dice = findDice(gray, w, h);
+  if (!dice) return { v1: null, v2: null, confidence: 0, method: 'none' };
+
+  // Il conteggio dei puntini decide; la rete neurale fa da seconda opinione
+  const agrees = (d) => {
+    if (!isModelReady()) return false;
+    try {
+      const m = d.side * 0.06;
+      const crop = cropToGray32(img,
+        Math.max(0, Math.floor(d.x0 - m)), Math.max(0, Math.floor(d.y0 - m)),
+        Math.min(w, Math.ceil(d.x1 + m)), Math.min(h, Math.ceil(d.y1 + m)));
+      return predictDieGray(crop).value === d.value;
+    } catch (_) {
+      return false;
+    }
+  };
+  const confidence = 0.7 + (agrees(dice[0]) ? 0.12 : 0) + (agrees(dice[1]) ? 0.12 : 0);
+  return { v1: dice[0].value, v2: dice[1].value, confidence, method: 'puntini' };
 }
 
 /* —— Real-time detection + stillness + auto-confirm —— */
@@ -303,6 +221,7 @@ export function startLiveDetect(videoEl, canvasEl, onResult) {
   prevGraySmall = null;
   liveHist.length = 0;
   lastMotionTs = performance.now();
+  lastValues = { v1: null, v2: null, confidence: 0 };
   let lastTs = 0;
   const INTERVAL = 180;
 
@@ -327,6 +246,16 @@ export function startLiveDetect(videoEl, canvasEl, onResult) {
 
       const r = analyzeFrame(videoEl, canvasEl);
       if (!r || r.error) return;
+      if (r.v1 === null) {
+        // niente dadi: si riparte da zero, nessun numero e nessun lancio
+        liveHist.length = 0;
+        stableCount = 0;
+        lastValues = { v1: null, v2: null, confidence: 0 };
+        if (typeof onResult === 'function') {
+          onResult({ v1: null, v2: null, confidence: 0, method: 'none', live: true, still: isStill, autoReady: false });
+        }
+        return;
+      }
       liveHist.push({ v1: r.v1, v2: r.v2, conf: r.confidence || 0, t: ts, method: r.method });
       if (liveHist.length > LIVE_HIST) liveHist.shift();
       const voted = majorityVote(liveHist);
@@ -357,6 +286,7 @@ export function startLiveDetect(videoEl, canvasEl, onResult) {
         !autoFired &&
         isStill &&
         stillMs >= STILL_NEED_MS &&
+        voted.samples >= STABLE_NEED &&
         stableCount >= STABLE_NEED &&
         voted.confidence >= AUTO_CONF
       ) {
@@ -395,8 +325,8 @@ export function getLastValues() {
 
 export function setManualValues(v1, v2) {
   lastValues = {
-    v1: clampDie(v1),
-    v2: clampDie(v2),
+    v1: v1 == null ? null : clampDie(v1),
+    v2: v2 == null ? null : clampDie(v2),
     confidence: 1,
   };
   return { ...lastValues };

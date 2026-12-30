@@ -869,3 +869,13 @@ body:has(#cardScreen:not(.hidden)) .shell {
 /* v12.44: le schermate lunghe scorrono e i pulsanti restano sopra la barra inferiore */
 html, body { height: auto; }
 body > .shell, .shell > .stage { flex-shrink: 0; }
+
+/* v12.49: cambio fotocamera e tasto di chiusura compatto */
+.dice-cam-close { flex: 0 0 48px; width: 48px !important; margin: 0 0 0 8px !important; }
+.dice-cam-switch {
+  position: absolute; top: 8px; right: 8px; z-index: 3;
+  min-height: 44px; padding: 0 14px; border-radius: 12px;
+  border: 1px solid rgba(253,230,138,.6); background: rgba(10,20,16,.82);
+  color: #f8f1de; font: 700 .85rem system-ui, sans-serif; cursor: pointer;
+}
+.dice-cam-switch:disabled { opacity: .5; }
