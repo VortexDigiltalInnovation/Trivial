@@ -2575,7 +2575,7 @@ function importQuestions(parsed, mode) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_VERSION = '12.18.0';
+    const APP_VERSION = '12.20.0';
     const APP_BUILD = 'v' + APP_VERSION;
     function detectDevice() {
       const ua = navigator.userAgent || '';
@@ -2586,7 +2586,7 @@ function importQuestions(parsed, mode) {
         || window.navigator.standalone === true
         || document.referrer.includes('android-app://');
       const isTablet = isMobile && Math.min(screen.width, screen.height) >= 600;
-      let label = '💻 Desktop';
+      let label = 'Desktop';
       let icon = '💻';
       if (isIOS && isTablet) { label = 'iPad'; icon = '📱'; }
       else if (isIOS) { label = 'iPhone'; icon = '📱'; }
