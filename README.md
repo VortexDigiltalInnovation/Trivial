@@ -2,7 +2,7 @@
 
 PWA quiz multiplayer basata sulle meccaniche di **Trivial Pursuit: Bet You Know It**.
 
-## Versione 12.23.0
+## Versione 12.24.0
 
 - Tabellone 3D, scommesse, spicchi, power-up, offline
 - Pack community + libreria (Anni 80/90, Cartoni, Sport, Italia)
@@ -42,3 +42,10 @@ In `packs/`:
 | `italia.sophia-pack.json` | 50 domande |
 
 Si caricano automaticamente in **Editor → Libreria pack** alla prima apertura.
+
+
+## v12.24
+
+- **Adattamento dispositivo**: phone / tablet / desktop (classi `is-phone`, `is-tablet`, safe-area, hit target touch)
+- **Carte ridisegnate**: cornice foil, glare, glow categoria, opzioni più leggibili
+- **Mazzo**: ~2710 domande (era ~1227)

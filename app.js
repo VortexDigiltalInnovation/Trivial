@@ -13,6 +13,7 @@ import {
 import * as sfx from './src/audio/sfx.js';
 import { store } from './src/utils/storage.js';
 import { esc, toast as modToast } from './src/utils/dom.js';
+import { detectDevice as detectDeviceMod, applyDeviceClasses, watchDevice } from './src/utils/device.js';
 import {
   buildBoardPositions as _buildBoardPositions,
   boardSpaceToPercent as _boardSpaceToPercent,
@@ -155,15 +156,29 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
     }
 
     async function rollDice() {
-      if (rollingDice || gameMode !== 'board') return;
-      if (players[currentPlayerIdx]?.isBot) return;
+      if (gameMode !== 'board') {
+        if (typeof showToast === 'function') showToast('I dadi si usano nella modalità Tabellone');
+        return;
+      }
+      if (rollingDice) return;
+      if (players[currentPlayerIdx]?.isBot) {
+        if (typeof showToast === 'function') showToast('Turno del bot…');
+        return;
+      }
       const btn = document.getElementById('rollDiceBtn');
       if (btn) btn.disabled = true;
       rollingDice = true;
-      const result = await animateDiceRoll();
-      window._lastDoubles = result.doubles;
-      await movePlayerOnBoard(currentPlayerIdx, result.steps);
-      rollingDice = false;
+      try {
+        const result = await animateDiceRoll();
+        window._lastDoubles = result.doubles;
+        await movePlayerOnBoard(currentPlayerIdx, result.steps);
+      } catch (err) {
+        console.error('rollDice', err);
+        if (typeof showToast === 'function') showToast('Errore lancio dadi');
+      } finally {
+        rollingDice = false;
+        // resta disabilitato fino a nextTurn / setBoardModeUI
+      }
     }
 
 async function botRollAndPlay() {
@@ -1104,7 +1119,7 @@ async function botRollAndPlay() {
       const thinkMs = (botDiff === 'hard' ? 600 : botDiff === 'easy' ? 1400 : 900) + Math.random() * 1200;
       const fb = document.getElementById('feedbackBar');
       fb.style.color = 'var(--muted)';
-      fb.textContent = '🤖 OrbitaBot sta pensando...';
+      fb.innerHTML = '<span class="cube-3d" aria-hidden="true"><i class="face f-front"></i><i class="face f-back"></i><i class="face f-left"></i><i class="face f-right"></i><i class="face f-top"></i><i class="face f-bottom"></i></span> OrbitaBot sta pensando...';
       fb.classList.add('bot-thinking-pulse');
       setTimeout(() => {
         if (token !== turnToken) return;
@@ -1596,6 +1611,7 @@ async function botRollAndPlay() {
       if (!saved) markQuestionUsed(q);
       currentQuestion = q;
       answered = false;
+      resetCardFlip();
 
       const ci = CAT_MAP[q.categoria] || CATS[0];
       document.getElementById('tcCat').textContent = q.categoria;
@@ -1630,9 +1646,21 @@ async function botRollAndPlay() {
       renderPlayersStrip(); updateComboUI(); show('card'); window.scrollTo(0, 0);
       const card3d = document.getElementById('tradingCard');
       if (card3d) {
-        card3d.classList.remove('reveal-3d', 'flip-3d', 'wow-glow', 'wow-bad');
+        card3d.classList.remove('reveal-3d', 'flip-3d', 'flip-x-3d', 'wow-glow', 'wow-bad', 'float-3d', 'deal-left', 'deal-right', 'exit-3d');
         void card3d.offsetWidth;
-        card3d.classList.add('reveal-3d');
+        // Alterna ingresso: cinematic / deal left / deal right
+        window._cardAnimN = (window._cardAnimN || 0) + 1;
+        const n = window._cardAnimN % 3;
+        const enter = n === 0 ? 'reveal-3d' : n === 1 ? 'deal-left' : 'deal-right';
+        card3d.classList.add(enter);
+        // dopo l'ingresso, leggero float 3D
+        clearTimeout(window._floatT);
+        window._floatT = setTimeout(() => {
+          if (!answered && card3d.isConnected) {
+            card3d.classList.remove('reveal-3d', 'deal-left', 'deal-right');
+            card3d.classList.add('float-3d');
+          }
+        }, 950);
       }
       timeLeft = saved ? saved.timeLeft : questionTime;
       const fill = document.getElementById('timerFill'); fill.style.transform = `scaleX(${Math.min(1, Math.max(0, timeLeft / questionTime))})`;
@@ -1734,11 +1762,64 @@ async function botRollAndPlay() {
       sfxWrong(); haptic(30);
       document.getElementById('feedbackBar').style.color = 'var(--err)';
       document.getElementById('feedbackBar').textContent = `Tempo scaduto! Era: ${q.risposta_corretta}`;
+      setTimeout(() => flipCardToBack(q, false), 280);
       resolveBets(false);
       logWrong(q); showExplain(q);
       document.getElementById('nextTurnBtn').classList.remove('hidden');
       updateComboUI(); saveGame();
       if (typeof botMaybeNext === 'function') botMaybeNext();
+    }
+
+
+    function resetCardFlip() {
+      const card = document.getElementById('tradingCard');
+      if (!card) return;
+      card.classList.remove('is-flipped', 'is-flipping');
+    }
+
+    function populateCardBack(q, correct) {
+      const cat = document.getElementById('tcBackCat');
+      const res = document.getElementById('tcBackResult');
+      const ans = document.getElementById('tcBackAnswer');
+      const exp = document.getElementById('tcBackExplain');
+      const expLab = document.getElementById('tcBackExplainLabel');
+      const pl = document.getElementById('tcBackPlayer');
+      const inner = document.querySelector('.tc-inner-back');
+      if (cat) {
+        cat.textContent = q.categoria || '';
+        const ci = CAT_MAP[q.categoria];
+        if (ci) cat.style.background = ci.color;
+      }
+      if (res) {
+        res.textContent = correct ? '✓ CORRETTO' : '✗ SBAGLIATO';
+        res.style.color = correct ? '#4ade80' : '#f87171';
+      }
+      if (ans) ans.textContent = q.risposta_corretta || '—';
+      const hasExp = !!(q.spiegazione && String(q.spiegazione).trim());
+      if (expLab) expLab.style.display = hasExp ? '' : 'none';
+      if (exp) {
+        exp.textContent = hasExp ? q.spiegazione : '';
+        exp.style.display = hasExp ? '' : 'none';
+      }
+      if (pl) {
+        const cp = players[currentPlayerIdx];
+        pl.textContent = cp ? cp.name : '';
+      }
+      if (inner) inner.classList.toggle('is-wrong-back', !correct);
+    }
+
+    function flipCardToBack(q, correct) {
+      const card = document.getElementById('tradingCard');
+      if (!card) return;
+      populateCardBack(q, correct);
+      card.classList.remove('float-3d', 'reveal-3d', 'deal-left', 'deal-right', 'flip-3d');
+      card.classList.add('is-flipping');
+      // forza reflow poi flip
+      void card.offsetWidth;
+      requestAnimationFrame(() => {
+        card.classList.add('is-flipped');
+        setTimeout(() => card.classList.remove('is-flipping'), 800);
+      });
     }
 
     function answerCard(btn, chosen, q) {
@@ -1750,7 +1831,7 @@ async function botRollAndPlay() {
       if (scene) scene.classList.remove('bot-turn');
       document.querySelectorAll('.tc-opt').forEach(b => b.disabled = true);
       const cardEl = document.getElementById('tradingCard');
-      if (cardEl) { cardEl.classList.remove('flip-3d', 'flipping'); void cardEl.offsetWidth; cardEl.classList.add('flip-3d'); }
+      /* flip gestito dopo esito con flipCardToBack */
       const cp = players[currentPlayerIdx], fb = document.getElementById('feedbackBar');
       if (chosen === q.risposta_corretta) {
         btn.classList.add('correct'); cp.streak++;
@@ -1802,7 +1883,8 @@ async function botRollAndPlay() {
         } else if (cp.streak >= 3) window.Wow?.combo(cp.streak);
         flashScreen(isNew ? 'gold' : 'ok');
         const tc = document.getElementById('tradingCard');
-        if (tc) { tc.classList.remove('wow-glow'); void tc.offsetWidth; tc.classList.add('wow-glow'); }
+        if (tc) { tc.classList.remove('wow-glow', 'float-3d'); void tc.offsetWidth; tc.classList.add('wow-glow'); }
+        setTimeout(() => flipCardToBack(q, true), 380);
         sfxCorrect(); haptic(15);
         fb.style.color = 'var(--ok)';
         fb.textContent = isNew
@@ -1826,7 +1908,8 @@ async function botRollAndPlay() {
         flashScreen('err'); shakeScreen();
         wowText('✗ OPS!', '#f87171');
         const tcBad = document.getElementById('tradingCard');
-        if (tcBad) { tcBad.classList.remove('wow-bad'); void tcBad.offsetWidth; tcBad.classList.add('wow-bad'); }
+        if (tcBad) { tcBad.classList.remove('wow-bad', 'float-3d'); void tcBad.offsetWidth; tcBad.classList.add('wow-bad'); }
+        setTimeout(() => flipCardToBack(q, false), 380);
         sfxWrong(); haptic(40);
         fb.style.color = 'var(--err)';
         fb.textContent = `Sbagliato! Era: ${q.risposta_corretta}`;
@@ -2472,38 +2555,26 @@ function importQuestions(parsed, mode, packOpts = {}) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_VERSION = '12.20.0';
+    const APP_VERSION = '12.24.0';
     const APP_BUILD = 'v' + APP_VERSION;
     function detectDevice() {
-      const ua = navigator.userAgent || '';
-      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      const isAndroid = /Android/i.test(ua);
-      const isMobile = isIOS || isAndroid || /Mobile/i.test(ua);
-      const isStandalone = window.matchMedia('(display-mode: standalone)').matches
-        || window.navigator.standalone === true
-        || document.referrer.includes('android-app://');
-      const isTablet = isMobile && Math.min(screen.width, screen.height) >= 600;
-      let label = 'Desktop';
-      let icon = '💻';
-      if (isIOS && isTablet) { label = 'iPad'; icon = '📱'; }
-      else if (isIOS) { label = 'iPhone'; icon = '📱'; }
-      else if (isAndroid && isTablet) { label = 'Android tablet'; icon = '📱'; }
-      else if (isAndroid) { label = 'Android'; icon = '📱'; }
-      else if (isMobile) { label = 'Mobile'; icon = '📱'; }
-      if (isStandalone) label += ' · App installata';
-      return { isIOS, isAndroid, isMobile, isTablet, isStandalone, label, icon, ua };
+      return detectDeviceMod();
     }
 
     function renderDevicePill() {
-      const d = detectDevice();
+      const d = applyDeviceClasses(detectDeviceMod());
       const pill = document.getElementById('devicePill');
-      if (pill) pill.textContent = d.icon + ' ' + d.label + ' · ' + APP_BUILD;
+      if (pill) {
+        const form = d.isPhone ? 'Phone' : d.isTablet ? 'Tablet' : 'Desktop';
+        pill.textContent = d.icon + ' ' + d.label + ' · ' + form + ' · ' + APP_BUILD;
+      }
       const ios = document.getElementById('iosHint');
       if (ios) ios.classList.toggle('show', d.isIOS && !d.isStandalone);
-      document.body.dataset.device = d.isIOS ? 'ios' : d.isAndroid ? 'android' : d.isMobile ? 'mobile' : 'desktop';
-      document.body.dataset.installed = d.isStandalone ? '1' : '0';
       return d;
     }
+
+    // Adatta layout a resize/orientamento
+    watchDevice(() => { renderDevicePill(); });
 
     let deferredPrompt = null;
     let waitingWorker = null;
@@ -2639,9 +2710,18 @@ function importQuestions(parsed, mode, packOpts = {}) {
         if (typeof showToast === 'function') showToast('Service Worker non supportato');
         return;
       }
-      const reg = await navigator.serviceWorker.getRegistration();
-      if (!reg) {
-        await document.getElementById('rollDiceBtn')?.addEventListener('click', () => { rollDice(); });
+      try {
+        const reg = await navigator.serviceWorker.getRegistration();
+        if (!reg) {
+          if (typeof showToast === 'function') showToast('Nessun service worker attivo');
+          return;
+        }
+        await reg.update();
+        if (typeof showToast === 'function') showToast('Controllo aggiornamenti completato');
+      } catch (e) {
+        if (typeof showToast === 'function') showToast('Errore aggiornamento');
+      }
+    }
 
     // —— Pack community UI ——
     document.getElementById('exportPackBtn')?.addEventListener('click', exportCommunityPack);
@@ -2708,6 +2788,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
     }
 
     function openDailyCard() {
+      resetCardFlip();
       const run = window._dailyRun;
       if (!run || run.i >= run.qs.length) {
         finishDaily();
@@ -2758,8 +2839,9 @@ function importQuestions(parsed, mode, packOpts = {}) {
       fb.style.color = ok ? 'var(--ok)' : 'var(--err)';
       fb.textContent = ok ? 'Corretto!' : `Era: ${q.risposta_corretta}`;
       if (ok) sfxCorrect(); else sfxWrong();
+      setTimeout(() => flipCardToBack(q, ok), 250);
       run.i++;
-      setTimeout(() => openDailyCard(), 900);
+      setTimeout(() => { resetCardFlip(); openDailyCard(); }, 1600);
     }
 
     function finishDaily() {
@@ -2880,18 +2962,6 @@ function importQuestions(parsed, mode, packOpts = {}) {
     })();
 
     registerSW();
-        if (typeof showToast === 'function') showToast('SW registrato');
-        return;
-      }
-      await reg.update();
-      if (reg.waiting) {
-        waitingWorker = reg.waiting;
-        showUpdateBanner(true);
-        if (typeof showToast === 'function') showToast('🔄 Aggiornamento disponibile');
-      } else if (typeof showToast === 'function') {
-        showToast('✅ Sei già aggiornato (' + APP_BUILD + ')');
-      }
-    }
 
     navigator.serviceWorker?.addEventListener('message', (event) => {
       const data = event.data || {};
@@ -2919,7 +2989,25 @@ function importQuestions(parsed, mode, packOpts = {}) {
 
     renderDevicePill();
     renderCatCountStrip();
-    document.getElementById('rollDiceBtn')?.addEventListener('click', () => { rollDice(); });
+    (function wireDice() {
+      const btn = document.getElementById('rollDiceBtn');
+      if (btn && !btn.dataset.wired) {
+        btn.dataset.wired = '1';
+        btn.addEventListener('click', (e) => { e.preventDefault(); rollDice(); });
+      }
+      // fallback: tap sui dadi 2D
+      ['dice1', 'dice2'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el.dataset.wired) {
+          el.dataset.wired = '1';
+          el.style.cursor = 'pointer';
+          el.addEventListener('click', () => {
+            const b = document.getElementById('rollDiceBtn');
+            if (b && !b.disabled) rollDice();
+          });
+        }
+      });
+    })();
     registerSW();
     if (typeof renderHistory === 'function') renderHistory();
     checkResumeBanner();

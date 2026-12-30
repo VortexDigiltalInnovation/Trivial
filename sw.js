@@ -1,5 +1,5 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v12-23';
+const SW_VERSION = 'sophia-v12-27';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
@@ -27,7 +27,8 @@ const ASSETS = [
   './src/game/daily.js',
   './src/game/adaptive.js',
   './src/data/packs.js',
-  './polish.css?v=1',
+  './polish.css?v=3',
+  './anim3d.css?v=2',
   './gestures.js?v=1',
   './board3d.js?v=117',
   './vendor/three.min.js',
