@@ -400,6 +400,7 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
         if (typeof showToast === 'function') showToast('Turno del bot…');
         return;
       }
+      if (finaleReady(players[currentPlayerIdx])) return finaleStep();
       setDiceEnabled(false);
       rollingDice = true;
       try {
@@ -420,6 +421,7 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
 
 async function botRollAndPlay() {
       if (gameMode !== 'board') return;
+      if (finaleReady(players[currentPlayerIdx])) return finaleStep();
       setDiceEnabled(false);
       rollingDice = true;
       if (typeof showToast === 'function') showToast('🤖 OrbitaBot lancia i dadi…');
@@ -531,7 +533,7 @@ async function botRollAndPlay() {
       if (space.kind === 'boost') label = `🚀 <b>Boost</b> ${space.catKey} — corretto = +1 casella`;
       if (space.kind === 'wild') label = `🃏 <b>Jolly</b> — scegli tu la categoria`;
       if (space.kind === 'split') label = `🔀 <b>Casella divisa</b> — scegli tra due categorie`;
-      if (p.earned && p.earned.size >= 6) label += '<br/>💎 <b>Fase Finale:</b> rispondi alla sfida finale!';
+      if (p.earned && p.earned.size >= 6) label += '<br/>💎 <b>Gran Finale</b>';
       if (msg) { msg.hidden = false; msg.innerHTML = label; }
       if (space.isHq) sfxHqLand();
       else beep(320, 0.06, 'triangle', 0.04);
@@ -1165,6 +1167,7 @@ async function botRollAndPlay() {
       stopTimer(); stopMatchTimer();
     }
     function show(name) {
+      document.getElementById('finaleOverlay')?.remove();
       if (name === 'end') renderRecap();
       if (name === 'editor') renderReported();
       if (inMatch && rollingDice && !['wheel', 'card', 'end'].includes(name)) return;
@@ -1927,7 +1930,7 @@ async function botRollAndPlay() {
       const cp = players[currentPlayerIdx];
       let baseDiff = cp.diff;
       if (gameMode === 'board' && window._boardFinal && cp.diff !== 'bambini' && cp.diff !== 'ragazzi' && cp.diff !== 'esperto') {
-        baseDiff = 'adulti';
+        baseDiff = cp.finale?.marks.filter(Boolean).length === 3 ? 'esperto' : 'adulti';
       }
       // Difficoltà adattiva: alza/abbassa in base a streak e accuracy di categoria
       const useDiff = (!saved && adaptiveOn && !cp.isBot && baseDiff !== 'mista')
@@ -2082,7 +2085,7 @@ async function botRollAndPlay() {
       answered = true;
       markCorrectOptions(q);
       players[currentPlayerIdx].streak = 0;
-      if (gameMode === 'board') {
+      if (!finaleMark(false) && gameMode === 'board') {
         const cp2 = players[currentPlayerIdx];
         const back = window._boardKind === 'trap' ? 2 : 1;
         cp2.boardPos = ((cp2.boardPos || 0) - back + BOARD_SIZE * 3) % BOARD_SIZE;
@@ -2185,6 +2188,7 @@ async function botRollAndPlay() {
       const cardEl = document.getElementById('tradingCard');
       /* flip gestito dopo esito con flipCardToBack */
       const cp = players[currentPlayerIdx], fb = document.getElementById('feedbackBar');
+      const inFinale = finaleMark(chosen === q.risposta_corretta);
       if (chosen === q.risposta_corretta) {
         btn.classList.add('correct'); cp.streak++;
         const pts = 10 + Math.round(Math.max(0, timeLeft)) + cp.streak * 5;
@@ -2214,11 +2218,6 @@ async function botRollAndPlay() {
             window._extraTurn = true;
             if (typeof showToast === 'function') showToast('✨ Risposta ok: turno extra!');
           }
-          if (window._boardFinal && cp.earned.size >= 6) {
-            // final challenge passed
-            window._finalCleared = true; cp.finalOk = true;
-            if (typeof showToast === 'function') showToast('👑 Sfida finale superata!');
-          }
         }
 
         unlockedAlbum.add(q.id); saveAlbum();
@@ -2247,7 +2246,7 @@ async function botRollAndPlay() {
           : `Esatto! Carta in Album (+${pts} pt)`;
       } else {
         btn.classList.add('wrong'); cp.streak = 0;
-        if (gameMode === 'board') {
+        if (gameMode === 'board' && !inFinale) {
           const back = window._boardKind === 'trap' ? 2 : 1;
           cp.boardPos = ((cp.boardPos || 0) - back + BOARD_SIZE * 3) % BOARD_SIZE;
           renderBoardTokens();
@@ -2356,7 +2355,70 @@ async function botRollAndPlay() {
     document.getElementById('feedbackBar')?.addEventListener('click', () => {
       if (answered) continueAfterCard();
     });
+    // Gran Finale: 6 domande, una per colore. 4 giuste vincono, al 3° errore si riprova al giro dopo
+    const FINAL_WIN = 4, FINAL_ERR = 3;
+    const finaleReady = p => gameMode === 'board' && p && p.earned.size >= 6 && !p.finalOk;
+    function finalePanel(title, text, button, action) {
+      document.getElementById('finaleOverlay')?.remove();
+      const cp = players[currentPlayerIdx], f = cp.finale, token = turnToken;
+      const gems = (f ? f.order : CATS.map(c => c.key)).map((k, i) => {
+        const st = f?.marks[i];
+        return `<i class="${st === true ? 'ok' : st === false ? 'ko' : ''}" style="--g:${CAT_MAP[k].color}">${st === false ? '✕' : ''}</i>`;
+      }).join('');
+      const o = document.createElement('div');
+      o.id = 'finaleOverlay'; o.className = 'bet-overlay finale';
+      o.innerHTML = `<div class="bet-panel" role="dialog" aria-modal="true">
+        <img src="img/trophy.svg" alt="" class="finale-cup">
+        <h3>${title}</h3><p class="bet-sub"><b style="color:${cp.color}">${esc(cp.name)}</b><br>${text}</p>
+        <div class="finale-gems">${gems}</div>
+        <button type="button" class="cta primary">${button}</button></div>`;
+      document.body.appendChild(o);
+      const b = o.querySelector('button');
+      b.onclick = () => { if (!o.isConnected || token !== turnToken) return; o.remove(); action(); };
+      if (cp.isBot) setTimeout(() => b.click(), 1800);
+    }
+    function finaleStep() {
+      const cp = players[currentPlayerIdx];
+      currentQuestion = null; setDiceEnabled(false);
+      window._extraTurn = window._lastDoubles = false;
+      const f = cp.finale;
+      if (!f) {
+        try { sfxHqLand(); } catch (_) {}
+        return finalePanel('Il Gran Finale', `Sei colori, sei domande. Con ${FINAL_WIN} risposte giuste la coppa è tua, al ${FINAL_ERR}° errore ti fermi.`, 'Inizia la sfida', () => {
+          cp.finale = { order: shuffle(CATS.map(c => c.key)), marks: [] };
+          saveGame(); finaleAsk();
+        });
+      }
+      const ok = f.marks.filter(Boolean).length, err = f.marks.length - ok;
+      if (ok >= FINAL_WIN) {
+        try { sfxWin(); } catch (_) {}
+        return finalePanel('La corona è tua', `${ok} risposte giuste al Gran Finale.`, 'Alza la coppa', () => {
+          cp.finalOk = true; cp.finale = null; advanceTurn();
+        });
+      }
+      if (err >= FINAL_ERR) return finalePanel('Finale sfumato', 'Gli spicchi restano tuoi: riprovi al prossimo turno.', 'Passa il turno', () => {
+        cp.finale = null; cp.finaleLost = true; saveGame(); advanceTurn();
+      });
+      const last = ok === FINAL_WIN - 1;
+      finalePanel(last ? 'Domanda per la vittoria' : `Domanda ${f.marks.length + 1} di 6`,
+        `Giuste ${ok} su ${FINAL_WIN} · errori ${err} su ${FINAL_ERR}<br>Ora tocca a <b>${esc(f.order[f.marks.length])}</b>`,
+        last ? 'Gioco tutto' : 'Prossima domanda', finaleAsk);
+    }
+    function finaleAsk() {
+      const f = players[currentPlayerIdx].finale;
+      currentBets = {};
+      window._boardHq = false; window._boardKind = 'normal'; window._boardFinal = true;
+      openTradingCard(f.order[f.marks.length]);
+    }
+    function finaleMark(ok) {
+      const f = players[currentPlayerIdx]?.finale;
+      if (gameMode !== 'board' || !f) return false;
+      f.marks.push(ok); return true;
+    }
+
     function advanceTurn() {
+      const fp = players[currentPlayerIdx];
+      if (finaleReady(fp) && !fp.finaleLost) return finaleStep();
       const winner = players.find(p => {
         if (gameMode === 'board') return p.earned.size >= 6 && p.finalOk;
         return progressOf(p) >= winGoal;
@@ -2397,6 +2459,7 @@ async function botRollAndPlay() {
           window._lastDoubles = false;
           if (typeof showToast === 'function') showToast('🔁 Turno extra!');
         } else {
+          players[currentPlayerIdx].finaleLost = false;
           nextMember(players[currentPlayerIdx]);
           currentPlayerIdx = (currentPlayerIdx + 1) % players.length;
           if (gameMode === 'board' && currentPlayerIdx === 0) hqRounds++;
@@ -2406,7 +2469,8 @@ async function botRollAndPlay() {
         renderPlayersStrip(); updateComboUI(); show('wheel');
         setBoardModeUI(gameMode === 'board');
         saveGame();
-        maybeAskHq(botMaybeSpin);
+        if (finaleReady(players[currentPlayerIdx])) finaleStep();
+        else maybeAskHq(botMaybeSpin);
       }
     }
 

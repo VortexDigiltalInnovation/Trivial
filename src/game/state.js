@@ -64,6 +64,7 @@ export function serializePlayers(players = state.players) {
     catCorrect: p.catCorrect || 0,
     boardPos: p.boardPos || 0,
     finalOk: !!p.finalOk,
+    finale: p.finale || null,
   }));
 }
 

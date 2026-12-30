@@ -1,5 +1,5 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v12-52';
+const SW_VERSION = 'sophia-v12-53';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
@@ -10,7 +10,7 @@ const ASSETS = [
   './icon-maskable.png',
   './quiz.json',
   './app.css?v=118',
-  './app.js?v=135',
+  './app.js?v=136',
   './src/constants.js',
   './src/audio/sfx.js',
   './src/game/dice-model/weights.json',
@@ -38,7 +38,7 @@ const ASSETS = [
   './board3d.js?v=117',
   './vendor/three.min.js',
   './wow.js?v=116',
-  './wow.css?v=116',
+  './wow.css?v=117',
   './img/trophy.svg',
   './img/fire.svg',
   './img/laurel.svg',

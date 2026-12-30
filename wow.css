@@ -32,3 +32,14 @@ body.wow-urgent::after { content:""; position:fixed; inset:0; z-index:45; pointe
 @keyframes wowFly { 0% { scale:.4; opacity:0 } 25% { scale:1.3; opacity:1 } 100% { translate:0 -170px; opacity:0 } }
 @keyframes wowBeat { 0%,100% { opacity:.25 } 15% { opacity:1 } 30% { opacity:.45 } 45% { opacity:.9 } }
 @media (prefers-reduced-motion: reduce) { .wow-rays { display:none } body.wow-urgent::after { opacity:.6 } }
+
+/* Gran Finale */
+.bet-overlay.finale{z-index:10060;background:radial-gradient(circle at 50% 30%,#3a2a0cf2,#07060ff7 70%)}
+.finale .bet-panel{text-align:center;border:1px solid #e8b450;color:#fff;background:#14101f;max-height:90dvh;overflow:auto;margin-bottom:env(safe-area-inset-bottom,0px)}
+.finale .bet-sub{color:#e9e4f5}
+.finale-cup{width:96px;height:96px}
+.finale-gems{display:flex;justify-content:center;gap:10px;margin:18px 0}
+.finale-gems i{width:34px;height:34px;border-radius:50%;border:3px solid var(--g);display:grid;place-items:center;font-style:normal;color:#fff}
+.finale-gems i.ok{background:var(--g);box-shadow:0 0 16px var(--g)}
+.finale-gems i.ko{opacity:.45}
+.finale .cta{width:100%;min-height:48px}
