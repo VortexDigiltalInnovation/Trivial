@@ -1,5 +1,5 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v12-53';
+const SW_VERSION = 'sophia-v12-59';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
