@@ -43,6 +43,7 @@ import {
   setReportedMap as _setReportedMap,
   reportQuestion as _reportQuestion,
 } from './src/data/quiz.js';
+import { serializePlayers } from './src/game/state.js';
 import {
   validateQuestion as packValidateQuestion,
   normalizePack,
@@ -853,10 +854,18 @@ async function botRollAndPlay() {
 
     // Audio: imported from src/audio/sfx.js (aliases at top)
 
+    function renderCatCountStrip() {
+      const el = document.getElementById('catCountStrip');
+      if (!el) return;
+      const n = {};
+      packQuestions(activePack).forEach(q => { n[q.categoria] = (n[q.categoria] || 0) + 1; });
+      el.innerHTML = Object.entries(n).map(([c, v]) => `<span>${esc(c)} ${v}</span>`).join(' · ');
+    }
+
     function saveGame() {
       if (!players.length) return;
       localStorage.setItem('orbita_save', JSON.stringify({
-        players: serializePlayers(), currentPlayerIdx,
+        players: serializePlayers(players), currentPlayerIdx,
         wrongLog, questionTime, winGoal, wheelAngle, playerCount,
         gameMode, matchSeconds, matchLeft, botDiff, activePack,
         quickCat: window._quickCat || null,
@@ -2895,7 +2904,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_VERSION = '12.24.0';
+    const APP_VERSION = '12.42.0';
     const APP_BUILD = 'v' + APP_VERSION;
     function detectDevice() {
       return detectDeviceMod();
