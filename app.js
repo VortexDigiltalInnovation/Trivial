@@ -364,6 +364,7 @@ async function botRollAndPlay() {
     // Caselle Jolly e Divise: il giocatore sceglie la categoria
     function openCategoryChoice(kind, options) {
       const cp = players[currentPlayerIdx];
+      if (!cp) return;
       if (cp.isBot) {
         const missing = options.filter(k => !cp.earned.has(k));
         const pool = missing.length ? missing : options;
@@ -377,20 +378,57 @@ async function botRollAndPlay() {
         overlay.className = 'bet-overlay';
         document.body.appendChild(overlay);
       }
+      const cats = (options && options.length) ? options : CATS.map(c => c.key);
       overlay.innerHTML = `
-        <div class="bet-panel">
+        <div class="bet-panel" role="dialog" aria-modal="true">
           <h3>${kind === 'wild' ? 'Jolly' : 'Casella divisa'}</h3>
           <p class="bet-sub"><b style="color:${cp.color}">${esc(cp.name)}</b>, scegli la categoria</p>
-          <div class="pick-grid">${options.map(k => `<button type="button" class="pick-btn" data-cat="${esc(k)}" style="background:${(CAT_MAP[k] || CATS[0]).color}">${esc(k)}</button>`).join('')}</div>
+          <div class="pick-grid" id="pickGrid">
+            ${cats.map(k => {
+              const col = (CAT_MAP[k] || CATS[0]).color;
+              return `<button type="button" class="pick-btn" data-cat="${String(k).replace(/"/g, '')}" style="background:${col}">${esc(k)}</button>`;
+            }).join('')}
+          </div>
         </div>`;
       overlay.classList.remove('hidden');
-      window._pendingPick = { kind, options }; saveGame();
-      overlay.querySelectorAll('.pick-btn').forEach(b => b.addEventListener('click', () => {
+      overlay.style.pointerEvents = 'auto';
+      overlay.style.zIndex = '10050';
+      window._pendingPick = { kind, options: cats };
+      try { saveGame(); } catch (_) {}
+
+      const pick = (cat) => {
+        if (!cat) return;
+        if (window._pickingCat) return;
+        window._pickingCat = true;
         try { sfxPick(); } catch (_) {}
         overlay.classList.add('hidden');
         window._pendingPick = null;
-        openBettingPhase(b.dataset.cat);
-      }));
+        try { saveGame(); } catch (_) {}
+        try {
+          openBettingPhase(cat);
+        } catch (err) {
+          console.error('openBettingPhase', err);
+          try { openTradingCard(cat); } catch (_) {}
+        }
+        setTimeout(() => { window._pickingCat = false; }, 300);
+      };
+
+      // Delegazione: click + touch (pointerup) — più affidabile su mobile
+      const grid = overlay.querySelector('#pickGrid') || overlay;
+      const onPickEvent = (e) => {
+        const btn = e.target.closest?.('.pick-btn');
+        if (!btn || !overlay.contains(btn)) return;
+        e.preventDefault();
+        e.stopPropagation();
+        pick(btn.getAttribute('data-cat') || btn.dataset.cat);
+      };
+      grid.onclick = onPickEvent;
+      grid.ontouchend = (e) => {
+        const btn = e.target.closest?.('.pick-btn');
+        if (!btn) return;
+        e.preventDefault();
+        pick(btn.getAttribute('data-cat') || btn.dataset.cat);
+      };
     }
 
 
