@@ -43,6 +43,7 @@ import {
   setReportedMap as _setReportedMap,
   reportQuestion as _reportQuestion,
 } from './src/data/quiz.js';
+import { serializePlayers } from './src/game/state.js';
 import {
   validateQuestion as packValidateQuestion,
   normalizePack,
@@ -238,18 +239,8 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
 
       try {
         try { await diceCam.ensureDiceModel(); } catch (_) {}
-        const face = await diceCam.startCamera(video);
-        const flipBtn = document.getElementById('diceCamFlip');
-        if (flipBtn) {
-          flipBtn.textContent = face === 'user' ? '🤳→📷' : '📷→🤳';
-          flipBtn.title = face === 'user' ? 'Passa alla fotocamera posteriore' : 'Passa alla fotocamera anteriore';
-        }
-        if (help) {
-          help.textContent = face === 'user'
-            ? 'Fotocamera anteriore: tieni i dadi davanti a te. Quando sono fermi, lancio da solo.'
-            : 'Fotocamera posteriore: inquadra i dadi dall’alto. Quando sono fermi, lancio da solo.';
-        }
-        window._diceLiveHandler = (r) => {
+        await diceCam.startCamera(video);
+        diceCam.startLiveDetect(video, canvas, (r) => {
           window._lastDiceMethod = r.method || 'cnn';
           diceCam.setManualValues(r.v1, r.v2);
           updateDiceCamUI(r.v1, r.v2, r.confidence, r);
@@ -262,6 +253,7 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
             badge.classList.toggle('frozen', !!r.autoReady || diceCam.isLiveFrozen());
             badge.textContent = r.autoReady ? 'AUTO' : (r.still ? 'STILL' : 'LIVE');
           }
+          // Auto-conferma quando i dadi sono fermi e la lettura è stabile
           if (r.autoReady && !window._diceAutoConfirming) {
             window._diceAutoConfirming = true;
             if (typeof showToast === 'function') showToast(`Dadi fermi: ${r.v1}+${r.v2} — lancio…`);
@@ -287,8 +279,7 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
               }
             }, 450);
           }
-        };
-        diceCam.startLiveDetect(video, canvas, window._diceLiveHandler);
+        });
       } catch (err) {
         console.error(err);
         diceCam.stopLiveDetect();
@@ -863,10 +854,18 @@ async function botRollAndPlay() {
 
     // Audio: imported from src/audio/sfx.js (aliases at top)
 
+    function renderCatCountStrip() {
+      const el = document.getElementById('catCountStrip');
+      if (!el) return;
+      const n = {};
+      packQuestions(activePack).forEach(q => { n[q.categoria] = (n[q.categoria] || 0) + 1; });
+      el.innerHTML = Object.entries(n).map(([c, v]) => `<span>${esc(c)} ${v}</span>`).join(' · ');
+    }
+
     function saveGame() {
       if (!players.length) return;
       localStorage.setItem('orbita_save', JSON.stringify({
-        players: serializePlayers(), currentPlayerIdx,
+        players: serializePlayers(players), currentPlayerIdx,
         wrongLog, questionTime, winGoal, wheelAngle, playerCount,
         gameMode, matchSeconds, matchLeft, botDiff, activePack,
         quickCat: window._quickCat || null,
@@ -2905,7 +2904,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_VERSION = '12.24.0';
+    const APP_VERSION = '12.48.0';
     const APP_BUILD = 'v' + APP_VERSION;
     function detectDevice() {
       return detectDeviceMod();

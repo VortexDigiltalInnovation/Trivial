@@ -14,63 +14,20 @@ export function isCameraSupported() {
   return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
 }
 
-const FACING_KEY = 'sophia_dice_facing';
-
-export function getFacingMode() {
-  try {
-    const v = localStorage.getItem(FACING_KEY);
-    if (v === 'environment' || v === 'user') return v;
-  } catch (_) {}
-  return 'user'; // anteriore di default (guarda i dadi mentre giochi)
-}
-
-export function setFacingMode(mode) {
-  const m = mode === 'environment' ? 'environment' : 'user';
-  try { localStorage.setItem(FACING_KEY, m); } catch (_) {}
-  return m;
-}
-
-export function toggleFacingMode() {
-  return setFacingMode(getFacingMode() === 'user' ? 'environment' : 'user');
-}
-
-export async function startCamera(videoEl, facing) {
+export async function startCamera(videoEl) {
   stopCamera();
-  const face = facing || getFacingMode();
-  const tryConstraints = [
-    {
-      audio: false,
-      video: {
-        facingMode: { ideal: face },
-        width: { ideal: 1280 },
-        height: { ideal: 720 },
-      },
+  const constraints = {
+    audio: false,
+    video: {
+      facingMode: { ideal: 'environment' },
+      width: { ideal: 1280 },
+      height: { ideal: 720 },
     },
-    // fallback senza ideal width (alcuni device falliscono)
-    {
-      audio: false,
-      video: { facingMode: face },
-    },
-    // ultimo tentativo: qualsiasi camera
-    {
-      audio: false,
-      video: true,
-    },
-  ];
-  let lastErr = null;
-  for (const constraints of tryConstraints) {
-    try {
-      stream = await navigator.mediaDevices.getUserMedia(constraints);
-      videoEl.srcObject = stream;
-      // specchia solo fotocamera anteriore (selfie)
-      videoEl.style.transform = face === 'user' ? 'scaleX(-1)' : 'none';
-      await videoEl.play();
-      return face;
-    } catch (e) {
-      lastErr = e;
-    }
-  }
-  throw lastErr || new Error('camera');
+  };
+  stream = await navigator.mediaDevices.getUserMedia(constraints);
+  videoEl.srcObject = stream;
+  await videoEl.play();
+  return true;
 }
 
 export function stopCamera() {

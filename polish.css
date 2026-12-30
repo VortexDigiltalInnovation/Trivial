@@ -866,8 +866,6 @@ body:has(#cardScreen:not(.hidden)) .shell {
   border: 1px solid rgba(253, 230, 138, 0.35);
 }
 
-.dice-cam-top-actions { display: flex; gap: 6px; align-items: center; }
-.dice-cam-flip, .dice-cam-close {
-  min-height: 40px !important; min-width: 40px; padding: 0 10px !important;
-}
-.dice-cam-view video.mirrored { transform: scaleX(-1); }
+/* v12.44: le schermate lunghe scorrono e i pulsanti restano sopra la barra inferiore */
+html, body { height: auto; }
+body > .shell, .shell > .stage { flex-shrink: 0; }
