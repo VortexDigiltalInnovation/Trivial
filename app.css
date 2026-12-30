@@ -1663,10 +1663,43 @@ button, .cta { min-height:44px; }
 .hud { display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important; align-items:center; justify-content:space-between; border-radius:16px !important; padding:8px 10px !important; gap:8px; }
 .hud-actions { flex-wrap:nowrap; }
 .hud .icon-btn { border-radius:12px; min-width:44px; }
-.tabbar { position:fixed; left:0; right:0; bottom:0; z-index:40; display:grid; grid-template-columns:repeat(4,1fr); gap:4px; padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px)); background:var(--bg2); border-top:1px solid var(--border); }
-.tabbar .icon-btn { min-height:52px; min-width:0; padding:4px; border:0; border-radius:14px; font-size:13px; }
-.tabbar .icon-btn small { display:block; font-size:12px; }
-.tabbar .active-tab { background:#b44a20 !important; color:#fff8e8; box-shadow:none; }
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, rgba(15,30,22,0.92), rgba(8,18,14,0.98));
+  border-top: 1px solid rgba(217,152,43,0.28);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.tabbar .tab-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; min-height: 56px; min-width: 0; padding: 6px 4px;
+  border: 0; border-radius: 16px; background: transparent;
+  color: #b9c7b5; font: 700 11px/1.1 system-ui, sans-serif;
+  letter-spacing: 0.02em; cursor: pointer;
+  transition: background .15s, color .15s, transform .1s;
+  -webkit-tap-highlight-color: transparent;
+}
+.tabbar .tab-btn:active { transform: scale(0.96); }
+.tabbar .tab-ico {
+  width: 24px; height: 24px; display: block; opacity: 0.9;
+}
+.tabbar .tab-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tabbar .tab-badge {
+  display: inline-block; margin-left: 2px; padding: 1px 5px;
+  border-radius: 999px; font-size: 10px; font-weight: 800;
+  background: rgba(180,74,32,0.25); color: #f8d9a0;
+}
+.tabbar .active-tab {
+  background: #b44a20 !important; color: #fff8e8 !important;
+  box-shadow: 0 4px 0 #6f2a10, 0 8px 18px rgba(180,74,32,0.28);
+}
+.tabbar .active-tab .tab-ico { opacity: 1; }
+.tabbar .active-tab .tab-badge { background: rgba(255,248,232,0.22); color: #fff8e8; }
+/* compat: vecchie classi icon-btn nella tabbar */
+.tabbar .icon-btn { min-height: 52px; min-width: 0; padding: 4px; border: 0; border-radius: 14px; font-size: 13px; }
+
 body { padding-bottom:calc(76px + env(safe-area-inset-bottom,0px)) !important; }
 .tc-art { height:110px !important; min-height:0 !important; aspect-ratio:auto !important; }
 
@@ -1846,4 +1879,62 @@ body:not(.show-bars) .tp-board.is-3d, .tp-board.is-3d { height:min(calc(100dvh -
 }
 .board-layout:has(.is-3d) .dice-fallback-btn {
   display: block !important;
+}
+
+
+/* —— Board compact: niente bottone, niente vuoti —— */
+.visually-hidden {
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  padding: 0 !important; margin: -1px !important; overflow: hidden !important;
+  clip: rect(0,0,0,0) !important; border: 0 !important; white-space: nowrap !important;
+}
+.dice-panel {
+  padding: 8px 10px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.board-hint {
+  margin: 0 0 4px !important;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #dce8d8;
+  text-align: center;
+}
+.board-move {
+  margin: 6px 0 0 !important;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  text-align: center;
+  color: #e8f0e4;
+}
+.board-move:empty,
+.board-move[hidden],
+#diceTotal[hidden] { display: none !important; }
+#diceTotal {
+  margin: 4px 0 0;
+  font: 800 1.15rem/1.2 Georgia, serif;
+  color: #fde68a;
+  text-align: center;
+}
+/* In 3D: nascondi dadi 2D e hint ridondanti, legenda compatta */
+.board-layout:has(.is-3d) .dice-row,
+.board-layout:has(.is-3d) .board-hint,
+.board-layout:has(.is-3d) .tp-legend { display: none !important; }
+.board-layout:has(.is-3d) .dice-panel {
+  padding: 4px 6px 8px !important;
+}
+.board-layout:has(.is-3d) .sym-key {
+  margin-top: 4px !important;
+  gap: 4px !important;
+}
+.board-layout:has(.is-3d) .sym-key li {
+  padding: 3px 8px;
+  font-size: 12px;
+}
+/* più spazio al tabellone */
+body:not(.show-bars) .tp-board.is-3d,
+.tp-board.is-3d {
+  height: min(calc(100dvh - 200px), 112vw) !important;
+  min-height: 340px;
 }

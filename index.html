@@ -59,10 +59,22 @@
       </div>
     </header>
     <nav class="tabbar" aria-label="Sezioni">
-        <button class="icon-btn active-tab" id="tabPlay">Gioca</button>
-        <button class="icon-btn" id="tabAlbum">Album <span id="albumCountBadge">0/120</span></button>
-        <button class="icon-btn" id="tabAch">Trofei</button>
-        <button class="icon-btn" id="tabEditor">Editor</button>
+      <button type="button" class="tab-btn active-tab" id="tabPlay">
+        <svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11Zm5.2 2.1v6.8c0 .5.55.8 1 .55l5.7-3.4a.64.64 0 0 0 0-1.1l-5.7-3.4a.65.65 0 0 0-1 .55Z"/></svg>
+        <span class="tab-label">Gioca</span>
+      </button>
+      <button type="button" class="tab-btn" id="tabAlbum">
+        <svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 4.8A1.8 1.8 0 0 1 6.8 3h8.4c.4 0 .8.16 1.1.44l2.9 2.9c.28.28.44.66.44 1.06V19.2A1.8 1.8 0 0 1 17.8 21H6.8A1.8 1.8 0 0 1 5 19.2V4.8Zm2 1.2v12.8h10.8V8.2h-2.6A1.2 1.2 0 0 1 14 7V4.8H7Zm3.2 4.2h5.4a.8.8 0 0 1 0 1.6h-5.4a.8.8 0 0 1 0-1.6Zm0 3.2h5.4a.8.8 0 0 1 0 1.6h-5.4a.8.8 0 0 1 0-1.6Zm0 3.2h3.6a.8.8 0 0 1 0 1.6h-3.6a.8.8 0 0 1 0-1.6Z"/></svg>
+        <span class="tab-label">Album <span id="albumCountBadge" class="tab-badge">0</span></span>
+      </button>
+      <button type="button" class="tab-btn" id="tabAch">
+        <svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.6 14.4 8l5.9.5-4.5 3.9 1.4 5.7L12 15.5 6.8 18.1l1.4-5.7L3.7 8.5 9.6 8 12 2.6Zm0 3.3-1.3 3-3.3.3 2.5 2.2-.8 3.2L12 13.2l2.9 1.4-.8-3.2 2.5-2.2-3.3-.3-1.3-3ZM6.2 20.2h11.6c.5 0 .9.4.9.9s-.4.9-.9.9H6.2c-.5 0-.9-.4-.9-.9s.4-.9.9-.9Z"/></svg>
+        <span class="tab-label">Trofei</span>
+      </button>
+      <button type="button" class="tab-btn" id="tabEditor">
+        <svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.4 3.4a1.8 1.8 0 0 1 2.5 0l2.7 2.7c.7.7.7 1.8 0 2.5l-9.4 9.4c-.3.3-.6.5-1 .6l-4.1 1.1a.9.9 0 0 1-1.1-1.1l1.1-4.1c.1-.4.3-.7.6-1l9.4-9.4Zm1.3 1.3-9.3 9.3-.6 2.2 2.2-.6 9.3-9.3-1.6-1.6ZM4.5 19.2h15a.9.9 0 0 1 0 1.8h-15a.9.9 0 0 1 0-1.8Z"/></svg>
+        <span class="tab-label">Editor</span>
+      </button>
     </nav>
 
     <section id="step1Screen" class="stage">
@@ -223,15 +235,15 @@
             <div class="tp-tokens" id="tpTokens"></div>
           </div>
           <div class="dice-panel">
-            <p class="sub" id="boardHint" style="font-weight:800;margin:0 0 8px;">Tocca i dadi per lanciare</p>
+            <p class="sub board-hint" id="boardHint">Tocca i dadi sul tabellone</p>
             <div class="dice-row dice-tap" id="diceTapArea" role="button" tabindex="0" aria-label="Tocca per lanciare i dadi">
               <div class="die" id="dice1" role="img" aria-label="Dado 1"><i></i><i></i><i></i><i></i><i class="pip"></i><i></i><i></i><i></i><i></i></div>
               <div class="die" id="dice2" role="img" aria-label="Dado 2"><i></i><i></i><i></i><i></i><i class="pip"></i><i></i><i></i><i></i><i></i></div>
             </div>
-            <div class="dice-total" id="diceTotal">—</div>
-            <p class="dice-tap-hint" id="diceTapHint">👆 Tocca i dadi</p>
-            <button type="button" class="cta primary dice-fallback-btn" id="rollDiceBtn" aria-label="Lancia i dadi">🎲 Lancia i dadi</button>
-            <p class="sub" id="boardMoveMsg" style="margin-top:10px;"></p>
+            <div class="dice-total" id="diceTotal" hidden>—</div>
+            <p class="sub board-move" id="boardMoveMsg" hidden></p>
+            <!-- nascosto: usato solo da codice / accessibilità -->
+            <button type="button" id="rollDiceBtn" class="visually-hidden" tabindex="-1" aria-hidden="true">Lancia i dadi</button>
             <div class="tp-legend" id="tpLegend"></div>
             <ul class="sym-key" aria-label="Legenda dei simboli">
               <li class="k-geo">🌍 Geografia</li><li class="k-sto">🏛️ Storia</li><li class="k-sci">🔬 Scienza</li><li class="k-art">🎨 Arte</li><li class="k-spo">⚽ Sport</li><li class="k-int">🎬 Spettacolo</li>

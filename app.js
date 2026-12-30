@@ -169,13 +169,15 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
     function setDiceEnabled(on) {
       const btn = document.getElementById('rollDiceBtn');
       const area = document.getElementById('diceTapArea');
-      const hint = document.getElementById('diceTapHint');
+      const boardHint = document.getElementById('boardHint');
       if (btn) btn.disabled = !on;
       if (area) {
         area.classList.toggle('is-disabled', !on);
         area.setAttribute('aria-disabled', on ? 'false' : 'true');
       }
-      if (hint) hint.textContent = on ? '👆 Tocca i dadi' : 'Attendi…';
+      if (boardHint) {
+        boardHint.textContent = on ? 'Tocca i dadi sul tabellone' : 'Attendi…';
+      }
     }
 
     async function rollDice() {
@@ -244,6 +246,7 @@ async function botRollAndPlay() {
       const doubles = v1 === v2;
       const totalEl = document.getElementById('diceTotal');
       if (totalEl) {
+        totalEl.hidden = false;
         totalEl.textContent = doubles ? `${v1}+${v2}=${steps} ✨ DOPPIO!` : `${v1}+${v2}=${steps}`;
         totalEl.style.transform = 'scale(1.15)';
         setTimeout(() => { totalEl.style.transform = ''; }, 350);
@@ -319,7 +322,7 @@ async function botRollAndPlay() {
       if (space.kind === 'wild') label = `🃏 <b>Jolly</b> — scegli tu la categoria`;
       if (space.kind === 'split') label = `🔀 <b>Casella divisa</b> — scegli tra due categorie`;
       if (p.earned && p.earned.size >= 6) label += '<br/>💎 <b>Fase Finale:</b> rispondi alla sfida finale!';
-      if (msg) msg.innerHTML = label;
+      if (msg) { msg.hidden = false; msg.innerHTML = label; }
       if (space.isHq) sfxHqLand();
       else beep(320, 0.06, 'triangle', 0.04);
       document.querySelectorAll('.tp-space').forEach(el => {
@@ -894,6 +897,7 @@ async function botRollAndPlay() {
       document.querySelectorAll('.hud-actions .icon-btn').forEach(b => {
         if (!['soundToggle','themeToggle'].includes(b.id)) b.classList.remove('active-tab');
       });
+      document.querySelectorAll('.tabbar .tab-btn, .tabbar .icon-btn').forEach(b => b.classList.remove('active-tab'));
       if (name === 'album') { document.getElementById('tabAlbum').classList.add('active-tab'); renderAlbum(); }
       else if (name === 'ach') { document.getElementById('tabAch').classList.add('active-tab'); renderAch(); }
       else if (name === 'editor') { document.getElementById('tabEditor').classList.add('active-tab'); renderCustomList(); updateStatsRow(); }
