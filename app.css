@@ -1831,3 +1831,19 @@ body:not(.show-bars) .tp-board.is-3d, .tp-board.is-3d { height:min(calc(100dvh -
 @media (prefers-reduced-motion: reduce) {
   .dice-tap-hint { animation: none; }
 }
+
+/* Pulsante fallback lancio dadi (sempre usabile) */
+.dice-fallback-btn {
+  display: block !important;
+  width: min(100%, 280px);
+  margin: 8px auto 4px !important;
+  min-height: 48px !important;
+  font-weight: 800 !important;
+  position: relative !important;
+  clip-path: none !important;
+  overflow: visible !important;
+  z-index: 8;
+}
+.board-layout:has(.is-3d) .dice-fallback-btn {
+  display: block !important;
+}

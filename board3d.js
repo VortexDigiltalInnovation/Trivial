@@ -111,25 +111,72 @@ window.Board3D = (() => {
     Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7 }); scene.add(sun);
     die = [dieMesh(), dieMesh()];
     die.forEach((d, i) => { d.position.set(i ? .72 : -.72, .6, .65); d.quaternion.copy(restQuat(i + 1, 0)); });
-    let x0 = null, start = null;
-    renderer.domElement.addEventListener('pointerdown', e => { x0 = e.clientX; start = [e.clientX, e.clientY]; });
-    renderer.domElement.addEventListener('pointerup', e => {
-      if (!start || Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 10 || rolling) return;
-      const b = renderer.domElement.getBoundingClientRect(), ray = new THREE.Raycaster(), hit = new THREE.Vector3();
-      ray.setFromCamera(new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), camera);
-      const onDie = ray.intersectObjects(die).length;
-      const inCenter = ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -.3), hit) && Math.hypot(hit.x, hit.z) < 2.4;
-      // tocco diretto sui dadi 3D (o centro tavolo)
-      if (onDie || inCenter) {
-        if (typeof window.rollDice === 'function') window.rollDice();
-        else {
-          const btn = document.getElementById('rollDiceBtn');
-          if (btn && !btn.disabled) btn.click();
-        }
+    let x0 = null, start = null, moved = false;
+    const canvas = renderer.domElement;
+    canvas.style.touchAction = 'none';
+    canvas.style.cursor = 'pointer';
+
+    function pickAt(clientX, clientY) {
+      if (!camera || !die.length) return { onDie: false, inCenter: false };
+      const b = canvas.getBoundingClientRect();
+      const ndc = new THREE.Vector2(
+        ((clientX - b.left) / b.width) * 2 - 1,
+        -((clientY - b.top) / b.height) * 2 + 1
+      );
+      const ray = new THREE.Raycaster();
+      ray.setFromCamera(ndc, camera);
+      // recursive: true per mesh con materiali multipli
+      const onDie = ray.intersectObjects(die, true).length > 0;
+      const hit = new THREE.Vector3();
+      const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+      const inCenter = ray.ray.intersectPlane(plane, hit) && Math.hypot(hit.x, hit.z) < 2.8;
+      return { onDie, inCenter };
+    }
+
+    function tryRollFrom3D() {
+      if (rolling) return;
+      if (typeof window.rollDice === 'function') {
+        window.rollDice();
+        return;
       }
+      const btn = document.getElementById('rollDiceBtn');
+      if (btn && !btn.disabled) btn.click();
+    }
+
+    canvas.addEventListener('pointerdown', e => {
+      x0 = e.clientX;
+      start = [e.clientX, e.clientY];
+      moved = false;
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
     });
-    ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, () => { x0 = null; }));
-    renderer.domElement.addEventListener('pointermove', e => { if (x0 !== null) { pivot.rotation.y += (e.clientX - x0) * .008; x0 = e.clientX; } });
+    canvas.addEventListener('pointermove', e => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0;
+      if (Math.abs(dx) > 2) {
+        pivot.rotation.y += dx * 0.008;
+        x0 = e.clientX;
+        moved = true;
+      }
+      if (start && Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 14) moved = true;
+    });
+    canvas.addEventListener('pointerup', e => {
+      const wasMoved = moved;
+      const s = start;
+      x0 = null; start = null; moved = false;
+      try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      if (!s || rolling) return;
+      // soglia più tollerante su mobile (~18px)
+      if (wasMoved && Math.hypot(e.clientX - s[0], e.clientY - s[1]) > 18) return;
+      const { onDie, inCenter } = pickAt(e.clientX, e.clientY);
+      if (onDie || inCenter) tryRollFrom3D();
+    });
+    canvas.addEventListener('pointercancel', () => { x0 = null; start = null; moved = false; });
+    // click desktop fallback
+    canvas.addEventListener('click', e => {
+      if (rolling) return;
+      const { onDie, inCenter } = pickAt(e.clientX, e.clientY);
+      if (onDie || inCenter) tryRollFrom3D();
+    });
     clock = new THREE.Clock(); renderer.setAnimationLoop(frame);
     return true;
   }

@@ -202,6 +202,9 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
         rollingDice = false;
       }
     }
+    // disponibile subito per il tabellone 3D
+    window.rollDice = rollDice;
+    window.setDiceEnabled = setDiceEnabled;
 
 async function botRollAndPlay() {
       if (gameMode !== 'board') return;
