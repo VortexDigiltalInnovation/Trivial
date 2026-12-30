@@ -89,6 +89,17 @@ const sfxBoardStep = sfx.sfxBoardStep;
 const sfxHqLand = sfx.sfxHqLand;
 const sfxWin = sfx.sfxWin;
 const sfxPower = sfx.sfxPower;
+const sfxCardReveal = sfx.sfxCardReveal;
+const sfxCardFlip = sfx.sfxCardFlip;
+const sfxClick = sfx.sfxClick;
+const sfxTick = sfx.sfxTick;
+const sfxTimeout = sfx.sfxTimeout;
+const sfxDoubles = sfx.sfxDoubles;
+const sfxWedge = sfx.sfxWedge;
+const sfxBet = sfx.sfxBet;
+const sfxToast = sfx.sfxToast;
+const sfxPick = sfx.sfxPick;
+const sfxCombo = sfx.sfxCombo;
 const haptic = sfx.haptic;
 
 // ——— Trivial Pursuit board (Bet You Know It) ———
@@ -145,14 +156,26 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
       if (on) {
         renderBoardSvg();
         renderBoardTokens();
-        const btn = document.getElementById('rollDiceBtn');
-        if (btn) btn.disabled = false;
+        const cp = players[currentPlayerIdx];
+        setDiceEnabled(!(cp && cp.isBot));
         const hint = document.getElementById('boardHint');
         if (hint) {
-          const cp = players[currentPlayerIdx];
-          hint.textContent = cp ? `Turno di ${cp.name} — lancia i dadi` : 'Lancia i dadi';
+          hint.textContent = cp ? `Turno di ${cp.name} — tocca i dadi` : 'Tocca i dadi';
         }
       }
+    }
+
+
+    function setDiceEnabled(on) {
+      const btn = document.getElementById('rollDiceBtn');
+      const area = document.getElementById('diceTapArea');
+      const hint = document.getElementById('diceTapHint');
+      if (btn) btn.disabled = !on;
+      if (area) {
+        area.classList.toggle('is-disabled', !on);
+        area.setAttribute('aria-disabled', on ? 'false' : 'true');
+      }
+      if (hint) hint.textContent = on ? '👆 Tocca i dadi' : 'Attendi…';
     }
 
     async function rollDice() {
@@ -165,8 +188,7 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
         if (typeof showToast === 'function') showToast('Turno del bot…');
         return;
       }
-      const btn = document.getElementById('rollDiceBtn');
-      if (btn) btn.disabled = true;
+      setDiceEnabled(false);
       rollingDice = true;
       try {
         const result = await animateDiceRoll();
@@ -175,16 +197,15 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
       } catch (err) {
         console.error('rollDice', err);
         if (typeof showToast === 'function') showToast('Errore lancio dadi');
+        setDiceEnabled(true);
       } finally {
         rollingDice = false;
-        // resta disabilitato fino a nextTurn / setBoardModeUI
       }
     }
 
 async function botRollAndPlay() {
       if (gameMode !== 'board') return;
-      const btn = document.getElementById('rollDiceBtn');
-      if (btn) btn.disabled = true;
+      setDiceEnabled(false);
       rollingDice = true;
       if (typeof showToast === 'function') showToast('🤖 OrbitaBot lancia i dadi…');
       const result = await animateDiceRoll();
@@ -224,7 +245,7 @@ async function botRollAndPlay() {
         totalEl.style.transform = 'scale(1.15)';
         setTimeout(() => { totalEl.style.transform = ''; }, 350);
       }
-      if (doubles && typeof showToast === 'function') showToast('✨ Doppio! Turno extra se rispondi bene');
+      if (doubles) { try { sfxDoubles(); } catch (_) {} if (typeof showToast === 'function') showToast('✨ Doppio! Turno extra se rispondi bene'); }
       await new Promise(r => setTimeout(r, 480));
       return { steps, v1, v2, doubles };
     }
@@ -309,13 +330,13 @@ async function botRollAndPlay() {
       if (token !== turnToken) return;
       // Casella "Tira Ancora": rilancia senza domanda (PDF §5)
       if (space.kind === 'rollagain') {
-        if (typeof showToast === 'function') showToast('🔄 Tira Ancora! Rilancia il dado');
-        const btn = document.getElementById('rollDiceBtn');
-        if (btn) btn.disabled = false;
+        if (typeof showToast === 'function') showToast('🔄 Tira Ancora! Tocca i dadi');
         rollingDice = false;
         if (p.isBot) {
-          if (btn) btn.disabled = true;
+          setDiceEnabled(false);
           setTimeout(() => { if (token === turnToken) botRollAndPlay(); }, 700);
+        } else {
+          setDiceEnabled(true);
         }
         saveGame();
         return;
@@ -359,6 +380,7 @@ async function botRollAndPlay() {
       overlay.classList.remove('hidden');
       window._pendingPick = { kind, options }; saveGame();
       overlay.querySelectorAll('.pick-btn').forEach(b => b.addEventListener('click', () => {
+        try { sfxPick(); } catch (_) {}
         overlay.classList.add('hidden');
         window._pendingPick = null;
         openBettingPhase(b.dataset.cat);
@@ -1018,6 +1040,7 @@ async function botRollAndPlay() {
       if (!t) return;
       t.textContent = msg;
       t.classList.add('show');
+      try { sfxToast(); } catch (_) {}
       clearTimeout(showToast._id);
       showToast._id = setTimeout(() => t.classList.remove('show'), ms);
     }
@@ -1217,8 +1240,7 @@ async function botRollAndPlay() {
       startMatchTimer();
       if (gameMode === 'board') {
         renderBoardTokens();
-        const btn = document.getElementById('rollDiceBtn');
-        if (btn) btn.disabled = !!players[0]?.isBot;
+        setDiceEnabled(!players[0]?.isBot);
         if (players[0]?.isBot) setTimeout(() => botRollAndPlay(), 600);
       } else {
         botMaybeSpin();
@@ -1544,10 +1566,12 @@ async function botRollAndPlay() {
           currentBets[idx] = choice;
           list.querySelectorAll(`.bet-btn[data-idx="${idx}"]`).forEach(b => b.classList.remove('selected'));
           btn.classList.add('selected');
+          try { sfxBet(); } catch (_) {}
         });
       });
       window._pendingBet = catKey; saveGame();
       const finishBet = () => {
+        try { sfxClick(); } catch (_) {}
         overlay.classList.add('hidden');
         window._pendingBet = null;
         openTradingCard(catKey);
@@ -1653,6 +1677,7 @@ async function botRollAndPlay() {
         const n = window._cardAnimN % 3;
         const enter = n === 0 ? 'reveal-3d' : n === 1 ? 'deal-left' : 'deal-right';
         card3d.classList.add(enter);
+        try { sfxCardReveal(); } catch (_) {}
         // dopo l'ingresso, leggero float 3D
         clearTimeout(window._floatT);
         window._floatT = setTimeout(() => {
@@ -1666,10 +1691,16 @@ async function botRollAndPlay() {
       const fill = document.getElementById('timerFill'); fill.style.transform = `scaleX(${Math.min(1, Math.max(0, timeLeft / questionTime))})`;
       if (saved) document.querySelectorAll('.tc-opt').forEach(b => { if ((saved.hidden || []).includes(b.dataset.answer)) b.classList.add('hidden-opt'); });
       updatePowerButtons();
+      let _lastTickSec = Math.ceil(timeLeft);
       timerId = setInterval(() => {
         timeLeft -= 0.1;
         window.Wow?.urgency(timeLeft);
         fill.style.transform = `scaleX(${Math.max(0, timeLeft / questionTime)})`;
+        const sec = Math.ceil(timeLeft);
+        if (sec !== _lastTickSec && sec > 0 && sec <= 5) {
+          _lastTickSec = sec;
+          try { sfxTick(sec <= 3); } catch (_) {}
+        }
         if (timeLeft <= 0) { stopTimer(); handleTimeout(q); }
       }, 100);
       saveGame();
@@ -1759,7 +1790,7 @@ async function botRollAndPlay() {
       burst('#f59e0b', 22, { spread: 0.6 });
       flashScreen('err'); shakeScreen();
       wowText('⏱ TEMPO!', '#fbbf24');
-      sfxWrong(); haptic(30);
+      try { sfxTimeout(); } catch (_) { sfxWrong(); } haptic(30);
       document.getElementById('feedbackBar').style.color = 'var(--err)';
       document.getElementById('feedbackBar').textContent = `Tempo scaduto! Era: ${q.risposta_corretta}`;
       setTimeout(() => flipCardToBack(q, false), 280);
@@ -1818,6 +1849,7 @@ async function botRollAndPlay() {
       void card.offsetWidth;
       requestAnimationFrame(() => {
         card.classList.add('is-flipped');
+        try { sfxCardFlip(); } catch (_) {}
         setTimeout(() => card.classList.remove('is-flipping'), 800);
       });
     }
@@ -1878,9 +1910,11 @@ async function botRollAndPlay() {
         if (!isNew) burst(col, 36, { x: r.left + r.width / 2, y: r.top + r.height / 2, spread: .8 });
         window.Wow?.points(btn, pts);
         if (isNew) {
+          try { sfxWedge(); } catch (_) {}
           window.Wow?.wedge(CATS, cp.earned, q.categoria, cp.name);
           setTimeout(() => haptic(40), 750);
-        } else if (cp.streak >= 3) window.Wow?.combo(cp.streak);
+        } else if (cp.streak >= 3) try { sfxCombo(cp.streak); } catch (_) {}
+          window.Wow?.combo(cp.streak);
         flashScreen(isNew ? 'gold' : 'ok');
         const tc = document.getElementById('tradingCard');
         if (tc) { tc.classList.remove('wow-glow', 'float-3d'); void tc.offsetWidth; tc.classList.add('wow-glow'); }
@@ -2990,23 +3024,29 @@ function importQuestions(parsed, mode, packOpts = {}) {
     renderDevicePill();
     renderCatCountStrip();
     (function wireDice() {
+      const tryRoll = (e) => {
+        e?.preventDefault?.();
+        const area = document.getElementById('diceTapArea');
+        if (area?.classList.contains('is-disabled')) return;
+        if (rollingDice) return;
+        rollDice();
+      };
+      const area = document.getElementById('diceTapArea');
+      if (area && !area.dataset.wired) {
+        area.dataset.wired = '1';
+        area.addEventListener('click', tryRoll);
+        area.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tryRoll(e); }
+        });
+      }
       const btn = document.getElementById('rollDiceBtn');
       if (btn && !btn.dataset.wired) {
         btn.dataset.wired = '1';
-        btn.addEventListener('click', (e) => { e.preventDefault(); rollDice(); });
+        btn.addEventListener('click', tryRoll);
       }
-      // fallback: tap sui dadi 2D
-      ['dice1', 'dice2'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el && !el.dataset.wired) {
-          el.dataset.wired = '1';
-          el.style.cursor = 'pointer';
-          el.addEventListener('click', () => {
-            const b = document.getElementById('rollDiceBtn');
-            if (b && !b.disabled) rollDice();
-          });
-        }
-      });
+      // expose for 3D board
+      window.rollDice = rollDice;
+      window.setDiceEnabled = setDiceEnabled;
     })();
     registerSW();
     if (typeof renderHistory === 'function') renderHistory();
@@ -3025,4 +3065,22 @@ function importQuestions(parsed, mode, packOpts = {}) {
     else if (e.target.closest('.tabbar')) document.body.classList.remove('show-bars');
   }, true);
   document.addEventListener('pointerup', e => { if (e.target.closest?.('#tpBoard')) full(); }, true);
+})();
+
+
+/* Click UI leggeri + unlock audio al primo gesto */
+(function sfxClickDelegated() {
+  let unlocked = false;
+  const unlock = () => {
+    if (unlocked) return;
+    unlocked = true;
+    try { sfx.unlockAudio(); } catch (_) {}
+  };
+  document.addEventListener('pointerdown', unlock, { once: true, passive: true });
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest?.('.cta, .rule-btn, .icon-btn, .count-btn, .pick-btn, .pwr-btn, .tabbar button, .die, .dice-tap');
+    if (!el) return;
+    if (el.id === 'rollDiceBtn' || el.classList.contains('dice-tap') || el.classList.contains('die')) return; // dadi hanno già sfx
+    try { sfxClick(); } catch (_) {}
+  }, true);
 })();

@@ -223,13 +223,14 @@
             <div class="tp-tokens" id="tpTokens"></div>
           </div>
           <div class="dice-panel">
-            <p class="sub" id="boardHint" style="font-weight:800;margin:0 0 8px;">Lancia i dadi e muoviti</p>
-            <div class="dice-row">
-              <div class="die" id="dice1" role="img" aria-label="Dado"><i></i><i></i><i></i><i></i><i class="pip"></i><i></i><i></i><i></i><i></i></div>
-              <div class="die" id="dice2" role="img" aria-label="Dado"><i></i><i></i><i></i><i></i><i class="pip"></i><i></i><i></i><i></i><i></i></div>
+            <p class="sub" id="boardHint" style="font-weight:800;margin:0 0 8px;">Tocca i dadi per lanciare</p>
+            <div class="dice-row dice-tap" id="diceTapArea" role="button" tabindex="0" aria-label="Tocca per lanciare i dadi">
+              <div class="die" id="dice1" role="img" aria-label="Dado 1"><i></i><i></i><i></i><i></i><i class="pip"></i><i></i><i></i><i></i><i></i></div>
+              <div class="die" id="dice2" role="img" aria-label="Dado 2"><i></i><i></i><i></i><i></i><i class="pip"></i><i></i><i></i><i></i><i></i></div>
             </div>
             <div class="dice-total" id="diceTotal">—</div>
-            <button type="button" class="cta primary" id="rollDiceBtn">🎲 Lancia i dadi</button>
+            <p class="dice-tap-hint" id="diceTapHint">👆 Tocca i dadi</p>
+            <button type="button" class="cta primary sr-only-focusable" id="rollDiceBtn" aria-label="Lancia i dadi">🎲 Lancia i dadi</button>
             <p class="sub" id="boardMoveMsg" style="margin-top:10px;"></p>
             <div class="tp-legend" id="tpLegend"></div>
             <ul class="sym-key" aria-label="Legenda dei simboli">

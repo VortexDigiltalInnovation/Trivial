@@ -1745,3 +1745,89 @@ body:has(#cardScreen:not(.hidden)) :is(.shell, #cardScreen) { padding:4px !impor
 #cardScreen .tc-question { font-size:1.3rem; min-height:0; margin:10px 0; }
 #cardScreen .tc-opt { min-height:48px; padding-top:8px; padding-bottom:8px; margin-bottom:0; }
 body:not(.show-bars) .tp-board.is-3d, .tp-board.is-3d { height:min(calc(100dvh - 250px), 108vw) !important; }
+
+
+/* —— Dadi: tocco diretto —— */
+.dice-tap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  margin: 4px auto 8px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(0,0,0,0.12));
+  border: 2px dashed rgba(253, 230, 138, 0.45);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 0.12s ease, border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  min-height: 88px;
+  max-width: 280px;
+}
+.dice-tap:hover,
+.dice-tap:focus-visible {
+  border-color: rgba(253, 230, 138, 0.9);
+  box-shadow: 0 0 0 3px rgba(253, 230, 138, 0.2), 0 8px 24px rgba(0,0,0,0.25);
+  outline: none;
+}
+.dice-tap:active {
+  transform: scale(0.97);
+}
+.dice-tap.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  border-style: solid;
+  border-color: rgba(148, 163, 184, 0.35);
+  pointer-events: none;
+}
+.dice-tap .die {
+  width: 64px;
+  height: 64px;
+  pointer-events: none; /* il tap va sull'area */
+  box-shadow: 0 6px 0 #d9982b, 0 10px 20px rgba(0,0,0,0.25);
+}
+.dice-tap-hint {
+  margin: 0 0 6px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #fde68a;
+  letter-spacing: 0.02em;
+  animation: diceHintPulse 1.6s ease-in-out infinite;
+}
+.dice-tap.is-disabled + .dice-tap-hint,
+.dice-panel:has(.dice-tap.is-disabled) .dice-tap-hint {
+  opacity: 0.4;
+  animation: none;
+}
+@keyframes diceHintPulse {
+  0%, 100% { opacity: 0.7; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-2px); }
+}
+/* pulsante accessibilità: nascosto ma raggiungibile da tastiera */
+.sr-only-focusable {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.sr-only-focusable:focus {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 8px auto !important;
+  padding: 10px 16px !important;
+  clip: auto !important;
+  overflow: visible !important;
+  white-space: normal !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dice-tap-hint { animation: none; }
+}

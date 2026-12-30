@@ -119,8 +119,14 @@ window.Board3D = (() => {
       ray.setFromCamera(new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), camera);
       const onDie = ray.intersectObjects(die).length;
       const inCenter = ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -.3), hit) && Math.hypot(hit.x, hit.z) < 2.4;
-      const btn = document.getElementById('rollDiceBtn');
-      if ((onDie || inCenter) && btn && !btn.classList.contains('hidden')) btn.click();
+      // tocco diretto sui dadi 3D (o centro tavolo)
+      if (onDie || inCenter) {
+        if (typeof window.rollDice === 'function') window.rollDice();
+        else {
+          const btn = document.getElementById('rollDiceBtn');
+          if (btn && !btn.disabled) btn.click();
+        }
+      }
     });
     ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, () => { x0 = null; }));
     renderer.domElement.addEventListener('pointermove', e => { if (x0 !== null) { pivot.rotation.y += (e.clientX - x0) * .008; x0 = e.clientX; } });

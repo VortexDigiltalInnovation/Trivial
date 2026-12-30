@@ -1,10 +1,11 @@
 /**
  * Audio sintetico (Web Audio API) + haptic.
- * Nessuna dipendenza esterna.
+ * Nessuna dipendenza esterna — tutto generato in tempo reale.
  */
 
 let audioCtx = null;
 let soundOn = true;
+let masterGain = null;
 
 export function setSoundEnabled(on) {
   soundOn = !!on;
@@ -17,11 +18,20 @@ export function isSoundEnabled() {
 function ensureAudio() {
   if (!audioCtx) {
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0.9;
+    masterGain.connect(audioCtx.destination);
   }
   if (audioCtx.state === 'suspended') audioCtx.resume();
   return audioCtx;
 }
 
+function dest() {
+  ensureAudio();
+  return masterGain || audioCtx.destination;
+}
+
+/** Oscillatore base con envelope */
 export function beep(freq, dur, type = 'sine', vol = 0.12) {
   if (!soundOn) return;
   try {
@@ -33,51 +43,39 @@ export function beep(freq, dur, type = 'sine', vol = 0.12) {
     g.gain.setValueAtTime(vol, ctx.currentTime);
     g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
     o.connect(g);
-    g.connect(ctx.destination);
+    g.connect(dest());
     o.start();
-    o.stop(ctx.currentTime + dur);
+    o.stop(ctx.currentTime + dur + 0.02);
   } catch (_) {}
 }
 
-export function sfxCorrect() {
-  beep(523, 0.06);
-  setTimeout(() => beep(659, 0.06), 60);
-  setTimeout(() => beep(784, 0.08), 120);
-  setTimeout(() => beep(1046, 0.12, 'triangle', 0.1), 180);
-}
-
-export function sfxWrong() {
-  beep(200, 0.12, 'sawtooth', 0.06);
-  setTimeout(() => beep(140, 0.2, 'sawtooth', 0.07), 100);
-}
-
-export function sfxSpin() {
-  for (let i = 0; i < 6; i++) {
-    setTimeout(() => beep(180 + i * 50, 0.04, 'square', 0.04), i * 70);
-  }
-  setTimeout(() => beep(520, 0.1, 'triangle', 0.08), 450);
-}
-
-/** Lancio dadi: rattling + impatto */
-export function sfxDice() {
+/** Rumore filtrato (whoosh / scratch / soft impact) */
+function noise(dur, vol = 0.08, type = 'bandpass', freq = 800, q = 1.2) {
   if (!soundOn) return;
-  for (let i = 0; i < 10; i++) {
-    const f = 120 + Math.random() * 280;
-    setTimeout(() => beep(f, 0.035, 'square', 0.035 + Math.random() * 0.02), i * 55);
-    setTimeout(() => beep(f * 1.4, 0.02, 'triangle', 0.025), i * 55 + 20);
-  }
-  setTimeout(() => beep(90, 0.12, 'sine', 0.05), 40);
+  try {
+    const ctx = ensureAudio();
+    const t = ctx.currentTime;
+    const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2);
+    const src = ctx.createBufferSource();
+    const f = ctx.createBiquadFilter();
+    const g = ctx.createGain();
+    src.buffer = buf;
+    f.type = type;
+    f.frequency.value = freq;
+    f.Q.value = q;
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    src.connect(f);
+    f.connect(g);
+    g.connect(dest());
+    src.start(t);
+  } catch (_) {}
 }
 
-export function sfxDiceLand(value) {
-  if (!soundOn) return;
-  beep(80, 0.08, 'sine', 0.1);
-  setTimeout(() => beep(160, 0.06, 'triangle', 0.08), 40);
-  setTimeout(() => beep(280 + value * 40, 0.1, 'square', 0.05), 90);
-  setTimeout(() => beep(420 + value * 30, 0.12, 'triangle', 0.06), 150);
-}
-
-/** "toc" di legno: fruscio filtrato + corpo grave */
+/** Tocco legno / pedina */
 function knock(freq, vol) {
   if (!soundOn) return;
   try {
@@ -97,7 +95,7 @@ function knock(freq, vol) {
     ng.gain.value = vol * 2;
     n.connect(f);
     f.connect(ng);
-    ng.connect(ctx.destination);
+    ng.connect(dest());
     n.start(t);
 
     const o = ctx.createOscillator();
@@ -108,35 +106,179 @@ function knock(freq, vol) {
     g.gain.setValueAtTime(vol, t);
     g.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
     o.connect(g);
-    g.connect(ctx.destination);
+    g.connect(dest());
     o.start(t);
     o.stop(t + 0.1);
   } catch (_) {}
 }
 
+// ——— Gameplay ———
+
+export function sfxCorrect() {
+  beep(523, 0.06, 'sine', 0.1);
+  setTimeout(() => beep(659, 0.06, 'sine', 0.1), 55);
+  setTimeout(() => beep(784, 0.08, 'triangle', 0.11), 110);
+  setTimeout(() => beep(1046, 0.14, 'triangle', 0.12), 170);
+  setTimeout(() => noise(0.12, 0.04, 'highpass', 2400, 0.7), 40);
+}
+
+export function sfxWrong() {
+  noise(0.08, 0.05, 'lowpass', 400, 0.8);
+  beep(220, 0.1, 'sawtooth', 0.06);
+  setTimeout(() => beep(165, 0.14, 'sawtooth', 0.07), 90);
+  setTimeout(() => beep(110, 0.18, 'triangle', 0.05), 180);
+}
+
+export function sfxSpin() {
+  for (let i = 0; i < 8; i++) {
+    setTimeout(() => beep(160 + i * 55, 0.035, 'square', 0.035), i * 55);
+  }
+  setTimeout(() => {
+    noise(0.1, 0.04, 'bandpass', 900, 1);
+    beep(620, 0.12, 'triangle', 0.09);
+  }, 420);
+}
+
+/** Lancio dadi: rattling + impatto */
+export function sfxDice() {
+  if (!soundOn) return;
+  for (let i = 0; i < 12; i++) {
+    const f = 110 + Math.random() * 320;
+    setTimeout(() => beep(f, 0.03, 'square', 0.03 + Math.random() * 0.025), i * 48);
+    setTimeout(() => beep(f * 1.35, 0.018, 'triangle', 0.02), i * 48 + 16);
+  }
+  setTimeout(() => noise(0.15, 0.05, 'bandpass', 600, 1.5), 30);
+  setTimeout(() => beep(85, 0.1, 'sine', 0.06), 40);
+}
+
+export function sfxDiceLand(value = 3) {
+  if (!soundOn) return;
+  knock(90, 0.28);
+  setTimeout(() => beep(150, 0.06, 'triangle', 0.08), 35);
+  setTimeout(() => beep(260 + value * 35, 0.09, 'square', 0.05), 80);
+  setTimeout(() => beep(400 + value * 28, 0.12, 'triangle', 0.07), 140);
+  if (value === 6) {
+    setTimeout(() => {
+      beep(880, 0.06, 'sine', 0.06);
+      setTimeout(() => beep(1175, 0.1, 'triangle', 0.07), 70);
+    }, 200);
+  }
+}
+
 export function sfxBoardStep(step = 1, last = false) {
   setTimeout(() => {
-    knock((last ? 240 : 300) + (last ? 0 : step * 22), last ? 0.3 : 0.18);
+    knock((last ? 230 : 290) + (last ? 0 : step * 18), last ? 0.28 : 0.16);
     if (last) haptic(25);
-  }, 220);
+  }, 200);
 }
 
 export function sfxHqLand() {
-  beep(440, 0.08, 'sine', 0.07);
-  setTimeout(() => beep(660, 0.1, 'triangle', 0.08), 70);
-  setTimeout(() => beep(880, 0.14, 'sine', 0.06), 150);
+  beep(440, 0.07, 'sine', 0.07);
+  setTimeout(() => beep(554, 0.08, 'triangle', 0.08), 60);
+  setTimeout(() => beep(659, 0.1, 'sine', 0.07), 130);
+  setTimeout(() => beep(880, 0.16, 'triangle', 0.09), 210);
+  setTimeout(() => noise(0.15, 0.03, 'highpass', 1800, 0.6), 50);
 }
 
 export function sfxWin() {
   [523, 659, 784, 1046, 1318].forEach((f, i) =>
-    setTimeout(() => beep(f, 0.15, 'triangle', 0.1), i * 100)
+    setTimeout(() => beep(f, 0.14, 'triangle', 0.1), i * 95)
   );
-  setTimeout(() => beep(1568, 0.25, 'sine', 0.08), 550);
+  setTimeout(() => beep(1568, 0.28, 'sine', 0.09), 520);
+  setTimeout(() => noise(0.25, 0.05, 'highpass', 2000, 0.5), 100);
 }
 
 export function sfxPower() {
-  beep(880, 0.06);
-  setTimeout(() => beep(1100, 0.08), 60);
+  noise(0.06, 0.04, 'highpass', 1600, 0.8);
+  beep(880, 0.05, 'sine', 0.08);
+  setTimeout(() => beep(1175, 0.08, 'triangle', 0.09), 55);
+  setTimeout(() => beep(1568, 0.1, 'sine', 0.06), 120);
+}
+
+// ——— UI / carte ———
+
+/** Reveal carta (whoosh leggero) */
+export function sfxCardReveal() {
+  noise(0.18, 0.05, 'bandpass', 1200, 0.9);
+  setTimeout(() => beep(520, 0.05, 'triangle', 0.04), 40);
+  setTimeout(() => beep(780, 0.06, 'sine', 0.035), 90);
+}
+
+/** Flip carta 3D */
+export function sfxCardFlip() {
+  noise(0.12, 0.055, 'bandpass', 700, 1.1);
+  beep(180, 0.08, 'triangle', 0.05);
+  setTimeout(() => beep(360, 0.06, 'sine', 0.04), 100);
+  setTimeout(() => knock(200, 0.12), 180);
+}
+
+/** Click UI leggero */
+export function sfxClick() {
+  beep(720, 0.025, 'square', 0.04);
+  setTimeout(() => beep(480, 0.02, 'triangle', 0.025), 25);
+}
+
+/** Tick timer (ultimi secondi) */
+export function sfxTick(urgent = false) {
+  if (urgent) {
+    beep(880, 0.04, 'square', 0.05);
+    setTimeout(() => beep(660, 0.03, 'triangle', 0.03), 40);
+  } else {
+    beep(640, 0.03, 'sine', 0.03);
+  }
+}
+
+/** Timeout / tempo scaduto */
+export function sfxTimeout() {
+  noise(0.1, 0.05, 'lowpass', 350, 0.9);
+  beep(300, 0.1, 'sawtooth', 0.05);
+  setTimeout(() => beep(220, 0.14, 'triangle', 0.06), 90);
+  setTimeout(() => beep(160, 0.2, 'sine', 0.05), 200);
+}
+
+/** Doppio sul dado */
+export function sfxDoubles() {
+  beep(660, 0.06, 'sine', 0.08);
+  setTimeout(() => beep(880, 0.07, 'triangle', 0.09), 70);
+  setTimeout(() => beep(1320, 0.12, 'sine', 0.08), 140);
+  setTimeout(() => noise(0.12, 0.04, 'highpass', 2200, 0.6), 50);
+}
+
+/** Spicchio conquistato */
+export function sfxWedge() {
+  [523, 659, 784, 988, 1175].forEach((f, i) =>
+    setTimeout(() => beep(f, 0.09, i % 2 ? 'triangle' : 'sine', 0.09), i * 70)
+  );
+  setTimeout(() => noise(0.2, 0.04, 'highpass', 2500, 0.5), 80);
+}
+
+/** Scommessa piazzata */
+export function sfxBet() {
+  beep(400, 0.05, 'triangle', 0.06);
+  setTimeout(() => beep(600, 0.07, 'sine', 0.07), 60);
+  setTimeout(() => knock(250, 0.1), 110);
+}
+
+/** Toast / notifica leggera */
+export function sfxToast() {
+  beep(880, 0.04, 'sine', 0.04);
+  setTimeout(() => beep(1100, 0.05, 'triangle', 0.035), 45);
+}
+
+/** Scelta categoria */
+export function sfxPick() {
+  noise(0.06, 0.03, 'bandpass', 1000, 1);
+  beep(560, 0.05, 'triangle', 0.06);
+  setTimeout(() => beep(720, 0.07, 'sine', 0.05), 50);
+}
+
+/** Combo / streak */
+export function sfxCombo(level = 3) {
+  const n = Math.min(6, Math.max(2, level));
+  for (let i = 0; i < n; i++) {
+    setTimeout(() => beep(500 + i * 120, 0.06, 'triangle', 0.07), i * 55);
+  }
+  setTimeout(() => noise(0.15, 0.04, 'highpass', 2000, 0.5), 30);
 }
 
 export function haptic(ms = 12) {
