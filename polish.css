@@ -865,3 +865,7 @@ body:has(#cardScreen:not(.hidden)) .shell {
   text-align: center;
   border: 1px solid rgba(253, 230, 138, 0.35);
 }
+
+/* v12.44: le schermate lunghe scorrono e i pulsanti restano sopra la barra inferiore */
+html, body { height: auto; }
+body > .shell, .shell > .stage { flex-shrink: 0; }

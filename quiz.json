@@ -17520,7 +17520,8 @@
       "Oslo",
       "Trondheim"
     ],
-    "risposta_corretta": "Oslo"
+    "risposta_corretta": "Oslo",
+    "spiegazione": "È circondata dal fiordo che porta il suo nome."
   },
   {
     "id": "geo_b_203",
@@ -17533,7 +17534,8 @@
       "Atene",
       "Eracle"
     ],
-    "risposta_corretta": "Atene"
+    "risposta_corretta": "Atene",
+    "spiegazione": "L'Acropoli domina la città."
   },
   {
     "id": "geo_b_205",
@@ -17546,7 +17548,8 @@
       "Wrocław",
       "Danzica"
     ],
-    "risposta_corretta": "Varsavia"
+    "risposta_corretta": "Varsavia",
+    "spiegazione": "È attraversata dalla Vistola."
   },
   {
     "id": "geo_b_206",
@@ -17559,7 +17562,8 @@
       "Il Cairo",
       "Alessandria"
     ],
-    "risposta_corretta": "Il Cairo"
+    "risposta_corretta": "Il Cairo",
+    "spiegazione": "Sorge lungo il Nilo, non lontano da Giza."
   },
   {
     "id": "geo_r_208",
@@ -17572,7 +17576,8 @@
       "Nuova Delhi",
       "Bangalore"
     ],
-    "risposta_corretta": "Nuova Delhi"
+    "risposta_corretta": "Nuova Delhi",
+    "spiegazione": "Fu progettata in gran parte da Edwin Lutyens."
   },
   {
     "id": "geo_r_209",
@@ -17585,7 +17590,8 @@
       "Rio de Janeiro",
       "Brasilia"
     ],
-    "risposta_corretta": "Brasilia"
+    "risposta_corretta": "Brasilia",
+    "spiegazione": "Fu inaugurata nel 1960."
   },
   {
     "id": "geo_r_211",
@@ -17598,7 +17604,8 @@
       "Izmir",
       "Ankara"
     ],
-    "risposta_corretta": "Ankara"
+    "risposta_corretta": "Ankara",
+    "spiegazione": "Si trova al centro dell'Anatolia; Istanbul è però più grande."
   },
   {
     "id": "geo_r_212",
@@ -17611,7 +17618,8 @@
       "Berna",
       "Zurigo"
     ],
-    "risposta_corretta": "Berna"
+    "risposta_corretta": "Berna",
+    "spiegazione": "Sorge lungo il fiume Aar."
   },
   {
     "id": "geo_r_213",
@@ -17624,7 +17632,8 @@
       "Fès",
       "Rabat"
     ],
-    "risposta_corretta": "Rabat"
+    "risposta_corretta": "Rabat",
+    "spiegazione": "Si affaccia sull'Atlantico, alla foce del Bou Regreg."
   },
   {
     "id": "geo_a_214",
@@ -17637,7 +17646,8 @@
       "Po",
       "Volga"
     ],
-    "risposta_corretta": "Volga"
+    "risposta_corretta": "Volga",
+    "spiegazione": "Sfocia nel Mar Caspio dopo circa 3.500 km."
   },
   {
     "id": "geo_a_215",
@@ -17650,7 +17660,8 @@
       "Ruwenzori",
       "Kenya"
     ],
-    "risposta_corretta": "Kilimangiaro"
+    "risposta_corretta": "Kilimangiaro",
+    "spiegazione": "È un vulcano alto 5.895 metri."
   },
   {
     "id": "geo_b_218",
@@ -17663,7 +17674,8 @@
       "Adriatico",
       "Ionio"
     ],
-    "risposta_corretta": "Adriatico"
+    "risposta_corretta": "Adriatico",
+    "spiegazione": "Separa l'Italia dalla penisola balcanica."
   },
   {
     "id": "geo_r_219",
@@ -17676,7 +17688,8 @@
       "Italia e Austria",
       "Italia e Svizzera"
     ],
-    "risposta_corretta": "Italia e Francia"
+    "risposta_corretta": "Italia e Francia",
+    "spiegazione": "È la cima più alta delle Alpi."
   },
   {
     "id": "geo_b_220",
@@ -17689,7 +17702,8 @@
       "Trieste",
       "Firenze"
     ],
-    "risposta_corretta": "Venezia"
+    "risposta_corretta": "Venezia",
+    "spiegazione": "Fu per secoli una potente repubblica marinara."
   },
   {
     "id": "geo_a_221",
@@ -17702,7 +17716,8 @@
       "Indiano e Pacifico",
       "Mediterraneo e Mar Rosso"
     ],
-    "risposta_corretta": "Atlantico e Pacifico"
+    "risposta_corretta": "Atlantico e Pacifico",
+    "spiegazione": "Fu aperto nel 1914."
   },
   {
     "id": "geo_r_222",
@@ -17715,7 +17730,8 @@
       "Arabia",
       "Sahara"
     ],
-    "risposta_corretta": "Sahara"
+    "risposta_corretta": "Sahara",
+    "spiegazione": "Copre circa 9 milioni di chilometri quadrati."
   },
   {
     "id": "geo_r_223",
@@ -17728,7 +17744,8 @@
       "Tampere",
       "Oulu"
     ],
-    "risposta_corretta": "Helsinki"
+    "risposta_corretta": "Helsinki",
+    "spiegazione": "Si affaccia sul Golfo di Finlandia."
   },
   {
     "id": "geo_b_224",
@@ -17741,7 +17758,8 @@
       "Grecia",
       "Spagna"
     ],
-    "risposta_corretta": "Italia"
+    "risposta_corretta": "Italia",
+    "spiegazione": "La penisola si protende nel Mediterraneo."
   },
   {
     "id": "geo_r_225",
@@ -17754,7 +17772,8 @@
       "Africa",
       "America"
     ],
-    "risposta_corretta": "Asia"
+    "risposta_corretta": "Asia",
+    "spiegazione": "Si estende tra Cina e Mongolia."
   },
   {
     "id": "geo_a_226",
@@ -17767,7 +17786,8 @@
       "Mar del Nord",
       "Mar Baltico"
     ],
-    "risposta_corretta": "Mar Nero"
+    "risposta_corretta": "Mar Nero",
+    "spiegazione": "Vi arriva attraverso un ampio delta."
   },
   {
     "id": "geo_b_227",
@@ -17780,7 +17800,8 @@
       "Giza",
       "Assuan"
     ],
-    "risposta_corretta": "Giza"
+    "risposta_corretta": "Giza",
+    "spiegazione": "Si trova nell'area metropolitana del Cairo."
   },
   {
     "id": "geo_r_228",
@@ -17793,7 +17814,8 @@
       "Oceania",
       "Asia"
     ],
-    "risposta_corretta": "Africa"
+    "risposta_corretta": "Africa",
+    "spiegazione": "Nel punto più stretto è largo circa 14 km."
   },
   {
     "id": "geo_r_229",
@@ -17806,7 +17828,8 @@
       "Como",
       "Garda"
     ],
-    "risposta_corretta": "Garda"
+    "risposta_corretta": "Garda",
+    "spiegazione": "Ha una superficie di circa 370 chilometri quadrati."
   },
   {
     "id": "geo_a_230",
@@ -17819,7 +17842,8 @@
       "Auckland",
       "Hamilton"
     ],
-    "risposta_corretta": "Wellington"
+    "risposta_corretta": "Wellington",
+    "spiegazione": "Si trova nell'Isola del Nord."
   },
   {
     "id": "geo_b_231",
@@ -17832,7 +17856,8 @@
       "Rocciose",
       "Ande"
     ],
-    "risposta_corretta": "Himalaya"
+    "risposta_corretta": "Himalaya",
+    "spiegazione": "La vetta segna il confine tra Nepal e Cina."
   },
   {
     "id": "geo_a_233",
@@ -17845,7 +17870,8 @@
       "Nessuno",
       "Nord"
     ],
-    "risposta_corretta": "Nord"
+    "risposta_corretta": "Nord",
+    "spiegazione": "Il Tropico del Capricorno è invece nell'emisfero Sud."
   },
   {
     "id": "geo_r_234",
@@ -17858,7 +17884,8 @@
       "Atlantico",
       "Artico"
     ],
-    "risposta_corretta": "Artico"
+    "risposta_corretta": "Artico",
+    "spiegazione": "È in gran parte coperto da ghiaccio in inverno."
   },
   {
     "id": "geo_b_235",
@@ -17871,7 +17898,8 @@
       "Galway",
       "Dublino"
     ],
-    "risposta_corretta": "Dublino"
+    "risposta_corretta": "Dublino",
+    "spiegazione": "È attraversata dal fiume Liffey."
   },
   {
     "id": "geo_a_236",
@@ -17884,7 +17912,8 @@
       "Texas",
       "Alaska"
     ],
-    "risposta_corretta": "Alaska"
+    "risposta_corretta": "Alaska",
+    "spiegazione": "È separato dagli altri Stati dal Canada."
   },
   {
     "id": "geo_b_237",
@@ -17897,20 +17926,22 @@
       "Asia centrale",
       "Africa settentrionale"
     ],
-    "risposta_corretta": "Africa settentrionale"
+    "risposta_corretta": "Africa settentrionale",
+    "spiegazione": "Occupa gran parte del Nord Africa."
   },
   {
     "id": "geo_a_238",
     "categoria": "Geografia",
     "difficolta": "adulti",
-    "domanda": "Quale arcipelago forma le isole Canarie?",
+    "domanda": "A quale Paese appartengono le isole Canarie?",
     "opzioni": [
       "Spagna",
       "Portogallo",
       "Francia",
       "Marocco"
     ],
-    "risposta_corretta": "Spagna"
+    "risposta_corretta": "Spagna",
+    "spiegazione": "Si trovano nell'Atlantico, al largo del Marocco."
   },
   {
     "id": "geo_r_239",
@@ -17923,7 +17954,8 @@
       "Seoul",
       "Busan"
     ],
-    "risposta_corretta": "Seoul"
+    "risposta_corretta": "Seoul",
+    "spiegazione": "È attraversata dal fiume Han."
   },
   {
     "id": "geo_r_240",
@@ -17936,7 +17968,8 @@
       "Italia",
       "Austria"
     ],
-    "risposta_corretta": "Italia"
+    "risposta_corretta": "Italia",
+    "spiegazione": "La sorgente è sul Monviso."
   },
   {
     "id": "sci_b_201",
@@ -17949,7 +17982,8 @@
       "Marte",
       "Mercurio"
     ],
-    "risposta_corretta": "Mercurio"
+    "risposta_corretta": "Mercurio",
+    "spiegazione": "Compie un'orbita in circa 88 giorni."
   },
   {
     "id": "sci_r_204",
@@ -17962,7 +17996,8 @@
       "Ossigeno",
       "Anidride carbonica"
     ],
-    "risposta_corretta": "Azoto"
+    "risposta_corretta": "Azoto",
+    "spiegazione": "Costituisce circa il 78% dell'aria."
   },
   {
     "id": "sci_b_205",
@@ -17975,7 +18010,8 @@
       "O₂",
       "NaCl"
     ],
-    "risposta_corretta": "H₂O"
+    "risposta_corretta": "H₂O",
+    "spiegazione": "Due atomi di idrogeno e uno di ossigeno."
   },
   {
     "id": "sci_r_206",
@@ -17988,7 +18024,8 @@
       "Bohr",
       "Einstein"
     ],
-    "risposta_corretta": "Einstein"
+    "risposta_corretta": "Einstein",
+    "spiegazione": "La relatività ristretta è del 1905."
   },
   {
     "id": "sci_r_209",
@@ -18001,7 +18038,8 @@
       "Igrometro",
       "Termometro"
     ],
-    "risposta_corretta": "Barometro"
+    "risposta_corretta": "Barometro",
+    "spiegazione": "Il primo fu realizzato da Torricelli nel Seicento."
   },
   {
     "id": "sci_a_210",
@@ -18014,7 +18052,8 @@
       "30.000 km/s",
       "3.000 km/s"
     ],
-    "risposta_corretta": "300.000 km/s"
+    "risposta_corretta": "300.000 km/s",
+    "spiegazione": "Il valore esatto è 299.792,458 km/s."
   },
   {
     "id": "sci_a_211",
@@ -18027,7 +18066,8 @@
       "0 positivo",
       "0 negativo"
     ],
-    "risposta_corretta": "0 negativo"
+    "risposta_corretta": "0 negativo",
+    "spiegazione": "Manca degli antigeni A, B e Rh D."
   },
   {
     "id": "sci_r_212",
@@ -18040,7 +18080,8 @@
       "I",
       "Ir"
     ],
-    "risposta_corretta": "Fe"
+    "risposta_corretta": "Fe",
+    "spiegazione": "Viene dal latino ferrum."
   },
   {
     "id": "sci_r_213",
@@ -18053,7 +18094,8 @@
       "Copernico",
       "Newton"
     ],
-    "risposta_corretta": "Newton"
+    "risposta_corretta": "Newton",
+    "spiegazione": "Le pubblicò nei Principia del 1687."
   },
   {
     "id": "sci_b_215",
@@ -18066,7 +18108,8 @@
       "Nettuno",
       "Urano"
     ],
-    "risposta_corretta": "Saturno"
+    "risposta_corretta": "Saturno",
+    "spiegazione": "Sono fatti soprattutto di ghiaccio e rocce."
   },
   {
     "id": "sci_b_216",
@@ -18079,7 +18122,8 @@
       "Metano",
       "Azoto"
     ],
-    "risposta_corretta": "Ossigeno"
+    "risposta_corretta": "Ossigeno",
+    "spiegazione": "L'ossigeno deriva dalla scissione dell'acqua."
   },
   {
     "id": "sci_a_217",
@@ -18092,7 +18136,8 @@
       "48",
       "44"
     ],
-    "risposta_corretta": "46"
+    "risposta_corretta": "46",
+    "spiegazione": "Formano 23 coppie."
   },
   {
     "id": "sci_r_218",
@@ -18105,7 +18150,8 @@
       "0",
       "7"
     ],
-    "risposta_corretta": "7"
+    "risposta_corretta": "7",
+    "spiegazione": "Il valore si riferisce a 25 °C."
   },
   {
     "id": "sci_b_220",
@@ -18118,20 +18164,22 @@
       "24 ore",
       "12 ore"
     ],
-    "risposta_corretta": "24 ore"
+    "risposta_corretta": "24 ore",
+    "spiegazione": "Il giorno solare è quello su cui si basano gli orologi."
   },
   {
     "id": "sci_r_222",
     "categoria": "Scienza",
     "difficolta": "ragazzi",
-    "domanda": "Il Big Bang descrive…",
+    "domanda": "Che cosa descrive la teoria del Big Bang?",
     "opzioni": [
       "L'evoluzione",
       "L'origine dell'universo",
       "La nascita della Terra",
       "Il ciclo dell'acqua"
     ],
-    "risposta_corretta": "L'origine dell'universo"
+    "risposta_corretta": "L'origine dell'universo",
+    "spiegazione": "Descrive l'espansione da uno stato caldo e denso."
   },
   {
     "id": "sci_a_224",
@@ -18144,7 +18192,8 @@
       "Onde radio",
       "Infrarossi"
     ],
-    "risposta_corretta": "Raggi UV"
+    "risposta_corretta": "Raggi UV",
+    "spiegazione": "Ne assorbe gran parte, soprattutto gli UV-B."
   },
   {
     "id": "sci_r_226",
@@ -18157,7 +18206,8 @@
       "Cu",
       "Fe"
     ],
-    "risposta_corretta": "Au"
+    "risposta_corretta": "Au",
+    "spiegazione": "Viene dal latino aurum."
   },
   {
     "id": "sci_b_227",
@@ -18170,7 +18220,8 @@
       "Gravità",
       "Attrito"
     ],
-    "risposta_corretta": "Gravità"
+    "risposta_corretta": "Gravità",
+    "spiegazione": "La stessa forza fa cadere gli oggetti."
   },
   {
     "id": "sci_r_228",
@@ -18183,7 +18234,8 @@
       "Una velocità",
       "Una massa"
     ],
-    "risposta_corretta": "Una distanza"
+    "risposta_corretta": "Una distanza",
+    "spiegazione": "Vale circa 9.460 miliardi di chilometri."
   },
   {
     "id": "sci_a_229",
@@ -18196,7 +18248,8 @@
       "O₂",
       "Ar"
     ],
-    "risposta_corretta": "CO₂"
+    "risposta_corretta": "CO₂",
+    "spiegazione": "Deriva soprattutto dai combustibili fossili."
   },
   {
     "id": "sci_e_230",
@@ -18209,7 +18262,8 @@
       "Animalia",
       "Protista"
     ],
-    "risposta_corretta": "Fungi"
+    "risposta_corretta": "Fungi",
+    "spiegazione": "Sono più vicini agli animali che alle piante."
   },
   {
     "id": "sci_e_231",
@@ -18222,7 +18276,8 @@
       "Gravitone",
       "Fotone"
     ],
-    "risposta_corretta": "Fotone"
+    "risposta_corretta": "Fotone",
+    "spiegazione": "È anche il quanto della luce."
   },
   {
     "id": "sci_e_232",
@@ -18235,7 +18290,8 @@
       "6,022×10²³",
       "1,6×10⁻¹⁹"
     ],
-    "risposta_corretta": "6,022×10²³"
+    "risposta_corretta": "6,022×10²³",
+    "spiegazione": "Indica le particelle contenute in una mole."
   },
   {
     "id": "sci_r_233",
@@ -18248,7 +18304,8 @@
       "D",
       "B12"
     ],
-    "risposta_corretta": "D"
+    "risposta_corretta": "D",
+    "spiegazione": "La pelle la produce grazie ai raggi UVB."
   },
   {
     "id": "sci_a_234",
@@ -18261,7 +18318,8 @@
       "340 m/s",
       "3 km/s"
     ],
-    "risposta_corretta": "340 m/s"
+    "risposta_corretta": "340 m/s",
+    "spiegazione": "Il valore vale a circa 15 °C."
   },
   {
     "id": "sci_b_235",
@@ -18274,7 +18332,8 @@
       "Venere",
       "Marte"
     ],
-    "risposta_corretta": "Marte"
+    "risposta_corretta": "Marte",
+    "spiegazione": "Il colore dipende dagli ossidi di ferro."
   },
   {
     "id": "sto_r_203",
@@ -18287,7 +18346,8 @@
       "1929",
       "1914"
     ],
-    "risposta_corretta": "1914"
+    "risposta_corretta": "1914",
+    "spiegazione": "La scintilla fu l'attentato di Sarajevo."
   },
   {
     "id": "sto_b_204",
@@ -18300,7 +18360,8 @@
       "Magellano",
       "Cristoforo Colombo"
     ],
-    "risposta_corretta": "Cristoforo Colombo"
+    "risposta_corretta": "Cristoforo Colombo",
+    "spiegazione": "Navigava per conto dei sovrani di Spagna."
   },
   {
     "id": "sto_a_205",
@@ -18313,7 +18374,8 @@
       "476 d.C.",
       "1453"
     ],
-    "risposta_corretta": "476 d.C."
+    "risposta_corretta": "476 d.C.",
+    "spiegazione": "Odoacre depose Romolo Augustolo."
   },
   {
     "id": "sto_r_207",
@@ -18326,7 +18388,8 @@
       "1815",
       "1789"
     ],
-    "risposta_corretta": "1789"
+    "risposta_corretta": "1789",
+    "spiegazione": "La Bastiglia fu presa il 14 luglio."
   },
   {
     "id": "sto_a_208",
@@ -18339,7 +18402,8 @@
       "Dante",
       "Petrarca"
     ],
-    "risposta_corretta": "Machiavelli"
+    "risposta_corretta": "Machiavelli",
+    "spiegazione": "Fu scritto nel 1513."
   },
   {
     "id": "sto_r_209",
@@ -18352,7 +18416,8 @@
       "1961",
       "1957"
     ],
-    "risposta_corretta": "1969"
+    "risposta_corretta": "1969",
+    "spiegazione": "La missione era l'Apollo 11."
   },
   {
     "id": "sto_b_211",
@@ -18365,7 +18430,8 @@
       "1945",
       "1950"
     ],
-    "risposta_corretta": "1945"
+    "risposta_corretta": "1945",
+    "spiegazione": "La resa del Giappone chiuse il conflitto."
   },
   {
     "id": "sto_r_212",
@@ -18378,7 +18444,8 @@
       "Mazzini",
       "Garibaldi"
     ],
-    "risposta_corretta": "Garibaldi"
+    "risposta_corretta": "Garibaldi",
+    "spiegazione": "Guidò la spedizione dei Mille nel 1860."
   },
   {
     "id": "sto_a_213",
@@ -18391,7 +18458,8 @@
       "L'incoronazione di Carlo Magno",
       "La scoperta dell'America"
     ],
-    "risposta_corretta": "La caduta di Roma"
+    "risposta_corretta": "La caduta di Roma",
+    "spiegazione": "La data usata è il 476."
   },
   {
     "id": "sto_b_214",
@@ -18404,7 +18472,8 @@
       "Papa",
       "Navigatore"
     ],
-    "risposta_corretta": "Artista e inventore del Rinascimento"
+    "risposta_corretta": "Artista e inventore del Rinascimento",
+    "spiegazione": "Studiò anche anatomia e macchine."
   },
   {
     "id": "sto_a_215",
@@ -18417,7 +18486,8 @@
       "1789",
       "1812"
     ],
-    "risposta_corretta": "1776"
+    "risposta_corretta": "1776",
+    "spiegazione": "Fu approvata il 4 luglio."
   },
   {
     "id": "sto_b_216",
@@ -18430,20 +18500,22 @@
       "Zar di Russia",
       "Imperatore francese"
     ],
-    "risposta_corretta": "Imperatore francese"
+    "risposta_corretta": "Imperatore francese",
+    "spiegazione": "Si incoronò nel 1804."
   },
   {
     "id": "sto_b_217",
     "categoria": "Storia",
     "difficolta": "bambini",
-    "domanda": "Il Colosseo fu costruito a…",
+    "domanda": "In quale città fu costruito il Colosseo?",
     "opzioni": [
       "Costantinopoli",
       "Roma",
       "Atene",
       "Cartagine"
     ],
-    "risposta_corretta": "Roma"
+    "risposta_corretta": "Roma",
+    "spiegazione": "Fu inaugurato nell'80 d.C."
   },
   {
     "id": "sto_a_218",
@@ -18456,7 +18528,8 @@
       "44 a.C.",
       "753 a.C."
     ],
-    "risposta_corretta": "753 a.C."
+    "risposta_corretta": "753 a.C.",
+    "spiegazione": "La data tradizionale è il 21 aprile."
   },
   {
     "id": "sto_a_219",
@@ -18469,7 +18542,8 @@
       "Sultano ottomano",
       "Imperatore cinese"
     ],
-    "risposta_corretta": "Fondatore dell'Impero Mongolo"
+    "risposta_corretta": "Fondatore dell'Impero Mongolo",
+    "spiegazione": "Il suo impero si estese in gran parte dell'Asia."
   },
   {
     "id": "sto_e_220",
@@ -18482,7 +18556,8 @@
       "X secolo",
       "XIV secolo"
     ],
-    "risposta_corretta": "XIV secolo"
+    "risposta_corretta": "XIV secolo",
+    "spiegazione": "Uccise una grande parte della popolazione europea."
   },
   {
     "id": "sto_e_222",
@@ -18495,7 +18570,8 @@
       "1683",
       "1204"
     ],
-    "risposta_corretta": "1453"
+    "risposta_corretta": "1453",
+    "spiegazione": "La conquista fu guidata da Maometto II."
   },
   {
     "id": "sto_r_223",
@@ -18508,7 +18584,8 @@
       "Poeta latino",
       "Matematico egizio"
     ],
-    "risposta_corretta": "Filosofo greco"
+    "risposta_corretta": "Filosofo greco",
+    "spiegazione": "Il suo pensiero ci è noto soprattutto da Platone."
   },
   {
     "id": "sto_r_224",
@@ -18521,7 +18598,8 @@
       "Germania e Italia",
       "Cina e Giappone"
     ],
-    "risposta_corretta": "USA e URSS"
+    "risposta_corretta": "USA e URSS",
+    "spiegazione": "Il confronto durò dal dopoguerra al 1991."
   },
   {
     "id": "sto_e_225",
@@ -18534,7 +18612,8 @@
       "Badoglio",
       "Victor Emmanuel"
     ],
-    "risposta_corretta": "Badoglio"
+    "risposta_corretta": "Badoglio",
+    "spiegazione": "Era capo del governo in quel momento."
   },
   {
     "id": "sto_r_226",
@@ -18547,7 +18626,8 @@
       "Firenze",
       "Venezia"
     ],
-    "risposta_corretta": "Firenze"
+    "risposta_corretta": "Firenze",
+    "spiegazione": "Fu sostenuto da famiglie come i Medici."
   },
   {
     "id": "sto_b_227",
@@ -18560,7 +18640,8 @@
       "Imperatore persiano",
       "Faraone egizio"
     ],
-    "risposta_corretta": "Faraone egizio"
+    "risposta_corretta": "Faraone egizio",
+    "spiegazione": "La sua tomba fu scoperta nel 1922."
   },
   {
     "id": "sto_e_228",
@@ -18573,7 +18654,8 @@
       "1215",
       "1066"
     ],
-    "risposta_corretta": "1215"
+    "risposta_corretta": "1215",
+    "spiegazione": "Fu concessa da re Giovanni."
   },
   {
     "id": "sto_a_230",
@@ -18586,7 +18668,8 @@
       "1915",
       "1916"
     ],
-    "risposta_corretta": "1915"
+    "risposta_corretta": "1915",
+    "spiegazione": "La dichiarazione di guerra fu in maggio."
   },
   {
     "id": "art_r_202",
@@ -18599,7 +18682,8 @@
       "Bernini",
       "Donatello"
     ],
-    "risposta_corretta": "Michelangelo"
+    "risposta_corretta": "Michelangelo",
+    "spiegazione": "L'originale è alla Galleria dell'Accademia."
   },
   {
     "id": "art_r_203",
@@ -18612,7 +18696,8 @@
       "Italia",
       "Germania"
     ],
-    "risposta_corretta": "Francia"
+    "risposta_corretta": "Francia",
+    "spiegazione": "Il nome viene da un quadro di Monet."
   },
   {
     "id": "art_r_204",
@@ -18625,7 +18710,8 @@
       "Caravaggio",
       "Raffaello"
     ],
-    "risposta_corretta": "Michelangelo"
+    "risposta_corretta": "Michelangelo",
+    "spiegazione": "La dipinse tra il 1508 e il 1512."
   },
   {
     "id": "art_b_205",
@@ -18638,7 +18724,8 @@
       "Belga",
       "Olandese"
     ],
-    "risposta_corretta": "Olandese"
+    "risposta_corretta": "Olandese",
+    "spiegazione": "Dipinse moltissimo ad Arles."
   },
   {
     "id": "art_b_206",
@@ -18651,7 +18738,8 @@
       "Greca",
       "Romana"
     ],
-    "risposta_corretta": "Romana"
+    "risposta_corretta": "Romana",
+    "spiegazione": "Poteva ospitare decine di migliaia di spettatori."
   },
   {
     "id": "art_r_207",
@@ -18664,7 +18752,8 @@
       "Picasso",
       "Monet"
     ],
-    "risposta_corretta": "Van Gogh"
+    "risposta_corretta": "Van Gogh",
+    "spiegazione": "Il dipinto è del 1889."
   },
   {
     "id": "art_b_209",
@@ -18677,7 +18766,8 @@
       "Atene",
       "Olimpia"
     ],
-    "risposta_corretta": "Atene"
+    "risposta_corretta": "Atene",
+    "spiegazione": "Sorge sull'Acropoli."
   },
   {
     "id": "art_r_210",
@@ -18690,7 +18780,8 @@
       "Mozart",
       "Handel"
     ],
-    "risposta_corretta": "Vivaldi"
+    "risposta_corretta": "Vivaldi",
+    "spiegazione": "Sono quattro concerti per violino."
   },
   {
     "id": "art_r_211",
@@ -18703,7 +18794,8 @@
       "Praga",
       "Salisburgo"
     ],
-    "risposta_corretta": "Salisburgo"
+    "risposta_corretta": "Salisburgo",
+    "spiegazione": "Vi nacque nel 1756."
   },
   {
     "id": "art_a_212",
@@ -18716,7 +18808,8 @@
       "XVII secolo",
       "XIX secolo"
     ],
-    "risposta_corretta": "XVII secolo"
+    "risposta_corretta": "XVII secolo",
+    "spiegazione": "Nacque a Roma verso il 1600."
   },
   {
     "id": "art_a_213",
@@ -18729,20 +18822,22 @@
       "Dalí",
       "Picasso"
     ],
-    "risposta_corretta": "Picasso"
+    "risposta_corretta": "Picasso",
+    "spiegazione": "Ricorda il bombardamento del 1937."
   },
   {
     "id": "art_r_214",
     "categoria": "Arte",
     "difficolta": "ragazzi",
-    "domanda": "Botticelli dipinse…",
+    "domanda": "Quale di queste opere è di Botticelli?",
     "opzioni": [
       "La Scuola di Atene",
       "L'Ultima Cena",
       "La Gioconda",
       "La Nascita di Venere"
     ],
-    "risposta_corretta": "La Nascita di Venere"
+    "risposta_corretta": "La Nascita di Venere",
+    "spiegazione": "Il quadro è agli Uffizi."
   },
   {
     "id": "art_b_215",
@@ -18755,7 +18850,8 @@
       "Roma",
       "Madrid"
     ],
-    "risposta_corretta": "Parigi"
+    "risposta_corretta": "Parigi",
+    "spiegazione": "Il museo ospita la Gioconda."
   },
   {
     "id": "art_b_216",
@@ -18768,7 +18864,8 @@
       "Boccaccio",
       "Petrarca"
     ],
-    "risposta_corretta": "Dante Alighieri"
+    "risposta_corretta": "Dante Alighieri",
+    "spiegazione": "Il poema ha cento canti."
   },
   {
     "id": "art_a_217",
@@ -18781,7 +18878,8 @@
       "Pointillisme",
       "Futurismo"
     ],
-    "risposta_corretta": "Chiaroscuro"
+    "risposta_corretta": "Chiaroscuro",
+    "spiegazione": "È il forte contrasto tra luce e ombra."
   },
   {
     "id": "art_b_218",
@@ -18794,7 +18892,8 @@
       "India",
       "Turchia"
     ],
-    "risposta_corretta": "India"
+    "risposta_corretta": "India",
+    "spiegazione": "È un mausoleo ad Agra."
   },
   {
     "id": "art_r_219",
@@ -18807,7 +18906,8 @@
       "Haydn",
       "Schubert"
     ],
-    "risposta_corretta": "Beethoven"
+    "risposta_corretta": "Beethoven",
+    "spiegazione": "La compose quando era ormai sordo."
   },
   {
     "id": "art_a_220",
@@ -18820,7 +18920,8 @@
       "Francia",
       "Germania"
     ],
-    "risposta_corretta": "Italia"
+    "risposta_corretta": "Italia",
+    "spiegazione": "Il manifesto di Marinetti è del 1909."
   },
   {
     "id": "art_r_221",
@@ -18833,7 +18934,8 @@
       "Donatello",
       "Michelangelo"
     ],
-    "risposta_corretta": "Michelangelo"
+    "risposta_corretta": "Michelangelo",
+    "spiegazione": "Si trova nella Basilica di San Pietro."
   },
   {
     "id": "art_b_222",
@@ -18846,7 +18948,8 @@
       "Monet",
       "Van Gogh"
     ],
-    "risposta_corretta": "Van Gogh"
+    "risposta_corretta": "Van Gogh",
+    "spiegazione": "Ne realizzò una celebre serie."
   },
   {
     "id": "art_r_223",
@@ -18859,7 +18962,8 @@
       "Monet",
       "Dalí"
     ],
-    "risposta_corretta": "Dalí"
+    "risposta_corretta": "Dalí",
+    "spiegazione": "Il movimento esplorava sogni e inconscio."
   },
   {
     "id": "art_b_224",
@@ -18872,7 +18976,8 @@
       "Napoli",
       "Milano"
     ],
-    "risposta_corretta": "Milano"
+    "risposta_corretta": "Milano",
+    "spiegazione": "Fu inaugurato nel 1778."
   },
   {
     "id": "art_a_225",
@@ -18885,7 +18990,8 @@
       "Neoclassicismo",
       "Barocco"
     ],
-    "risposta_corretta": "Rinascimento"
+    "risposta_corretta": "Rinascimento",
+    "spiegazione": "I suoi affreschi a Padova sono celebri."
   },
   {
     "id": "art_e_227",
@@ -18898,7 +19004,8 @@
       "Surrealista",
       "Cubista"
     ],
-    "risposta_corretta": "Romantico"
+    "risposta_corretta": "Romantico",
+    "spiegazione": "L'opera più nota è del 1859."
   },
   {
     "id": "art_a_228",
@@ -18911,7 +19018,8 @@
       "Land Art",
       "Arte povera"
     ],
-    "risposta_corretta": "Pop Art"
+    "risposta_corretta": "Pop Art",
+    "spiegazione": "Usava immagini della cultura di massa."
   },
   {
     "id": "art_r_229",
@@ -18924,7 +19032,8 @@
       "Poseidone",
       "Atena"
     ],
-    "risposta_corretta": "Atena"
+    "risposta_corretta": "Atena",
+    "spiegazione": "Atena era la protettrice della città."
   },
   {
     "id": "art_b_230",
@@ -18937,7 +19046,8 @@
       "Goethe",
       "Molière"
     ],
-    "risposta_corretta": "Shakespeare"
+    "risposta_corretta": "Shakespeare",
+    "spiegazione": "La tragedia è ambientata a Verona."
   },
   {
     "id": "spo_b_201",
@@ -18950,7 +19060,8 @@
       "11",
       "12"
     ],
-    "risposta_corretta": "11"
+    "risposta_corretta": "11",
+    "spiegazione": "Sono dieci giocatori di movimento più il portiere."
   },
   {
     "id": "spo_b_202",
@@ -18963,7 +19074,8 @@
       "Tennis",
       "Golf"
     ],
-    "risposta_corretta": "Tennis"
+    "risposta_corretta": "Tennis",
+    "spiegazione": "La pallina è di un giallo acceso per vedersi meglio, anche in televisione."
   },
   {
     "id": "spo_b_203",
@@ -18976,20 +19088,22 @@
       "3 anni",
       "4 anni"
     ],
-    "risposta_corretta": "4 anni"
+    "risposta_corretta": "4 anni",
+    "spiegazione": "I Giochi estivi e quelli invernali si alternano, a due anni di distanza."
   },
   {
     "id": "spo_r_204",
     "categoria": "Sport",
     "difficolta": "ragazzi",
-    "domanda": "Chi ha vinto più Mondiali di calcio con il Brasile?",
+    "domanda": "Quale brasiliano ha vinto più Mondiali di calcio?",
     "opzioni": [
       "Ronaldinho",
       "Pelé",
       "Ronaldo",
       "Kaká"
     ],
-    "risposta_corretta": "Pelé"
+    "risposta_corretta": "Pelé",
+    "spiegazione": "Pelé ha vinto nel 1958, 1962 e 1970: nessun calciatore ha fatto meglio."
   },
   {
     "id": "spo_b_206",
@@ -19002,7 +19116,8 @@
       "Volley",
       "Pallamano"
     ],
-    "risposta_corretta": "Basket"
+    "risposta_corretta": "Basket",
+    "spiegazione": "È la schiacciata: si infila la palla nel canestro dall'alto."
   },
   {
     "id": "spo_b_208",
@@ -19015,7 +19130,8 @@
       "Pista",
       "Strada sterrata"
     ],
-    "risposta_corretta": "Pista"
+    "risposta_corretta": "Pista",
+    "spiegazione": "Le monoposto corrono su circuiti asfaltati, alcuni ricavati nelle strade cittadine."
   },
   {
     "id": "spo_r_209",
@@ -19028,7 +19144,8 @@
       "Ian Thorpe",
       "César Cielo"
     ],
-    "risposta_corretta": "Michael Phelps"
+    "risposta_corretta": "Michael Phelps",
+    "spiegazione": "Phelps ha conquistato 28 medaglie olimpiche, di cui 23 d'oro."
   },
   {
     "id": "spo_r_210",
@@ -19041,7 +19158,8 @@
       "12 metri",
       "9 metri"
     ],
-    "risposta_corretta": "11 metri"
+    "risposta_corretta": "11 metri",
+    "spiegazione": "Il dischetto è a 11 metri dalla linea di porta."
   },
   {
     "id": "spo_a_211",
@@ -19054,7 +19172,8 @@
       "Messico",
       "Tokyo"
     ],
-    "risposta_corretta": "Roma"
+    "risposta_corretta": "Roma",
+    "spiegazione": "L'etiope Abebe Bikila vinse quella maratona correndo a piedi nudi."
   },
   {
     "id": "spo_a_212",
@@ -19067,7 +19186,8 @@
       "1",
       "7"
     ],
-    "risposta_corretta": "6"
+    "risposta_corretta": "6",
+    "spiegazione": "Dopo il touchdown si può tentare un calcio o un'azione per punti aggiuntivi."
   },
   {
     "id": "spo_r_213",
@@ -19080,20 +19200,22 @@
       "Erba",
       "Terra rossa"
     ],
-    "risposta_corretta": "Erba"
+    "risposta_corretta": "Erba",
+    "spiegazione": "È il solo torneo del Grande Slam che si gioca ancora sull'erba."
   },
   {
     "id": "spo_e_214",
     "categoria": "Sport",
     "difficolta": "esperto",
-    "domanda": "Chi ha vinto più titoli di Formula 1 (record moderno)?",
+    "domanda": "Chi detiene il record di Mondiali piloti di Formula 1?",
     "opzioni": [
       "Senna",
-      "Lewis Hamilton / Schumacher",
+      "Hamilton e Schumacher",
       "Vettel",
       "Alonso"
     ],
-    "risposta_corretta": "Lewis Hamilton / Schumacher"
+    "risposta_corretta": "Hamilton e Schumacher",
+    "spiegazione": "Lewis Hamilton e Michael Schumacher hanno vinto sette Mondiali piloti ciascuno."
   },
   {
     "id": "spo_b_215",
@@ -19106,7 +19228,8 @@
       "Rugby",
       "Volley"
     ],
-    "risposta_corretta": "Calcio"
+    "risposta_corretta": "Calcio",
+    "spiegazione": "È il principale torneo europeo per squadre di club di calcio."
   },
   {
     "id": "spo_r_216",
@@ -19119,7 +19242,8 @@
       "6",
       "5"
     ],
-    "risposta_corretta": "6"
+    "risposta_corretta": "6",
+    "spiegazione": "I sei giocatori ruotano in senso orario quando la squadra riconquista il servizio."
   },
   {
     "id": "spo_e_217",
@@ -19132,7 +19256,8 @@
       "4 discipline",
       "3 discipline"
     ],
-    "risposta_corretta": "5 discipline"
+    "risposta_corretta": "5 discipline",
+    "spiegazione": "La formula classica univa scherma, nuoto, equitazione, tiro e corsa."
   },
   {
     "id": "spo_a_218",
@@ -19145,7 +19270,8 @@
       "Tuffi",
       "Ginnastica"
     ],
-    "risposta_corretta": "Atletica (alto)"
+    "risposta_corretta": "Atletica (alto)",
+    "spiegazione": "Si scavalca l'asticella di schiena; lo rese celebre Dick Fosbury nel 1968."
   },
   {
     "id": "spo_b_219",
@@ -19158,33 +19284,36 @@
       "Francia",
       "Germania"
     ],
-    "risposta_corretta": "Italia"
+    "risposta_corretta": "Italia",
+    "spiegazione": "La Serie A a girone unico si disputa dalla stagione 1929-30."
   },
   {
     "id": "spo_r_220",
     "categoria": "Sport",
     "difficolta": "ragazzi",
-    "domanda": "Chi ha vinto i Mondiali 2006 con l'Italia?",
+    "domanda": "Contro quale nazionale l'Italia vinse la finale mondiale del 2006?",
     "opzioni": [
-      "Italia",
       "Brasile",
       "Germania",
-      "Francia"
+      "Francia",
+      "Spagna"
     ],
-    "risposta_corretta": "Italia"
+    "risposta_corretta": "Francia",
+    "spiegazione": "La partita di Berlino finì 1-1 e si decise ai rigori."
   },
   {
     "id": "spo_r_221",
     "categoria": "Sport",
     "difficolta": "ragazzi",
-    "domanda": "Il marathon misura circa…",
+    "domanda": "Quanto misura la maratona?",
     "opzioni": [
       "40 km",
       "42,195 km",
       "50 km",
       "21 km"
     ],
-    "risposta_corretta": "42,195 km"
+    "risposta_corretta": "42,195 km",
+    "spiegazione": "La distanza ufficiale fu fissata dopo le Olimpiadi di Londra del 1908."
   },
   {
     "id": "spo_a_222",
@@ -19197,7 +19326,8 @@
       "Rugby",
       "Cricket"
     ],
-    "risposta_corretta": "Tennis"
+    "risposta_corretta": "Tennis",
+    "spiegazione": "È il principale torneo di tennis per squadre nazionali maschili."
   },
   {
     "id": "spo_r_223",
@@ -19210,7 +19340,8 @@
       "Giappone",
       "Thailandia"
     ],
-    "risposta_corretta": "Giappone"
+    "risposta_corretta": "Giappone",
+    "spiegazione": "Lo fondò Jigoro Kano a Tokyo nel 1882."
   },
   {
     "id": "spo_b_224",
@@ -19223,7 +19354,8 @@
       "2",
       "3"
     ],
-    "risposta_corretta": "2"
+    "risposta_corretta": "2",
+    "spiegazione": "Ogni tempo dura 45 minuti, più il recupero."
   },
   {
     "id": "spo_r_225",
@@ -19236,7 +19368,8 @@
       "Un rigore",
       "3 gol dello stesso giocatore"
     ],
-    "risposta_corretta": "3 gol dello stesso giocatore"
+    "risposta_corretta": "3 gol dello stesso giocatore",
+    "spiegazione": "In italiano si chiama tripletta."
   },
   {
     "id": "spo_a_226",
@@ -19249,7 +19382,8 @@
       "Boston",
       "Chicago"
     ],
-    "risposta_corretta": "New York"
+    "risposta_corretta": "New York",
+    "spiegazione": "La maratona di New York si corre di solito la prima domenica di novembre."
   },
   {
     "id": "spo_a_227",
@@ -19262,7 +19396,8 @@
       "11",
       "13"
     ],
-    "risposta_corretta": "15"
+    "risposta_corretta": "15",
+    "spiegazione": "Ci sono otto avanti e sette trequarti; il rugby a 13 è una disciplina diversa."
   },
   {
     "id": "spo_b_228",
@@ -19275,7 +19410,8 @@
       "Calciatore",
       "Velocista"
     ],
-    "risposta_corretta": "Velocista"
+    "risposta_corretta": "Velocista",
+    "spiegazione": "Il giamaicano detiene i record mondiali dei 100 e dei 200 metri."
   },
   {
     "id": "spo_b_229",
@@ -19288,7 +19424,8 @@
       "Football USA",
       "Hockey"
     ],
-    "risposta_corretta": "Basket USA"
+    "risposta_corretta": "Basket USA",
+    "spiegazione": "La sigla significa National Basketball Association."
   },
   {
     "id": "spo_b_230",
@@ -19301,7 +19438,8 @@
       "Ciclistica",
       "Automobilistica"
     ],
-    "risposta_corretta": "Ciclistica"
+    "risposta_corretta": "Ciclistica",
+    "spiegazione": "La prima edizione partì da Milano nel 1909."
   },
   {
     "id": "int_b_201",
@@ -19314,20 +19452,22 @@
       "Jim Henson",
       "Hanna-Barbera"
     ],
-    "risposta_corretta": "Walt Disney"
+    "risposta_corretta": "Walt Disney",
+    "spiegazione": "Walt Disney lo creò nel 1928 insieme al disegnatore Ub Iwerks."
   },
   {
     "id": "int_b_202",
     "categoria": "Intrattenimento",
     "difficolta": "bambini",
-    "domanda": "In quale sagaa appare Harry Potter?",
+    "domanda": "In quale saga compare la scuola di Hogwarts?",
     "opzioni": [
       "Percy Jackson",
       "Narnia",
       "Harry Potter",
       "Il Signore degli Anelli"
     ],
-    "risposta_corretta": "Harry Potter"
+    "risposta_corretta": "Harry Potter",
+    "spiegazione": "Hogwarts è la scuola di magia dei romanzi di J.K. Rowling."
   },
   {
     "id": "int_r_203",
@@ -19340,7 +19480,8 @@
       "Lucas",
       "Spielberg"
     ],
-    "risposta_corretta": "James Cameron"
+    "risposta_corretta": "James Cameron",
+    "spiegazione": "Entrambi i film sono tra i maggiori incassi della storia del cinema."
   },
   {
     "id": "int_b_204",
@@ -19353,7 +19494,8 @@
       "Metropolis",
       "Central City"
     ],
-    "risposta_corretta": "Gotham City"
+    "risposta_corretta": "Gotham City",
+    "spiegazione": "Metropolis è invece la città di Superman."
   },
   {
     "id": "int_r_205",
@@ -19366,7 +19508,8 @@
       "Pink Floyd",
       "The Beatles"
     ],
-    "risposta_corretta": "Queen"
+    "risposta_corretta": "Queen",
+    "spiegazione": "Il brano, scritto da Freddie Mercury, uscì nel 1975."
   },
   {
     "id": "int_a_207",
@@ -19379,7 +19522,8 @@
       "Spielberg",
       "Tarantino"
     ],
-    "risposta_corretta": "Francis Ford Coppola"
+    "risposta_corretta": "Francis Ford Coppola",
+    "spiegazione": "Il film del 1972 è tratto dal romanzo di Mario Puzo."
   },
   {
     "id": "int_r_208",
@@ -19392,7 +19536,8 @@
       "Lost",
       "Stranger Things"
     ],
-    "risposta_corretta": "Stranger Things"
+    "risposta_corretta": "Stranger Things",
+    "spiegazione": "Hawkins è una cittadina immaginaria dell'Indiana."
   },
   {
     "id": "int_b_209",
@@ -19405,20 +19550,22 @@
       "Sony",
       "Microsoft"
     ],
-    "risposta_corretta": "Nintendo"
+    "risposta_corretta": "Nintendo",
+    "spiegazione": "Comparve in Donkey Kong nel 1981, con il nome di Jumpman."
   },
   {
     "id": "int_a_210",
     "categoria": "Intrattenimento",
     "difficolta": "adulti",
-    "domanda": "Chi ha scritto le canzoni dei Beatles come membro principale con McCartney?",
+    "domanda": "Chi scriveva con Paul McCartney gran parte delle canzoni dei Beatles?",
     "opzioni": [
       "Ringo Starr",
       "John Lennon",
       "Brian Epstein",
       "George Harrison"
     ],
-    "risposta_corretta": "John Lennon"
+    "risposta_corretta": "John Lennon",
+    "spiegazione": "La coppia firmava i brani come Lennon-McCartney."
   },
   {
     "id": "int_b_211",
@@ -19431,20 +19578,22 @@
       "Svizzera",
       "Italia"
     ],
-    "risposta_corretta": "Italia"
+    "risposta_corretta": "Italia",
+    "spiegazione": "Si tiene nella città ligure di Sanremo dal 1951."
   },
   {
     "id": "int_a_212",
     "categoria": "Intrattenimento",
     "difficolta": "adulti",
-    "domanda": "Quale film ha come protagonista un clown assassinio a Derry?",
+    "domanda": "Quale film ha per protagonista un clown assassino a Derry?",
     "opzioni": [
       "Scream",
       "IT",
       "Halloween",
       "Saw"
     ],
-    "risposta_corretta": "IT"
+    "risposta_corretta": "IT",
+    "spiegazione": "Il film è tratto dal romanzo di Stephen King."
   },
   {
     "id": "int_r_213",
@@ -19457,7 +19606,8 @@
       "C.S. Lewis",
       "Rowling"
     ],
-    "risposta_corretta": "J.R.R. Tolkien"
+    "risposta_corretta": "J.R.R. Tolkien",
+    "spiegazione": "Il romanzo uscì in tre volumi tra il 1954 e il 1955."
   },
   {
     "id": "int_e_214",
@@ -19470,7 +19620,8 @@
       "1901",
       "1923"
     ],
-    "risposta_corretta": "1923"
+    "risposta_corretta": "1923",
+    "spiegazione": "La fondarono a Los Angeles i fratelli Walt e Roy Disney."
   },
   {
     "id": "int_b_215",
@@ -19483,7 +19634,8 @@
       "Naruto",
       "Dragon Ball"
     ],
-    "risposta_corretta": "Dragon Ball"
+    "risposta_corretta": "Dragon Ball",
+    "spiegazione": "La serie nasce dal manga di Akira Toriyama."
   },
   {
     "id": "int_a_216",
@@ -19496,7 +19648,8 @@
       "Visconti",
       "Antonioni"
     ],
-    "risposta_corretta": "Fellini"
+    "risposta_corretta": "Fellini",
+    "spiegazione": "Il film del 1960 ha reso celebre la scena nella Fontana di Trevi."
   },
   {
     "id": "int_b_217",
@@ -19509,7 +19662,8 @@
       "Freddie Mercury",
       "Madonna"
     ],
-    "risposta_corretta": "Michael Jackson"
+    "risposta_corretta": "Michael Jackson",
+    "spiegazione": "La canzone dà il titolo all'album del 1982, tra i più venduti di sempre."
   },
   {
     "id": "int_r_218",
@@ -19522,7 +19676,8 @@
       "Agatha Christie",
       "Dickens"
     ],
-    "risposta_corretta": "Arthur Conan Doyle"
+    "risposta_corretta": "Arthur Conan Doyle",
+    "spiegazione": "Il detective esordì nel romanzo Uno studio in rosso, del 1887."
   },
   {
     "id": "int_e_219",
@@ -19535,7 +19690,8 @@
       "Parasite",
       "Once Upon a Time in Hollywood"
     ],
-    "risposta_corretta": "Parasite"
+    "risposta_corretta": "Parasite",
+    "spiegazione": "Fu il primo film non in lingua inglese a vincere il premio principale."
   },
   {
     "id": "int_b_220",
@@ -19548,7 +19704,8 @@
       "Documentari",
       "Musical"
     ],
-    "risposta_corretta": "Animazione"
+    "risposta_corretta": "Animazione",
+    "spiegazione": "Il suo Toy Story, del 1995, fu il primo lungometraggio tutto al computer."
   },
   {
     "id": "int_r_221",
@@ -19561,7 +19718,8 @@
       "Mike Judge",
       "Matt Groening"
     ],
-    "risposta_corretta": "Matt Groening"
+    "risposta_corretta": "Matt Groening",
+    "spiegazione": "La serie va in onda negli Stati Uniti dal 1989."
   },
   {
     "id": "int_b_222",
@@ -19574,20 +19732,22 @@
       "Nintendo",
       "Sony"
     ],
-    "risposta_corretta": "Nintendo"
+    "risposta_corretta": "Nintendo",
+    "spiegazione": "Il primo episodio uscì in Giappone nel 1986, ideato da Shigeru Miyamoto."
   },
   {
     "id": "int_r_223",
     "categoria": "Intrattenimento",
     "difficolta": "ragazzi",
-    "domanda": "Quale serie Netflix racconta la casa di carta e le rapine?",
+    "domanda": "Quale serie spagnola segue i rapinatori guidati dal Professore?",
     "opzioni": [
       "Narcos",
       "La Casa di Carta",
       "Dark",
       "Elite"
     ],
-    "risposta_corretta": "La Casa di Carta"
+    "risposta_corretta": "La Casa di Carta",
+    "spiegazione": "La banda usa nomi di città e tute rosse con maschere di Dalí."
   },
   {
     "id": "int_a_224",
@@ -19600,7 +19760,8 @@
       "Nolan",
       "Tarantino"
     ],
-    "risposta_corretta": "Tarantino"
+    "risposta_corretta": "Tarantino",
+    "spiegazione": "Il film vinse la Palma d'oro a Cannes nel 1994."
   },
   {
     "id": "int_a_225",
@@ -19613,7 +19774,8 @@
       "Brontë",
       "Jane Austen"
     ],
-    "risposta_corretta": "Jane Austen"
+    "risposta_corretta": "Jane Austen",
+    "spiegazione": "Il romanzo fu pubblicato nel 1813."
   },
   {
     "id": "int_r_226",
@@ -19626,7 +19788,8 @@
       "Cinema",
       "Musica"
     ],
-    "risposta_corretta": "Cinema"
+    "risposta_corretta": "Cinema",
+    "spiegazione": "Il premio più importante è la Palma d'oro."
   },
   {
     "id": "int_b_227",
@@ -19639,7 +19802,8 @@
       "Batman",
       "Superman"
     ],
-    "risposta_corretta": "Superman"
+    "risposta_corretta": "Superman",
+    "spiegazione": "Clark Kent è il giornalista sotto le cui vesti si nasconde l'eroe."
   },
   {
     "id": "int_a_228",
@@ -19652,7 +19816,8 @@
       "Don Draper",
       "Tony Soprano"
     ],
-    "risposta_corretta": "Walter White"
+    "risposta_corretta": "Walter White",
+    "spiegazione": "Un professore di chimica malato si mette a produrre metanfetamine."
   },
   {
     "id": "int_a_229",
@@ -19665,7 +19830,8 @@
       "Ennio Morricone",
       "Hans Zimmer"
     ],
-    "risposta_corretta": "John Williams"
+    "risposta_corretta": "John Williams",
+    "spiegazione": "Ha vinto cinque premi Oscar."
   },
   {
     "id": "int_b_230",
@@ -19678,7 +19844,8 @@
       "Cantante",
       "Attore comico italiano"
     ],
-    "risposta_corretta": "Attore comico italiano"
+    "risposta_corretta": "Attore comico italiano",
+    "spiegazione": "Totò, principe Antonio de Curtis, era di Napoli e girò circa cento film."
   },
   {
     "id": "geo_cap_006",
@@ -20741,7 +20908,8 @@
       "Boccaccio",
       "Ariosto"
     ],
-    "risposta_corretta": "Dante Alighieri"
+    "risposta_corretta": "Dante Alighieri",
+    "spiegazione": "Il poema è diviso in Inferno, Purgatorio e Paradiso."
   },
   {
     "id": "art_au_002",
@@ -20754,7 +20922,8 @@
       "Leopardi",
       "Pirandello"
     ],
-    "risposta_corretta": "Alessandro Manzoni"
+    "risposta_corretta": "Alessandro Manzoni",
+    "spiegazione": "La versione definitiva uscì tra il 1840 e il 1842."
   },
   {
     "id": "art_au_003",
@@ -20767,7 +20936,8 @@
       "Dickens",
       "Byron"
     ],
-    "risposta_corretta": "William Shakespeare"
+    "risposta_corretta": "William Shakespeare",
+    "spiegazione": "La tragedia è ambientata a Verona."
   },
   {
     "id": "art_au_004",
@@ -20780,7 +20950,8 @@
       "Shelley",
       "Woolf"
     ],
-    "risposta_corretta": "Jane Austen"
+    "risposta_corretta": "Jane Austen",
+    "spiegazione": "La protagonista del romanzo è Elizabeth Bennet."
   },
   {
     "id": "art_au_005",
@@ -20793,7 +20964,8 @@
       "Moravia",
       "Tabucchi"
     ],
-    "risposta_corretta": "Umberto Eco"
+    "risposta_corretta": "Umberto Eco",
+    "spiegazione": "È un giallo ambientato in un'abbazia medievale."
   },
   {
     "id": "art_au_006",
@@ -20806,7 +20978,8 @@
       "Bradbury",
       "Asimov"
     ],
-    "risposta_corretta": "George Orwell"
+    "risposta_corretta": "George Orwell",
+    "spiegazione": "Il romanzo del 1949 ha reso famosa la figura del Grande Fratello."
   },
   {
     "id": "art_au_007",
@@ -20819,7 +20992,8 @@
       "Hugo",
       "Camus"
     ],
-    "risposta_corretta": "Antoine de Saint-Exupéry"
+    "risposta_corretta": "Antoine de Saint-Exupéry",
+    "spiegazione": "L'autore era anche un aviatore."
   },
   {
     "id": "art_au_008",
@@ -20832,7 +21006,8 @@
       "Lewis",
       "Pullman"
     ],
-    "risposta_corretta": "J.K. Rowling"
+    "risposta_corretta": "J.K. Rowling",
+    "spiegazione": "È il primo libro della saga, uscito nel 1997."
   },
   {
     "id": "art_au_009",
@@ -20845,7 +21020,8 @@
       "Martin",
       "Rowling"
     ],
-    "risposta_corretta": "J.R.R. Tolkien"
+    "risposta_corretta": "J.R.R. Tolkien",
+    "spiegazione": "Tolkien insegnava lingua e letteratura inglese a Oxford."
   },
   {
     "id": "art_au_010",
@@ -20858,7 +21034,8 @@
       "Borges",
       "García Márquez"
     ],
-    "risposta_corretta": "Miguel de Cervantes"
+    "risposta_corretta": "Miguel de Cervantes",
+    "spiegazione": "La prima parte fu pubblicata nel 1605."
   },
   {
     "id": "spo_x_001",
@@ -20871,7 +21048,8 @@
       "7",
       "4"
     ],
-    "risposta_corretta": "5"
+    "risposta_corretta": "5",
+    "spiegazione": "Sono un portiere e quattro giocatori di movimento."
   },
   {
     "id": "spo_x_002",
@@ -20884,7 +21062,8 @@
       "30",
       "35"
     ],
-    "risposta_corretta": "45"
+    "risposta_corretta": "45",
+    "spiegazione": "La partita dura così 90 minuti, più il recupero."
   },
   {
     "id": "spo_x_003",
@@ -20897,7 +21076,8 @@
       "2,50 m",
       "2,00 m"
     ],
-    "risposta_corretta": "2,43 m"
+    "risposta_corretta": "2,43 m",
+    "spiegazione": "Per le donne la rete è più bassa: 2,24 metri."
   },
   {
     "id": "spo_x_004",
@@ -20910,7 +21090,8 @@
       "3",
       "7"
     ],
-    "risposta_corretta": "5"
+    "risposta_corretta": "5",
+    "spiegazione": "Dopo la meta, la trasformazione può aggiungere 2 punti."
   },
   {
     "id": "spo_x_005",
@@ -20923,7 +21104,8 @@
       "100 m",
       "33 m"
     ],
-    "risposta_corretta": "50 m"
+    "risposta_corretta": "50 m",
+    "spiegazione": "La vasca corta, usata in altre gare, misura 25 metri."
   },
   {
     "id": "spo_x_006",
@@ -20936,7 +21118,8 @@
       "12",
       "15"
     ],
-    "risposta_corretta": "18"
+    "risposta_corretta": "18",
+    "spiegazione": "Molti campi hanno anche percorsi ridotti da 9 buche."
   },
   {
     "id": "spo_x_007",
@@ -20949,7 +21132,8 @@
       "15",
       "8"
     ],
-    "risposta_corretta": "12"
+    "risposta_corretta": "12",
+    "spiegazione": "Nelle gare internazionali FIBA i quarti durano invece 10 minuti."
   },
   {
     "id": "spo_x_008",
@@ -20962,7 +21146,8 @@
       "Pit stop",
       "Partenza"
     ],
-    "risposta_corretta": "Fine gara"
+    "risposta_corretta": "Fine gara",
+    "spiegazione": "La bandiera a scacchi bianchi e neri saluta prima il vincitore."
   },
   {
     "id": "int_x_001",
@@ -20975,7 +21160,8 @@
       "Gotham",
       "Vulcan"
     ],
-    "risposta_corretta": "Krypton"
+    "risposta_corretta": "Krypton",
+    "spiegazione": "Il pianeta esplose poco dopo la partenza del piccolo Kal-El."
   },
   {
     "id": "int_x_002",
@@ -20988,7 +21174,8 @@
       "Hagrid",
       "Snape"
     ],
-    "risposta_corretta": "Albus Silente"
+    "risposta_corretta": "Albus Silente",
+    "spiegazione": "È il preside di Hogwarts."
   },
   {
     "id": "int_x_003",
@@ -21001,7 +21188,8 @@
       "Basso",
       "Pianoforte"
     ],
-    "risposta_corretta": "Batteria"
+    "risposta_corretta": "Batteria",
+    "spiegazione": "La batteria riunisce tamburi e piatti."
   },
   {
     "id": "int_x_004",
@@ -21014,7 +21202,8 @@
       "Yoda",
       "Han Solo"
     ],
-    "risposta_corretta": "Darth Vader"
+    "risposta_corretta": "Darth Vader",
+    "spiegazione": "La rivelazione arriva nel film L'Impero colpisce ancora."
   },
   {
     "id": "int_x_005",
@@ -21027,7 +21216,8 @@
       "Tassorosso",
       "Corvonero"
     ],
-    "risposta_corretta": "Grifondoro"
+    "risposta_corretta": "Grifondoro",
+    "spiegazione": "I colori della casa sono il rosso e l'oro."
   },
   {
     "id": "geo_reg_001",
@@ -21222,7 +21412,8 @@
       "3",
       "4"
     ],
-    "risposta_corretta": "1"
+    "risposta_corretta": "1",
+    "spiegazione": "È il pianeta più piccolo e più vicino al Sole."
   },
   {
     "id": "sci_pl_002",
@@ -21235,7 +21426,8 @@
       "3",
       "4"
     ],
-    "risposta_corretta": "2"
+    "risposta_corretta": "2",
+    "spiegazione": "È il pianeta più caldo, per il forte effetto serra."
   },
   {
     "id": "sci_pl_003",
@@ -21248,7 +21440,8 @@
       "2",
       "4"
     ],
-    "risposta_corretta": "3"
+    "risposta_corretta": "3",
+    "spiegazione": "Dista in media circa 150 milioni di chilometri dal Sole."
   },
   {
     "id": "sci_pl_004",
@@ -21261,7 +21454,8 @@
       "2",
       "3"
     ],
-    "risposta_corretta": "4"
+    "risposta_corretta": "4",
+    "spiegazione": "È detto il pianeta rosso per gli ossidi di ferro."
   },
   {
     "id": "sci_pl_005",
@@ -21274,7 +21468,8 @@
       "2",
       "3"
     ],
-    "risposta_corretta": "5"
+    "risposta_corretta": "5",
+    "spiegazione": "È il pianeta più grande del sistema solare."
   },
   {
     "id": "sci_pl_006",
@@ -21287,7 +21482,8 @@
       "2",
       "3"
     ],
-    "risposta_corretta": "6"
+    "risposta_corretta": "6",
+    "spiegazione": "È famoso per il suo vistoso sistema di anelli."
   },
   {
     "id": "sci_pl_007",
@@ -21300,7 +21496,8 @@
       "2",
       "3"
     ],
-    "risposta_corretta": "7"
+    "risposta_corretta": "7",
+    "spiegazione": "Ruota quasi coricato su un fianco."
   },
   {
     "id": "sci_pl_008",
@@ -21313,7 +21510,8 @@
       "2",
       "3"
     ],
-    "risposta_corretta": "8"
+    "risposta_corretta": "8",
+    "spiegazione": "È il pianeta più lontano; la sua orbita dura circa 165 anni."
   },
   {
     "id": "gen_001",
@@ -21340,7 +21538,8 @@
       "A positivo",
       "B negativo"
     ],
-    "risposta_corretta": "AB positivo"
+    "risposta_corretta": "AB positivo",
+    "spiegazione": "Chi è AB positivo non ha anticorpi contro gli antigeni A, B e Rh."
   },
   {
     "id": "gen_003",
@@ -21353,7 +21552,8 @@
       "Newton",
       "Volt"
     ],
-    "risposta_corretta": "Watt"
+    "risposta_corretta": "Watt",
+    "spiegazione": "Un watt equivale a un joule al secondo."
   },
   {
     "id": "gen_004",
@@ -21366,7 +21566,8 @@
       "Nulla",
       "Variabile"
     ],
-    "risposta_corretta": "Positiva"
+    "risposta_corretta": "Positiva",
+    "spiegazione": "Ha carica uguale e opposta a quella dell'elettrone."
   },
   {
     "id": "gen_005",
@@ -21379,7 +21580,8 @@
       "Velocità luce",
       "Carica e"
     ],
-    "risposta_corretta": "Quanto di azione"
+    "risposta_corretta": "Quanto di azione",
+    "spiegazione": "Lega l'energia di un fotone alla sua frequenza."
   },
   {
     "id": "gen_006",
@@ -21392,7 +21594,8 @@
       "Europa",
       "America"
     ],
-    "risposta_corretta": "Asia"
+    "risposta_corretta": "Asia",
+    "spiegazione": "In Asia vive più della metà dell'umanità."
   },
   {
     "id": "gen_007",
@@ -21405,7 +21608,8 @@
       "Spagna",
       "Danimarca"
     ],
-    "risposta_corretta": "Italia"
+    "risposta_corretta": "Italia",
+    "spiegazione": "La forma dello stivale è disegnata da Calabria e Puglia."
   },
   {
     "id": "gen_008",
@@ -21418,7 +21622,8 @@
       "Roma",
       "New York"
     ],
-    "risposta_corretta": "Greenwich"
+    "risposta_corretta": "Greenwich",
+    "spiegazione": "L'osservatorio di Greenwich è a Londra; la scelta risale al 1884."
   },
   {
     "id": "gen_010",
@@ -21431,7 +21636,8 @@
       "Ade",
       "Apollo"
     ],
-    "risposta_corretta": "Poseidone"
+    "risposta_corretta": "Poseidone",
+    "spiegazione": "I Romani lo identificavano con Nettuno."
   },
   {
     "id": "gen_011",
@@ -21444,7 +21650,8 @@
       "1812",
       "1821"
     ],
-    "risposta_corretta": "1815"
+    "risposta_corretta": "1815",
+    "spiegazione": "Napoleone fu sconfitto il 18 giugno, in Belgio."
   },
   {
     "id": "gen_012",
@@ -21457,7 +21664,8 @@
       "9",
       "3"
     ],
-    "risposta_corretta": "7"
+    "risposta_corretta": "7",
+    "spiegazione": "La tastiera moderna ha 88 tasti: poco più di sette ottave."
   },
   {
     "id": "gen_013",
@@ -21470,7 +21678,8 @@
       "Urlo",
       "Guernica"
     ],
-    "risposta_corretta": "Gioconda"
+    "risposta_corretta": "Gioconda",
+    "spiegazione": "Il ritratto di Leonardo è la sua opera più visitata."
   },
   {
     "id": "gen_014",
@@ -21480,10 +21689,11 @@
     "opzioni": [
       "I piedi",
       "Le mani",
-      "La testa solo",
+      "Solo la testa",
       "Una mazza"
     ],
-    "risposta_corretta": "I piedi"
+    "risposta_corretta": "I piedi",
+    "spiegazione": "Il portiere può usare le mani, ma solo nella propria area."
   },
   {
     "id": "gen_015",
@@ -21496,514 +21706,540 @@
       "Baseball",
       "Bowling"
     ],
-    "risposta_corretta": "Golf"
-  },
-  {
-    "id": "geo_co_001",
-    "categoria": "Geografia",
-    "difficolta": "bambini",
-    "domanda": "In quale continente si trova: Egitto?",
-    "opzioni": [
-      "Africa",
-      "Oceania",
-      "Europa",
-      "America del Nord"
-    ],
-    "risposta_corretta": "Africa"
+    "risposta_corretta": "Golf",
+    "spiegazione": "Significa mandare la palla in buca con un solo colpo."
   },
   {
     "id": "geo_co_002",
     "categoria": "Geografia",
     "difficolta": "bambini",
-    "domanda": "In quale continente si trova: Nigeria?",
+    "domanda": "In quale continente si trova la Nigeria?",
     "opzioni": [
       "Africa",
       "Oceania",
       "Europa",
       "America del Nord"
     ],
-    "risposta_corretta": "Africa"
+    "risposta_corretta": "Africa",
+    "spiegazione": "È il paese africano più popoloso."
   },
   {
     "id": "geo_co_003",
     "categoria": "Geografia",
     "difficolta": "bambini",
-    "domanda": "In quale continente si trova: Kenya?",
+    "domanda": "In quale continente si trova il Kenya?",
     "opzioni": [
       "Africa",
       "Oceania",
       "Europa",
       "America del Nord"
     ],
-    "risposta_corretta": "Africa"
+    "risposta_corretta": "Africa",
+    "spiegazione": "Si affaccia sull'oceano Indiano ed è attraversato dall'equatore."
   },
   {
     "id": "geo_co_004",
     "categoria": "Geografia",
     "difficolta": "bambini",
-    "domanda": "In quale continente si trova: Marocco?",
+    "domanda": "In quale continente si trova il Marocco?",
     "opzioni": [
       "Africa",
       "Oceania",
       "Europa",
       "America del Nord"
     ],
-    "risposta_corretta": "Africa"
+    "risposta_corretta": "Africa",
+    "spiegazione": "È separato dalla Spagna dallo stretto di Gibilterra."
   },
   {
     "id": "geo_co_005",
     "categoria": "Geografia",
     "difficolta": "bambini",
-    "domanda": "In quale continente si trova: Francia?",
+    "domanda": "In quale continente si trova la Francia?",
     "opzioni": [
       "Europa",
       "Oceania",
       "America del Nord",
       "Africa"
     ],
-    "risposta_corretta": "Europa"
+    "risposta_corretta": "Europa",
+    "spiegazione": "Ha coste sia sull'Atlantico sia sul Mediterraneo."
   },
   {
     "id": "geo_co_006",
     "categoria": "Geografia",
     "difficolta": "bambini",
-    "domanda": "In quale continente si trova: Germania?",
+    "domanda": "In quale continente si trova la Germania?",
     "opzioni": [
       "Europa",
       "Oceania",
       "America del Nord",
       "Africa"
     ],
-    "risposta_corretta": "Europa"
+    "risposta_corretta": "Europa",
+    "spiegazione": "Confina con nove paesi."
   },
   {
     "id": "geo_co_007",
     "categoria": "Geografia",
     "difficolta": "bambini",
-    "domanda": "In quale continente si trova: Spagna?",
+    "domanda": "In quale continente si trova la Spagna?",
     "opzioni": [
       "Europa",
       "Oceania",
       "America del Nord",
       "Africa"
     ],
-    "risposta_corretta": "Europa"
+    "risposta_corretta": "Europa",
+    "spiegazione": "Occupa gran parte della penisola iberica."
   },
   {
     "id": "geo_co_008",
     "categoria": "Geografia",
     "difficolta": "bambini",
-    "domanda": "In quale continente si trova: Polonia?",
+    "domanda": "In quale continente si trova la Polonia?",
     "opzioni": [
       "Europa",
       "Oceania",
       "America del Nord",
       "Africa"
     ],
-    "risposta_corretta": "Europa"
+    "risposta_corretta": "Europa",
+    "spiegazione": "Si affaccia a nord sul mar Baltico."
   },
   {
     "id": "geo_co_009",
     "categoria": "Geografia",
     "difficolta": "bambini",
-    "domanda": "In quale continente si trova: Cina?",
+    "domanda": "In quale continente si trova la Cina?",
     "opzioni": [
       "Asia",
       "Oceania",
       "Europa",
       "America del Nord"
     ],
-    "risposta_corretta": "Asia"
+    "risposta_corretta": "Asia",
+    "spiegazione": "È uno dei paesi più vasti e popolosi del mondo."
   },
   {
     "id": "geo_co_010",
     "categoria": "Geografia",
     "difficolta": "bambini",
-    "domanda": "In quale continente si trova: India?",
+    "domanda": "In quale continente si trova l'India?",
     "opzioni": [
       "Asia",
       "Oceania",
       "Europa",
       "America del Nord"
     ],
-    "risposta_corretta": "Asia"
+    "risposta_corretta": "Asia",
+    "spiegazione": "È il paese più popoloso del mondo."
   },
   {
     "id": "geo_co_011",
     "categoria": "Geografia",
     "difficolta": "bambini",
-    "domanda": "In quale continente si trova: Giappone?",
+    "domanda": "In quale continente si trova il Giappone?",
     "opzioni": [
       "Asia",
       "Oceania",
       "Europa",
       "America del Nord"
     ],
-    "risposta_corretta": "Asia"
+    "risposta_corretta": "Asia",
+    "spiegazione": "È un arcipelago al largo delle coste orientali."
   },
   {
     "id": "geo_co_012",
     "categoria": "Geografia",
     "difficolta": "bambini",
-    "domanda": "In quale continente si trova: Thailandia?",
+    "domanda": "In quale continente si trova la Thailandia?",
     "opzioni": [
       "Asia",
       "Oceania",
       "Europa",
       "America del Nord"
     ],
-    "risposta_corretta": "Asia"
+    "risposta_corretta": "Asia",
+    "spiegazione": "Si trova nel sud-est, nella penisola indocinese."
   },
   {
     "id": "geo_co_013",
     "categoria": "Geografia",
     "difficolta": "bambini",
-    "domanda": "In quale continente si trova: Brasile?",
+    "domanda": "In quale continente si trova il Brasile?",
     "opzioni": [
       "America del Sud",
       "Oceania",
       "Europa",
       "America del Nord"
     ],
-    "risposta_corretta": "America del Sud"
+    "risposta_corretta": "America del Sud",
+    "spiegazione": "È il paese più esteso e popoloso di quella parte del mondo."
   },
   {
     "id": "geo_co_014",
     "categoria": "Geografia",
     "difficolta": "bambini",
-    "domanda": "In quale continente si trova: Argentina?",
+    "domanda": "In quale continente si trova l'Argentina?",
     "opzioni": [
       "America del Sud",
       "Oceania",
       "Europa",
       "America del Nord"
     ],
-    "risposta_corretta": "America del Sud"
+    "risposta_corretta": "America del Sud",
+    "spiegazione": "Si estende dalle Ande all'oceano Atlantico."
   },
   {
     "id": "geo_co_015",
     "categoria": "Geografia",
     "difficolta": "bambini",
-    "domanda": "In quale continente si trova: Cile?",
+    "domanda": "In quale continente si trova il Cile?",
     "opzioni": [
       "America del Sud",
       "Oceania",
       "Europa",
       "America del Nord"
     ],
-    "risposta_corretta": "America del Sud"
+    "risposta_corretta": "America del Sud",
+    "spiegazione": "È una lunga striscia di terra tra le Ande e il Pacifico."
   },
   {
     "id": "geo_co_016",
     "categoria": "Geografia",
     "difficolta": "bambini",
-    "domanda": "In quale continente si trova: Canada?",
+    "domanda": "In quale continente si trova il Canada?",
     "opzioni": [
       "America del Nord",
       "Oceania",
       "Europa",
       "Africa"
     ],
-    "risposta_corretta": "America del Nord"
+    "risposta_corretta": "America del Nord",
+    "spiegazione": "È il secondo paese più grande del mondo per superficie."
   },
   {
     "id": "geo_co_017",
     "categoria": "Geografia",
     "difficolta": "bambini",
-    "domanda": "In quale continente si trova: Messico?",
+    "domanda": "In quale continente si trova il Messico?",
     "opzioni": [
       "America del Nord",
       "Oceania",
       "Europa",
       "Africa"
     ],
-    "risposta_corretta": "America del Nord"
+    "risposta_corretta": "America del Nord",
+    "spiegazione": "Confina a nord con gli Stati Uniti."
   },
   {
     "id": "geo_co_018",
     "categoria": "Geografia",
     "difficolta": "bambini",
-    "domanda": "In quale continente si trova: USA?",
+    "domanda": "In quale continente si trovano gli Stati Uniti?",
     "opzioni": [
       "America del Nord",
       "Oceania",
       "Europa",
       "Africa"
     ],
-    "risposta_corretta": "America del Nord"
+    "risposta_corretta": "America del Nord",
+    "spiegazione": "Occupa la fascia centrale, oltre ad Alaska e Hawaii."
   },
   {
     "id": "geo_co_019",
     "categoria": "Geografia",
     "difficolta": "bambini",
-    "domanda": "In quale continente si trova: Australia?",
+    "domanda": "In quale continente si trova l'Australia?",
     "opzioni": [
       "Oceania",
       "Europa",
       "America del Nord",
       "Africa"
     ],
-    "risposta_corretta": "Oceania"
+    "risposta_corretta": "Oceania",
+    "spiegazione": "È insieme uno Stato e la massa di terra principale dell'area."
   },
   {
     "id": "geo_co_020",
     "categoria": "Geografia",
     "difficolta": "bambini",
-    "domanda": "In quale continente si trova: Nuova Zelanda?",
+    "domanda": "In quale continente si trova la Nuova Zelanda?",
     "opzioni": [
       "Oceania",
       "Europa",
       "America del Nord",
       "Africa"
     ],
-    "risposta_corretta": "Oceania"
+    "risposta_corretta": "Oceania",
+    "spiegazione": "È formata da due isole principali nel Pacifico."
   },
   {
     "id": "geo_rv_000",
     "categoria": "Geografia",
     "difficolta": "ragazzi",
-    "domanda": "In quale mare/oceano sfocia principalmente il fiume Nilo?",
+    "domanda": "Dove sfocia principalmente il Nilo?",
     "opzioni": [
       "Mar Baltico",
       "Mar Rosso",
       "Mediterraneo",
       "Oceano Pacifico"
     ],
-    "risposta_corretta": "Mediterraneo"
+    "risposta_corretta": "Mediterraneo",
+    "spiegazione": "Il suo ampio delta si apre a nord del Cairo."
   },
   {
     "id": "geo_rv_001",
     "categoria": "Geografia",
     "difficolta": "ragazzi",
-    "domanda": "In quale mare/oceano sfocia principalmente il fiume Amazzonia?",
+    "domanda": "Dove sfocia principalmente il Rio delle Amazzoni?",
     "opzioni": [
       "Oceano Pacifico",
       "Mar Rosso",
       "Mar Baltico",
       "Atlantico"
     ],
-    "risposta_corretta": "Atlantico"
+    "risposta_corretta": "Atlantico",
+    "spiegazione": "È il fiume con la maggiore portata d'acqua al mondo."
   },
   {
     "id": "geo_rv_002",
     "categoria": "Geografia",
     "difficolta": "ragazzi",
-    "domanda": "In quale mare/oceano sfocia principalmente il fiume Yangtze?",
+    "domanda": "Dove sfocia principalmente il Yangtze?",
     "opzioni": [
       "Mar Baltico",
       "Mar Rosso",
-      "Oceano Pacifico",
-      "Cina orientale"
+      "Oceano Indiano",
+      "Mar Cinese Orientale"
     ],
-    "risposta_corretta": "Cina orientale"
+    "risposta_corretta": "Mar Cinese Orientale",
+    "spiegazione": "La foce si trova vicino a Shanghai."
   },
   {
     "id": "geo_rv_003",
     "categoria": "Geografia",
     "difficolta": "ragazzi",
-    "domanda": "In quale mare/oceano sfocia principalmente il fiume Mississippi?",
+    "domanda": "Dove sfocia principalmente il Mississippi?",
     "opzioni": [
       "Golfo del Messico",
       "Mar Rosso",
       "Mar Baltico",
       "Oceano Pacifico"
     ],
-    "risposta_corretta": "Golfo del Messico"
+    "risposta_corretta": "Golfo del Messico",
+    "spiegazione": "Il delta è a sud di New Orleans."
   },
   {
     "id": "geo_rv_004",
     "categoria": "Geografia",
     "difficolta": "ragazzi",
-    "domanda": "In quale mare/oceano sfocia principalmente il fiume Danubio?",
+    "domanda": "Dove sfocia principalmente il Danubio?",
     "opzioni": [
       "Oceano Pacifico",
       "Mar Baltico",
       "Mar Rosso",
       "Mar Nero"
     ],
-    "risposta_corretta": "Mar Nero"
+    "risposta_corretta": "Mar Nero",
+    "spiegazione": "Il delta si trova tra Romania e Ucraina."
   },
   {
     "id": "geo_rv_005",
     "categoria": "Geografia",
     "difficolta": "ragazzi",
-    "domanda": "In quale mare/oceano sfocia principalmente il fiume Reno?",
+    "domanda": "Dove sfocia principalmente il Reno?",
     "opzioni": [
       "Mar Rosso",
       "Mare del Nord",
       "Oceano Pacifico",
       "Mar Baltico"
     ],
-    "risposta_corretta": "Mare del Nord"
+    "risposta_corretta": "Mare del Nord",
+    "spiegazione": "Sfocia nei Paesi Bassi, vicino a Rotterdam."
   },
   {
     "id": "geo_rv_006",
     "categoria": "Geografia",
     "difficolta": "ragazzi",
-    "domanda": "In quale mare/oceano sfocia principalmente il fiume Volga?",
+    "domanda": "Dove sfocia principalmente il Volga?",
     "opzioni": [
       "Mar Baltico",
       "Mar Caspio",
       "Mar Rosso",
       "Oceano Pacifico"
     ],
-    "risposta_corretta": "Mar Caspio"
+    "risposta_corretta": "Mar Caspio",
+    "spiegazione": "Il Caspio è un mare chiuso, il più grande lago del mondo."
   },
   {
     "id": "geo_rv_007",
     "categoria": "Geografia",
     "difficolta": "ragazzi",
-    "domanda": "In quale mare/oceano sfocia principalmente il fiume Gange?",
+    "domanda": "Dove sfocia principalmente il Gange?",
     "opzioni": [
       "Golfo del Bengala",
       "Mar Baltico",
       "Mar Rosso",
       "Oceano Pacifico"
     ],
-    "risposta_corretta": "Golfo del Bengala"
+    "risposta_corretta": "Golfo del Bengala",
+    "spiegazione": "Forma con il Brahmaputra un immenso delta."
   },
   {
     "id": "geo_rv_008",
     "categoria": "Geografia",
     "difficolta": "ragazzi",
-    "domanda": "In quale mare/oceano sfocia principalmente il fiume Mekong?",
+    "domanda": "Dove sfocia principalmente il Mekong?",
     "opzioni": [
       "Mar Rosso",
-      "Oceano Pacifico",
+      "Oceano Indiano",
       "Mar Baltico",
       "Mar Cinese Meridionale"
     ],
-    "risposta_corretta": "Mar Cinese Meridionale"
+    "risposta_corretta": "Mar Cinese Meridionale",
+    "spiegazione": "Il delta si trova nel sud del Vietnam."
   },
   {
     "id": "geo_rv_009",
     "categoria": "Geografia",
     "difficolta": "ragazzi",
-    "domanda": "In quale mare/oceano sfocia principalmente il fiume Congo?",
+    "domanda": "Dove sfocia principalmente il Congo?",
     "opzioni": [
       "Mar Baltico",
       "Mar Rosso",
       "Oceano Pacifico",
       "Atlantico"
     ],
-    "risposta_corretta": "Atlantico"
+    "risposta_corretta": "Atlantico",
+    "spiegazione": "La sua corrente spinge acqua dolce molto al largo."
   },
   {
     "id": "geo_rv_010",
     "categoria": "Geografia",
     "difficolta": "ragazzi",
-    "domanda": "In quale mare/oceano sfocia principalmente il fiume Niger?",
+    "domanda": "Dove sfocia principalmente il Niger?",
     "opzioni": [
       "Golfo di Guinea",
       "Oceano Pacifico",
       "Mar Rosso",
       "Mar Baltico"
     ],
-    "risposta_corretta": "Golfo di Guinea"
+    "risposta_corretta": "Golfo di Guinea",
+    "spiegazione": "Il suo grande delta è in Nigeria."
   },
   {
     "id": "geo_rv_011",
     "categoria": "Geografia",
     "difficolta": "ragazzi",
-    "domanda": "In quale mare/oceano sfocia principalmente il fiume Eufrate?",
+    "domanda": "Dove sfocia principalmente il Eufrate?",
     "opzioni": [
       "Golfo Persico",
       "Oceano Pacifico",
       "Mar Rosso",
       "Mar Baltico"
     ],
-    "risposta_corretta": "Golfo Persico"
+    "risposta_corretta": "Golfo Persico",
+    "spiegazione": "Si unisce al Tigri e forma lo Shatt al-Arab."
   },
   {
     "id": "geo_rv_012",
     "categoria": "Geografia",
     "difficolta": "ragazzi",
-    "domanda": "In quale mare/oceano sfocia principalmente il fiume Tigri?",
+    "domanda": "Dove sfocia principalmente il Tigri?",
     "opzioni": [
       "Oceano Pacifico",
       "Golfo Persico",
       "Mar Rosso",
       "Mar Baltico"
     ],
-    "risposta_corretta": "Golfo Persico"
+    "risposta_corretta": "Golfo Persico",
+    "spiegazione": "Si unisce all'Eufrate prima di arrivare al mare."
   },
   {
     "id": "geo_rv_013",
     "categoria": "Geografia",
     "difficolta": "ragazzi",
-    "domanda": "In quale mare/oceano sfocia principalmente il fiume Indo?",
+    "domanda": "Dove sfocia principalmente il Indo?",
     "opzioni": [
       "Mar Rosso",
       "Mar Baltico",
       "Mar Arabico",
       "Oceano Pacifico"
     ],
-    "risposta_corretta": "Mar Arabico"
+    "risposta_corretta": "Mar Arabico",
+    "spiegazione": "La foce è in Pakistan, vicino a Karachi."
   },
   {
     "id": "geo_rv_014",
     "categoria": "Geografia",
     "difficolta": "ragazzi",
-    "domanda": "In quale mare/oceano sfocia principalmente il fiume Murray?",
+    "domanda": "Dove sfocia principalmente il Murray?",
     "opzioni": [
       "Oceano Indiano",
       "Mar Baltico",
       "Mar Rosso",
       "Oceano Pacifico"
     ],
-    "risposta_corretta": "Oceano Indiano"
+    "risposta_corretta": "Oceano Indiano",
+    "spiegazione": "La foce è in Australia Meridionale."
   },
   {
     "id": "geo_rv_015",
     "categoria": "Geografia",
     "difficolta": "ragazzi",
-    "domanda": "In quale mare/oceano sfocia principalmente il fiume Po?",
+    "domanda": "Dove sfocia principalmente il Po?",
     "opzioni": [
       "Adriatico",
       "Mar Baltico",
       "Oceano Pacifico",
       "Mar Rosso"
     ],
-    "risposta_corretta": "Adriatico"
+    "risposta_corretta": "Adriatico",
+    "spiegazione": "Il delta si trova tra Veneto ed Emilia-Romagna."
   },
   {
     "id": "geo_rv_016",
     "categoria": "Geografia",
     "difficolta": "ragazzi",
-    "domanda": "In quale mare/oceano sfocia principalmente il fiume Tevere?",
+    "domanda": "Dove sfocia principalmente il Tevere?",
     "opzioni": [
       "Oceano Pacifico",
       "Tirreno",
       "Mar Rosso",
       "Mar Baltico"
     ],
-    "risposta_corretta": "Tirreno"
+    "risposta_corretta": "Tirreno",
+    "spiegazione": "La foce è a Ostia, vicino a Roma."
   },
   {
     "id": "geo_rv_017",
     "categoria": "Geografia",
     "difficolta": "ragazzi",
-    "domanda": "In quale mare/oceano sfocia principalmente il fiume Senna?",
+    "domanda": "Dove sfocia principalmente la Senna?",
     "opzioni": [
       "Mar Baltico",
       "Manica",
       "Mar Rosso",
       "Oceano Pacifico"
     ],
-    "risposta_corretta": "Manica"
+    "risposta_corretta": "Manica",
+    "spiegazione": "L'estuario è presso Le Havre, in Francia."
   },
   {
     "id": "geo_rv_018",
     "categoria": "Geografia",
     "difficolta": "ragazzi",
-    "domanda": "In quale mare/oceano sfocia principalmente il fiume Tamigi?",
+    "domanda": "Dove sfocia principalmente il Tamigi?",
     "opzioni": [
       "Mar Rosso",
       "Mar Baltico",
       "Mare del Nord",
       "Oceano Pacifico"
     ],
-    "risposta_corretta": "Mare del Nord"
+    "risposta_corretta": "Mare del Nord",
+    "spiegazione": "Attraversa Londra e termina con un largo estuario."
   },
   {
     "id": "geo_mt_000",
@@ -22016,7 +22252,8 @@
       "America del Sud",
       "Europa"
     ],
-    "risposta_corretta": "Asia"
+    "risposta_corretta": "Asia",
+    "spiegazione": "Con 8849 metri è la montagna più alta sul livello del mare."
   },
   {
     "id": "geo_mt_001",
@@ -22029,7 +22266,8 @@
       "Europa",
       "America del Sud"
     ],
-    "risposta_corretta": "Asia"
+    "risposta_corretta": "Asia",
+    "spiegazione": "È la seconda cima del mondo, con 8611 metri."
   },
   {
     "id": "geo_mt_002",
@@ -22042,7 +22280,8 @@
       "America del Sud",
       "Africa"
     ],
-    "risposta_corretta": "Africa"
+    "risposta_corretta": "Africa",
+    "spiegazione": "È un vulcano in Tanzania, la vetta africana più alta."
   },
   {
     "id": "geo_mt_003",
@@ -22055,7 +22294,8 @@
       "Africa",
       "America del Sud"
     ],
-    "risposta_corretta": "Europa"
+    "risposta_corretta": "Europa",
+    "spiegazione": "È nel Caucaso russo, al confine convenzionale tra Europa e Asia."
   },
   {
     "id": "geo_mt_004",
@@ -22068,7 +22308,8 @@
       "Africa",
       "Europa"
     ],
-    "risposta_corretta": "America del Sud"
+    "risposta_corretta": "America del Sud",
+    "spiegazione": "È nelle Ande argentine e sfiora i 7000 metri."
   },
   {
     "id": "geo_mt_005",
@@ -22081,7 +22322,8 @@
       "America del Nord",
       "Europa"
     ],
-    "risposta_corretta": "America del Nord"
+    "risposta_corretta": "America del Nord",
+    "spiegazione": "Si trova in Alaska e un tempo era chiamato anche McKinley."
   },
   {
     "id": "geo_mt_006",
@@ -22094,7 +22336,8 @@
       "Asia",
       "Africa"
     ],
-    "risposta_corretta": "Antartide"
+    "risposta_corretta": "Antartide",
+    "spiegazione": "È la cima più alta del continente ghiacciato."
   },
   {
     "id": "geo_mt_007",
@@ -22107,7 +22350,8 @@
       "Asia",
       "Europa"
     ],
-    "risposta_corretta": "Oceania"
+    "risposta_corretta": "Oceania",
+    "spiegazione": "Si trova sull'isola di Nuova Guinea, in territorio indonesiano."
   },
   {
     "id": "geo_mt_008",
@@ -22120,7 +22364,8 @@
       "Europa",
       "Asia"
     ],
-    "risposta_corretta": "Europa"
+    "risposta_corretta": "Europa",
+    "spiegazione": "È la vetta più alta delle Alpi."
   },
   {
     "id": "geo_mt_009",
@@ -22133,20 +22378,22 @@
       "America del Sud",
       "Africa"
     ],
-    "risposta_corretta": "Europa"
+    "risposta_corretta": "Europa",
+    "spiegazione": "La sua forma a piramide domina Zermatt e Cervinia."
   },
   {
     "id": "geo_mt_010",
     "categoria": "Geografia",
     "difficolta": "ragazzi",
-    "domanda": "In quale continente si trova il Rosa?",
+    "domanda": "In quale continente si trova il Monte Rosa?",
     "opzioni": [
       "Europa",
       "Africa",
       "America del Sud",
       "Asia"
     ],
-    "risposta_corretta": "Europa"
+    "risposta_corretta": "Europa",
+    "spiegazione": "È il secondo massiccio delle Alpi per altezza."
   },
   {
     "id": "geo_mt_011",
@@ -22159,137 +22406,106 @@
       "Africa",
       "America del Sud"
     ],
-    "risposta_corretta": "Europa"
+    "risposta_corretta": "Europa",
+    "spiegazione": "È un vulcano attivo della Sicilia."
   },
   {
     "id": "sci_inv_000",
     "categoria": "Scienza",
     "difficolta": "adulti",
-    "domanda": "Chi è associato a: Lampadina a incandescenza pratica?",
+    "domanda": "Chi rese pratica la lampadina a incandescenza?",
     "opzioni": [
       "Nikola Tesla",
       "Alessandro Volta",
       "Thomas Edison",
       "Benjamin Franklin"
     ],
-    "risposta_corretta": "Thomas Edison"
+    "risposta_corretta": "Thomas Edison",
+    "spiegazione": "Edison la rese durevole e adatta alla produzione, dopo vari predecessori."
   },
   {
     "id": "sci_inv_001",
     "categoria": "Scienza",
     "difficolta": "adulti",
-    "domanda": "Chi è associato a: Telefono?",
+    "domanda": "Chi ottenne il primo brevetto del telefono?",
     "opzioni": [
       "Marconi",
       "Edison",
       "Alexander Graham Bell",
       "Morse"
     ],
-    "risposta_corretta": "Alexander Graham Bell"
+    "risposta_corretta": "Alexander Graham Bell",
+    "spiegazione": "Bell ottenne il brevetto nel 1876; anche Meucci ebbe un ruolo pionieristico."
   },
   {
     "id": "sci_inv_002",
     "categoria": "Scienza",
     "difficolta": "adulti",
-    "domanda": "Chi è associato a: Radio (telegrafia senza fili)?",
+    "domanda": "Chi sviluppò la telegrafia senza fili?",
     "opzioni": [
       "Faraday",
       "Tesla",
       "Bell",
       "Guglielmo Marconi"
     ],
-    "risposta_corretta": "Guglielmo Marconi"
-  },
-  {
-    "id": "sci_inv_003",
-    "categoria": "Scienza",
-    "difficolta": "adulti",
-    "domanda": "Chi è associato a: Pila elettrica?",
-    "opzioni": [
-      "Ampère",
-      "Galvani",
-      "Ohm",
-      "Alessandro Volta"
-    ],
-    "risposta_corretta": "Alessandro Volta"
+    "risposta_corretta": "Guglielmo Marconi",
+    "spiegazione": "Marconi ricevette il Nobel per la fisica nel 1909."
   },
   {
     "id": "sci_inv_004",
     "categoria": "Scienza",
     "difficolta": "adulti",
-    "domanda": "Chi è associato a: Teoria eliocentrica moderna?",
+    "domanda": "Chi propose la teoria eliocentrica moderna?",
     "opzioni": [
       "Galileo",
       "Keplero",
       "Niccolò Copernico",
       "Tolomeo"
     ],
-    "risposta_corretta": "Niccolò Copernico"
-  },
-  {
-    "id": "sci_inv_005",
-    "categoria": "Scienza",
-    "difficolta": "adulti",
-    "domanda": "Chi è associato a: Penicillina?",
-    "opzioni": [
-      "Lister",
-      "Alexander Fleming",
-      "Koch",
-      "Pasteur"
-    ],
-    "risposta_corretta": "Alexander Fleming"
+    "risposta_corretta": "Niccolò Copernico",
+    "spiegazione": "Pose il Sole al centro in un'opera pubblicata nel 1543."
   },
   {
     "id": "sci_inv_006",
     "categoria": "Scienza",
     "difficolta": "adulti",
-    "domanda": "Chi è associato a: Leggi del moto?",
+    "domanda": "Chi formulò le tre leggi del moto?",
     "opzioni": [
       "Galileo",
       "Isaac Newton",
       "Keplero",
       "Einstein"
     ],
-    "risposta_corretta": "Isaac Newton"
-  },
-  {
-    "id": "sci_inv_007",
-    "categoria": "Scienza",
-    "difficolta": "adulti",
-    "domanda": "Chi è associato a: Relatività?",
-    "opzioni": [
-      "Albert Einstein",
-      "Bohr",
-      "Planck",
-      "Heisenberg"
-    ],
-    "risposta_corretta": "Albert Einstein"
+    "risposta_corretta": "Isaac Newton",
+    "spiegazione": "Le espose nei Principia del 1687."
   },
   {
     "id": "sci_inv_008",
     "categoria": "Storia",
     "difficolta": "adulti",
-    "domanda": "Chi è associato a: Stampa a caratteri mobili (Europa)?",
+    "domanda": "Chi introdusse in Europa la stampa a caratteri mobili?",
     "opzioni": [
       "Johannes Gutenberg",
       "Caxton",
       "Bacon",
       "Leonardo"
     ],
-    "risposta_corretta": "Johannes Gutenberg"
+    "risposta_corretta": "Johannes Gutenberg",
+    "spiegazione": "La sua Bibbia fu stampata attorno al 1455."
   },
   {
     "id": "sci_inv_009",
     "categoria": "Scienza",
     "difficolta": "adulti",
-    "domanda": "Chi è associato a: Lampada a LED pratica (sviluppi moderni)?",
+    "domanda": "Chi realizzò il primo LED a luce visibile?",
     "opzioni": [
       "Edison",
       "Tesla",
       "Swan",
-      "Nick Holonyak / team"
+      "Nick Holonyak"
     ],
-    "risposta_corretta": "Nick Holonyak / team"
+    "risposta_corretta": "Nick Holonyak",
+    "spiegazione": "Nel 1962 ottenne il primo LED a luce visibile, di colore rosso."
   },
   {
     "id": "sto_rm_000",
@@ -22302,7 +22518,8 @@
       "Nerone",
       "Augusto"
     ],
-    "risposta_corretta": "Augusto"
+    "risposta_corretta": "Augusto",
+    "spiegazione": "Ottaviano ricevette il titolo di Augusto nel 27 a.C."
   },
   {
     "id": "sto_rm_001",
@@ -22315,7 +22532,8 @@
       "Pompeo",
       "Augusto"
     ],
-    "risposta_corretta": "Giulio Cesare"
+    "risposta_corretta": "Giulio Cesare",
+    "spiegazione": "Fu ucciso in Senato il 15 marzo del 44 a.C."
   },
   {
     "id": "sto_rm_002",
@@ -22328,7 +22546,8 @@
       "Claudio",
       "Tiberio"
     ],
-    "risposta_corretta": "Nerone"
+    "risposta_corretta": "Nerone",
+    "spiegazione": "L'incendio è del 64 d.C.; la sua colpa non è provata."
   },
   {
     "id": "sto_rm_003",
@@ -22338,75 +22557,81 @@
     "opzioni": [
       "Traiano",
       "Adriano",
-      "Commodus",
+      "Commodo",
       "Marco Aurelio"
     ],
-    "risposta_corretta": "Marco Aurelio"
+    "risposta_corretta": "Marco Aurelio",
+    "spiegazione": "Scrisse le sue riflessioni in greco, anche durante le campagne militari."
   },
   {
     "id": "art_mv_000",
     "categoria": "Arte",
     "difficolta": "ragazzi",
-    "domanda": "Quale artista è tipicamente legato al Impressionismo?",
+    "domanda": "Quale artista è un esponente dell'Impressionismo?",
     "opzioni": [
       "Monet",
       "Warhol",
       "Picasso",
       "Dalí"
     ],
-    "risposta_corretta": "Monet"
+    "risposta_corretta": "Monet",
+    "spiegazione": "Il nome del movimento viene dal suo quadro Impressione, levar del sole."
   },
   {
     "id": "art_mv_001",
     "categoria": "Arte",
     "difficolta": "ragazzi",
-    "domanda": "Quale artista è tipicamente legato al Cubismo?",
+    "domanda": "Quale artista è un esponente del Cubismo?",
     "opzioni": [
       "Van Gogh",
       "Monet",
       "Rembrandt",
       "Picasso"
     ],
-    "risposta_corretta": "Picasso"
+    "risposta_corretta": "Picasso",
+    "spiegazione": "Lo sviluppò insieme a Georges Braque."
   },
   {
     "id": "art_mv_002",
     "categoria": "Arte",
     "difficolta": "ragazzi",
-    "domanda": "Quale artista è tipicamente legato al Surrealismo?",
+    "domanda": "Quale artista è un esponente del Surrealismo?",
     "opzioni": [
       "Tiziano",
       "Monet",
       "Giotto",
       "Dalí"
     ],
-    "risposta_corretta": "Dalí"
+    "risposta_corretta": "Dalí",
+    "spiegazione": "Sono celebri i suoi orologi molli."
   },
   {
     "id": "art_mv_003",
     "categoria": "Arte",
     "difficolta": "ragazzi",
-    "domanda": "Quale artista è tipicamente legato al Pop Art?",
+    "domanda": "Quale artista è un esponente della Pop Art?",
     "opzioni": [
       "Warhol",
       "Van Gogh",
       "Caravaggio",
       "Goya"
     ],
-    "risposta_corretta": "Warhol"
+    "risposta_corretta": "Warhol",
+    "spiegazione": "Trasformò in arte barattoli di zuppa e volti famosi."
   },
   {
     "id": "art_mv_004",
     "categoria": "Arte",
     "difficolta": "ragazzi",
-    "domanda": "Quale artista è tipicamente legato al Futurismo?",
+    "domanda": "Quale artista è un esponente del Futurismo?",
     "opzioni": [
       "Monet",
       "Dalí",
       "Picasso",
       "Boccioni"
     ],
-    "risposta_corretta": "Boccioni"
+    "risposta_corretta": "Boccioni",
+    "spiegazione": "Cercò di rendere in pittura e scultura il movimento."
   },
   {
     "id": "spo_num_001",
@@ -22419,7 +22644,8 @@
       "10",
       "12"
     ],
-    "risposta_corretta": "11"
+    "risposta_corretta": "11",
+    "spiegazione": "La formazione comprende il portiere e dieci giocatori di movimento."
   },
   {
     "id": "spo_cl_000",
@@ -22670,7 +22896,8 @@
       "Scorsese",
       "Francis Ford Coppola"
     ],
-    "risposta_corretta": "Francis Ford Coppola"
+    "risposta_corretta": "Francis Ford Coppola",
+    "spiegazione": "Il film del 1972 vinse l'Oscar come miglior film."
   },
   {
     "id": "int_dir_001",
@@ -22683,7 +22910,8 @@
       "Fincher",
       "Nolan"
     ],
-    "risposta_corretta": "Quentin Tarantino"
+    "risposta_corretta": "Quentin Tarantino",
+    "spiegazione": "Il suo racconto non segue l'ordine cronologico."
   },
   {
     "id": "int_dir_002",
@@ -22696,7 +22924,8 @@
       "Spielberg",
       "Tarantino"
     ],
-    "risposta_corretta": "Christopher Nolan"
+    "risposta_corretta": "Christopher Nolan",
+    "spiegazione": "La storia si muove tra sogni costruiti uno dentro l'altro."
   },
   {
     "id": "int_dir_003",
@@ -22709,7 +22938,8 @@
       "Cameron",
       "Lucas"
     ],
-    "risposta_corretta": "Steven Spielberg"
+    "risposta_corretta": "Steven Spielberg",
+    "spiegazione": "Il film del 1993 è tratto dal romanzo di Michael Crichton."
   },
   {
     "id": "int_dir_004",
@@ -22722,7 +22952,8 @@
       "Cameron",
       "Nolan"
     ],
-    "risposta_corretta": "George Lucas"
+    "risposta_corretta": "George Lucas",
+    "spiegazione": "Uscì nel 1977 e diede inizio alla saga."
   },
   {
     "id": "int_dir_005",
@@ -22735,7 +22966,8 @@
       "Jackson",
       "James Cameron"
     ],
-    "risposta_corretta": "James Cameron"
+    "risposta_corretta": "James Cameron",
+    "spiegazione": "Il film del 1997 vinse undici premi Oscar."
   },
   {
     "id": "int_dir_006",
@@ -22748,7 +22980,8 @@
       "Lucas",
       "Cameron"
     ],
-    "risposta_corretta": "Peter Jackson"
+    "risposta_corretta": "Peter Jackson",
+    "spiegazione": "Fu girato in Nuova Zelanda e uscì nel 2001."
   },
   {
     "id": "int_dir_007",
@@ -22761,7 +22994,8 @@
       "Roberto Benigni",
       "Tornatore"
     ],
-    "risposta_corretta": "Roberto Benigni"
+    "risposta_corretta": "Roberto Benigni",
+    "spiegazione": "Benigni ne fu anche protagonista e vinse l'Oscar come attore."
   },
   {
     "id": "int_dir_008",
@@ -22774,7 +23008,8 @@
       "Benigni",
       "Giuseppe Tornatore"
     ],
-    "risposta_corretta": "Giuseppe Tornatore"
+    "risposta_corretta": "Giuseppe Tornatore",
+    "spiegazione": "Vinse l'Oscar come miglior film straniero."
   },
   {
     "id": "int_dir_009",
@@ -22787,7 +23022,8 @@
       "Moretti",
       "Tornatore"
     ],
-    "risposta_corretta": "Paolo Sorrentino"
+    "risposta_corretta": "Paolo Sorrentino",
+    "spiegazione": "Ha per protagonista Jep Gambardella, interpretato da Toni Servillo."
   },
   {
     "id": "int_mu_000",
@@ -22800,7 +23036,8 @@
       "Pink Floyd",
       "Queen"
     ],
-    "risposta_corretta": "Queen"
+    "risposta_corretta": "Queen",
+    "spiegazione": "Il brano del 1975 unisce ballata, parti operistiche e rock."
   },
   {
     "id": "int_mu_001",
@@ -22813,7 +23050,8 @@
       "John Lennon",
       "Elton John"
     ],
-    "risposta_corretta": "John Lennon"
+    "risposta_corretta": "John Lennon",
+    "spiegazione": "Uscì nel 1971, dopo lo scioglimento dei Beatles."
   },
   {
     "id": "int_mu_002",
@@ -22826,7 +23064,8 @@
       "Michael Jackson",
       "Prince"
     ],
-    "risposta_corretta": "Michael Jackson"
+    "risposta_corretta": "Michael Jackson",
+    "spiegazione": "Il suo video musicale fece epoca."
   },
   {
     "id": "int_mu_003",
@@ -22839,7 +23078,8 @@
       "Chuck Berry",
       "Elvis"
     ],
-    "risposta_corretta": "Bob Dylan"
+    "risposta_corretta": "Bob Dylan",
+    "spiegazione": "Il brano del 1965 dura oltre sei minuti, insolito per un singolo."
   },
   {
     "id": "int_mu_004",
@@ -22852,7 +23092,8 @@
       "Queen",
       "Rolling Stones"
     ],
-    "risposta_corretta": "The Beatles"
+    "risposta_corretta": "The Beatles",
+    "spiegazione": "La scrisse in gran parte Paul McCartney, anche se firmata con Lennon."
   },
   {
     "id": "art_it_000",
@@ -22865,7 +23106,8 @@
       "Svevo",
       "Giovanni Verga"
     ],
-    "risposta_corretta": "Giovanni Verga"
+    "risposta_corretta": "Giovanni Verga",
+    "spiegazione": "Racconta una famiglia di pescatori di Aci Trezza."
   },
   {
     "id": "art_it_001",
@@ -22878,7 +23120,8 @@
       "Pirandello",
       "Calvino"
     ],
-    "risposta_corretta": "Italo Svevo"
+    "risposta_corretta": "Italo Svevo",
+    "spiegazione": "È narrato come il memoriale di Zeno Cosini al suo psicanalista."
   },
   {
     "id": "art_it_002",
@@ -22891,7 +23134,8 @@
       "Svevo",
       "Luigi Pirandello"
     ],
-    "risposta_corretta": "Luigi Pirandello"
+    "risposta_corretta": "Luigi Pirandello",
+    "spiegazione": "Il protagonista, creduto morto, prova a rifarsi una vita."
   },
   {
     "id": "art_it_003",
@@ -22904,7 +23148,8 @@
       "Italo Calvino",
       "Tabucchi"
     ],
-    "risposta_corretta": "Italo Calvino"
+    "risposta_corretta": "Italo Calvino",
+    "spiegazione": "Il romanzo si rivolge direttamente al Lettore."
   },
   {
     "id": "art_it_004",
@@ -22917,7 +23162,8 @@
       "Pratolini",
       "Moravia"
     ],
-    "risposta_corretta": "Giorgio Bassani"
+    "risposta_corretta": "Giorgio Bassani",
+    "spiegazione": "È ambientato nella Ferrara degli anni delle leggi razziali."
   },
   {
     "id": "sci_pr_2",
@@ -22925,12 +23171,13 @@
     "difficolta": "bambini",
     "domanda": "Quale di questi è un numero primo?",
     "opzioni": [
-      "3",
+      "4",
       "6",
       "2",
       "1"
     ],
-    "risposta_corretta": "2"
+    "risposta_corretta": "2",
+    "spiegazione": "È l'unico numero primo pari."
   },
   {
     "id": "sci_bd_001",
@@ -22943,7 +23190,8 @@
       "Polmoni",
       "Cuore"
     ],
-    "risposta_corretta": "Polmoni"
+    "risposta_corretta": "Polmoni",
+    "spiegazione": "L'ossigeno passa nel sangue attraverso gli alveoli."
   },
   {
     "id": "sci_bd_002",
@@ -22956,7 +23204,8 @@
       "Pancreas",
       "Fegato"
     ],
-    "risposta_corretta": "Reni"
+    "risposta_corretta": "Reni",
+    "spiegazione": "Eliminano con l'urina le sostanze di scarto e l'acqua in eccesso."
   },
   {
     "id": "sci_bd_003",
@@ -22969,7 +23218,8 @@
       "Pancreas",
       "Stomaco"
     ],
-    "risposta_corretta": "Fegato"
+    "risposta_corretta": "Fegato",
+    "spiegazione": "La bile si accumula nella cistifellea e aiuta a digerire i grassi."
   },
   {
     "id": "sci_bd_004",
@@ -22982,7 +23232,8 @@
       "Pancreas",
       "Ipofisi"
     ],
-    "risposta_corretta": "Ipofisi"
+    "risposta_corretta": "Ipofisi",
+    "spiegazione": "Si trova alla base del cervello ed è collegata all'ipotalamo."
   },
   {
     "id": "geo_cf_aaf27b",
@@ -22995,7 +23246,8 @@
       "Africa",
       "Asia"
     ],
-    "risposta_corretta": "Antartide"
+    "risposta_corretta": "Antartide",
+    "spiegazione": "Vi sono state misurate temperature vicine a 90 gradi sotto zero."
   },
   {
     "id": "geo_cf_d9f2ee",
@@ -23008,7 +23260,8 @@
       "America",
       "Europa"
     ],
-    "risposta_corretta": "Asia"
+    "risposta_corretta": "Asia",
+    "spiegazione": "Lì si trova l'Everest, nella catena dell'Himalaya."
   },
   {
     "id": "geo_cf_a7f88f",
@@ -23021,7 +23274,8 @@
       "Asia",
       "Australia"
     ],
-    "risposta_corretta": "Africa"
+    "risposta_corretta": "Africa",
+    "spiegazione": "È il più grande deserto caldo del mondo."
   },
   {
     "id": "geo_ci_000",
@@ -23034,7 +23288,8 @@
       "Basilicata",
       "Veneto"
     ],
-    "risposta_corretta": "Toscana"
+    "risposta_corretta": "Toscana",
+    "spiegazione": "È il capoluogo della regione."
   },
   {
     "id": "geo_ci_001",
@@ -23047,7 +23302,8 @@
       "Emilia-Romagna",
       "Puglia"
     ],
-    "risposta_corretta": "Emilia-Romagna"
+    "risposta_corretta": "Emilia-Romagna",
+    "spiegazione": "È il capoluogo della regione, famoso per i portici."
   },
   {
     "id": "geo_ci_002",
@@ -23060,7 +23316,8 @@
       "Veneto",
       "Sicilia"
     ],
-    "risposta_corretta": "Puglia"
+    "risposta_corretta": "Puglia",
+    "spiegazione": "È il capoluogo della regione, sul mare Adriatico."
   },
   {
     "id": "geo_ci_003",
@@ -23073,7 +23330,8 @@
       "Puglia",
       "Basilicata"
     ],
-    "risposta_corretta": "Sicilia"
+    "risposta_corretta": "Sicilia",
+    "spiegazione": "Si trova ai piedi dell'Etna."
   },
   {
     "id": "geo_ci_004",
@@ -23086,7 +23344,8 @@
       "Sicilia",
       "Basilicata"
     ],
-    "risposta_corretta": "Veneto"
+    "risposta_corretta": "Veneto",
+    "spiegazione": "È la città dell'Arena."
   },
   {
     "id": "geo_ci_005",
@@ -23099,7 +23358,8 @@
       "Veneto",
       "Sicilia"
     ],
-    "risposta_corretta": "Veneto"
+    "risposta_corretta": "Veneto",
+    "spiegazione": "È famosa per la basilica di Sant'Antonio."
   },
   {
     "id": "geo_ci_006",
@@ -23112,7 +23372,8 @@
       "Veneto",
       "Lombardia"
     ],
-    "risposta_corretta": "Lombardia"
+    "risposta_corretta": "Lombardia",
+    "spiegazione": "È la seconda città lombarda per abitanti, dopo Milano."
   },
   {
     "id": "geo_ci_007",
@@ -23125,7 +23386,8 @@
       "Veneto",
       "Puglia"
     ],
-    "risposta_corretta": "Emilia-Romagna"
+    "risposta_corretta": "Emilia-Romagna",
+    "spiegazione": "È nota per il prosciutto e il formaggio che ne portano il nome."
   },
   {
     "id": "geo_ci_008",
@@ -23138,7 +23400,8 @@
       "Veneto",
       "Puglia"
     ],
-    "risposta_corretta": "Toscana"
+    "risposta_corretta": "Toscana",
+    "spiegazione": "È un grande porto sul mar Tirreno."
   },
   {
     "id": "geo_ci_009",
@@ -23151,7 +23414,8 @@
       "Campania",
       "Basilicata"
     ],
-    "risposta_corretta": "Campania"
+    "risposta_corretta": "Campania",
+    "spiegazione": "Si affaccia sul golfo omonimo, vicino alla Costiera Amalfitana."
   },
   {
     "id": "geo_ci_010",
@@ -23164,7 +23428,8 @@
       "Basilicata",
       "Puglia"
     ],
-    "risposta_corretta": "Puglia"
+    "risposta_corretta": "Puglia",
+    "spiegazione": "Si affaccia sul mar Ionio."
   },
   {
     "id": "geo_ci_011",
@@ -23177,7 +23442,8 @@
       "Friuli-Venezia Giulia",
       "Puglia"
     ],
-    "risposta_corretta": "Friuli-Venezia Giulia"
+    "risposta_corretta": "Friuli-Venezia Giulia",
+    "spiegazione": "È il capoluogo della regione, vicino al confine sloveno."
   },
   {
     "id": "geo_ci_012",
@@ -23190,7 +23456,8 @@
       "Veneto",
       "Puglia"
     ],
-    "risposta_corretta": "Umbria"
+    "risposta_corretta": "Umbria",
+    "spiegazione": "È il capoluogo dell'unica regione peninsulare senza sbocco sul mare."
   },
   {
     "id": "geo_ci_013",
@@ -23203,7 +23470,8 @@
       "Veneto",
       "Puglia"
     ],
-    "risposta_corretta": "Marche"
+    "risposta_corretta": "Marche",
+    "spiegazione": "È il capoluogo e un importante porto adriatico."
   },
   {
     "id": "geo_ci_014",
@@ -23216,7 +23484,8 @@
       "Sicilia",
       "Veneto"
     ],
-    "risposta_corretta": "Basilicata"
+    "risposta_corretta": "Basilicata",
+    "spiegazione": "È il capoluogo di regione più alto d'Italia continentale."
   },
   {
     "id": "geo_ci_015",
@@ -23229,7 +23498,8 @@
       "Molise",
       "Basilicata"
     ],
-    "risposta_corretta": "Molise"
+    "risposta_corretta": "Molise",
+    "spiegazione": "È il capoluogo di una delle regioni più piccole."
   },
   {
     "id": "spo_ol_1960",
@@ -23571,105 +23841,113 @@
     "id": "sto_my_000",
     "categoria": "Storia",
     "difficolta": "ragazzi",
-    "domanda": "Nella mitologia: Re degli dèi greci?",
+    "domanda": "Nella mitologia greca, chi è il re degli dèi?",
     "opzioni": [
       "Apollo",
       "Zeus",
       "Ade",
       "Poseidone"
     ],
-    "risposta_corretta": "Zeus"
+    "risposta_corretta": "Zeus",
+    "spiegazione": "Regna dall'Olimpo e scaglia il fulmine."
   },
   {
     "id": "sto_my_001",
     "categoria": "Storia",
     "difficolta": "ragazzi",
-    "domanda": "Nella mitologia: Dio del mare greco?",
+    "domanda": "Nella mitologia greca, chi è il dio del mare?",
     "opzioni": [
       "Ade",
       "Poseidone",
       "Hermes",
       "Zeus"
     ],
-    "risposta_corretta": "Poseidone"
+    "risposta_corretta": "Poseidone",
+    "spiegazione": "Il suo simbolo è il tridente."
   },
   {
     "id": "sto_my_002",
     "categoria": "Storia",
     "difficolta": "ragazzi",
-    "domanda": "Nella mitologia: Dio degli inferi greco?",
+    "domanda": "Nella mitologia greca, chi è il dio degli inferi?",
     "opzioni": [
       "Zeus",
       "Ares",
       "Apollo",
       "Ade"
     ],
-    "risposta_corretta": "Ade"
+    "risposta_corretta": "Ade",
+    "spiegazione": "Regna sull'oltretomba, sposo di Persefone."
   },
   {
     "id": "sto_my_003",
     "categoria": "Storia",
     "difficolta": "ragazzi",
-    "domanda": "Nella mitologia: Dea della saggezza greca?",
+    "domanda": "Nella mitologia greca, chi è la dea della saggezza?",
     "opzioni": [
       "Artemide",
       "Atena",
       "Era",
       "Afrodite"
     ],
-    "risposta_corretta": "Atena"
+    "risposta_corretta": "Atena",
+    "spiegazione": "Secondo il mito nacque dalla testa di Zeus."
   },
   {
     "id": "sto_my_004",
     "categoria": "Storia",
     "difficolta": "ragazzi",
-    "domanda": "Nella mitologia: Messaggero degli dèi?",
+    "domanda": "Nella mitologia, chi è il messaggero degli dèi?",
     "opzioni": [
       "Efesto",
       "Hermes",
       "Apollo",
       "Ares"
     ],
-    "risposta_corretta": "Hermes"
+    "risposta_corretta": "Hermes",
+    "spiegazione": "I sandali alati lo rendono il più rapido dell'Olimpo."
   },
   {
     "id": "sto_my_005",
     "categoria": "Storia",
     "difficolta": "ragazzi",
-    "domanda": "Nella mitologia: Dio del sole (anche)?",
+    "domanda": "Nella mitologia, quale dio è legato anche al sole?",
     "opzioni": [
       "Apollo",
       "Dioniso",
       "Ares",
       "Efesto"
     ],
-    "risposta_corretta": "Apollo"
+    "risposta_corretta": "Apollo",
+    "spiegazione": "È anche il dio della musica e delle arti."
   },
   {
     "id": "sto_my_006",
     "categoria": "Storia",
     "difficolta": "ragazzi",
-    "domanda": "Nella mitologia: Equivalente romano di Zeus?",
+    "domanda": "Nella mitologia, chi è l'equivalente romano di Zeus?",
     "opzioni": [
       "Nettuno",
       "Marte",
       "Saturno",
       "Giove"
     ],
-    "risposta_corretta": "Giove"
+    "risposta_corretta": "Giove",
+    "spiegazione": "Come il dio greco, governa il cielo e scaglia il fulmine."
   },
   {
     "id": "sto_my_007",
     "categoria": "Storia",
     "difficolta": "ragazzi",
-    "domanda": "Nella mitologia: Equivalente romano di Ares?",
+    "domanda": "Nella mitologia, chi è l'equivalente romano di Ares?",
     "opzioni": [
       "Mercurio",
       "Venere",
       "Marte",
       "Giove"
     ],
-    "risposta_corretta": "Marte"
+    "risposta_corretta": "Marte",
+    "spiegazione": "È il dio della guerra, e dà il nome al mese di marzo."
   },
   {
     "id": "int_fd_000",
@@ -23682,7 +23960,8 @@
       "Sicilia",
       "Toscana"
     ],
-    "risposta_corretta": "Liguria"
+    "risposta_corretta": "Liguria",
+    "spiegazione": "Il condimento nasce a Genova, con il basilico ligure."
   },
   {
     "id": "int_fd_001",
@@ -23695,7 +23974,8 @@
       "Napoli",
       "Roma"
     ],
-    "risposta_corretta": "Napoli"
+    "risposta_corretta": "Napoli",
+    "spiegazione": "La tradizione la lega alla regina Margherita di Savoia, nel 1889."
   },
   {
     "id": "int_fd_002",
@@ -23708,7 +23988,8 @@
       "Piemonte",
       "Veneto"
     ],
-    "risposta_corretta": "Emilia-Romagna"
+    "risposta_corretta": "Emilia-Romagna",
+    "spiegazione": "La zona di produzione comprende anche Mantova, in Lombardia."
   },
   {
     "id": "int_fd_003",
@@ -23721,7 +24002,8 @@
       "Toscana",
       "Sicilia"
     ],
-    "risposta_corretta": "Veneto"
+    "risposta_corretta": "Veneto",
+    "spiegazione": "La zona d'origine si estende tra Veneto e Friuli-Venezia Giulia."
   },
   {
     "id": "geo_us_000",
@@ -23874,7 +24156,8 @@
       "JavaScript",
       "C++"
     ],
-    "risposta_corretta": "JavaScript"
+    "risposta_corretta": "JavaScript",
+    "spiegazione": "Viene eseguito direttamente dal browser."
   },
   {
     "id": "sci_tc_001",
@@ -23887,20 +24170,22 @@
       "Google",
       "Apple"
     ],
-    "risposta_corretta": "Apple"
+    "risposta_corretta": "Apple",
+    "spiegazione": "Il primo iPhone fu presentato nel 2007."
   },
   {
     "id": "sci_tc_002",
     "categoria": "Scienza",
     "difficolta": "adulti",
-    "domanda": "Sistema operativo open source basato su kernel…?",
+    "domanda": "Quale di questi sistemi operativi è open source?",
     "opzioni": [
       "DOS",
       "Linux",
       "macOS",
       "Windows"
     ],
-    "risposta_corretta": "Linux"
+    "risposta_corretta": "Linux",
+    "spiegazione": "Il suo kernel fu avviato da Linus Torvalds nel 1991."
   },
   {
     "id": "sci_tc_003",
@@ -23913,7 +24198,8 @@
       "Steve Jobs",
       "Tim Berners-Lee"
     ],
-    "risposta_corretta": "Tim Berners-Lee"
+    "risposta_corretta": "Tim Berners-Lee",
+    "spiegazione": "Propose il progetto nel 1989."
   },
   {
     "id": "sto_it_1922",
@@ -25963,66 +26249,71 @@
     "id": "art_ph_9de76c",
     "categoria": "Arte",
     "difficolta": "esperto",
-    "domanda": "Chi è legato a: \"Cogito, ergo sum\"?",
+    "domanda": "Chi scrisse \"Cogito, ergo sum\"?",
     "opzioni": [
       "Kant",
       "Cartesio",
       "Hume",
       "Locke"
     ],
-    "risposta_corretta": "Cartesio"
+    "risposta_corretta": "Cartesio",
+    "spiegazione": "La frase significa \"penso, dunque sono\"."
   },
   {
     "id": "art_ph_4e413e",
     "categoria": "Arte",
     "difficolta": "esperto",
-    "domanda": "Chi è legato a: La Repubblica (dialogo)?",
+    "domanda": "Chi scrisse il dialogo La Repubblica?",
     "opzioni": [
       "Epicuro",
       "Platone",
       "Socrate",
       "Aristotele"
     ],
-    "risposta_corretta": "Platone"
+    "risposta_corretta": "Platone",
+    "spiegazione": "Il dialogo discute la giustizia e la città ideale."
   },
   {
     "id": "art_ph_bad82d",
     "categoria": "Arte",
     "difficolta": "esperto",
-    "domanda": "Chi è legato a: Etica Nicomachea?",
+    "domanda": "Chi scrisse l'Etica Nicomachea?",
     "opzioni": [
       "Marco Aurelio",
       "Platone",
       "Aristotele",
       "Seneca"
     ],
-    "risposta_corretta": "Aristotele"
+    "risposta_corretta": "Aristotele",
+    "spiegazione": "Il nome richiama Nicomaco, figlio del filosofo."
   },
   {
     "id": "art_ph_3f3cf8",
     "categoria": "Arte",
     "difficolta": "esperto",
-    "domanda": "Chi è legato a: Critica della ragion pura?",
+    "domanda": "Chi scrisse la Critica della ragion pura?",
     "opzioni": [
       "Nietzsche",
       "Hegel",
       "Kant",
       "Schopenhauer"
     ],
-    "risposta_corretta": "Kant"
+    "risposta_corretta": "Kant",
+    "spiegazione": "L'opera del 1781 indaga i limiti della conoscenza."
   },
   {
     "id": "art_ph_5c1bd2",
     "categoria": "Arte",
     "difficolta": "esperto",
-    "domanda": "Chi è legato a: Così parlò Zarathustra?",
+    "domanda": "Chi scrisse Così parlò Zarathustra?",
     "opzioni": [
       "Nietzsche",
       "Marx",
       "Hegel",
       "Kant"
     ],
-    "risposta_corretta": "Nietzsche"
+    "risposta_corretta": "Nietzsche",
+    "spiegazione": "L'opera presenta l'idea del superuomo."
   },
   {
     "id": "spo_wc_1930",
@@ -26035,7 +26326,8 @@
       "Germania",
       "Uruguay"
     ],
-    "risposta_corretta": "Uruguay"
+    "risposta_corretta": "Uruguay",
+    "spiegazione": "Fu la prima edizione, giocata proprio in Uruguay."
   },
   {
     "id": "spo_wc_1934",
@@ -26048,7 +26340,8 @@
       "Argentina",
       "Italia"
     ],
-    "risposta_corretta": "Italia"
+    "risposta_corretta": "Italia",
+    "spiegazione": "Gli azzurri vinsero in casa, guidati da Vittorio Pozzo."
   },
   {
     "id": "spo_wc_1938",
@@ -26061,7 +26354,8 @@
       "Brasile",
       "Italia"
     ],
-    "risposta_corretta": "Italia"
+    "risposta_corretta": "Italia",
+    "spiegazione": "In Francia l'Italia di Pozzo conquistò il secondo titolo di fila."
   },
   {
     "id": "spo_wc_1950",
@@ -26074,7 +26368,8 @@
       "Germania",
       "Uruguay"
     ],
-    "risposta_corretta": "Uruguay"
+    "risposta_corretta": "Uruguay",
+    "spiegazione": "La vittoria decisiva sul Brasile è ricordata come il \"Maracanazo\"."
   },
   {
     "id": "spo_wc_1954",
@@ -26085,9 +26380,10 @@
       "Brasile",
       "Italia",
       "Germania Ovest",
-      "Germania"
+      "Ungheria"
     ],
-    "risposta_corretta": "Germania Ovest"
+    "risposta_corretta": "Germania Ovest",
+    "spiegazione": "In Svizzera superò in finale la favorita Ungheria."
   },
   {
     "id": "spo_wc_1958",
@@ -26100,7 +26396,8 @@
       "Italia",
       "Brasile"
     ],
-    "risposta_corretta": "Brasile"
+    "risposta_corretta": "Brasile",
+    "spiegazione": "In Svezia si rivelò il diciassettenne Pelé."
   },
   {
     "id": "spo_wc_1962",
@@ -26113,7 +26410,8 @@
       "Argentina",
       "Germania"
     ],
-    "risposta_corretta": "Brasile"
+    "risposta_corretta": "Brasile",
+    "spiegazione": "In Cile la squadra confermò il titolo."
   },
   {
     "id": "spo_wc_1966",
@@ -26126,7 +26424,8 @@
       "Inghilterra",
       "Germania"
     ],
-    "risposta_corretta": "Inghilterra"
+    "risposta_corretta": "Inghilterra",
+    "spiegazione": "Vinse in casa, battendo la Germania Ovest a Wembley."
   },
   {
     "id": "spo_wc_1970",
@@ -26139,7 +26438,8 @@
       "Italia",
       "Brasile"
     ],
-    "risposta_corretta": "Brasile"
+    "risposta_corretta": "Brasile",
+    "spiegazione": "In Messico batté l'Italia in finale per 4-1."
   },
   {
     "id": "spo_wc_1974",
@@ -26148,11 +26448,12 @@
     "domanda": "Chi ha vinto i Mondiali di calcio del 1974?",
     "opzioni": [
       "Germania Ovest",
-      "Germania",
+      "Paesi Bassi",
       "Brasile",
       "Italia"
     ],
-    "risposta_corretta": "Germania Ovest"
+    "risposta_corretta": "Germania Ovest",
+    "spiegazione": "Giocando in casa superò in finale i Paesi Bassi."
   },
   {
     "id": "spo_wc_1978",
@@ -26165,7 +26466,8 @@
       "Argentina",
       "Germania"
     ],
-    "risposta_corretta": "Argentina"
+    "risposta_corretta": "Argentina",
+    "spiegazione": "Vinse in casa il suo primo titolo."
   },
   {
     "id": "spo_wc_1982",
@@ -26178,7 +26480,8 @@
       "Germania",
       "Brasile"
     ],
-    "risposta_corretta": "Italia"
+    "risposta_corretta": "Italia",
+    "spiegazione": "In Spagna gli azzurri batterono la Germania Ovest per 3-1."
   },
   {
     "id": "spo_wc_1986",
@@ -26191,7 +26494,8 @@
       "Germania",
       "Brasile"
     ],
-    "risposta_corretta": "Argentina"
+    "risposta_corretta": "Argentina",
+    "spiegazione": "Fu il Mondiale di Diego Maradona, in Messico."
   },
   {
     "id": "spo_wc_1990",
@@ -26199,12 +26503,13 @@
     "difficolta": "adulti",
     "domanda": "Chi ha vinto i Mondiali di calcio del 1990?",
     "opzioni": [
-      "Germania Ovest",
       "Brasile",
+      "Germania Ovest",
       "Italia",
-      "Germania"
+      "Inghilterra"
     ],
-    "risposta_corretta": "Germania Ovest"
+    "risposta_corretta": "Germania Ovest",
+    "spiegazione": "Il torneo si giocò in Italia, con finale a Roma."
   },
   {
     "id": "spo_wc_1994",
@@ -26217,7 +26522,8 @@
       "Brasile",
       "Italia"
     ],
-    "risposta_corretta": "Brasile"
+    "risposta_corretta": "Brasile",
+    "spiegazione": "Negli Stati Uniti batté l'Italia ai rigori."
   },
   {
     "id": "spo_wc_1998",
@@ -26230,7 +26536,8 @@
       "Brasile",
       "Francia"
     ],
-    "risposta_corretta": "Francia"
+    "risposta_corretta": "Francia",
+    "spiegazione": "Vinse in casa, con due gol di Zidane in finale."
   },
   {
     "id": "spo_wc_2002",
@@ -26243,7 +26550,8 @@
       "Italia",
       "Germania"
     ],
-    "risposta_corretta": "Brasile"
+    "risposta_corretta": "Brasile",
+    "spiegazione": "L'edizione si giocò in Corea del Sud e Giappone."
   },
   {
     "id": "spo_wc_2006",
@@ -26256,7 +26564,8 @@
       "Italia",
       "Germania"
     ],
-    "risposta_corretta": "Italia"
+    "risposta_corretta": "Italia",
+    "spiegazione": "La finale di Berlino si decise ai rigori contro la Francia."
   },
   {
     "id": "spo_wc_2010",
@@ -26269,7 +26578,8 @@
       "Spagna",
       "Germania"
     ],
-    "risposta_corretta": "Spagna"
+    "risposta_corretta": "Spagna",
+    "spiegazione": "In Sudafrica il gol decisivo fu di Iniesta."
   },
   {
     "id": "spo_wc_2014",
@@ -26282,7 +26592,8 @@
       "Brasile",
       "Germania"
     ],
-    "risposta_corretta": "Germania"
+    "risposta_corretta": "Germania",
+    "spiegazione": "In Brasile Götze segnò il gol della finale."
   },
   {
     "id": "spo_wc_2018",
@@ -26295,7 +26606,8 @@
       "Francia",
       "Germania"
     ],
-    "risposta_corretta": "Francia"
+    "risposta_corretta": "Francia",
+    "spiegazione": "In Russia batté la Croazia in finale."
   },
   {
     "id": "spo_wc_2022",
@@ -26308,332 +26620,344 @@
       "Brasile",
       "Argentina"
     ],
-    "risposta_corretta": "Argentina"
+    "risposta_corretta": "Argentina",
+    "spiegazione": "In Qatar superò la Francia ai rigori."
   },
   {
     "id": "art_nb_3c1fd4",
     "categoria": "Arte",
     "difficolta": "esperto",
-    "domanda": "In quale campo ha ricevuto il Nobel Ernest Hemingway (noto soprattutto per)?",
+    "domanda": "In quale categoria Ernest Hemingway ha vinto il Nobel?",
     "opzioni": [
       "Fisica",
       "Chimica",
       "Letteratura",
       "Pace"
     ],
-    "risposta_corretta": "Letteratura"
+    "risposta_corretta": "Letteratura",
+    "spiegazione": "Lo ricevette nel 1954; è l'autore de Il vecchio e il mare."
   },
   {
     "id": "art_nb_75f85c",
     "categoria": "Arte",
     "difficolta": "esperto",
-    "domanda": "In quale campo ha ricevuto il Nobel Gabriel García Márquez (noto soprattutto per)?",
+    "domanda": "In quale categoria Gabriel García Márquez ha vinto il Nobel?",
     "opzioni": [
       "Letteratura",
       "Pace",
       "Fisica",
       "Chimica"
     ],
-    "risposta_corretta": "Letteratura"
+    "risposta_corretta": "Letteratura",
+    "spiegazione": "Lo ricevette nel 1982; scrisse Cent'anni di solitudine."
   },
   {
     "id": "art_nb_4a2899",
     "categoria": "Arte",
     "difficolta": "esperto",
-    "domanda": "In quale campo ha ricevuto il Nobel Toni Morrison (noto soprattutto per)?",
+    "domanda": "In quale categoria Toni Morrison ha vinto il Nobel?",
     "opzioni": [
       "Chimica",
       "Pace",
       "Fisica",
       "Letteratura"
     ],
-    "risposta_corretta": "Letteratura"
+    "risposta_corretta": "Letteratura",
+    "spiegazione": "Lo ricevette nel 1993; è l'autrice di Amatissima."
   },
   {
     "id": "art_nb_fbf0c1",
     "categoria": "Arte",
     "difficolta": "esperto",
-    "domanda": "In quale campo ha ricevuto il Nobel Albert Camus (noto soprattutto per)?",
+    "domanda": "In quale categoria Albert Camus ha vinto il Nobel?",
     "opzioni": [
       "Fisica",
       "Pace",
       "Chimica",
       "Letteratura"
     ],
-    "risposta_corretta": "Letteratura"
+    "risposta_corretta": "Letteratura",
+    "spiegazione": "Lo ricevette nel 1957; è l'autore de Lo straniero."
   },
   {
     "id": "art_nb_d58fee",
     "categoria": "Arte",
     "difficolta": "esperto",
-    "domanda": "In quale campo ha ricevuto il Nobel Bob Dylan (noto soprattutto per)?",
+    "domanda": "In quale categoria Bob Dylan ha vinto il Nobel?",
     "opzioni": [
       "Letteratura",
       "Chimica",
       "Fisica",
       "Pace"
     ],
-    "risposta_corretta": "Letteratura"
+    "risposta_corretta": "Letteratura",
+    "spiegazione": "Fu premiato nel 2016 per i testi delle sue canzoni."
   },
   {
     "id": "art_nb_cadfd9",
     "categoria": "Arte",
     "difficolta": "esperto",
-    "domanda": "In quale campo ha ricevuto il Nobel Kazuo Ishiguro (noto soprattutto per)?",
+    "domanda": "In quale categoria Kazuo Ishiguro ha vinto il Nobel?",
     "opzioni": [
       "Chimica",
       "Letteratura",
       "Fisica",
       "Pace"
     ],
-    "risposta_corretta": "Letteratura"
+    "risposta_corretta": "Letteratura",
+    "spiegazione": "Lo ricevette nel 2017; scrisse Quel che resta del giorno."
   },
   {
     "id": "sci_cp_NaCl",
     "categoria": "Scienza",
     "difficolta": "adulti",
-    "domanda": "Cosa indica tipicamente la formula NaCl?",
+    "domanda": "Quale sostanza indica la formula NaCl?",
     "opzioni": [
       "Sale da cucina",
       "Bicarbonato",
       "Aceto",
       "Zucchero"
     ],
-    "risposta_corretta": "Sale da cucina"
+    "risposta_corretta": "Sale da cucina",
+    "spiegazione": "È il cloruro di sodio."
   },
   {
     "id": "sci_cp2_NaCl",
     "categoria": "Scienza",
     "difficolta": "ragazzi",
-    "domanda": "Qual è la formula tipica di: Sale da cucina?",
+    "domanda": "Qual è la formula di questa sostanza: sale da cucina?",
     "opzioni": [
       "N2",
       "O2",
       "H2O",
       "NaCl"
     ],
-    "risposta_corretta": "NaCl"
+    "risposta_corretta": "NaCl",
+    "spiegazione": "Unisce un atomo di sodio e uno di cloro."
   },
   {
     "id": "sci_cp_CO2",
     "categoria": "Scienza",
     "difficolta": "adulti",
-    "domanda": "Cosa indica tipicamente la formula CO2?",
+    "domanda": "Quale sostanza indica la formula CO2?",
     "opzioni": [
       "Anidride carbonica",
       "Metano",
       "Ossigeno",
       "Azoto"
     ],
-    "risposta_corretta": "Anidride carbonica"
+    "risposta_corretta": "Anidride carbonica",
+    "spiegazione": "La produciamo respirando e bruciando combustibili."
   },
   {
     "id": "sci_cp2_CO2",
     "categoria": "Scienza",
     "difficolta": "ragazzi",
-    "domanda": "Qual è la formula tipica di: Anidride carbonica?",
+    "domanda": "Qual è la formula di questa sostanza: anidride carbonica?",
     "opzioni": [
       "O2",
       "N2",
       "CO2",
       "H2O"
     ],
-    "risposta_corretta": "CO2"
+    "risposta_corretta": "CO2",
+    "spiegazione": "Ha un atomo di carbonio e due di ossigeno."
   },
   {
     "id": "sci_cp_CH4",
     "categoria": "Scienza",
     "difficolta": "adulti",
-    "domanda": "Cosa indica tipicamente la formula CH4?",
+    "domanda": "Quale sostanza indica la formula CH4?",
     "opzioni": [
       "Propano",
       "Etano",
       "Metano",
       "Butano"
     ],
-    "risposta_corretta": "Metano"
+    "risposta_corretta": "Metano",
+    "spiegazione": "È il componente principale del gas naturale."
   },
   {
     "id": "sci_cp2_CH4",
     "categoria": "Scienza",
     "difficolta": "ragazzi",
-    "domanda": "Qual è la formula tipica di: Metano?",
+    "domanda": "Qual è la formula di questa sostanza: metano?",
     "opzioni": [
       "O2",
       "H2O",
       "CH4",
       "N2"
     ],
-    "risposta_corretta": "CH4"
+    "risposta_corretta": "CH4",
+    "spiegazione": "È l'idrocarburo più semplice."
   },
   {
     "id": "sci_cp_C6H12O6",
     "categoria": "Scienza",
     "difficolta": "adulti",
-    "domanda": "Cosa indica tipicamente la formula C6H12O6?",
+    "domanda": "Quale sostanza indica la formula C6H12O6?",
     "opzioni": [
       "Glucosio",
       "Fruttosio",
       "Saccarosio",
       "Amido"
     ],
-    "risposta_corretta": "Glucosio"
+    "risposta_corretta": "Glucosio",
+    "spiegazione": "È lo zucchero che le cellule usano per produrre energia; il fruttosio ha la stessa formula bruta."
   },
   {
     "id": "sci_cp2_C6H12O6",
     "categoria": "Scienza",
     "difficolta": "ragazzi",
-    "domanda": "Qual è la formula tipica di: Glucosio?",
+    "domanda": "Qual è la formula di questa sostanza: glucosio?",
     "opzioni": [
       "N2",
       "C6H12O6",
       "O2",
       "H2O"
     ],
-    "risposta_corretta": "C6H12O6"
+    "risposta_corretta": "C6H12O6",
+    "spiegazione": "Ha sei atomi di carbonio, dodici di idrogeno e sei di ossigeno."
   },
   {
     "id": "sci_cp_H2SO4",
     "categoria": "Scienza",
     "difficolta": "adulti",
-    "domanda": "Cosa indica tipicamente la formula H2SO4?",
+    "domanda": "Quale sostanza indica la formula H2SO4?",
     "opzioni": [
       "Acqua",
       "Acido nitrico",
       "Acido solforico",
       "Acido cloridrico"
     ],
-    "risposta_corretta": "Acido solforico"
+    "risposta_corretta": "Acido solforico",
+    "spiegazione": "È un acido forte, usato nelle batterie delle auto."
   },
   {
     "id": "sci_cp2_H2SO4",
     "categoria": "Scienza",
     "difficolta": "ragazzi",
-    "domanda": "Qual è la formula tipica di: Acido solforico?",
+    "domanda": "Qual è la formula di questa sostanza: acido solforico?",
     "opzioni": [
       "N2",
       "H2O",
       "H2SO4",
       "O2"
     ],
-    "risposta_corretta": "H2SO4"
+    "risposta_corretta": "H2SO4",
+    "spiegazione": "Contiene idrogeno, zolfo e ossigeno."
   },
   {
     "id": "sci_cp_NH3",
     "categoria": "Scienza",
     "difficolta": "adulti",
-    "domanda": "Cosa indica tipicamente la formula NH3?",
+    "domanda": "Quale sostanza indica la formula NH3?",
     "opzioni": [
       "Azoto",
       "Ossido nitrico",
       "Metano",
       "Ammoniaca"
     ],
-    "risposta_corretta": "Ammoniaca"
+    "risposta_corretta": "Ammoniaca",
+    "spiegazione": "È un gas dall'odore pungente."
   },
   {
     "id": "sci_cp2_NH3",
     "categoria": "Scienza",
     "difficolta": "ragazzi",
-    "domanda": "Qual è la formula tipica di: Ammoniaca?",
+    "domanda": "Qual è la formula di questa sostanza: ammoniaca?",
     "opzioni": [
       "N2",
       "O2",
       "NH3",
       "H2O"
     ],
-    "risposta_corretta": "NH3"
+    "risposta_corretta": "NH3",
+    "spiegazione": "Ha un atomo di azoto e tre di idrogeno."
   },
   {
     "id": "art_pl_cfda38",
     "categoria": "Arte",
     "difficolta": "ragazzi",
-    "domanda": "Dove si trova principalmente: Uffizi?",
+    "domanda": "Dove si trovano gli Uffizi?",
     "opzioni": [
       "Roma",
       "Venezia",
       "Firenze",
       "Milano"
     ],
-    "risposta_corretta": "Firenze"
-  },
-  {
-    "id": "art_pl_1aa082",
-    "categoria": "Arte",
-    "difficolta": "ragazzi",
-    "domanda": "Dove si trova principalmente: Colosseo?",
-    "opzioni": [
-      "Milano",
-      "Roma",
-      "Venezia",
-      "Firenze"
-    ],
-    "risposta_corretta": "Roma"
+    "risposta_corretta": "Firenze",
+    "spiegazione": "La galleria conserva la Nascita di Venere di Botticelli."
   },
   {
     "id": "art_pl_6fa3f3",
     "categoria": "Arte",
     "difficolta": "ragazzi",
-    "domanda": "Dove si trova principalmente: Arena?",
+    "domanda": "In quale città si trova l'anfiteatro chiamato Arena?",
     "opzioni": [
       "Firenze",
       "Verona",
       "Roma",
       "Milano"
     ],
-    "risposta_corretta": "Verona"
+    "risposta_corretta": "Verona",
+    "spiegazione": "L'anfiteatro romano ospita una celebre stagione lirica."
   },
   {
     "id": "art_pl_adbfc9",
     "categoria": "Arte",
     "difficolta": "ragazzi",
-    "domanda": "Dove si trova principalmente: Palazzo Ducale?",
+    "domanda": "In quale città si trova il Palazzo Ducale del Doge?",
     "opzioni": [
       "Roma",
       "Firenze",
       "Venezia",
       "Milano"
     ],
-    "risposta_corretta": "Venezia"
+    "risposta_corretta": "Venezia",
+    "spiegazione": "Era la sede del Doge, in piazza San Marco."
   },
   {
     "id": "art_pl_45de9d",
     "categoria": "Arte",
     "difficolta": "ragazzi",
-    "domanda": "Dove si trova principalmente: Mole Antonelliana?",
+    "domanda": "In quale città si trova la Mole Antonelliana?",
     "opzioni": [
       "Torino",
       "Firenze",
       "Roma",
       "Milano"
     ],
-    "risposta_corretta": "Torino"
+    "risposta_corretta": "Torino",
+    "spiegazione": "È il simbolo della città e ospita il Museo del Cinema."
   },
   {
     "id": "art_pl_8e9f8a",
     "categoria": "Arte",
     "difficolta": "ragazzi",
-    "domanda": "Dove si trova principalmente: Duomo di Milano?",
+    "domanda": "In quale città si trova la guglia della Madonnina?",
     "opzioni": [
       "Firenze",
       "Roma",
       "Milano",
       "Venezia"
     ],
-    "risposta_corretta": "Milano"
+    "risposta_corretta": "Milano",
+    "spiegazione": "Sulla guglia più alta c'è la Madonnina."
   },
   {
     "id": "art_pl_da3e2b",
     "categoria": "Arte",
     "difficolta": "ragazzi",
-    "domanda": "Dove si trova principalmente: Pompei scavi?",
+    "domanda": "Vicino a quale città si trovano gli scavi di Pompei?",
     "opzioni": [
       "Milano",
       "Firenze",
-      "Napoli / Campania",
-      "Roma"
+      "Roma",
+      "Napoli"
     ],
-    "risposta_corretta": "Napoli / Campania"
+    "risposta_corretta": "Napoli",
+    "spiegazione": "La città fu sepolta dall'eruzione del Vesuvio del 79 d.C."
   },
   {
     "id": "int_vg_1cc477",
@@ -26646,7 +26970,8 @@
       "Sega",
       "Microsoft"
     ],
-    "risposta_corretta": "Nintendo"
+    "risposta_corretta": "Nintendo",
+    "spiegazione": "È la mascotte dell'azienda giapponese."
   },
   {
     "id": "int_vg_95fee4",
@@ -26659,20 +26984,22 @@
       "Sega",
       "Sony"
     ],
-    "risposta_corretta": "Sega"
+    "risposta_corretta": "Sega",
+    "spiegazione": "Il porcospino blu esordì nel 1991."
   },
   {
     "id": "int_vg_cb26d4",
     "categoria": "Intrattenimento",
     "difficolta": "ragazzi",
-    "domanda": "Master Chief (Halo) è legato principalmente a…",
+    "domanda": "Quale azienda è legata a Master Chief di Halo?",
     "opzioni": [
       "Nintendo",
       "Sega",
-      "Xbox / Microsoft",
-      "Sony"
+      "Sony",
+      "Microsoft"
     ],
-    "risposta_corretta": "Xbox / Microsoft"
+    "risposta_corretta": "Microsoft",
+    "spiegazione": "La serie Halo è pubblicata da Microsoft."
   },
   {
     "id": "int_vg_e971d1",
@@ -26685,33 +27012,36 @@
       "Sega",
       "Sony"
     ],
-    "risposta_corretta": "Nintendo"
+    "risposta_corretta": "Nintendo",
+    "spiegazione": "È l'eroe della serie The Legend of Zelda."
   },
   {
     "id": "int_vg_4b576e",
     "categoria": "Intrattenimento",
     "difficolta": "ragazzi",
-    "domanda": "Pikachu è legato principalmente a…",
+    "domanda": "Quale azienda è legata a Pikachu?",
     "opzioni": [
-      "Nintendo / Pokémon",
-      "Nintendo",
+      "Microsoft",
       "Sega",
-      "Sony"
+      "Sony",
+      "Nintendo"
     ],
-    "risposta_corretta": "Nintendo / Pokémon"
+    "risposta_corretta": "Nintendo",
+    "spiegazione": "I primi giochi Pokémon uscirono su Game Boy."
   },
   {
     "id": "int_vg_fa6ab0",
     "categoria": "Intrattenimento",
     "difficolta": "ragazzi",
-    "domanda": "Kratos è legato principalmente a…",
+    "domanda": "Quale azienda è legata a Kratos?",
     "opzioni": [
-      "Sony",
-      "PlayStation / Sony",
+      "Microsoft",
       "Sega",
+      "Sony",
       "Nintendo"
     ],
-    "risposta_corretta": "PlayStation / Sony"
+    "risposta_corretta": "Sony",
+    "spiegazione": "È il protagonista di God of War."
   },
   {
     "id": "sci_hl_000",
@@ -26724,7 +27054,8 @@
       "3",
       "2"
     ],
-    "risposta_corretta": "2"
+    "risposta_corretta": "2",
+    "spiegazione": "Il destro ha tre lobi, il sinistro due."
   },
   {
     "id": "sci_hl_001",
@@ -26737,7 +27068,8 @@
       "Femore",
       "Omero"
     ],
-    "risposta_corretta": "Femore"
+    "risposta_corretta": "Femore",
+    "spiegazione": "È l'osso della coscia."
   },
   {
     "id": "sci_hl_002",
@@ -26750,7 +27082,8 @@
       "Solo nervi",
       "Cuore e cervello"
     ],
-    "risposta_corretta": "Cervello e midollo spinale"
+    "risposta_corretta": "Cervello e midollo spinale",
+    "spiegazione": "I nervi fuori da questi organi formano il sistema periferico."
   },
   {
     "id": "sci_hl_003",
@@ -26763,7 +27096,8 @@
       "Anticorpi",
       "Glucosio"
     ],
-    "risposta_corretta": "Ossigeno"
+    "risposta_corretta": "Ossigeno",
+    "spiegazione": "Lo legano all'emoglobina."
   },
   {
     "id": "geo_lm_32877a",
@@ -28267,209 +28601,225 @@
     "id": "spo_os_c2a2c2",
     "categoria": "Sport",
     "difficolta": "bambini",
-    "domanda": "Dove si pratica tipicamente: Nuoto?",
+    "domanda": "Dove si pratica questo sport: nuoto?",
     "opzioni": [
       "Pedana",
       "Acqua",
       "Tappeto",
       "Pista/campo"
     ],
-    "risposta_corretta": "Acqua"
+    "risposta_corretta": "Acqua",
+    "spiegazione": "Si gareggia in piscina o in acque libere."
   },
   {
     "id": "spo_os_3228ec",
     "categoria": "Sport",
     "difficolta": "bambini",
-    "domanda": "Dove si pratica tipicamente: Atletica?",
+    "domanda": "Dove si pratica questo sport: atletica?",
     "opzioni": [
       "Acqua",
       "Pista/campo",
       "Pedana",
       "Tappeto"
     ],
-    "risposta_corretta": "Pista/campo"
+    "risposta_corretta": "Pista/campo",
+    "spiegazione": "Corse sulla pista, salti e lanci nelle pedane al suo interno."
   },
   {
     "id": "spo_os_73a1b1",
     "categoria": "Sport",
     "difficolta": "bambini",
-    "domanda": "Dove si pratica tipicamente: Judo?",
+    "domanda": "Dove si pratica questo sport: judo?",
     "opzioni": [
       "Acqua",
       "Tappeto",
       "Pista/campo",
       "Pedana"
     ],
-    "risposta_corretta": "Tappeto"
+    "risposta_corretta": "Tappeto",
+    "spiegazione": "Il tappeto del judo si chiama tatami."
   },
   {
     "id": "spo_os_b93d5c",
     "categoria": "Sport",
     "difficolta": "bambini",
-    "domanda": "Dove si pratica tipicamente: Scherma?",
+    "domanda": "Dove si pratica questo sport: scherma?",
     "opzioni": [
       "Acqua",
       "Tappeto",
       "Pedana",
       "Pista/campo"
     ],
-    "risposta_corretta": "Pedana"
+    "risposta_corretta": "Pedana",
+    "spiegazione": "La pedana è lunga 14 metri."
   },
   {
     "id": "spo_os_1bc448",
     "categoria": "Sport",
     "difficolta": "bambini",
-    "domanda": "Dove si pratica tipicamente: Tiro con l'arco?",
+    "domanda": "Dove si pratica questo sport: tiro con l'arco?",
     "opzioni": [
       "Campo di tiro",
       "Acqua",
       "Pista/campo",
       "Tappeto"
     ],
-    "risposta_corretta": "Campo di tiro"
+    "risposta_corretta": "Campo di tiro",
+    "spiegazione": "Gli arcieri mirano a un bersaglio a cerchi colorati."
   },
   {
     "id": "spo_os_b18084",
     "categoria": "Sport",
     "difficolta": "bambini",
-    "domanda": "Dove si pratica tipicamente: Canoa?",
+    "domanda": "Dove si pratica questo sport: canoa?",
     "opzioni": [
       "Tappeto",
       "Pedana",
       "Acqua",
       "Pista/campo"
     ],
-    "risposta_corretta": "Acqua"
+    "risposta_corretta": "Acqua",
+    "spiegazione": "Si gareggia in acque calme o nelle rapide dello slalom."
   },
   {
     "id": "spo_os_20ef38",
     "categoria": "Sport",
     "difficolta": "bambini",
-    "domanda": "Dove si pratica tipicamente: Equitazione?",
+    "domanda": "Dove si pratica questo sport: equitazione?",
     "opzioni": [
       "Campo equestre",
       "Pista/campo",
       "Tappeto",
       "Acqua"
     ],
-    "risposta_corretta": "Campo equestre"
+    "risposta_corretta": "Campo equestre",
+    "spiegazione": "Le gare olimpiche sono salto ostacoli, dressage e completo."
   },
   {
     "id": "sci_nt_dfe6c3",
     "categoria": "Scienza",
     "difficolta": "adulti",
-    "domanda": "Nazionalità (principale) di: Galileo Galilei?",
+    "domanda": "Dove nacque Galileo Galilei?",
     "opzioni": [
       "Italia",
       "Germania",
       "Francia",
       "Inghilterra"
     ],
-    "risposta_corretta": "Italia"
+    "risposta_corretta": "Italia",
+    "spiegazione": "Nacque a Pisa nel 1564."
   },
   {
     "id": "sci_nt_d28b9a",
     "categoria": "Scienza",
     "difficolta": "adulti",
-    "domanda": "Nazionalità (principale) di: Isaac Newton?",
+    "domanda": "Dove nacque Isaac Newton?",
     "opzioni": [
       "Francia",
       "Inghilterra",
       "Italia",
       "Germania"
     ],
-    "risposta_corretta": "Inghilterra"
+    "risposta_corretta": "Inghilterra",
+    "spiegazione": "Nacque nel Lincolnshire e studiò a Cambridge."
   },
   {
     "id": "sci_nt_7560af",
     "categoria": "Scienza",
     "difficolta": "adulti",
-    "domanda": "Nazionalità (principale) di: Albert Einstein?",
+    "domanda": "Dove nacque Albert Einstein?",
     "opzioni": [
-      "Italia",
       "Germania",
-      "Germania / Svizzera / USA",
+      "Italia",
+      "Austria",
       "Francia"
     ],
-    "risposta_corretta": "Germania / Svizzera / USA"
+    "risposta_corretta": "Germania",
+    "spiegazione": "Nacque a Ulm; fu poi cittadino svizzero e statunitense."
   },
   {
     "id": "sci_nt_8ee140",
     "categoria": "Scienza",
     "difficolta": "adulti",
-    "domanda": "Nazionalità (principale) di: Marie Curie?",
+    "domanda": "Dove nacque Marie Curie?",
     "opzioni": [
       "Germania",
-      "Polonia / Francia",
+      "Polonia",
       "Italia",
       "Francia"
     ],
-    "risposta_corretta": "Polonia / Francia"
+    "risposta_corretta": "Polonia",
+    "spiegazione": "Nacque a Varsavia e lavorò a Parigi."
   },
   {
     "id": "sci_nt_cd2d22",
     "categoria": "Scienza",
     "difficolta": "adulti",
-    "domanda": "Nazionalità (principale) di: Nikola Tesla?",
+    "domanda": "Dove nacque Nikola Tesla?",
     "opzioni": [
       "Italia",
       "Germania",
       "Francia",
-      "Impero austriaco / USA"
+      "Impero austriaco"
     ],
-    "risposta_corretta": "Impero austriaco / USA"
+    "risposta_corretta": "Impero austriaco",
+    "spiegazione": "Nacque a Smiljan e si trasferì negli Stati Uniti nel 1884."
   },
   {
     "id": "sci_nt_1533a7",
     "categoria": "Scienza",
     "difficolta": "adulti",
-    "domanda": "Nazionalità (principale) di: Alessandro Volta?",
+    "domanda": "Dove nacque Alessandro Volta?",
     "opzioni": [
       "Inghilterra",
       "Germania",
       "Francia",
       "Italia"
     ],
-    "risposta_corretta": "Italia"
+    "risposta_corretta": "Italia",
+    "spiegazione": "Nacque a Como nel 1745."
   },
   {
     "id": "sci_nt_a6c915",
     "categoria": "Scienza",
     "difficolta": "adulti",
-    "domanda": "Nazionalità (principale) di: Enrico Fermi?",
+    "domanda": "Dove nacque Enrico Fermi?",
     "opzioni": [
       "Germania",
       "Inghilterra",
       "Italia",
       "Francia"
     ],
-    "risposta_corretta": "Italia"
+    "risposta_corretta": "Italia",
+    "spiegazione": "Nacque a Roma e lasciò l'Italia nel 1938."
   },
   {
     "id": "sci_nt_faa84f",
     "categoria": "Scienza",
     "difficolta": "adulti",
-    "domanda": "Nazionalità (principale) di: Rita Levi-Montalcini?",
+    "domanda": "Dove nacque Rita Levi-Montalcini?",
     "opzioni": [
       "Germania",
       "Italia",
       "Inghilterra",
       "Francia"
     ],
-    "risposta_corretta": "Italia"
+    "risposta_corretta": "Italia",
+    "spiegazione": "Nacque a Torino e vinse il Nobel per la medicina nel 1986."
   },
   {
     "id": "sci_nt_90c783",
     "categoria": "Scienza",
     "difficolta": "adulti",
-    "domanda": "Nazionalità (principale) di: Leonardo Fibonacci?",
+    "domanda": "Dove nacque Leonardo Fibonacci?",
     "opzioni": [
       "Inghilterra",
       "Italia",
       "Francia",
       "Germania"
     ],
-    "risposta_corretta": "Italia"
+    "risposta_corretta": "Italia",
+    "spiegazione": "Visse a Pisa e diffuse in Europa le cifre indo-arabe."
   },
   {
     "id": "art_pt_be6938",
@@ -29056,7 +29406,8 @@
       "Do",
       "Re"
     ],
-    "risposta_corretta": "Re"
+    "risposta_corretta": "Re",
+    "spiegazione": "Re è il secondo grado della scala."
   },
   {
     "id": "art_nt_1",
@@ -29069,7 +29420,8 @@
       "Mi",
       "Fa"
     ],
-    "risposta_corretta": "Mi"
+    "risposta_corretta": "Mi",
+    "spiegazione": "Mi è il terzo grado della scala."
   },
   {
     "id": "art_nt_2",
@@ -29082,7 +29434,8 @@
       "Mi",
       "Do"
     ],
-    "risposta_corretta": "Fa"
+    "risposta_corretta": "Fa",
+    "spiegazione": "Tra Mi e Fa c'è solo un semitono."
   },
   {
     "id": "art_nt_3",
@@ -29095,7 +29448,8 @@
       "Re",
       "Mi"
     ],
-    "risposta_corretta": "Sol"
+    "risposta_corretta": "Sol",
+    "spiegazione": "Sol è il quinto grado, detto dominante."
   },
   {
     "id": "art_nt_4",
@@ -29108,7 +29462,8 @@
       "La",
       "Re"
     ],
-    "risposta_corretta": "La"
+    "risposta_corretta": "La",
+    "spiegazione": "La è la nota usata di solito per accordare."
   },
   {
     "id": "art_nt_5",
@@ -29121,7 +29476,8 @@
       "Re",
       "Si"
     ],
-    "risposta_corretta": "Si"
+    "risposta_corretta": "Si",
+    "spiegazione": "Si è il settimo grado, detto sensibile."
   },
   {
     "id": "art_nt_6",
@@ -29134,71 +29490,77 @@
       "Mi",
       "Re"
     ],
-    "risposta_corretta": "Do"
+    "risposta_corretta": "Do",
+    "spiegazione": "Con il Do la scala ricomincia un'ottava sopra."
   },
   {
     "id": "sci_pln_d74550",
     "categoria": "Scienza",
     "difficolta": "ragazzi",
-    "domanda": "A cosa è legata principalmente: Clorofilla?",
+    "domanda": "A quale processo è legata la clorofilla?",
     "opzioni": [
       "Respirazione",
       "Digestione",
       "Fotosintesi",
       "Circolazione"
     ],
-    "risposta_corretta": "Fotosintesi"
+    "risposta_corretta": "Fotosintesi",
+    "spiegazione": "È il pigmento verde che cattura la luce."
   },
   {
     "id": "sci_pln_fefbac",
     "categoria": "Scienza",
     "difficolta": "ragazzi",
-    "domanda": "A cosa è legata principalmente: Radice?",
+    "domanda": "Qual è una funzione principale della radice?",
     "opzioni": [
       "Fotosintesi",
       "Assorbimento acqua",
       "Respirazione",
       "Digestione"
     ],
-    "risposta_corretta": "Assorbimento acqua"
+    "risposta_corretta": "Assorbimento acqua",
+    "spiegazione": "Fissa inoltre la pianta al terreno."
   },
   {
     "id": "sci_pln_f2d0b4",
     "categoria": "Scienza",
     "difficolta": "ragazzi",
-    "domanda": "A cosa è legata principalmente: Stoma?",
+    "domanda": "A cosa serve uno stoma?",
     "opzioni": [
-      "Scambio gassoso",
-      "Fotosintesi",
-      "Respirazione",
-      "Digestione"
+      "Digestione",
+      "Riproduzione",
+      "Scambio di gas",
+      "Sostegno del fusto"
     ],
-    "risposta_corretta": "Scambio gassoso"
+    "risposta_corretta": "Scambio di gas",
+    "spiegazione": "È una piccola apertura, soprattutto sulle foglie."
   },
   {
     "id": "sci_pln_cc917a",
     "categoria": "Scienza",
     "difficolta": "ragazzi",
-    "domanda": "A cosa è legata principalmente: Petalo?",
+    "domanda": "Di quale parte della pianta fa parte il petalo?",
     "opzioni": [
       "Respirazione",
       "Digestione",
       "Fiore",
       "Fotosintesi"
     ],
-    "risposta_corretta": "Fiore"
+    "risposta_corretta": "Fiore",
+    "spiegazione": "I petali colorati aiutano ad attirare gli impollinatori."
   },
   {
     "id": "sci_pln_06cd0a",
     "categoria": "Scienza",
     "difficolta": "ragazzi",
-    "domanda": "A cosa è legata principalmente: Semi?",
+    "domanda": "A quale funzione servono i semi?",
     "opzioni": [
       "Riproduzione",
       "Digestione",
       "Respirazione",
       "Fotosintesi"
     ],
-    "risposta_corretta": "Riproduzione"
+    "risposta_corretta": "Riproduzione",
+    "spiegazione": "Ogni seme contiene l'embrione di una nuova pianta."
   }
 ]
