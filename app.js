@@ -220,23 +220,39 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
       }
       const overlay = document.getElementById('diceCamOverlay');
       const video = document.getElementById('diceCamVideo');
+      const canvas = document.getElementById('diceCamCanvas');
       const help = document.getElementById('diceCamHelp');
       const result = document.getElementById('diceCamResult');
       const scanBtn = document.getElementById('diceCamScan');
       const confBtn = document.getElementById('diceCamConfirm');
       if (!overlay || !video) return;
 
-      result?.classList.add('hidden');
-      confBtn?.classList.add('hidden');
+      result?.classList.remove('hidden');
+      confBtn?.classList.remove('hidden');
       scanBtn?.classList.remove('hidden');
-      if (help) help.textContent = 'Inquadra i due dadi dall’alto, su superficie chiara.';
+      if (scanBtn) scanBtn.textContent = 'Blocca lettura';
+      if (help) help.textContent = 'Riconoscimento in tempo reale — tieni i dadi fermi nel riquadro.';
+      document.getElementById('diceLiveBadge')?.classList.remove('frozen');
       overlay.classList.remove('hidden');
+      updateDiceCamUI('?', '?', 0);
 
       try {
         try { await diceCam.ensureDiceModel(); } catch (_) {}
         await diceCam.startCamera(video);
+        diceCam.startLiveDetect(video, canvas, (r) => {
+          window._lastDiceMethod = r.method || 'cnn';
+          diceCam.setManualValues(r.v1, r.v2);
+          // keep confidence from vote
+          const last = diceCam.getLastValues();
+          updateDiceCamUI(r.v1, r.v2, r.confidence);
+          const l = document.getElementById('diceLiveL');
+          const rr = document.getElementById('diceLiveR');
+          if (l) l.textContent = r.v1;
+          if (rr) rr.textContent = r.v2;
+        });
       } catch (err) {
         console.error(err);
+        diceCam.stopLiveDetect();
         overlay.classList.add('hidden');
         if (typeof showToast === 'function') {
           showToast('Permesso fotocamera negato o non disponibile');
@@ -246,6 +262,7 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
     }
 
     function closeDiceCamera() {
+      diceCam.stopLiveDetect();
       diceCam.stopCamera();
       document.getElementById('diceCamOverlay')?.classList.add('hidden');
     }
@@ -257,13 +274,25 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
       const confEl = document.getElementById('diceCamConf');
       if (el1) el1.textContent = v1;
       if (el2) el2.textContent = v2;
-      if (tot) tot.textContent = 'Totale: ' + (v1 + v2);
+      const n1 = Number(v1), n2 = Number(v2);
+      if (tot) {
+        tot.textContent = (Number.isFinite(n1) && Number.isFinite(n2))
+          ? ('Totale: ' + (n1 + n2))
+          : 'Totale: —';
+      }
       if (confEl) {
         const pct = Math.round((conf || 0) * 100);
-        const method = (window._lastDiceMethod === 'cnn') ? 'CNN' : 'base';
-        confEl.textContent = pct < 50
-          ? `Lettura incerta (${method}) — correggi con +/−`
-          : `Modello ${method} · confidenza ~${pct}%`;
+        const method = (window._lastDiceMethod === 'cnn') ? 'CNN' : (window._lastDiceMethod || '…');
+        const frozen = diceCam.isLiveFrozen && diceCam.isLiveFrozen();
+        if (v1 === '?' || v2 === '?') {
+          confEl.textContent = 'Analisi in corso…';
+        } else if (frozen) {
+          confEl.textContent = `Bloccato · ${method} · ~${pct}% — conferma o correggi`;
+        } else {
+          confEl.textContent = pct < 45
+            ? `LIVE ${method} · instabile — tieni fermi i dadi`
+            : `LIVE ${method} · confidenza ~${pct}%`;
+        }
       }
     }
 
@@ -271,23 +300,22 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
       document.getElementById('diceCamBtn')?.addEventListener('click', () => openDiceCamera());
       document.getElementById('diceCamClose')?.addEventListener('click', () => closeDiceCamera());
       document.getElementById('diceCamScan')?.addEventListener('click', () => {
-        const video = document.getElementById('diceCamVideo');
-        const canvas = document.getElementById('diceCamCanvas');
-        if (!video || !canvas) return;
-        const r = diceCam.analyzeFrame(video, canvas);
-        window._lastDiceMethod = r.method || 'blob';
-        updateDiceCamUI(r.v1, r.v2, r.confidence);
-        document.getElementById('diceCamResult')?.classList.remove('hidden');
-        document.getElementById('diceCamConfirm')?.classList.remove('hidden');
+        const btn = document.getElementById('diceCamScan');
+        const badge = document.getElementById('diceLiveBadge');
+        const frozen = !diceCam.isLiveFrozen();
+        diceCam.setLiveFrozen(frozen);
+        if (btn) btn.textContent = frozen ? 'Riprendi LIVE' : 'Blocca lettura';
+        badge?.classList.toggle('frozen', frozen);
         try { sfxClick(); } catch (_) {}
-        if (typeof showToast === 'function' && r.confidence < 0.45) {
-          showToast('Lettura debole: verifica i numeri');
-        }
+        if (frozen && typeof showToast === 'function') showToast('Lettura bloccata — conferma o correggi');
       });
       document.getElementById('diceCamRescan')?.addEventListener('click', () => {
-        document.getElementById('diceCamResult')?.classList.add('hidden');
-        document.getElementById('diceCamConfirm')?.classList.add('hidden');
-        document.getElementById('diceCamScan')?.classList.remove('hidden');
+        diceCam.setLiveFrozen(false);
+        const btn = document.getElementById('diceCamScan');
+        if (btn) btn.textContent = 'Blocca lettura';
+        document.getElementById('diceLiveBadge')?.classList.remove('frozen');
+        document.getElementById('diceCamResult')?.classList.remove('hidden');
+        document.getElementById('diceCamConfirm')?.classList.remove('hidden');
       });
       document.querySelectorAll('.dice-adj').forEach(btn => {
         btn.addEventListener('click', () => {

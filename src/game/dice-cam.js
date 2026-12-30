@@ -31,6 +31,7 @@ export async function startCamera(videoEl) {
 }
 
 export function stopCamera() {
+  stopLiveDetect();
   if (stream) {
     stream.getTracks().forEach((t) => t.stop());
     stream = null;
@@ -176,6 +177,84 @@ export function analyzeFrame(videoEl, canvasEl) {
   if (c2 >= 1 && c2 <= 6) conf += 0.2;
   lastValues = { v1, v2, confidence: conf };
   return { v1, v2, confidence: conf, method: 'blob', raw: { c1, c2 } };
+}
+
+
+/* —— Real-time detection loop —— */
+let liveRaf = null;
+let liveRunning = false;
+let liveFrozen = false;
+const liveHist = []; // last votes {v1,v2,conf,t}
+const LIVE_HIST = 8;
+
+function majorityVote(hist) {
+  if (!hist.length) return null;
+  const keyCount = new Map();
+  let bestKey = null, bestN = 0, sumConf = 0;
+  for (const h of hist) {
+    const k = h.v1 + 'x' + h.v2;
+    const n = (keyCount.get(k) || 0) + 1;
+    keyCount.set(k, n);
+    sumConf += h.conf;
+    if (n > bestN) { bestN = n; bestKey = k; }
+  }
+  const [a, b] = bestKey.split('x').map(Number);
+  return {
+    v1: a,
+    v2: b,
+    confidence: Math.min(0.99, (bestN / hist.length) * (sumConf / hist.length + 0.15)),
+    votes: bestN,
+    samples: hist.length,
+  };
+}
+
+export function isLiveFrozen() { return liveFrozen; }
+export function setLiveFrozen(on) { liveFrozen = !!on; }
+
+export function startLiveDetect(videoEl, canvasEl, onResult) {
+  stopLiveDetect();
+  liveRunning = true;
+  liveFrozen = false;
+  liveHist.length = 0;
+  let lastTs = 0;
+  const INTERVAL = 220; // ~4.5 fps — bilanciato per mobile + CNN
+
+  const tick = (ts) => {
+    if (!liveRunning) return;
+    liveRaf = requestAnimationFrame(tick);
+    if (liveFrozen) return;
+    if (ts - lastTs < INTERVAL) return;
+    lastTs = ts;
+    if (!videoEl || videoEl.readyState < 2) return;
+    try {
+      const r = analyzeFrame(videoEl, canvasEl);
+      if (!r || r.error) return;
+      liveHist.push({ v1: r.v1, v2: r.v2, conf: r.confidence || 0, t: ts, method: r.method });
+      if (liveHist.length > LIVE_HIST) liveHist.shift();
+      const voted = majorityVote(liveHist);
+      if (voted && typeof onResult === 'function') {
+        onResult({
+          ...voted,
+          method: r.method,
+          live: true,
+          raw: r,
+        });
+      }
+    } catch (e) {
+      console.warn('live detect', e);
+    }
+  };
+  liveRaf = requestAnimationFrame(tick);
+}
+
+export function stopLiveDetect() {
+  liveRunning = false;
+  liveFrozen = false;
+  if (liveRaf) {
+    cancelAnimationFrame(liveRaf);
+    liveRaf = null;
+  }
+  liveHist.length = 0;
 }
 
 export function getLastValues() {

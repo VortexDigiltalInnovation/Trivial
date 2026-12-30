@@ -56,11 +56,16 @@
         <h2 class="dice-cam-title">📷 Dadi reali</h2>
         <button type="button" class="cta dice-cam-close" id="diceCamClose">✕</button>
       </div>
-      <p class="dice-cam-help" id="diceCamHelp">Inquadra i due dadi dall’alto, su superficie chiara.</p>
+      <p class="dice-cam-help" id="diceCamHelp">Riconoscimento in tempo reale — inquadra i dadi dall’alto.</p>
       <div class="dice-cam-view">
         <video id="diceCamVideo" playsinline autoplay muted></video>
         <canvas id="diceCamCanvas" class="hidden"></canvas>
         <div class="dice-cam-frame" aria-hidden="true"></div>
+        <div class="dice-live-badge" id="diceLiveBadge">LIVE</div>
+        <div class="dice-live-labels" id="diceLiveLabels">
+          <span id="diceLiveL">—</span>
+          <span id="diceLiveR">—</span>
+        </div>
       </div>
       <div class="dice-cam-result hidden" id="diceCamResult">
         <div class="dice-cam-vals">
@@ -76,7 +81,7 @@
         <p class="dice-cam-conf" id="diceCamConf"></p>
       </div>
       <div class="dice-cam-actions">
-        <button type="button" class="cta primary" id="diceCamScan">Scatta e leggi</button>
+        <button type="button" class="cta primary" id="diceCamScan">Blocca lettura</button>
         <button type="button" class="cta primary hidden" id="diceCamConfirm">Conferma lancio</button>
         <button type="button" class="cta" id="diceCamRescan">Riprova</button>
       </div>

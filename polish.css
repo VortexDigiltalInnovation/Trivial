@@ -832,3 +832,36 @@ body:has(#cardScreen:not(.hidden)) .shell {
 .board-layout:has(.is-3d) .dice-cam-btn {
   display: block !important;
 }
+
+.dice-live-badge {
+  position: absolute; top: 8px; left: 8px;
+  padding: 3px 8px; border-radius: 6px;
+  background: rgba(220, 38, 38, 0.9); color: #fff;
+  font: 800 0.7rem/1 system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  animation: livePulse 1.2s ease-in-out infinite;
+  z-index: 3;
+}
+.dice-live-badge.frozen {
+  background: rgba(37, 99, 235, 0.95);
+  animation: none;
+}
+.dice-live-badge.frozen::after { content: " LOCK"; }
+@keyframes livePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.dice-live-labels {
+  position: absolute; left: 0; right: 0; bottom: 8px;
+  display: flex; justify-content: space-around;
+  pointer-events: none; z-index: 3;
+}
+.dice-live-labels span {
+  min-width: 42px; padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.75);
+  color: #fde68a;
+  font: 900 1.2rem Georgia, serif;
+  text-align: center;
+  border: 1px solid rgba(253, 230, 138, 0.35);
+}
