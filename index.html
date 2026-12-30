@@ -87,6 +87,9 @@
       </div>
       <button class="cta primary" id="toStep2Btn" style="width:100%;">Avanti: Nomi e Livelli</button>
       <p class="sub" style="margin:14px 0 4px;">Oppure partita rapida (1 giocatore)</p>
+      <div class="cta-row" style="margin:10px 0 6px;">
+        <button type="button" class="cta primary" id="dailyChallengeBtn" style="flex:1;">📅 Daily Challenge <span id="dailyBadge" class="daily-badge">Nuova</span></button>
+      </div>
       <div class="quick-row" id="quickRow">
         <button type="button" class="quick-chip" data-quick="all">Tutto</button>
         <button type="button" class="quick-chip" data-quick="80s90s">80/90</button>
@@ -282,6 +285,11 @@
       <div class="feedback-bar" id="feedbackBar"></div>
       <div class="tc-explain hidden" id="tcExplain"></div>
       <button type="button" class="report-btn" id="reportBtn">Segnala domanda</button>
+      <div class="cta-row" style="gap:8px;flex-wrap:wrap;">
+        <button type="button" class="cta" id="speakQuestionBtn" style="flex:none;padding:8px 12px;">🔊 Leggi</button>
+        <button type="button" class="cta" id="voiceToggle" style="flex:none;padding:8px 12px;">🗣️ Voice OFF</button>
+        <button type="button" class="cta active" id="adaptiveToggle" style="flex:none;padding:8px 12px;">🎯 Adapt ON</button>
+      </div>
       <div class="cta-row">
         <button class="cta" id="quitBtn">Esci</button>
         <button class="cta primary hidden" id="nextTurnBtn">Prossimo Turno</button>
@@ -350,15 +358,27 @@
       <div class="cta-row">
         <button class="cta primary" id="addQuestionBtn">Salva domanda</button>
       </div>
+      <p class="sub" style="font-weight:800;text-align:left;margin:12px 0 6px;">Pack community</p>
+      <div class="editor-grid">
+        <input class="field-input" id="packNameInput" placeholder="Nome pack" />
+        <input class="field-input" id="packAuthorInput" placeholder="Autore" />
+      </div>
+      <input class="field-input" id="packDescInput" placeholder="Descrizione (opzionale)" style="margin-bottom:8px;" />
       <div class="cta-row">
-        <button class="cta" id="exportJsonBtn">Esporta JSON</button>
+        <button class="cta primary" id="exportPackBtn">Esporta pack</button>
+        <button class="cta" id="exportJsonBtn">Esporta JSON grezzo</button>
         <label class="cta" style="text-align:center; cursor:pointer;">
-          Importa (merge) <input type="file" id="importJsonInput" accept="application/json" hidden />
+          Importa (merge) <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
         </label>
         <label class="cta" style="text-align:center; cursor:pointer;">
-          Sostituisci <input type="file" id="replaceJsonInput" accept="application/json" hidden />
+          Sostituisci <input type="file" id="replaceJsonInput" accept="application/json,.json" hidden />
+        </label>
+        <label class="cta" style="text-align:center; cursor:pointer;">
+          Solo libreria <input type="file" id="importLibraryInput" accept="application/json,.json" hidden />
         </label>
       </div>
+      <p class="sub" style="font-weight:800;text-align:left;margin:12px 0 6px;">Libreria pack</p>
+      <div id="packLibrary" class="pack-library"></div>
       <div class="cta-row">
         <button class="cta danger" id="resetCustomBtn">Azzera custom</button>
         <button class="cta" id="resetAlbumBtn">Reset Album</button>
@@ -394,7 +414,7 @@
   <script src="vendor/three.min.js" defer></script>
   <script src="wow.js?v=116" defer></script>
   <script src="board3d.js?v=117" defer></script>
-  <script src="app.js?v=120" defer></script>
+  <script type="module" src="app.js?v=123"></script>
   <script src="gestures.js?v=1" defer></script>
 </body>
 </html>

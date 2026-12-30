@@ -1,0 +1,81 @@
+# Sophia Quiz — Piano di miglioramento (v12.21+)
+
+## Stato attuale (v12.20 → 12.21)
+
+App PWA matura e funzionante. In questa sessione è stata introdotta la **fondazione modulare** senza rompere il monolite esistente.
+
+### Nuova struttura
+
+```
+src/
+  constants.js          # CATS, BOARD_SIZE, STORAGE_KEYS, ACHIEVEMENTS
+  audio/sfx.js          # Web Audio + haptic (esportato, riusabile)
+  data/quiz.js          # load, pack filter, pickQuestion, seen/reported
+  game/
+    board.js            # logica pura tabellone (posizioni, HQ, move)
+    state.js            # stato partita centralizzato + save/load
+  utils/
+    storage.js          # localStorage tipizzato e sicuro
+    dom.js              # esc, $, toast, show/hide
+```
+
+Il file `app.js` (monolite) **continua a funzionare** come prima. I moduli sono pronti per essere importati progressivamente.
+
+---
+
+## Roadmap operativa
+
+### Fase 1 — Modularizzazione (in corso) ✅ avviata
+1. Estrarre constants, storage, audio, quiz, board logic ← **fatto**
+2. Far importare ad `app.js` i moduli (`type="module"`) senza cambiare comportamento ← **fatto (v12.21)**
+3. Spostare funzioni duplicate dal monolite ai moduli (pickQuestion, pack filter, …) ← **fatto (v12.21)**
+4. Spezzare UI: board-svg estratto ← **fatto**; restano screens/HUD/editor
+
+### Fase 2 — Build leggero (opzionale ma consigliato)
+- Aggiungere Vite:
+  ```bash
+  npm i -D vite
+  # vite.config.js con root = .
+  npm run dev / npm run build
+  ```
+- Code-splitting: `board3d.js` e `quiz.json` lazy
+- Minificazione + hash asset per cache busting migliore
+
+### Fase 3 — Multiplayer online
+- WebRTC datachannel (peer-to-peer, zero server) per 2–4 giocatori
+- Oppure PartyKit / Supabase Realtime per room persistenti
+- Spectator link già predisposto dal tabellone live
+
+### Fase 4 — Gameplay
+- Difficoltà adattiva basata su streak e accuracy per categoria
+- Bot che scommette e sbaglia in modo credibile sulle categorie deboli
+- Modalità Blitz (10 domande) e Solo-Sedi
+- Report domanda in-game → alimenta `reported`
+
+### Fase 5 — Polish
+- Onboarding 30s interattivo
+- `prefers-reduced-motion` + toggle
+- ARIA completo sul tabellone
+- Daily Challenge + classifica locale
+- Voice (Web Speech API) opzionale
+
+---
+
+## Come usare i nuovi moduli da subito
+
+In un nuovo script o quando `app.js` passerà a `type="module"`:
+
+```js
+import { CATS, BOARD_SIZE } from './src/constants.js';
+import { store } from './src/utils/storage.js';
+import * as sfx from './src/audio/sfx.js';
+import { loadQuizJson, pickQuestion } from './src/data/quiz.js';
+import { buildBoardPositions, nextBoardPos } from './src/game/board.js';
+import { getState, setState, saveGame } from './src/game/state.js';
+```
+
+---
+
+## Prossimo passo consigliato
+
+Collegare `app.js` ai moduli (Fase 1.2) mantenendo 100% di compatibilità funzionale, poi estrarre il rendering del tabellone SVG in `src/ui/board-svg.js`.

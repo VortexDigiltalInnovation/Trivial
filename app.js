@@ -1,126 +1,122 @@
-const CATS = [
-      { key: 'Geografia', short: 'GEO', color: '#1f9fd0', svg: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><circle cx="32" cy="32" r="24"/><ellipse cx="32" cy="32" rx="11" ry="24"/><line x1="8" y1="32" x2="56" y2="32"/></svg>' },
-      { key: 'Storia', short: 'STO', color: '#e8a915', svg: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><path d="M12 52h40M16 52V28m16 24V28m16 24V28M10 28l22-16 22 16z"/></svg>' },
-      { key: 'Scienza', short: 'SCI', color: '#22a86a', svg: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><circle cx="32" cy="32" r="5" fill="#fff"/><ellipse cx="32" cy="32" rx="24" ry="9"/><ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(60 32 32)"/></svg>' },
-      { key: 'Arte', short: 'ART', color: '#9447e0', svg: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><path d="M32 10c-13 0-22 9-22 20 0 9 7 15 15 15h4c2 0 4 2 4 4 0 4 3 5 7 5 9 0 14-10 14-21C54 19 45 10 32 10z"/></svg>' },
-      { key: 'Sport', short: 'SPO', color: '#ee7a1c', svg: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><path d="M18 14h28v10c0 9-6 15-14 15s-14-6-14-15V14zM32 39v11m-10 0h20"/></svg>' },
-      { key: 'Intrattenimento', short: 'INT', color: '#e83a74', svg: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><rect x="10" y="18" width="44" height="30" rx="6"/><polygon points="28,25 42,33 28,41" fill="#fff"/></svg>' }
-    ];
-    const CAT_MAP = Object.fromEntries(CATS.map(c => [c.key, c]));
+/**
+ * Sophia Quiz — entry point (ES module)
+ * v12.21 — importa moduli da ./src/
+ */
+import {
+  CATS,
+  CAT_MAP,
+  BOARD_SIZE,
+  DICE_FACES,
+  ACHIEVEMENTS as ACH_DEFS,
+  STORAGE_KEYS,
+} from './src/constants.js';
+import * as sfx from './src/audio/sfx.js';
+import { store } from './src/utils/storage.js';
+import { esc, toast as modToast } from './src/utils/dom.js';
+import {
+  buildBoardPositions as _buildBoardPositions,
+  boardSpaceToPercent as _boardSpaceToPercent,
+  nextBoardPos,
+  isHq as boardIsHq,
+  missingCategories,
+} from './src/game/board.js';
+import {
+  buildBoardSvgHtml,
+  buildLegendHtml,
+  buildTokensHtml,
+  buildHubWedgesHtml,
+} from './src/ui/board-svg.js';
+import {
+  loadQuizJson,
+  pickQuestion as _pickQuestionFromMod,
+  isPackMatch as _isPackMatch,
+  packQuestions as _packQuestions,
+  categoryCounts as _categoryCounts,
+  packCategories as _packCategories,
+  markQuestionUsed as _markQuestionUsed,
+  seenKey as _seenKey,
+  setBaseQuestions as _setBaseQuestions,
+  setCustomQuestions as _setCustomQuestions,
+  allQuestions as _allQuestions,
+  getReported as _getReported,
+  setReportedMap as _setReportedMap,
+  reportQuestion as _reportQuestion,
+} from './src/data/quiz.js';
+import {
+  validateQuestion as packValidateQuestion,
+  normalizePack,
+  buildExportPack,
+  listSavedPacks,
+  savePackToLibrary,
+  deletePackFromLibrary,
+  getPackFromLibrary,
+  mergeQuestions,
+} from './src/data/packs.js';
+import {
+  adaptiveDifficulty,
+  createBotProfile,
+  botPickAnswer as smartBotPick,
+  botDecideBet,
+  estimatePlayerSkill,
+} from './src/game/adaptive.js';
+import {
+  todayKey,
+  pickDailyQuestions,
+  getDailyState,
+  saveDailyResult,
+  hasPlayedToday,
+  getDailyHistory,
+} from './src/game/daily.js';
+import {
+  isVoiceSupported,
+  speakQuestion,
+  stopSpeaking,
+  setVoiceEnabled,
+  isVoiceEnabled,
+} from './src/audio/voice.js';
 
-    // ——— Trivial Pursuit board (Bet You Know It) ———
-    // Outer ring 42 caselle (classic PDF), 6 Sedi di Categoria (HQ) equidistanti, Tira Ancora
-    const BOARD_SIZE = 42; // caselle sul percorso esterno
-    const DICE_FACES = ['⚀','⚁','⚂','⚃','⚄','⚅'];
-    let boardPositions = []; // {catKey, isHq, kind, angle, x, y}
-    let rollingDice = false;
-    // Bet You Know It: gettoni scommessa e stato
-    let betTokens = {};   // playerIdx -> number
-    let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
+
+// Audio aliases (stesso API del monolite)
+const ensureAudio = sfx.unlockAudio;
+const beep = sfx.beep;
+const sfxCorrect = sfx.sfxCorrect;
+const sfxWrong = sfx.sfxWrong;
+const sfxSpin = sfx.sfxSpin;
+const sfxDice = sfx.sfxDice;
+const sfxDiceLand = sfx.sfxDiceLand;
+const sfxBoardStep = sfx.sfxBoardStep;
+const sfxHqLand = sfx.sfxHqLand;
+const sfxWin = sfx.sfxWin;
+const sfxPower = sfx.sfxPower;
+const haptic = sfx.haptic;
+
+// ——— Trivial Pursuit board (Bet You Know It) ———
+// Outer ring 42 caselle (classic PDF), 6 Sedi di Categoria (HQ) equidistanti, Tira Ancora
+let boardPositions = []; // {catKey, isHq, kind, angle, x, y}
+let rollingDice = false;
+// Bet You Know It: gettoni scommessa e stato
+let betTokens = {};   // playerIdx -> number
+let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
 
     function buildBoardPositions() {
-      const order = CATS.map(c => c.key);
-      boardPositions = [];
-      for (let i = 0; i < BOARD_SIZE; i++) {
-        const catKey = order[i % order.length];
-        const angle = (i / BOARD_SIZE) * Math.PI * 2 - Math.PI / 2;
-        const r = 118;
-        // Classic: HQ (Sede di Categoria) every 7 (42/6). Tira Ancora between them.
-        let kind = 'normal';
-        if (i % 7 === 0) kind = 'hq';                       // Sede → spicchio
-        else if (i % 14 === 3) kind = 'rollagain'; // Tira Ancora
-        else if (i % 11 === 4) kind = 'trap';
-        else if (i % 13 === 6) kind = 'boost';
-        else if ([8, 18, 25, 30, 39].includes(i)) kind = 'wild';   // Jolly: categoria a scelta
-        else if ([5, 12, 23, 33, 40].includes(i)) kind = 'split'; // Divisa: una di due categorie
-        boardPositions.push({
-          idx: i, catKey, kind,
-          isHq: kind === 'hq',
-          angle,
-          x: 160 + Math.cos(angle) * r,
-          y: 160 + Math.sin(angle) * r
-        });
-      }
+      boardPositions = _buildBoardPositions();
     }
-
 
     function renderBoardSvg() {
       buildBoardPositions();
       const svg = document.getElementById('tpBoardSvg');
       if (!svg) return;
-      let paths = '';
-      paths += `<defs>
-        <radialGradient id="tpPlate" cx="40%" cy="35%" r="70%">
-          <stop offset="0%" stop-color="#1e293b"/>
-          <stop offset="55%" stop-color="#0f172a"/>
-          <stop offset="100%" stop-color="#020617"/>
-        </radialGradient>
-        <radialGradient id="tpInner" cx="50%" cy="45%" r="55%">
-          <stop offset="0%" stop-color="#1e293b"/>
-          <stop offset="100%" stop-color="#020617"/>
-        </radialGradient>
-        <filter id="tpGlow" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="1.2" result="b"/>
-          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-        <linearGradient id="tpRim" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#fde68a" stop-opacity="0.55"/>
-          <stop offset="100%" stop-color="#92400e" stop-opacity="0.35"/>
-        </linearGradient>
-      </defs>`;
-      paths += `<circle cx="160" cy="160" r="152" fill="url(#tpRim)" opacity="0.9"/>`;
-      paths += `<circle cx="160" cy="160" r="148" fill="url(#tpPlate)" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>`;
-      paths += `<circle cx="160" cy="160" r="88" fill="url(#tpInner)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>`;
-      boardPositions.forEach((p, i) => {
-        const cat = CAT_MAP[p.catKey] || CATS[0];
-        const a0 = p.angle - (Math.PI * 2 / BOARD_SIZE) / 2;
-        const a1 = p.angle + (Math.PI * 2 / BOARD_SIZE) / 2;
-        const r0 = 92, r1 = 145;
-        const x0 = 160 + Math.cos(a0) * r0, y0 = 160 + Math.sin(a0) * r0;
-        const x1 = 160 + Math.cos(a0) * r1, y1 = 160 + Math.sin(a0) * r1;
-        const x2 = 160 + Math.cos(a1) * r1, y2 = 160 + Math.sin(a1) * r1;
-        const x3 = 160 + Math.cos(a1) * r0, y3 = 160 + Math.sin(a1) * r0;
-        const d = `M${x0},${y0} L${x1},${y1} A${r1},${r1} 0 0 1 ${x2},${y2} L${x3},${y3} A${r0},${r0} 0 0 0 ${x0},${y0} Z`;
-        const op = p.kind === 'hq' ? 0.95 : p.kind === 'rollagain' ? 0.65 : p.kind === 'trap' ? 0.55 : p.kind === 'boost' ? 0.88 : p.kind === 'wild' ? 0.7 : 0.78;
-        const stroke = p.kind === 'trap' ? '#ef4444' : p.kind === 'boost' ? '#22c55e' : p.kind === 'wild' ? '#e879f9' : p.kind === 'split' ? '#ffffff' : p.kind === 'rollagain' ? '#22d3ee' : 'rgba(0,0,0,0.4)';
-        paths += `<path class="tp-space ${p.isHq ? 'hq' : ''} kind-${p.kind}" data-idx="${i}" d="${d}" fill="${cat.color}" fill-opacity="${op}" stroke="${stroke}" stroke-width="${p.kind==='normal'?1.2:2}" filter="url(#tpGlow)"/>`;
-        // specular edge
-        const mx = 160 + Math.cos(p.angle) * ((r0 + r1) / 2);
-        const my = 160 + Math.sin(p.angle) * ((r0 + r1) / 2);
-        if (p.isHq) {
-          paths += `<circle cx="${mx}" cy="${my}" r="7" fill="#fde68a" fill-opacity="0.9" stroke="#0f172a" stroke-width="1"/>`;
-          paths += `<text x="${mx}" y="${my + 2.5}" text-anchor="middle" font-size="5" font-weight="900" fill="#0f172a">SEDE</text>`;
-        } else if (p.kind === 'split' || p.kind === 'wild') {
-          paths += `<text x="${mx}" y="${my + 2}" text-anchor="middle" font-size="5.5" font-weight="900" fill="#fff">${p.kind === 'split' ? '1|2' : '★'}</text>`;
-        } else if (p.kind === 'rollagain') {
-          paths += `<text x="${mx}" y="${my + 2}" text-anchor="middle" font-size="4.5" font-weight="800" fill="#22d3ee">↻</text>`;
-        }
-      });
-      boardPositions.forEach(p => {
-        const ix = 160 + Math.cos(p.angle) * 88;
-        const iy = 160 + Math.sin(p.angle) * 88;
-        const ox = 160 + Math.cos(p.angle) * 145;
-        const oy = 160 + Math.sin(p.angle) * 145;
-        paths += `<line x1="${ix}" y1="${iy}" x2="${ox}" y2="${oy}" stroke="rgba(0,0,0,0.18)" stroke-width="0.6"/>`;
-      });
-      // center ring highlight
-      paths += `<circle cx="160" cy="160" r="86" fill="none" stroke="rgba(253,224,71,0.2)" stroke-width="2"/>`;
-      svg.innerHTML = paths;
+      svg.innerHTML = buildBoardSvgHtml(boardPositions);
       window.Board3D?.build(boardPositions, CATS);
 
       const leg = document.getElementById('tpLegend');
       if (leg) {
-        const counts = categoryCounts(activePack);
-        leg.innerHTML = CATS.map(c =>
-          `<div class="tp-legend-item"><span class="tp-legend-swatch" style="background:${c.color}"></span>${c.short} <small style="opacity:.75">(${counts[c.key]||0})</small></div>`
-        ).join('');
+        leg.innerHTML = buildLegendHtml(categoryCounts(activePack));
       }
     }
 
-
     function boardSpaceToPercent(pos) {
-      // convert svg coords to % of board container
-      return { left: (pos.x / 320) * 100, top: (pos.y / 320) * 100 };
+      return _boardSpaceToPercent(pos);
     }
 
     function renderBoardTokens() {
@@ -128,26 +124,12 @@ const CATS = [
       if (!box || !players.length) return;
       if (!boardPositions.length) buildBoardPositions();
       window.Board3D?.update(players, currentPlayerIdx, players[currentPlayerIdx]?.earned);
-      box.innerHTML = players.map((p, i) => {
-        const idx = ((p.boardPos || 0) % BOARD_SIZE + BOARD_SIZE) % BOARD_SIZE;
-        const pos = boardPositions[idx];
-        const pct = boardSpaceToPercent(pos);
-        // slight offset so tokens don't fully overlap
-        const ox = (i - (players.length - 1) / 2) * 3;
-        const oy = (i - (players.length - 1) / 2) * 3;
-        const active = i === currentPlayerIdx ? 'active' : '';
-        return `<div class="tp-token ${active}" data-pi="${i}" style="left:calc(${pct.left}% + ${ox}px);top:calc(${pct.top}% + ${oy}px);background:${p.color}"></div>`;
-      }).join('');
-      // hub wedges for current player
+      box.innerHTML = buildTokensHtml(players, currentPlayerIdx, boardPositions, boardSpaceToPercent);
       const cp = players[currentPlayerIdx];
       const hub = document.getElementById('tpHubWedges');
       if (hub && cp) {
-        hub.innerHTML = CATS.map(c => {
-          const on = cp.earned.has(c.key) ? 'on' : '';
-          return `<span class="${on}" style="background:${c.color};color:${c.color}"></span>`;
-        }).join('');
+        hub.innerHTML = buildHubWedgesHtml(cp.earned);
       }
-      // highlight current space
       document.querySelectorAll('.tp-space').forEach(el => {
         el.classList.toggle('hl', Number(el.dataset.idx) === ((cp && cp.boardPos) || 0) % BOARD_SIZE);
       });
@@ -405,28 +387,18 @@ async function botRollAndPlay() {
       });
     }
 
-    const ACH_DEFS = [
-      { id: 'first_card', name: 'Prima carta', desc: 'Sblocca la prima carta', ico: '🃏' },
-      { id: 'streak3', name: 'In fiamme', desc: 'Streak di 3 risposte corrette', ico: '🔥' },
-      { id: 'streak5', name: 'Inarrestabile', desc: 'Streak di 5', ico: '⚡' },
-      { id: 'full_cat', name: 'Spicchi completi', desc: 'Prendi tutti e 6 gli spicchi in una partita', ico: '🌌' },
-      { id: 'album10', name: 'Collezionista', desc: '10 carte in album', ico: '📚' },
-      { id: 'album50', name: 'Archivista', desc: '50 carte in album', ico: '🏛️' },
-      { id: 'album100', name: 'Vault Master', desc: '100 carte in album', ico: '👑' },
-      { id: 'power_use', name: 'Tattico', desc: 'Usa un power-up', ico: '🛡️' },
-      { id: 'win_game', name: 'Campione', desc: 'Vinci una partita', ico: '🏆' },
-      { id: 'custom5', name: 'Autore', desc: 'Crea 5 domande custom', ico: '✍️' },
-      { id: 'beat_bot', name: 'Umano 1 - Macchina 0', desc: 'Batti OrbitaBot', ico: '🧠' },
-      { id: 'speed_demon', name: 'Speed Demon', desc: 'Vinci una partita a tempo', ico: '⏱️' }
-    ];
-
+    // ACH_DEFS imported from src/constants.js
     let baseQuestions = [];
     let customQuestions = JSON.parse(localStorage.getItem('orbita_custom_q') || '[]');
+    // allinea subito il modulo quiz
+    _setBaseQuestions(baseQuestions);
+    _setCustomQuestions(customQuestions);
     let unlockedAlbum = new Set(JSON.parse(localStorage.getItem('orbita_album') || '[]'));
     let stats = JSON.parse(localStorage.getItem('orbita_stats') || '{"games":0,"correct":0,"wrong":0,"byCat":{}}');
     if (!stats.byCat) stats.byCat = {};
     let achievements = new Set(JSON.parse(localStorage.getItem('orbita_ach') || '[]'));
-    let soundOn = localStorage.getItem('orbita_sound') !== 'off';
+    let soundOn = store.isSoundOn();
+    sfx.setSoundEnabled(soundOn);
 
     let playerCount = 1, players = [], currentPlayerIdx = 0;
     let questionTime = 25, winGoal = 6, wheelAngle = 0, timerId = null, timeLeft = 25;
@@ -437,122 +409,71 @@ async function botRollAndPlay() {
     let matchSeconds = 300, matchLeft = 300, matchTimerId = null;
     let botThinking = false;
     let botDiff = 'medium'; // easy | medium | hard
+    let botProfile = createBotProfile(botDiff);
+    let adaptiveOn = true;
+    let voiceOn = localStorage.getItem('orbita_voice') === 'on';
+    setVoiceEnabled(voiceOn);
 
-    const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    // esc imported from src/utils/dom.js
     let inMatch = false, turnToken = 0;
     const progressOf = p => window._quickCat ? (p.catCorrect || 0) : p.earned.size;
     const goalUnit = () => window._quickCat ? 'corrette' : 'spicchi';
-    function allQuestions() { return [...baseQuestions, ...customQuestions]; }
+    // ——— Quiz data: delegati ai moduli src/data/quiz.js ———
+    function syncQuizModule() {
+      _setBaseQuestions(baseQuestions);
+      _setCustomQuestions(customQuestions);
+    }
+
+    function allQuestions() {
+      return _allQuestions();
+    }
 
     function isPackMatch(q, pack) {
-      if (!pack || pack === 'all') return true;
-      const id = (q.id || '').toLowerCase();
-      const dom = (q.domanda || '').toLowerCase();
-      if (pack === '80s90s') {
-        return id.includes('_80_') || id.includes('_90_') || id.includes('80_') || id.includes('90_')
-          || /\b19[89]\d\b|anni\s*'?[89]0|anni\s*'?80|anni\s*'?90/.test(dom);
-      }
-      if (pack === 'cartoni') {
-        return id.includes('cart') || id.includes('csport')
-          || /cartone|cartoon|anime|pokemon|pokémon|dragon ball|naruto|simpson|ghibli|holly e benji|slam dunk|goldrake|topolino|garfield|pikachu|one piece|tartarughe ninja|bugs bunny|tom & jerry|tom e jerry/.test(dom + ' ' + id);
-      }
-      if (pack === 'sport') {
-        if (q.categoria === 'Sport') return true;
-        return id.includes('csport') || id.startsWith('spo_')
-          || /calcio|tennis|basket|mondiali|olimpiadi|champions|formula 1|nuoto|pallavolo|ciclis|boxeur|holly e benji|slam dunk|haikyuu|san siro/.test(dom);
-      }
-      return true;
+      return _isPackMatch(q, pack);
     }
 
     function packQuestions(pack = activePack) {
-      const all = allQuestions();
-      const filtered = all.filter(q => isPackMatch(q, pack));
-      return filtered.length ? filtered : all;
+      return _packQuestions(pack);
     }
 
-    
-    
-    function renderCatCountStrip() {
-      const el = document.getElementById('catCountStrip');
-      if (!el) return;
-      const counts = categoryCounts(activePack);
-      const total = Object.values(counts).reduce((a, b) => a + b, 0);
-      el.innerHTML = CATS.map(c =>
-        `<span class="cat-count-pill" style="border-color:${c.color}55;background:${c.color}22">
-          ${c.short}<b>${counts[c.key] || 0}</b>
-        </span>`
-      ).join('') + `<span class="cat-count-pill">TOT <b>${total}</b></span>`;
-    }
-function categoryCounts(pack = activePack) {
-      const counts = {};
-      CATS.forEach(c => { counts[c.key] = 0; });
-      packQuestions(pack).forEach(q => {
-        if (counts[q.categoria] != null) counts[q.categoria]++;
-        else counts[q.categoria] = 1;
-      });
-      return counts;
+    function categoryCounts(pack = activePack) {
+      return _categoryCounts(pack);
     }
 
-function packCategories(pack = activePack) {
-      const qs = packQuestions(pack);
-      const keys = new Set(qs.map(q => q.categoria));
-      const list = CATS.filter(c => keys.has(c.key));
-      return list.length ? list : CATS;
+    function packCategories(pack = activePack) {
+      return _packCategories(pack);
     }
 
-    // Cronologia permanente: resta anche tra una partita e l'altra
-    const SEEN_KEY = 'orbita_seen';
+    // Cronologia permanente + segnalazioni (stato locale allineato al modulo)
     let seen = {};
-    try { seen = JSON.parse(localStorage.getItem(SEEN_KEY)) || {}; } catch { seen = {}; }
-    let seenSeq = Object.values(seen).reduce((m, v) => Math.max(m, v), 0);
-    // La chiave è il testo, così i doppioni con id diverso contano come la stessa domanda
-    const seenKey = q => String(q.gruppo || q.domanda || q.id).toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
-
-    // Domande segnalate come sbagliate: non escono più
-    const REPORT_KEY = 'orbita_reported';
-    let reported = {};
-    try { reported = JSON.parse(localStorage.getItem(REPORT_KEY)) || {}; } catch { reported = {}; }
-    function saveReported() { try { localStorage.setItem(REPORT_KEY, JSON.stringify(reported)); } catch {} }
+    let seenSeq = 0;
+    const seenKey = (q) => _seenKey(q);
+    let reported = _getReported();
+    function saveReported() {
+      _setReportedMap(reported);
+    }
 
     let betsOn = true;
     try { betsOn = localStorage.getItem('orbita_bets') !== 'off'; } catch {}
     let wrongLog = []; // errori della partita in corso, per il riepilogo
 
     function markQuestionUsed(q) {
-      seen[seenKey(q)] = ++seenSeq;
-      try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch {}
+      _markQuestionUsed(q);
     }
 
     function pickQuestion(catKey, playerDiff, opts = {}) {
-      const lockCat = opts.lockCat !== false; // board always locks
-      const poolBase = packQuestions(activePack);
-      const diffOk = (q) => playerDiff === 'mista' || q.difficolta === playerDiff;
-      const catOk = (q) => !lockCat || !catKey || q.categoria === catKey;
-
-      let pool = poolBase.filter(q => catOk(q) && diffOk(q));
-      // Pacchetto troppo stretto: stessa categoria e livello dal mazzo completo
-      if (!pool.length) pool = allQuestions().filter(q => catOk(q) && diffOk(q));
-      if (!pool.length) pool = allQuestions().filter(catOk);
-      if (!pool.length) pool = allQuestions();
-
-      const ok = pool.filter(q => !reported[q.id]);
-      if (ok.length) pool = ok;
-      else {
-        const rest = allQuestions().filter(q => !reported[q.id] && catOk(q));
-        if (rest.length) pool = rest;
-      }
-
-      // Prima le domande mai uscite; finite quelle, le più vecchie
-      let cand = pool.filter(q => !seen[seenKey(q)]);
-      if (!cand.length) {
-        const byAge = [...pool].sort((a, b) => seen[seenKey(a)] - seen[seenKey(b)]);
-        cand = byAge.slice(0, Math.ceil(byAge.length / 4));
-      }
-      return cand[Math.floor(Math.random() * cand.length)];
+      // assicura che il modulo veda base + custom aggiornati
+      syncQuizModule();
+      return _pickQuestionFromMod(catKey, playerDiff, {
+        ...opts,
+        pack: opts.pack || activePack,
+        activePack,
+      });
     }
 
     function saveAlbum() { localStorage.setItem('orbita_album', JSON.stringify([...unlockedAlbum])); updateAlbumBadge(); checkAlbumAch(); }
-    function saveCustom() { localStorage.setItem('orbita_custom_q', JSON.stringify(customQuestions)); }
+    function saveCustom() { _setCustomQuestions(customQuestions); localStorage.setItem('orbita_custom_q', JSON.stringify(customQuestions)); }
     function saveStats() { localStorage.setItem('orbita_stats', JSON.stringify(stats)); }
     function resetStats() {
       stats = { games: 0, correct: 0, wrong: 0, byCat: {} };
@@ -623,102 +544,8 @@ function packCategories(pack = activePack) {
       }
     }
 
-    // Audio
-    let audioCtx = null;
-    function ensureAudio() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-    }
-    function beep(freq, dur, type = 'sine', vol = 0.12) {
-      if (!soundOn) return;
-      try {
-        ensureAudio();
-        const o = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        o.type = type; o.frequency.value = freq;
-        g.gain.setValueAtTime(vol, audioCtx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-        o.connect(g); g.connect(audioCtx.destination);
-        o.start(); o.stop(audioCtx.currentTime + dur);
-      } catch (_) {}
-    }
-    function sfxCorrect() {
-      beep(523, 0.06); setTimeout(() => beep(659, 0.06), 60);
-      setTimeout(() => beep(784, 0.08), 120); setTimeout(() => beep(1046, 0.12, 'triangle', 0.1), 180);
-    }
-    function sfxWrong() { beep(200, 0.12, 'sawtooth', 0.06); setTimeout(() => beep(140, 0.2, 'sawtooth', 0.07), 100); }
-    function sfxSpin() {
-      for (let i = 0; i < 6; i++) setTimeout(() => beep(180 + i * 50, 0.04, 'square', 0.04), i * 70);
-      setTimeout(() => beep(520, 0.1, 'triangle', 0.08), 450);
-    }
-    /** Lancio dadi: rattling + impatto */
-    function sfxDice() {
-      if (!soundOn) return;
-      // rattling while rolling
-      for (let i = 0; i < 10; i++) {
-        const f = 120 + Math.random() * 280;
-        setTimeout(() => beep(f, 0.035, 'square', 0.035 + Math.random() * 0.02), i * 55);
-        setTimeout(() => beep(f * 1.4, 0.02, 'triangle', 0.025), i * 55 + 20);
-      }
-      // soft whoosh
-      setTimeout(() => beep(90, 0.12, 'sine', 0.05), 40);
-    }
-    function sfxDiceLand(value) {
-      if (!soundOn) return;
-      // solid thunk + pitched ping by face value
-      beep(80, 0.08, 'sine', 0.1);
-      setTimeout(() => beep(160, 0.06, 'triangle', 0.08), 40);
-      setTimeout(() => beep(280 + value * 40, 0.1, 'square', 0.05), 90);
-      setTimeout(() => beep(420 + value * 30, 0.12, 'triangle', 0.06), 150);
-    }
-    // "toc" di legno: fruscio filtrato + corpo grave
-    function knock(freq, vol) {
-      if (!soundOn) return;
-      try {
-        ensureAudio();
-        const t = audioCtx.currentTime, len = Math.floor(audioCtx.sampleRate * 0.03);
-        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate), d = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
-        const n = audioCtx.createBufferSource(), f = audioCtx.createBiquadFilter(), ng = audioCtx.createGain();
-        n.buffer = buf; f.type = 'bandpass'; f.frequency.value = freq * 3; f.Q.value = 2;
-        ng.gain.value = vol * 2;
-        n.connect(f); f.connect(ng); ng.connect(audioCtx.destination); n.start(t);
-        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-        o.type = 'triangle';
-        o.frequency.setValueAtTime(freq, t); o.frequency.exponentialRampToValueAtTime(freq * 0.6, t + 0.09);
-        g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
-        o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + 0.1);
-      } catch (_) {}
-    }
-    // step = passo corrente: il tono sale; l'ultimo è più pieno
-    function sfxBoardStep(step = 1, last = false) {
-      setTimeout(() => {
-        knock((last ? 240 : 300) + (last ? 0 : step * 22), last ? 0.3 : 0.18);
-        if (last) haptic(25);
-      }, 220);
-    }
-    function sfxHqLand() {
-      beep(440, 0.08, 'sine', 0.07);
-      setTimeout(() => beep(660, 0.1, 'triangle', 0.08), 70);
-      setTimeout(() => beep(880, 0.14, 'sine', 0.06), 150);
-    }
-    function sfxWin() {
-      [523,659,784,1046,1318].forEach((f,i) => setTimeout(() => beep(f, 0.15, 'triangle', 0.1), i * 100));
-      setTimeout(() => beep(1568, 0.25, 'sine', 0.08), 550);
-    }
-    function sfxPower() { beep(880, 0.06); setTimeout(() => beep(1100, 0.08), 60); }
-    function haptic(ms = 12) { try { navigator.vibrate && navigator.vibrate(ms); } catch (_) {} }
+    // Audio: imported from src/audio/sfx.js (aliases at top)
 
-    // Save game
-    function serializePlayers() {
-      return players.map(p => ({
-        name: p.name, diff: p.diff, color: p.color, token: p.token, score: p.score, streak: p.streak,
-        earned: [...p.earned],
-        pwr: p.pwr || { f5050: 0, time: 0, skip: 0 },
-        isBot: !!p.isBot, catCorrect: p.catCorrect || 0,
-        boardPos: p.boardPos || 0, finalOk: !!p.finalOk
-      }));
-    }
     function saveGame() {
       if (!players.length) return;
       localStorage.setItem('orbita_save', JSON.stringify({
@@ -780,7 +607,7 @@ function packCategories(pack = activePack) {
       } else banner.classList.add('hidden');
     }
 
-    fetch('./quiz.json').then(r => r.json()).then(d => { baseQuestions = d; updateAlbumBadge(); checkAlbumAch(); updateMazzoMeta(); }).catch(() => {});
+    fetch('./quiz.json').then(r => r.json()).then(d => { baseQuestions = d; _setBaseQuestions(d); updateAlbumBadge(); checkAlbumAch(); updateMazzoMeta(); }).catch(() => {});
     /* SW: registerSW() at boot */
 
     // Offline indicator
@@ -944,6 +771,7 @@ function packCategories(pack = activePack) {
     syncSoundBtn();
     document.getElementById('soundToggle').addEventListener('click', () => {
       soundOn = !soundOn;
+      sfx.setSoundEnabled(soundOn);
       localStorage.setItem('orbita_sound', soundOn ? 'on' : 'off');
       syncSoundBtn();
       if (soundOn) { ensureAudio(); beep(660, 0.07); }
@@ -1001,7 +829,7 @@ function packCategories(pack = activePack) {
       editor: document.getElementById('editorScreen'), end: document.getElementById('endScreen')
     };
     function leaveMatch() {
-      inMatch = false; turnToken++; botThinking = false; rollingDice = false;
+      inMatch = false; turnToken++; botThinking = false; rollingDice = false; stopSpeaking();
       window._pendingBet = null; window._pendingPick = null; window._extraTurn = false; window._lastDoubles = false;
       document.getElementById('betOverlay')?.classList.add('hidden');
       currentQuestion = null;
@@ -1166,7 +994,7 @@ function packCategories(pack = activePack) {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#botDiffGrid .diff-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        botDiff = btn.dataset.botdiff;
+        botDiff = btn.dataset.botdiff; botProfile = createBotProfile(botDiff);
       });
     });
 
@@ -1260,12 +1088,8 @@ function packCategories(pack = activePack) {
     function currentIsBot() { return players[currentPlayerIdx] && players[currentPlayerIdx].isBot; }
 
     function botPickAnswer(q) {
-      const base = { easy: 0.58, medium: 0.78, hard: 0.92 }[botDiff] || 0.78;
-      const hardQ = q.difficolta === 'adulti' || q.difficolta === 'esperto';
-      const skill = hardQ ? base * 0.9 : Math.min(0.97, base + 0.08);
-      if (Math.random() < skill) return q.risposta_corretta;
-      const wrongs = q.opzioni.filter(o => o !== q.risposta_corretta);
-      return wrongs[Math.floor(Math.random() * wrongs.length)] || q.risposta_corretta;
+      if (!botProfile || botProfile.botDiff !== botDiff) botProfile = createBotProfile(botDiff);
+      return smartBotPick(q, botProfile) || q.risposta_corretta;
     }
 
     function botUse(id) { const b = document.getElementById(id); b.disabled = false; b.click(); }
@@ -1759,7 +1583,15 @@ function packCategories(pack = activePack) {
 
     function openTradingCard(catKey, saved = null) {
       const cp = players[currentPlayerIdx];
-      const q = saved ? saved.q : pickQuestion(catKey, gameMode === 'board' && window._boardFinal && cp.diff !== 'bambini' && cp.diff !== 'ragazzi' && cp.diff !== 'esperto' ? 'adulti' : cp.diff, { lockCat: true });
+      let baseDiff = cp.diff;
+      if (gameMode === 'board' && window._boardFinal && cp.diff !== 'bambini' && cp.diff !== 'ragazzi' && cp.diff !== 'esperto') {
+        baseDiff = 'adulti';
+      }
+      // Difficoltà adattiva: alza/abbassa in base a streak e accuracy di categoria
+      const useDiff = (!saved && adaptiveOn && !cp.isBot && baseDiff !== 'mista')
+        ? adaptiveDifficulty(baseDiff, { streak: cp.streak || 0, byCat: stats.byCat, cat: catKey })
+        : baseDiff;
+      const q = saved ? saved.q : pickQuestion(catKey, useDiff, { lockCat: true });
       if (!q) return;
       if (!saved) markQuestionUsed(q);
       currentQuestion = q;
@@ -1771,7 +1603,7 @@ function packCategories(pack = activePack) {
       document.getElementById('tcRarity').textContent = (q.difficolta === 'adulti' || q.difficolta === 'esperto') ? '★ ULTRA RARE' : '✦ HOLO EDITION';
       document.getElementById('tcArt').style.setProperty('--card-glow', ci.color);
       document.getElementById('tcIcon').innerHTML = ci.svg;
-      document.getElementById('tcDiff').textContent = q.difficolta.toUpperCase();
+      document.getElementById('tcDiff').textContent = q.difficolta.toUpperCase() + (useDiff !== baseDiff && !saved ? ' · ADAPT' : '');
       document.getElementById('tcCode').textContent = `#${q.id.toUpperCase()}`;
       document.getElementById('tcQuestion').textContent = q.domanda;
       document.getElementById('tcPlayer').textContent = `Turno: ${cp.name}`;
@@ -1780,6 +1612,10 @@ function packCategories(pack = activePack) {
       document.getElementById('tcExplain').classList.add('hidden');
       updateReportBtn();
       resetTilt();
+      // Voice: leggi la domanda (se attiva e non è bot)
+      if (voiceOn && !cp.isBot && !saved) {
+        try { speakQuestion(q, false); } catch (_) {}
+      }
 
       const opts = document.getElementById('tcOptions'); opts.innerHTML = '';
       const keys = ['A', 'B', 'C', 'D'];
@@ -2398,24 +2234,81 @@ function packCategories(pack = activePack) {
       if (typeof showToast === 'function') showToast('⬇ ' + data.length + ' domande (base+custom)');
     }
 
-function importQuestions(parsed, mode) {
-      if (!Array.isArray(parsed)) throw new Error('Il JSON deve essere un array di domande');
-      if (parsed.length > 500) throw new Error('Massimo 500 domande per import');
-      const mapped = [];
-      let rejected = 0;
-      parsed.forEach((raw, i) => {
-        const res = validateQuestion(raw, i);
-        if (res.ok) mapped.push(res.q); else rejected++;
-      });
+function importQuestions(parsed, mode, packOpts = {}) {
+      const { pack, mapped, rejected, errors } = normalizePack(parsed);
       if (mode === 'replace') {
         customQuestions = mapped;
-        return { total: parsed.length, added: mapped.length, rejected };
+        syncQuizModule();
+        return { total: pack.questions.length + rejected, added: mapped.length, rejected, errors, pack };
       }
-      const ids = new Set(customQuestions.map(q => q.id));
-      const doms = new Set(customQuestions.map(q => q.domanda.trim().toLowerCase()));
-      const fresh = mapped.filter(q => !ids.has(q.id) && !doms.has(q.domanda.trim().toLowerCase()));
-      customQuestions = [...customQuestions, ...fresh];
-      return { total: parsed.length, added: fresh.length, rejected, skippedDup: mapped.length - fresh.length };
+      if (mode === 'library') {
+        const entry = savePackToLibrary({ ...pack, questions: mapped });
+        return { total: mapped.length + rejected, added: mapped.length, rejected, errors, pack: entry, library: true };
+      }
+      const { merged, added, skippedDup } = mergeQuestions(customQuestions, mapped);
+      customQuestions = merged;
+      syncQuizModule();
+      return { total: mapped.length + rejected, added, rejected, skippedDup, errors, pack };
+    }
+
+    function exportCommunityPack() {
+      const name = (document.getElementById('packNameInput')?.value || 'Il mio pack').trim() || 'Il mio pack';
+      const author = (document.getElementById('packAuthorInput')?.value || '').trim();
+      const description = (document.getElementById('packDescInput')?.value || '').trim();
+      if (!customQuestions.length) {
+        if (typeof showToast === 'function') showToast('Nessuna domanda custom da esportare');
+        return;
+      }
+      const pack = buildExportPack({ name, author, description, questions: customQuestions });
+      const blob = new Blob([JSON.stringify(pack, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = (name.replace(/[^\w\-]+/g, '_').slice(0, 40) || 'sophia-pack') + '.sophia-pack.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      savePackToLibrary(pack);
+      renderPackLibrary();
+      if (typeof showToast === 'function') showToast('Pack esportato: ' + pack.questions.length + ' domande');
+    }
+
+    function renderPackLibrary() {
+      const box = document.getElementById('packLibrary');
+      if (!box) return;
+      const list = listSavedPacks();
+      if (!list.length) {
+        box.innerHTML = '<p class="sub" style="margin:0">Nessun pack in libreria. Importa un .json o esporta le custom.</p>';
+        return;
+      }
+      box.innerHTML = list.map(p => `
+        <div class="pack-card" data-id="${esc(p.id)}">
+          <div class="pack-card-main">
+            <strong>${esc(p.name)}</strong>
+            <span class="sub">${esc(p.author || 'anon')} · ${p.questionCount || (p.questions||[]).length} q · v${esc(p.version||'1')}</span>
+          </div>
+          <div class="pack-card-actions">
+            <button type="button" class="cta pack-load" data-id="${esc(p.id)}" style="padding:6px 10px;font-size:0.8rem;">Carica</button>
+            <button type="button" class="cta danger pack-del" data-id="${esc(p.id)}" style="padding:6px 10px;font-size:0.8rem;">✕</button>
+          </div>
+        </div>`).join('');
+      box.querySelectorAll('.pack-load').forEach(btn => {
+        btn.onclick = () => {
+          const pack = getPackFromLibrary(btn.dataset.id);
+          if (!pack) return;
+          const { merged, added, skippedDup } = mergeQuestions(customQuestions, pack.questions || []);
+          customQuestions = merged;
+          saveCustom(); updateAlbumBadge(); renderCustomList(); updateStatsRow(); updateMazzoMeta();
+          const fb = document.getElementById('editorFeedback');
+          if (fb) { fb.style.color = 'var(--ok)'; fb.textContent = `Pack "${pack.name}": +${added} (skip ${skippedDup})`; }
+        };
+      });
+      box.querySelectorAll('.pack-del').forEach(btn => {
+        btn.onclick = () => {
+          if (!confirm('Eliminare pack dalla libreria?')) return;
+          deletePackFromLibrary(btn.dataset.id);
+          renderPackLibrary();
+        };
+      });
     }
 
 
@@ -2425,12 +2318,16 @@ function importQuestions(parsed, mode) {
       reader.onload = () => {
         try {
           const res = importQuestions(JSON.parse(reader.result), mode);
-          saveCustom(); updateAlbumBadge(); renderCustomList(); updateStatsRow();
+          if (!res.library) { saveCustom(); updateAlbumBadge(); renderCustomList(); updateStatsRow(); updateMazzoMeta(); }
+          renderPackLibrary();
           document.getElementById('editorFeedback').style.color = 'var(--ok)';
           const rej = res.rejected ? ` · scartate ${res.rejected}` : '';
+          const pname = res.pack?.name ? ` «${res.pack.name}»` : '';
           document.getElementById('editorFeedback').textContent = mode === 'replace'
-            ? `Sostituito: ${res.added} domande${rej}.`
-            : `+${res.added} nuove (su ${res.total})${rej}.`;
+            ? `Sostituito${pname}: ${res.added} domande${rej}.`
+            : mode === 'library'
+              ? `Pack${pname} salvato in libreria (${res.added} q)${rej}.`
+              : `+${res.added} nuove${pname} (su ${res.total})${rej}.`;
         } catch (err) {
           document.getElementById('editorFeedback').style.color = 'var(--err)';
           document.getElementById('editorFeedback').textContent = 'Errore: ' + (err && err.message ? err.message : 'JSON non valido');
@@ -2745,6 +2642,159 @@ function importQuestions(parsed, mode) {
       const reg = await navigator.serviceWorker.getRegistration();
       if (!reg) {
         await document.getElementById('rollDiceBtn')?.addEventListener('click', () => { rollDice(); });
+
+    // —— Pack community UI ——
+    document.getElementById('exportPackBtn')?.addEventListener('click', exportCommunityPack);
+    document.getElementById('importLibraryInput')?.addEventListener('change', e => handleImport(e, 'library'));
+    renderPackLibrary();
+
+    // —— Voice toggle ——
+    function syncVoiceBtn() {
+      const b = document.getElementById('voiceToggle');
+      if (!b) return;
+      b.textContent = voiceOn ? '🗣️ Voice ON' : '🗣️ Voice OFF';
+      b.classList.toggle('active', voiceOn);
+      if (!isVoiceSupported()) { b.disabled = true; b.title = 'Non supportato'; }
+    }
+    syncVoiceBtn();
+    document.getElementById('voiceToggle')?.addEventListener('click', () => {
+      voiceOn = !voiceOn;
+      setVoiceEnabled(voiceOn);
+      localStorage.setItem('orbita_voice', voiceOn ? 'on' : 'off');
+      syncVoiceBtn();
+      if (!voiceOn) stopSpeaking();
+      else if (currentQuestion) speakQuestion(currentQuestion, false);
+    });
+    document.getElementById('speakQuestionBtn')?.addEventListener('click', () => {
+      if (currentQuestion) speakQuestion(currentQuestion, true);
+    });
+
+    // —— Adaptive toggle ——
+    document.getElementById('adaptiveToggle')?.addEventListener('click', () => {
+      adaptiveOn = !adaptiveOn;
+      const b = document.getElementById('adaptiveToggle');
+      if (b) {
+        b.textContent = adaptiveOn ? '🎯 Adapt ON' : '🎯 Adapt OFF';
+        b.classList.toggle('active', adaptiveOn);
+      }
+      if (typeof showToast === 'function') showToast(adaptiveOn ? 'Difficoltà adattiva attiva' : 'Difficoltà fissa');
+    });
+
+    // —— Daily Challenge ——
+    function startDailyChallenge() {
+      if (hasPlayedToday()) {
+        const s = getDailyState();
+        if (!confirm(`Hai già giocato oggi (${s.correct}/${s.total}). Rigocare? (non aggiorna il record se peggiore)`)) return;
+      }
+      const pool = allQuestions();
+      if (pool.length < 10) {
+        if (typeof showToast === 'function') showToast('Mazzo troppo piccolo per la Daily');
+        return;
+      }
+      const qs = pickDailyQuestions(pool, todayKey(), 10);
+      window._dailyRun = { qs, i: 0, correct: 0, started: Date.now() };
+      window._quickCat = null;
+      playerCount = 1;
+      players = [{
+        name: 'Daily', diff: 'adulti', color: '#7c3aed', token: 0,
+        score: 0, streak: 0, earned: new Set(), pwr: { f5050: 1, time: 1, skip: 1 },
+        isBot: false, catCorrect: 0, boardPos: 0, finalOk: false
+      }];
+      currentPlayerIdx = 0;
+      gameMode = 'classic';
+      winGoal = 10;
+      inMatch = true;
+      openDailyCard();
+    }
+
+    function openDailyCard() {
+      const run = window._dailyRun;
+      if (!run || run.i >= run.qs.length) {
+        finishDaily();
+        return;
+      }
+      const q = run.qs[run.i];
+      currentQuestion = q;
+      answered = false;
+      const ci = CAT_MAP[q.categoria] || CATS[0];
+      document.getElementById('tcCat').textContent = q.categoria;
+      document.getElementById('tcCat').style.background = ci.color;
+      document.getElementById('tcRarity').textContent = `DAILY ${run.i + 1}/10`;
+      document.getElementById('tcArt').style.setProperty('--card-glow', ci.color);
+      document.getElementById('tcIcon').innerHTML = ci.svg;
+      document.getElementById('tcDiff').textContent = (q.difficolta || '').toUpperCase();
+      document.getElementById('tcCode').textContent = `#${(q.id || '').toUpperCase()}`;
+      document.getElementById('tcQuestion').textContent = q.domanda;
+      document.getElementById('tcPlayer').textContent = 'Daily Challenge';
+      document.getElementById('feedbackBar').textContent = '';
+      document.getElementById('nextTurnBtn').classList.add('hidden');
+      document.getElementById('tcExplain').classList.add('hidden');
+      const opts = document.getElementById('tcOptions'); opts.innerHTML = '';
+      const keys = ['A', 'B', 'C', 'D'];
+      shuffle([...(q.opzioni || [])]).forEach((opt, i) => {
+        const b = document.createElement('button'); b.className = 'tc-opt';
+        b.dataset.answer = opt; b.dataset.key = keys[i];
+        b.innerHTML = `<span class="tc-key">${keys[i]}</span><span>${esc(opt)}</span>`;
+        b.addEventListener('click', () => answerDaily(b, opt, q));
+        opts.appendChild(b);
+      });
+      show('card'); window.scrollTo(0, 0);
+      if (voiceOn) try { speakQuestion(q, false); } catch (_) {}
+    }
+
+    function answerDaily(btn, chosen, q) {
+      if (answered || !window._dailyRun) return;
+      answered = true;
+      stopSpeaking();
+      const ok = chosen === q.risposta_corretta;
+      const run = window._dailyRun;
+      if (ok) run.correct++;
+      document.querySelectorAll('.tc-opt').forEach(b => {
+        b.disabled = true;
+        if (b.dataset.answer === q.risposta_corretta) b.classList.add('correct');
+        else if (b === btn) b.classList.add('wrong');
+      });
+      const fb = document.getElementById('feedbackBar');
+      fb.style.color = ok ? 'var(--ok)' : 'var(--err)';
+      fb.textContent = ok ? 'Corretto!' : `Era: ${q.risposta_corretta}`;
+      if (ok) sfxCorrect(); else sfxWrong();
+      run.i++;
+      setTimeout(() => openDailyCard(), 900);
+    }
+
+    function finishDaily() {
+      const run = window._dailyRun;
+      if (!run) return;
+      const total = run.qs.length;
+      const correct = run.correct;
+      const ms = Date.now() - run.started;
+      const prev = getDailyState();
+      const better = !prev || prev.date !== todayKey() || correct > (prev.correct || 0);
+      if (better) saveDailyResult({ score: correct, total, correct, ms });
+      window._dailyRun = null;
+      inMatch = false;
+      document.getElementById('endTitle').textContent = correct >= 8 ? 'Daily Master!' : correct >= 5 ? 'Buona Daily!' : 'Daily completata';
+      document.getElementById('endSub').textContent = `${correct}/${total} corrette · ${Math.round(ms/1000)}s` + (better ? ' · Nuovo record oggi' : '');
+      show('end');
+      renderDailyBadge();
+      if (typeof showToast === 'function') showToast(`Daily: ${correct}/${total}`);
+    }
+
+    function renderDailyBadge() {
+      const el = document.getElementById('dailyBadge');
+      if (!el) return;
+      const s = getDailyState();
+      if (s && s.date === todayKey()) {
+        el.textContent = `Oggi ${s.correct}/${s.total}`;
+        el.classList.add('done');
+      } else {
+        el.textContent = 'Nuova';
+        el.classList.remove('done');
+      }
+    }
+    renderDailyBadge();
+    document.getElementById('dailyChallengeBtn')?.addEventListener('click', startDailyChallenge);
+
     registerSW();
         if (typeof showToast === 'function') showToast('SW registrato');
         return;
