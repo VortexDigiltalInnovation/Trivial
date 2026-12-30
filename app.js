@@ -437,6 +437,9 @@ async function botRollAndPlay() {
     _setBaseQuestions(baseQuestions);
     _setCustomQuestions(customQuestions);
     let unlockedAlbum = new Set(JSON.parse(localStorage.getItem('orbita_album') || '[]'));
+    let packKeys = Number(localStorage.getItem('orbita_pack_keys') || '0') || 0;
+    let packCorrectStreak = Number(localStorage.getItem('orbita_pack_streak') || '0') || 0;
+    const PACK_EVERY = 5; // 1 busta ogni N risposte corrette
     let stats = JSON.parse(localStorage.getItem('orbita_stats') || '{"games":0,"correct":0,"wrong":0,"byCat":{}}');
     if (!stats.byCat) stats.byCat = {};
     let achievements = new Set(JSON.parse(localStorage.getItem('orbita_ach') || '[]'));
@@ -516,6 +519,30 @@ async function botRollAndPlay() {
     }
 
     function saveAlbum() { localStorage.setItem('orbita_album', JSON.stringify([...unlockedAlbum])); updateAlbumBadge(); checkAlbumAch(); }
+    function savePackKeys() {
+      localStorage.setItem('orbita_pack_keys', String(packKeys));
+      localStorage.setItem('orbita_pack_streak', String(packCorrectStreak));
+      const lab = document.getElementById('packKeysLabel');
+      if (lab) lab.textContent = 'Buste: ' + packKeys;
+      const btn = document.getElementById('openPackBtn');
+      if (btn) {
+        btn.disabled = packKeys <= 0;
+        btn.textContent = packKeys > 0 ? `🎁 Apri busta (${packKeys})` : '🎁 Nessuna busta';
+      }
+    }
+    function grantPackProgress(correct) {
+      if (!correct) { packCorrectStreak = 0; savePackKeys(); return; }
+      packCorrectStreak++;
+      if (packCorrectStreak >= PACK_EVERY) {
+        packCorrectStreak = 0;
+        packKeys++;
+        savePackKeys();
+        if (typeof showToast === 'function') showToast('🎁 Busta guadagnata! Aprila in Album');
+        try { sfxPower(); } catch (_) {}
+      } else {
+        savePackKeys();
+      }
+    }
     function saveCustom() { _setCustomQuestions(customQuestions); localStorage.setItem('orbita_custom_q', JSON.stringify(customQuestions)); }
     function saveStats() { localStorage.setItem('orbita_stats', JSON.stringify(stats)); }
     function resetStats() {
@@ -1205,9 +1232,10 @@ async function botRollAndPlay() {
       if (!currentIsBot()) return;
       const token = turnToken;
       setTimeout(() => {
-        const n = document.getElementById('nextTurnBtn');
-        if (token === turnToken && n && !n.classList.contains('hidden')) n.click();
-      }, (currentQuestion?.spiegazione ? 4000 : 900) + Math.random() * 500);
+        if (token !== turnToken) return;
+        if (!answered) return;
+        continueAfterCard();
+      }, (currentQuestion?.spiegazione ? 2800 : 900) + Math.random() * 400);
     }
 
 
@@ -1803,7 +1831,7 @@ async function botRollAndPlay() {
       setTimeout(() => flipCardToBack(q, false), 280);
       resolveBets(false);
       logWrong(q); showExplain(q);
-      document.getElementById('nextTurnBtn').classList.remove('hidden');
+      document.getElementById('nextTurnBtn').classList.add('hidden');
       updateComboUI(); saveGame();
       if (typeof botMaybeNext === 'function') botMaybeNext();
     }
@@ -1812,7 +1840,7 @@ async function botRollAndPlay() {
     function resetCardFlip() {
       const card = document.getElementById('tradingCard');
       if (!card) return;
-      card.classList.remove('is-flipped', 'is-flipping');
+      card.classList.remove('is-flipped', 'is-flipping', 'tap-to-continue');
     }
 
     function populateCardBack(q, correct) {
@@ -1852,13 +1880,26 @@ async function botRollAndPlay() {
       populateCardBack(q, correct);
       card.classList.remove('float-3d', 'reveal-3d', 'deal-left', 'deal-right', 'flip-3d');
       card.classList.add('is-flipping');
-      // forza reflow poi flip
       void card.offsetWidth;
       requestAnimationFrame(() => {
         card.classList.add('is-flipped');
+        card.classList.add('tap-to-continue');
         try { sfxCardFlip(); } catch (_) {}
         setTimeout(() => card.classList.remove('is-flipping'), 800);
       });
+    }
+
+    function continueAfterCard() {
+      if (!answered) return;
+      if (window._dailyRun) return;
+      const cardScreen = document.getElementById('cardScreen');
+      if (cardScreen && cardScreen.classList.contains('hidden')) return;
+      // evita doppi tap
+      if (window._continuing) return;
+      window._continuing = true;
+      try { advanceTurn(); } finally {
+        setTimeout(() => { window._continuing = false; }, 400);
+      }
     }
 
     function answerCard(btn, chosen, q) {
@@ -1909,6 +1950,7 @@ async function botRollAndPlay() {
         }
 
         unlockedAlbum.add(q.id); saveAlbum();
+        grantPackProgress(true);
         stats.correct++; recordCatResult(q.categoria, true); saveStats();
         grantPowerUp(cp);
         if (cp.earned.size >= 6) unlockAch('full_cat');
@@ -1945,6 +1987,7 @@ async function botRollAndPlay() {
         }
         markCorrectOptions(q);
         stats.wrong++; recordCatResult(q.categoria, false); saveStats();
+        grantPackProgress(false);
         burst('#ef4444', 28, { spread: 0.75 });
         flashScreen('err'); shakeScreen();
         wowText('✗ OPS!', '#f87171');
@@ -1960,7 +2003,7 @@ async function botRollAndPlay() {
       if (chosen !== q.risposta_corretta) logWrong(q, chosen);
       showExplain(q);
       renderPlayersStrip(); updateComboUI();
-      document.getElementById('nextTurnBtn').classList.remove('hidden');
+      document.getElementById('nextTurnBtn').classList.add('hidden');
       flashTabellone();
       saveGame();
       if (typeof botMaybeNext === 'function') botMaybeNext();
@@ -1993,8 +2036,13 @@ async function botRollAndPlay() {
       document.getElementById('feedbackBar').style.color = 'var(--muted)';
       document.getElementById('feedbackBar').textContent = 'Carta saltata.';
       showExplain(currentQuestion);
-      document.getElementById('nextTurnBtn').classList.remove('hidden');
+      document.getElementById('nextTurnBtn').classList.add('hidden');
+      const card = document.getElementById('tradingCard');
+      if (card && currentQuestion) {
+        setTimeout(() => flipCardToBack(currentQuestion, false), 200);
+      }
       updatePowerButtons(); saveGame();
+      if (typeof botMaybeNext === 'function') botMaybeNext();
     });
 
     // Keyboard
@@ -2008,8 +2056,8 @@ async function botRollAndPlay() {
       if (answered) {
         if (e.code === 'Space' || e.code === 'Enter') {
           e.preventDefault();
-          if (currentIsBot && currentIsBot()) return; // bot handles next
-          document.getElementById('nextTurnBtn').click();
+          if (typeof currentIsBot === 'function' && currentIsBot()) return;
+          continueAfterCard();
         }
         return;
       }
@@ -2023,6 +2071,19 @@ async function botRollAndPlay() {
     });
 
     document.getElementById('nextTurnBtn').addEventListener('click', advanceTurn);
+    // Tocca la carta (retro) per proseguire
+    document.getElementById('tradingCard')?.addEventListener('click', (e) => {
+      const card = e.currentTarget;
+      if (!card.classList.contains('is-flipped')) return;
+      if (card.classList.contains('is-flipping')) return;
+      if (!answered) return;
+      e.preventDefault();
+      continueAfterCard();
+    });
+    // Anche feedback bar sotto la carta
+    document.getElementById('feedbackBar')?.addEventListener('click', () => {
+      if (answered) continueAfterCard();
+    });
     function advanceTurn() {
       const winner = players.find(p => {
         if (gameMode === 'board') return p.earned.size >= 6 && p.finalOk;
@@ -2205,6 +2266,7 @@ async function botRollAndPlay() {
     }
 
     function renderAlbum() {
+      savePackKeys();
       const grid = document.getElementById('albumGrid'); grid.innerHTML = '';
       const filter = document.getElementById('albumFilter').value;
       const all = allQuestions();
@@ -2939,42 +3001,163 @@ function importQuestions(parsed, mode, packOpts = {}) {
     })();
 
     // —— Onboarding 30s (4 step) ——
-    (function initOnboarding() {
-      if (localStorage.getItem('orbita_onboarded') === '1') return;
-      const root = document.getElementById('onboarding');
-      if (!root) return;
-      const steps = [
-        { title: 'Benvenuto in Sophia', text: 'Quiz in stile Trivial Pursuit: categorie, spicchi e sfide tra amici.' },
-        { title: 'Sedi e spicchi', text: 'Sul tabellone le Sedi di Categoria ti fanno conquistare gli spicchi. Chi li ha tutti va alla sfida finale.' },
-        { title: 'Scommesse', text: 'Gli altri giocatori possono scommettere se indovinerai. Indovina (o fallisci) e i gettoni cambiano padrone.' },
-        { title: 'Daily & Voice', text: 'Prova la Daily Challenge ogni giorno. Attiva 🗣️ Voice per ascoltare le domande.' },
+    (function initGuideAndPacks() {
+      const GUIDE_STEPS = [
+        { icon: '🎲', title: 'Benvenuto in Sophia', text: 'Un quiz in stile Trivial Pursuit: tabellone, categorie colorate, spicchi da collezionare e carte trading.' },
+        { icon: '🗺️', title: 'Il tabellone', text: 'Tocca i dadi al centro per muoverti. Ogni casella è una categoria o un evento speciale (Jolly, Trappola, Boost, Tira ancora…).' },
+        { icon: '💎', title: 'Spicchi e Sedi', text: 'Nelle Sedi di Categoria (disco oro) puoi conquistare uno spicchio rispondendo bene. Chi ha tutti gli spicchi affronta la sfida finale.' },
+        { icon: '🃏', title: 'Le carte domanda', text: 'Rispondi entro il tempo. Se indovini guadagni punti, power-up e la carta finisce nell’Album. Tocca la carta girata per passare al turno dopo.' },
+        { icon: '⚡', title: 'Power-up', text: '50/50 elimina due risposte sbagliate, +10s allunga il timer, Skip salta la carta. Li guadagni giocando e con le scommesse.' },
+        { icon: '🎁', title: 'Buste e Album', text: 'Ogni 5 risposte corrette ricevi una busta. Aprila in Album: usciranno carte a sorpresa, anche nuove da collezionare.' },
+        { icon: '🗣️', title: 'Voice e Adaptive', text: 'Attiva Voice per ascoltare le domande. Adaptive regola la difficoltà in base a come stai andando nelle categorie.' },
+        { icon: '🏆', title: 'Sei pronto!', text: 'Gioca in solitaria o con amici, completa l’Album e sblocca i trofei. Puoi rivedere questa guida in qualsiasi momento dal pulsante ❓.' },
       ];
-      let i = 0;
+
+      const root = document.getElementById('onboarding');
       const title = document.getElementById('obTitle');
       const textEl = document.getElementById('obText');
       const label = document.getElementById('obStepLabel');
       const dots = document.getElementById('obDots');
+      const iconEl = document.getElementById('obIcon');
       const next = document.getElementById('obNext');
       const skip = document.getElementById('obSkip');
-      function render() {
-        const s = steps[i];
-        title.textContent = s.title;
-        textEl.textContent = s.text;
-        label.textContent = (i + 1) + ' / ' + steps.length;
-        dots.innerHTML = steps.map((_, d) => '<span class="' + (d === i ? 'on' : '') + '"></span>').join('');
-        next.textContent = i === steps.length - 1 ? 'Inizia' : 'Avanti';
+      let step = 0;
+      let fromManual = false;
+
+      function renderGuide() {
+        const s = GUIDE_STEPS[step];
+        if (iconEl) iconEl.textContent = s.icon;
+        if (title) title.textContent = s.title;
+        if (textEl) textEl.textContent = s.text;
+        if (label) label.textContent = (step + 1) + ' / ' + GUIDE_STEPS.length;
+        if (dots) {
+          dots.innerHTML = GUIDE_STEPS.map((_, d) =>
+            '<span class="' + (d === step ? 'on' : '') + '"></span>'
+          ).join('');
+        }
+        if (next) next.textContent = step >= GUIDE_STEPS.length - 1 ? 'Inizia' : 'Avanti';
       }
-      function close() {
+
+      function openGuide(manual) {
+        if (!root) return;
+        fromManual = !!manual;
+        step = 0;
+        root.classList.remove('hidden');
+        renderGuide();
+      }
+
+      function closeGuide() {
+        const first = localStorage.getItem('orbita_onboarded') !== '1';
         localStorage.setItem('orbita_onboarded', '1');
-        root.classList.add('hidden');
+        if (root) root.classList.add('hidden');
+        if (first && packKeys <= 0) {
+          packKeys = 1;
+          savePackKeys();
+          if (typeof showToast === 'function') showToast('🎁 Busta di benvenuto pronta in Album');
+        }
       }
-      next.addEventListener('click', () => {
-        if (i >= steps.length - 1) close();
-        else { i++; render(); }
+
+      next?.addEventListener('click', () => {
+        if (step >= GUIDE_STEPS.length - 1) closeGuide();
+        else { step++; renderGuide(); }
       });
-      skip.addEventListener('click', close);
-      root.classList.remove('hidden');
-      render();
+      skip?.addEventListener('click', closeGuide);
+      document.getElementById('guideBtn')?.addEventListener('click', () => openGuide(true));
+
+      if (localStorage.getItem('orbita_onboarded') !== '1') {
+        openGuide(false);
+      }
+
+      // —— Pack opening ——
+      savePackKeys();
+
+      function pickPackCards(n = 3) {
+        const all = typeof allQuestions === 'function' ? allQuestions() : [];
+        if (!all.length) return [];
+        const locked = all.filter(q => !unlockedAlbum.has(q.id));
+        const pool = locked.length >= n ? locked : all;
+        const copy = pool.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy.slice(0, n);
+      }
+
+      function openPackFlow() {
+        if (packKeys <= 0) {
+          if (typeof showToast === 'function') showToast('Nessuna busta: rispondi bene per guadagnarne');
+          return;
+        }
+        const overlay = document.getElementById('packOpenOverlay');
+        const box = document.getElementById('packBox');
+        const cardsEl = document.getElementById('packCards');
+        const done = document.getElementById('packOpenDone');
+        const hint = document.getElementById('packBoxHint');
+        if (!overlay || !box) return;
+
+        packKeys = Math.max(0, packKeys - 1);
+        savePackKeys();
+
+        const picks = pickPackCards(3);
+        window._packPicks = picks;
+
+        cardsEl.innerHTML = '';
+        done.classList.add('hidden');
+        box.classList.remove('shake', 'burst', 'hidden');
+        box.style.display = '';
+        if (hint) hint.textContent = 'Tocca per aprire';
+        overlay.classList.remove('hidden');
+        try { ensureAudio(); sfxPower(); } catch (_) {}
+
+        let opened = false;
+        const doOpen = () => {
+          if (opened) return;
+          opened = true;
+          box.classList.add('shake');
+          try { sfxDice(); } catch (_) {}
+          setTimeout(() => {
+            box.classList.remove('shake');
+            box.classList.add('burst');
+            try { sfxCardReveal(); } catch (_) {}
+            setTimeout(() => {
+              box.style.display = 'none';
+              picks.forEach((q, i) => {
+                const isNew = !unlockedAlbum.has(q.id);
+                const cat = (typeof CAT_MAP !== 'undefined' && CAT_MAP[q.categoria]) || {};
+                const el = document.createElement('div');
+                el.className = 'pack-reveal-card' + (isNew ? ' new' : '');
+                el.style.animationDelay = (i * 0.15) + 's';
+                el.innerHTML =
+                  '<span class="prc-cat" style="background:' + (cat.color || '#7c3aed') + '">' +
+                  (q.categoria || '') + '</span>' +
+                  '<div class="prc-q">' + (typeof esc === 'function' ? esc(q.domanda) : q.domanda) + '</div>' +
+                  '<div class="prc-tag">' + (isNew ? '✨ NUOVA' : 'Già in album') + '</div>';
+                cardsEl.appendChild(el);
+                setTimeout(() => { try { sfxClick(); } catch (_) {} }, 80 + i * 150);
+              });
+              done.classList.remove('hidden');
+            }, 420);
+          }, 560);
+        };
+
+        box.onclick = doOpen;
+        done.onclick = () => {
+          (window._packPicks || []).forEach(q => {
+            if (q && q.id) unlockedAlbum.add(q.id);
+          });
+          saveAlbum();
+          window._packPicks = null;
+          overlay.classList.add('hidden');
+          try { sfxCorrect(); } catch (_) {}
+          if (typeof renderAlbum === 'function') renderAlbum();
+          if (typeof showToast === 'function') showToast('Carte aggiunte all’Album');
+        };
+      }
+
+      document.getElementById('openPackBtn')?.addEventListener('click', openPackFlow);
+      window.openSophiaGuide = openGuide;
+      window.openPackFlow = openPackFlow;
     })();
 
     // —— Seed pack ufficiali in libreria (una volta) ——

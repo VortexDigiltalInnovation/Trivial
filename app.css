@@ -1938,3 +1938,32 @@ body:not(.show-bars) .tp-board.is-3d,
   height: min(calc(100dvh - 200px), 112vw) !important;
   min-height: 340px;
 }
+
+
+/* Carta: tocca per proseguire */
+.trading-card.tap-to-continue {
+  cursor: pointer;
+}
+.trading-card.tap-to-continue.is-flipped .tc-back {
+  animation: continuePulse 1.6s ease-in-out infinite;
+}
+@keyframes continuePulse {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.35), 0 0 24px rgba(52, 211, 153, 0.15); }
+  50% { box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.65), 0 0 36px rgba(52, 211, 153, 0.28); }
+}
+.trading-card.tap-to-continue .tc-continue-hint {
+  color: #6ee7b7;
+  font-weight: 800;
+  animation: hintBlink 1.2s ease-in-out infinite;
+}
+@keyframes hintBlink {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+#cardScreen .next-turn-optional,
+#cardScreen #nextTurnBtn {
+  display: none !important;
+}
+#feedbackBar {
+  cursor: pointer;
+}

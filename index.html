@@ -34,14 +34,33 @@
   <!-- Onboarding prima visita -->
   <div id="onboarding" class="onboarding hidden" role="dialog" aria-modal="true" aria-labelledby="obTitle">
     <div class="onboarding-card">
-      <p class="ob-step" id="obStepLabel">1 / 4</p>
+      <p class="ob-kicker" id="obKicker">Guida Sophia</p>
+      <p class="ob-step" id="obStepLabel">1 / 8</p>
+      <div class="ob-icon" id="obIcon" aria-hidden="true">🎲</div>
       <h2 class="title" id="obTitle">Benvenuto in Sophia</h2>
-      <p class="sub" id="obText">Quiz in stile Trivial Pursuit con scommesse, tabellone e spicchi.</p>
+      <p class="sub" id="obText">Quiz in stile Trivial Pursuit con tabellone, spicchi e carte collezionabili.</p>
       <div class="ob-dots" id="obDots"></div>
       <div class="cta-row">
         <button type="button" class="cta" id="obSkip">Salta</button>
         <button type="button" class="cta primary" id="obNext">Avanti</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Pack opening overlay -->
+  <div id="packOpenOverlay" class="pack-open hidden" role="dialog" aria-modal="true" aria-label="Apertura busta">
+    <div class="pack-open-stage">
+      <p class="pack-open-title" id="packOpenTitle">Busta Sophia</p>
+      <button type="button" class="pack-box" id="packBox" aria-label="Tocca per aprire la busta">
+        <span class="pack-box-glow"></span>
+        <span class="pack-box-body">
+          <span class="pack-box-logo">SOPHIA</span>
+          <span class="pack-box-sub">TRADING PACK</span>
+          <span class="pack-box-hint" id="packBoxHint">Tocca per aprire</span>
+        </span>
+      </button>
+      <div class="pack-cards" id="packCards"></div>
+      <button type="button" class="cta primary pack-open-done hidden" id="packOpenDone">Aggiungi all'Album</button>
     </div>
   </div>
 
@@ -55,6 +74,7 @@
       <div class="hud-actions">
         <button class="icon-btn" id="soundToggle" title="Suoni" aria-label="Attiva o disattiva suoni">🔊</button>
         <button class="icon-btn" id="themeToggle" aria-label="Cambia tema chiaro o scuro">Tema</button>
+        <button class="icon-btn" id="guideBtn" title="Guida e regole" aria-label="Apri guida regole">❓</button>
         <button class="icon-btn" id="motionToggle" title="Riduci animazioni" aria-label="Riduci animazioni">✨</button>
       </div>
     </header>
@@ -329,7 +349,7 @@
                 </div>
                 <div class="tc-footer">
                   <span id="tcBackPlayer">—</span>
-                  <span>Gira la carta</span>
+                  <span class="tc-continue-hint">Tocca per continuare →</span>
                 </div>
               </div>
             </div>
@@ -346,16 +366,17 @@
       </div>
       <div class="cta-row">
         <button class="cta" id="quitBtn">Esci</button>
-        <button class="cta primary hidden" id="nextTurnBtn">Prossimo Turno</button>
+        <button class="cta primary hidden next-turn-optional" id="nextTurnBtn" type="button">Prossimo Turno</button>
       </div>
-      <p class="kbd-hint">Tastiera: A B C D · Spazio = prossimo</p>
+      <p class="kbd-hint">Tastiera: A B C D · dopo la risposta tocca la carta (o Spazio)</p>
     </section>
 
     <section id="albumScreen" class="stage hidden">
       <h1 class="title">Album Trading Card</h1>
-      <p class="sub">Tocca ⬇ PNG per scaricare la carta sbloccata.</p>
+      <p class="sub">Colleziona carte rispondendo bene · apri le buste per sorprese</p>
       <div class="album-stats">
         <span id="albumProgress">Sbloccate: 0 / 120</span>
+        <span class="pack-keys" id="packKeysLabel">Buste: 0</span>
         <select class="field-select" id="albumFilter" style="width:auto;">
           <option value="all">Tutte</option>
           <option value="Geografia">Geografia</option>
@@ -366,6 +387,7 @@
           <option value="Intrattenimento">Intrattenimento</option>
         </select>
       </div>
+      <button type="button" class="cta primary pack-open-btn" id="openPackBtn">🎁 Apri busta</button>
       <div class="album-grid" id="albumGrid"></div>
     </section>
 
