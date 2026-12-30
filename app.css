@@ -221,7 +221,7 @@
     .leaderboard { display: grid; gap: 8px; margin: 14px 0; text-align: left; }
     .lb-row { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.06); border: 1px solid var(--border); padding: 12px 14px; border-radius: 14px; font-weight: 800; }
     .tc-explain { text-align: center; font-size: 0.86rem; line-height: 1.35; background: rgba(255,255,255,0.07); border: 1px solid var(--border); border-radius: 12px; padding: 9px 12px; margin-bottom: 8px; }
-    .report-btn { display: block; margin: 0 auto 8px; background: none; border: 0; color: var(--muted); font-size: 0.76rem; text-decoration: underline; cursor: pointer; }
+    .report-btn { display: block; margin: 0 auto 8px; background: none; border: 0; color: var(--muted); font-size: 0.76rem; text-decoration: underline; cursor: pointer; min-height: 44px; padding: 0 16px; }
     .recap { text-align: left; margin: 14px 0; }
     .recap summary { font-weight: 800; cursor: pointer; }
     .recap-item { display: grid; gap: 3px; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 0.82rem; }
