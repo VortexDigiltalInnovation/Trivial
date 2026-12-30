@@ -172,11 +172,31 @@ function forwardV1(gray, W) {
   return softmax(logits);
 }
 
+/** Contrast stretch + mild gamma — aiuta dadi reali sotto luci diverse */
+export function normalizeGray(gray) {
+  let min = 1, max = 0;
+  for (let i = 0; i < gray.length; i++) {
+    const v = gray[i];
+    if (v < min) min = v;
+    if (v > max) max = v;
+  }
+  const span = Math.max(1e-3, max - min);
+  const out = new Float32Array(gray.length);
+  for (let i = 0; i < gray.length; i++) {
+    let x = (gray[i] - min) / span;
+    // gamma leggera
+    x = Math.pow(x, 0.9);
+    out[i] = x;
+  }
+  return out;
+}
+
 export function predictDieGray(gray) {
   if (!WEIGHTS) throw new Error('model not loaded');
   const W = WEIGHTS.weights;
   const arch = WEIGHTS.arch || 'TinyDieNet';
-  const probs = arch === 'DieNetV2' ? forwardV2(gray, W) : forwardV1(gray, W);
+  const g = normalizeGray(gray);
+  const probs = arch === 'DieNetV2' ? forwardV2(g, W) : forwardV1(g, W);
   let best = 0;
   for (let i = 1; i < probs.length; i++) if (probs[i] > probs[best]) best = i;
   return { value: best + 1, confidence: probs[best], probs: Array.from(probs) };

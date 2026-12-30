@@ -110,38 +110,78 @@ export function analyzeFrame(videoEl, canvasEl) {
     return { v1: 1, v2: 1, confidence: 0, error: 'Nessun frame', method: 'none' };
   }
 
-  const maxW = 480;
+  const maxW = 520;
   const scale = Math.min(1, maxW / vw);
-  const w = Math.max(40, Math.floor(vw * scale));
-  const h = Math.max(30, Math.floor(vh * scale));
+  const w = Math.max(48, Math.floor(vw * scale));
+  const h = Math.max(36, Math.floor(vh * scale));
   canvasEl.width = w;
   canvasEl.height = h;
   const ctx = canvasEl.getContext('2d', { willReadFrequently: true });
   ctx.drawImage(videoEl, 0, 0, w, h);
   const img = ctx.getImageData(0, 0, w, h);
 
-  // Zone sinistra / destra (due dadi)
-  const mx0 = Math.floor(w * 0.05);
-  const mx1 = Math.floor(w * 0.95);
-  const my0 = Math.floor(h * 0.15);
-  const my1 = Math.floor(h * 0.85);
+  // ROI: due metà con margini (dadi tipicamente a sinistra/destra nel frame)
+  const mx0 = Math.floor(w * 0.04);
+  const mx1 = Math.floor(w * 0.96);
+  const my0 = Math.floor(h * 0.12);
+  const my1 = Math.floor(h * 0.88);
   const mid = Math.floor((mx0 + mx1) / 2);
 
-  // CNN dedicata se caricata
   if (isModelReady()) {
     try {
-      const g1 = cropToGray32(img, mx0, my0, mid - 4, my1);
-      const g2 = cropToGray32(img, mid + 4, my0, mx1, my1);
-      const p1 = predictDieGray(g1);
-      const p2 = predictDieGray(g2);
-      const conf = Math.min(p1.confidence, p2.confidence);
-      lastValues = { v1: p1.value, v2: p2.value, confidence: conf };
+      const predictROI = (x0, y0, x1, y1) => {
+        // Multi-crop TTA: centro + 4 shift leggeri → media probabilità
+        const bw = x1 - x0, bh = y1 - y0;
+        const pads = [
+          [0, 0],
+          [bw * 0.04, bh * 0.03],
+          [-bw * 0.04, bh * 0.03],
+          [bw * 0.03, -bh * 0.04],
+          [-bw * 0.03, -bh * 0.04],
+        ];
+        const acc = new Float32Array(6);
+        let n = 0;
+        for (const [dx, dy] of pads) {
+          const xa = Math.max(0, Math.floor(x0 + dx));
+          const ya = Math.max(0, Math.floor(y0 + dy));
+          const xb = Math.min(w, Math.floor(x1 + dx));
+          const yb = Math.min(h, Math.floor(y1 + dy));
+          if (xb - xa < 8 || yb - ya < 8) continue;
+          const g = cropToGray32(img, xa, ya, xb, yb);
+          const p = predictDieGray(g);
+          for (let i = 0; i < 6; i++) acc[i] += p.probs[i];
+          n++;
+        }
+        if (!n) return { value: 1, confidence: 0, probs: [1,0,0,0,0,0] };
+        let best = 0, sum = 0;
+        for (let i = 0; i < 6; i++) { acc[i] /= n; sum += acc[i]; }
+        for (let i = 0; i < 6; i++) {
+          acc[i] /= sum || 1;
+          if (acc[i] > acc[best]) best = i;
+        }
+        return { value: best + 1, confidence: acc[best], probs: Array.from(acc) };
+      };
+
+      const p1 = predictROI(mx0, my0, mid - 6, my1);
+      const p2 = predictROI(mid + 6, my0, mx1, my1);
+      // Se confidenza bassa, prova split 45/55 (dadi non centrati)
+      let a = p1, b = p2;
+      if (Math.min(p1.confidence, p2.confidence) < 0.4) {
+        const mid2 = Math.floor(mx0 + (mx1 - mx0) * 0.45);
+        const q1 = predictROI(mx0, my0, mid2, my1);
+        const q2 = predictROI(mid2, my0, mx1, my1);
+        if (Math.min(q1.confidence, q2.confidence) > Math.min(p1.confidence, p2.confidence)) {
+          a = q1; b = q2;
+        }
+      }
+      const conf = Math.min(a.confidence, b.confidence);
+      lastValues = { v1: a.value, v2: b.value, confidence: conf };
       return {
-        v1: p1.value,
-        v2: p2.value,
+        v1: a.value,
+        v2: b.value,
         confidence: conf,
         method: 'cnn',
-        probs: [p1.probs, p2.probs],
+        probs: [a.probs, b.probs],
       };
     } catch (e) {
       console.warn('cnn infer failed, fallback', e);
@@ -179,7 +219,6 @@ export function analyzeFrame(videoEl, canvasEl) {
   return { v1, v2, confidence: conf, method: 'blob', raw: { c1, c2 } };
 }
 
-
 /* —— Real-time detection + stillness + auto-confirm —— */
 let liveRaf = null;
 let liveRunning = false;
@@ -193,9 +232,9 @@ let autoFired = false;
 const liveHist = [];
 const LIVE_HIST = 10;
 const MOTION_THRESH = 12; // mean abs diff on 64px gray
-const STILL_NEED_MS = 650;
-const STABLE_NEED = 4; // same vote consecutive still frames
-const AUTO_CONF = 0.62;
+const STILL_NEED_MS = 550;
+const STABLE_NEED = 3; // same vote consecutive still frames
+const AUTO_CONF = 0.55;
 
 function majorityVote(hist) {
   if (!hist.length) return null;
