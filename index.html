@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="wow.css?v=116" />
   <link rel="stylesheet" href="polish.css?v=3">
   <link rel="stylesheet" href="anim3d.css?v=2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
 </head>
 <body>
   <canvas id="fxCanvas"></canvas>
@@ -43,6 +45,40 @@
       <div class="cta-row">
         <button type="button" class="cta" id="obSkip">Salta</button>
         <button type="button" class="cta primary" id="obNext">Avanti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Real dice camera overlay -->
+  <div id="diceCamOverlay" class="dice-cam hidden" role="dialog" aria-modal="true" aria-label="Dadi reali">
+    <div class="dice-cam-panel">
+      <div class="dice-cam-top">
+        <h2 class="dice-cam-title">📷 Dadi reali</h2>
+        <button type="button" class="cta dice-cam-close" id="diceCamClose">✕</button>
+      </div>
+      <p class="dice-cam-help" id="diceCamHelp">Inquadra i due dadi dall’alto, su superficie chiara.</p>
+      <div class="dice-cam-view">
+        <video id="diceCamVideo" playsinline autoplay muted></video>
+        <canvas id="diceCamCanvas" class="hidden"></canvas>
+        <div class="dice-cam-frame" aria-hidden="true"></div>
+      </div>
+      <div class="dice-cam-result hidden" id="diceCamResult">
+        <div class="dice-cam-vals">
+          <button type="button" class="dice-adj" data-die="1" data-dir="-1">−</button>
+          <span class="dice-val" id="diceCamV1">?</span>
+          <button type="button" class="dice-adj" data-die="1" data-dir="1">+</button>
+          <span class="dice-plus">+</span>
+          <button type="button" class="dice-adj" data-die="2" data-dir="-1">−</button>
+          <span class="dice-val" id="diceCamV2">?</span>
+          <button type="button" class="dice-adj" data-die="2" data-dir="1">+</button>
+        </div>
+        <p class="dice-cam-total" id="diceCamTotal">Totale: —</p>
+        <p class="dice-cam-conf" id="diceCamConf"></p>
+      </div>
+      <div class="dice-cam-actions">
+        <button type="button" class="cta primary" id="diceCamScan">Scatta e leggi</button>
+        <button type="button" class="cta primary hidden" id="diceCamConfirm">Conferma lancio</button>
+        <button type="button" class="cta" id="diceCamRescan">Riprova</button>
       </div>
     </div>
   </div>
@@ -256,6 +292,7 @@
           </div>
           <div class="dice-panel">
             <p class="sub board-hint" id="boardHint">Tocca i dadi sul tabellone</p>
+            <button type="button" class="cta dice-cam-btn" id="diceCamBtn">📷 Dadi reali</button>
             <div class="dice-row dice-tap" id="diceTapArea" role="button" tabindex="0" aria-label="Tocca per lanciare i dadi">
               <div class="die" id="dice1" role="img" aria-label="Dado 1"><i></i><i></i><i></i><i></i><i class="pip"></i><i></i><i></i><i></i><i></i></div>
               <div class="die" id="dice2" role="img" aria-label="Dado 2"><i></i><i></i><i></i><i></i><i class="pip"></i><i></i><i></i><i></i><i></i></div>

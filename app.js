@@ -60,6 +60,7 @@ import {
   botDecideBet,
   estimatePlayerSkill,
 } from './src/game/adaptive.js';
+import * as diceCam from './src/game/dice-cam.js';
 import {
   todayKey,
   pickDailyQuestions,
@@ -178,6 +179,145 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
       if (boardHint) {
         boardHint.textContent = on ? 'Tocca i dadi sul tabellone' : 'Attendi…';
       }
+    }
+
+
+    async function applyDiceResult(v1, v2) {
+      const d1 = document.getElementById('dice1');
+      const d2 = document.getElementById('dice2');
+      setDiceFace(d1, v1);
+      setDiceFace(d2, v2);
+      try { window.Board3D?.roll(v1, v2); } catch (_) {}
+      const steps = v1 + v2;
+      const doubles = v1 === v2;
+      window._lastDoubles = doubles;
+      const totalEl = document.getElementById('diceTotal');
+      if (totalEl) {
+        totalEl.hidden = false;
+        totalEl.textContent = doubles ? `${v1}+${v2}=${steps} ✨ DOPPIO!` : `${v1}+${v2}=${steps}`;
+      }
+      if (doubles) {
+        try { sfxDoubles(); } catch (_) {}
+        if (typeof showToast === 'function') showToast('✨ Doppio! Turno extra se rispondi bene');
+      }
+      try { sfxDiceLand(v1); } catch (_) {}
+      await movePlayerOnBoard(currentPlayerIdx, steps);
+    }
+
+    async function openDiceCamera() {
+      if (gameMode !== 'board') {
+        if (typeof showToast === 'function') showToast('I dadi reali si usano sul Tabellone');
+        return;
+      }
+      if (rollingDice) return;
+      if (players[currentPlayerIdx]?.isBot) {
+        if (typeof showToast === 'function') showToast('Turno del bot…');
+        return;
+      }
+      if (!diceCam.isCameraSupported()) {
+        if (typeof showToast === 'function') showToast('Fotocamera non supportata su questo dispositivo');
+        return;
+      }
+      const overlay = document.getElementById('diceCamOverlay');
+      const video = document.getElementById('diceCamVideo');
+      const help = document.getElementById('diceCamHelp');
+      const result = document.getElementById('diceCamResult');
+      const scanBtn = document.getElementById('diceCamScan');
+      const confBtn = document.getElementById('diceCamConfirm');
+      if (!overlay || !video) return;
+
+      result?.classList.add('hidden');
+      confBtn?.classList.add('hidden');
+      scanBtn?.classList.remove('hidden');
+      if (help) help.textContent = 'Inquadra i due dadi dall’alto, su superficie chiara.';
+      overlay.classList.remove('hidden');
+
+      try {
+        try { await diceCam.ensureDiceModel(); } catch (_) {}
+        await diceCam.startCamera(video);
+      } catch (err) {
+        console.error(err);
+        overlay.classList.add('hidden');
+        if (typeof showToast === 'function') {
+          showToast('Permesso fotocamera negato o non disponibile');
+        }
+        return;
+      }
+    }
+
+    function closeDiceCamera() {
+      diceCam.stopCamera();
+      document.getElementById('diceCamOverlay')?.classList.add('hidden');
+    }
+
+    function updateDiceCamUI(v1, v2, conf) {
+      const el1 = document.getElementById('diceCamV1');
+      const el2 = document.getElementById('diceCamV2');
+      const tot = document.getElementById('diceCamTotal');
+      const confEl = document.getElementById('diceCamConf');
+      if (el1) el1.textContent = v1;
+      if (el2) el2.textContent = v2;
+      if (tot) tot.textContent = 'Totale: ' + (v1 + v2);
+      if (confEl) {
+        const pct = Math.round((conf || 0) * 100);
+        const method = (window._lastDiceMethod === 'cnn') ? 'CNN' : 'base';
+        confEl.textContent = pct < 50
+          ? `Lettura incerta (${method}) — correggi con +/−`
+          : `Modello ${method} · confidenza ~${pct}%`;
+      }
+    }
+
+    function wireDiceCameraUI() {
+      document.getElementById('diceCamBtn')?.addEventListener('click', () => openDiceCamera());
+      document.getElementById('diceCamClose')?.addEventListener('click', () => closeDiceCamera());
+      document.getElementById('diceCamScan')?.addEventListener('click', () => {
+        const video = document.getElementById('diceCamVideo');
+        const canvas = document.getElementById('diceCamCanvas');
+        if (!video || !canvas) return;
+        const r = diceCam.analyzeFrame(video, canvas);
+        window._lastDiceMethod = r.method || 'blob';
+        updateDiceCamUI(r.v1, r.v2, r.confidence);
+        document.getElementById('diceCamResult')?.classList.remove('hidden');
+        document.getElementById('diceCamConfirm')?.classList.remove('hidden');
+        try { sfxClick(); } catch (_) {}
+        if (typeof showToast === 'function' && r.confidence < 0.45) {
+          showToast('Lettura debole: verifica i numeri');
+        }
+      });
+      document.getElementById('diceCamRescan')?.addEventListener('click', () => {
+        document.getElementById('diceCamResult')?.classList.add('hidden');
+        document.getElementById('diceCamConfirm')?.classList.add('hidden');
+        document.getElementById('diceCamScan')?.classList.remove('hidden');
+      });
+      document.querySelectorAll('.dice-adj').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const die = Number(btn.dataset.die);
+          const dir = Number(btn.dataset.dir);
+          let { v1, v2 } = diceCam.getLastValues();
+          if (die === 1) v1 = Math.min(6, Math.max(1, v1 + dir));
+          else v2 = Math.min(6, Math.max(1, v2 + dir));
+          diceCam.setManualValues(v1, v2);
+          updateDiceCamUI(v1, v2, 1);
+          try { sfxClick(); } catch (_) {}
+        });
+      });
+      document.getElementById('diceCamConfirm')?.addEventListener('click', async () => {
+        const { v1, v2 } = diceCam.getLastValues();
+        closeDiceCamera();
+        if (rollingDice || gameMode !== 'board') return;
+        setDiceEnabled(false);
+        rollingDice = true;
+        try {
+          try { sfxDice(); } catch (_) {}
+          await applyDiceResult(v1, v2);
+        } catch (err) {
+          console.error(err);
+          if (typeof showToast === 'function') showToast('Errore movimento');
+          setDiceEnabled(true);
+        } finally {
+          rollingDice = false;
+        }
+      });
     }
 
     async function rollDice() {
@@ -3276,6 +3416,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
       window.rollDice = rollDice;
       window.setDiceEnabled = setDiceEnabled;
     })();
+    wireDiceCameraUI();
     registerSW();
     if (typeof renderHistory === 'function') renderHistory();
     checkResumeBanner();
