@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="icon-maskable.png" />
   <link rel="stylesheet" href="app.css?v=116" />
   <link rel="stylesheet" href="wow.css?v=116" />
-  <link rel="stylesheet" href="polish.css?v=1">
+  <link rel="stylesheet" href="polish.css?v=2">
 </head>
 <body>
   <canvas id="fxCanvas"></canvas>
@@ -29,6 +29,21 @@
     <button class="tabellone-fs-close" id="closeFsTb">Chiudi</button>
   </div>
 
+  
+  <!-- Onboarding prima visita -->
+  <div id="onboarding" class="onboarding hidden" role="dialog" aria-modal="true" aria-labelledby="obTitle">
+    <div class="onboarding-card">
+      <p class="ob-step" id="obStepLabel">1 / 4</p>
+      <h2 class="title" id="obTitle">Benvenuto in Sophia</h2>
+      <p class="sub" id="obText">Quiz in stile Trivial Pursuit con scommesse, tabellone e spicchi.</p>
+      <div class="ob-dots" id="obDots"></div>
+      <div class="cta-row">
+        <button type="button" class="cta" id="obSkip">Salta</button>
+        <button type="button" class="cta primary" id="obNext">Avanti</button>
+      </div>
+    </div>
+  </div>
+
   <div class="shell">
     <header class="hud">
       <div class="brand">
@@ -39,6 +54,7 @@
       <div class="hud-actions">
         <button class="icon-btn" id="soundToggle" title="Suoni" aria-label="Attiva o disattiva suoni">🔊</button>
         <button class="icon-btn" id="themeToggle" aria-label="Cambia tema chiaro o scuro">Tema</button>
+        <button class="icon-btn" id="motionToggle" title="Riduci animazioni" aria-label="Riduci animazioni">✨</button>
       </div>
     </header>
     <nav class="tabbar" aria-label="Sezioni">
@@ -414,7 +430,7 @@
   <script src="vendor/three.min.js" defer></script>
   <script src="wow.js?v=116" defer></script>
   <script src="board3d.js?v=117" defer></script>
-  <script type="module" src="app.js?v=123"></script>
+  <script type="module" src="app.js?v=124"></script>
   <script src="gestures.js?v=1" defer></script>
 </body>
 </html>

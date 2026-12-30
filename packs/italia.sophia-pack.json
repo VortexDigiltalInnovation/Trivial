@@ -1,0 +1,741 @@
+{
+  "format": "sophia-pack-v1",
+  "name": "Italia",
+  "author": "Sophia Official",
+  "version": "1.0",
+  "description": "Geografia, storia e cultura italiana.",
+  "createdAt": "2026-12-30",
+  "questionCount": 50,
+  "questions": [
+    {
+      "id": "geo_b_02",
+      "categoria": "Geografia",
+      "difficolta": "bambini",
+      "domanda": "Qual è la capitale d'Italia?",
+      "opzioni": [
+        "Milano",
+        "Napoli",
+        "Roma",
+        "Firenze"
+      ],
+      "risposta_corretta": "Roma",
+      "spiegazione": "Roma è chiamata anche la Città Eterna."
+    },
+    {
+      "id": "geo_b_04",
+      "categoria": "Geografia",
+      "difficolta": "bambini",
+      "domanda": "Come si chiama il fiume più lungo che scorre interamente in Italia?",
+      "opzioni": [
+        "Tevere",
+        "Po",
+        "Arno",
+        "Adige"
+      ],
+      "risposta_corretta": "Po",
+      "gruppo": "geo_x08",
+      "spiegazione": "Il Po attraversa la Pianura Padana e sfocia nell'Adriatico."
+    },
+    {
+      "id": "geo_b_05",
+      "categoria": "Geografia",
+      "difficolta": "bambini",
+      "domanda": "Quale paese ha la forma geografica che ricorda uno stivale?",
+      "opzioni": [
+        "Spagna",
+        "Grecia",
+        "Italia",
+        "Portogallo"
+      ],
+      "risposta_corretta": "Italia",
+      "gruppo": "geo_b_05",
+      "spiegazione": "L'Italia è spesso chiamata lo Stivale."
+    },
+    {
+      "id": "geo_b_08",
+      "categoria": "Geografia",
+      "difficolta": "bambini",
+      "domanda": "Qual è l'isola più grande d'Italia?",
+      "opzioni": [
+        "Sardegna",
+        "Elba",
+        "Sicilia",
+        "Capri"
+      ],
+      "risposta_corretta": "Sicilia",
+      "gruppo": "geo_b_08",
+      "spiegazione": "La Sicilia è anche la più grande isola del Mediterraneo."
+    },
+    {
+      "id": "sto_b_03",
+      "categoria": "Storia",
+      "difficolta": "bambini",
+      "domanda": "Come si chiamava l'anfiteatro più famoso dell'antica Roma?",
+      "opzioni": [
+        "Pantheon",
+        "Colosseo",
+        "Partenone",
+        "Foro Romano"
+      ],
+      "risposta_corretta": "Colosseo",
+      "gruppo": "sto_b_03",
+      "spiegazione": "Poteva ospitare decine di migliaia di spettatori."
+    },
+    {
+      "id": "sto_b_05",
+      "categoria": "Storia",
+      "difficolta": "bambini",
+      "domanda": "Secondo la leggenda, chi furono i due gemelli che fondarono Roma?",
+      "opzioni": [
+        "Romolo e Remo",
+        "Cesare e Augusto",
+        "Ulisse e Achille",
+        "Castore e Polluce"
+      ],
+      "risposta_corretta": "Romolo e Remo",
+      "gruppo": "sto_b_05",
+      "spiegazione": "La leggenda dice che furono allattati da una lupa."
+    },
+    {
+      "id": "sto_a_05",
+      "categoria": "Storia",
+      "difficolta": "adulti",
+      "domanda": "In che anno è stato proclamato il Regno d'Italia?",
+      "opzioni": [
+        "1848",
+        "1861",
+        "1870",
+        "1946"
+      ],
+      "risposta_corretta": "1861",
+      "gruppo": "sto_a_05",
+      "spiegazione": "Il 17 marzo Vittorio Emanuele II assunse il titolo di re d'Italia."
+    },
+    {
+      "id": "art_b_02",
+      "categoria": "Arte",
+      "difficolta": "bambini",
+      "domanda": "Chi ha dipinto il celebre quadro della Gioconda (Monna Lisa)?",
+      "opzioni": [
+        "Michelangelo",
+        "Leonardo da Vinci",
+        "Raffaello",
+        "Van Gogh"
+      ],
+      "risposta_corretta": "Leonardo da Vinci",
+      "gruppo": "art_b_02",
+      "spiegazione": "La Gioconda è famosa per il suo sorriso."
+    },
+    {
+      "id": "art_a_05",
+      "categoria": "Arte",
+      "difficolta": "adulti",
+      "domanda": "Quale scultore rinascimentale ha realizzato la statua del David in marmo conservata a Firenze?",
+      "opzioni": [
+        "Donatello",
+        "Michelangelo Buonarroti",
+        "Gian Lorenzo Bernini",
+        "Benvenuto Cellini"
+      ],
+      "risposta_corretta": "Michelangelo Buonarroti",
+      "gruppo": "art_h05",
+      "spiegazione": "L'originale è alla Galleria dell'Accademia."
+    },
+    {
+      "id": "spo_b_08",
+      "categoria": "Sport",
+      "difficolta": "bambini",
+      "domanda": "Quale mezzo si usa nel Giro d'Italia?",
+      "opzioni": [
+        "Moto",
+        "Bicicletta",
+        "Auto da corsa",
+        "Sci"
+      ],
+      "risposta_corretta": "Bicicletta",
+      "gruppo": "spo_b_08",
+      "spiegazione": "Il Giro d'Italia si corre dal 1909."
+    },
+    {
+      "id": "spo_a_10",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "In che anno l'Italia ha vinto il suo quarto Mondiale di calcio maschile?",
+      "opzioni": [
+        "1994",
+        "2002",
+        "2006",
+        "2010"
+      ],
+      "risposta_corretta": "2006",
+      "gruppo": "spo_a_10",
+      "spiegazione": "La finale di Berlino contro la Francia finì ai rigori."
+    },
+    {
+      "id": "int_a_04",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale film italiano di Roberto Benigni ha vinto 3 Premi Oscar nel 1999?",
+      "opzioni": [
+        "Nuovo Cinema Paradiso",
+        "La vita è bella",
+        "La grande bellezza",
+        "Il postino"
+      ],
+      "risposta_corretta": "La vita è bella",
+      "gruppo": "int_a_04",
+      "spiegazione": "Vinse film straniero, attore protagonista e colonna sonora."
+    },
+    {
+      "id": "int_a_09",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale compositore italiano ha firmato le celebri colonne sonore degli 'spaghetti western' di Sergio Leone?",
+      "opzioni": [
+        "Nino Rota",
+        "Ennio Morricone",
+        "Nicola Piovani",
+        "Ludovico Einaudi"
+      ],
+      "risposta_corretta": "Ennio Morricone",
+      "gruppo": "int_a_09",
+      "spiegazione": "Ricevette l'Oscar alla carriera nel 2007."
+    },
+    {
+      "id": "spo_80_01",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale nazionale ha vinto i Mondiali di calcio del 1982 in Spagna?",
+      "opzioni": [
+        "Germania Ovest",
+        "Italia",
+        "Brasile",
+        "Argentina"
+      ],
+      "risposta_corretta": "Italia",
+      "spiegazione": "Gli Azzurri hanno vinto il Mondiale in quell'occasione."
+    },
+    {
+      "id": "sci_80_02",
+      "categoria": "Scienza",
+      "difficolta": "adulti",
+      "domanda": "Quale computer home degli anni '80, con il suo caratteristico colore beige e tastiera, è stato amatissimo in Italia?",
+      "opzioni": [
+        "Commodore 64",
+        "Amiga 500",
+        "ZX Spectrum",
+        "Atari ST"
+      ],
+      "risposta_corretta": "Commodore 64",
+      "spiegazione": "Lanciato nel 1982, è tra i computer più venduti di sempre."
+    },
+    {
+      "id": "int_cart_13",
+      "categoria": "Intrattenimento",
+      "difficolta": "bambini",
+      "domanda": "Come si chiamano le quattro Tartarughe Ninja?",
+      "opzioni": [
+        "Leonardo, Michelangelo, Donatello, Raffaello",
+        "Mario, Luigi, Wario, Waluigi",
+        "Tom, Jerry, Spike, Tyke",
+        "Ash, Misty, Brock, Pikachu"
+      ],
+      "risposta_corretta": "Leonardo, Michelangelo, Donatello, Raffaello",
+      "spiegazione": "I loro nomi vengono da artisti del Rinascimento."
+    },
+    {
+      "id": "spo_new_05",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale nazione ha vinto i Mondiali di calcio del 2006 in Germania?",
+      "opzioni": [
+        "Francia",
+        "Italia",
+        "Brasile",
+        "Germania"
+      ],
+      "risposta_corretta": "Italia",
+      "gruppo": "spo_a_10",
+      "spiegazione": "Gli Azzurri hanno vinto il Mondiale in quell'occasione."
+    },
+    {
+      "id": "spo_new_06",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "In quale città si trovano gli stadi San Siro e Giuseppe Meazza (stesso impianto)?",
+      "opzioni": [
+        "Roma",
+        "Torino",
+        "Milano",
+        "Napoli"
+      ],
+      "risposta_corretta": "Milano",
+      "gruppo": "spo_new_06",
+      "spiegazione": "Lo stadio è nel quartiere San Siro."
+    },
+    {
+      "id": "spo_new_09",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale ciclista italiano è soprannominato 'Il Pirata'?",
+      "opzioni": [
+        "Fausto Coppi",
+        "Marco Pantani",
+        "Gino Bartali",
+        "Vincenzo Nibali"
+      ],
+      "risposta_corretta": "Marco Pantani",
+      "spiegazione": "Nel 1998 vinse Giro e Tour."
+    },
+    {
+      "id": "geo_b_22",
+      "categoria": "Geografia",
+      "difficolta": "bambini",
+      "domanda": "In quale paese si trova la Torre di Pisa?",
+      "opzioni": [
+        "Italia",
+        "Francia",
+        "Spagna",
+        "Grecia"
+      ],
+      "risposta_corretta": "Italia",
+      "spiegazione": "La torre pende perché il terreno ha ceduto.",
+      "gruppo": "geo_b_22"
+    },
+    {
+      "id": "geo_a_23",
+      "categoria": "Geografia",
+      "difficolta": "adulti",
+      "domanda": "Qual è il lago più grande d'Italia?",
+      "opzioni": [
+        "Garda",
+        "Como",
+        "Maggiore",
+        "Trasimenio"
+      ],
+      "risposta_corretta": "Garda",
+      "gruppo": "geo_a_23",
+      "spiegazione": "Ha una superficie di circa 370 chilometri quadrati."
+    },
+    {
+      "id": "sto_b_21",
+      "categoria": "Storia",
+      "difficolta": "bambini",
+      "domanda": "Chi ha dipinto la Gioconda?",
+      "opzioni": [
+        "Leonardo da Vinci",
+        "Michelangelo",
+        "Raffaello",
+        "Donatello"
+      ],
+      "risposta_corretta": "Leonardo da Vinci",
+      "spiegazione": "La Gioconda è famosa per il suo sorriso.",
+      "gruppo": "art_b_02"
+    },
+    {
+      "id": "art_b_22",
+      "categoria": "Arte",
+      "difficolta": "bambini",
+      "domanda": "Michelangelo ha scolpito…",
+      "opzioni": [
+        "Il David",
+        "La Gioconda",
+        "La Notte stellata",
+        "Guernica"
+      ],
+      "risposta_corretta": "Il David",
+      "spiegazione": "La statua è alta più di cinque metri."
+    },
+    {
+      "id": "art_a_21",
+      "categoria": "Arte",
+      "difficolta": "adulti",
+      "domanda": "Chi ha dipinto la Cappella Sistina (volta)?",
+      "opzioni": [
+        "Michelangelo",
+        "Leonardo",
+        "Botticelli",
+        "Caravaggio"
+      ],
+      "risposta_corretta": "Michelangelo",
+      "gruppo": "art_a_21",
+      "spiegazione": "Dipinse la volta tra il 1508 e il 1512."
+    },
+    {
+      "id": "art_a_24",
+      "categoria": "Arte",
+      "difficolta": "adulti",
+      "domanda": "La Pietà di Michelangelo si trova a…",
+      "opzioni": [
+        "Città del Vaticano",
+        "Firenze",
+        "Milano",
+        "Parigi"
+      ],
+      "risposta_corretta": "Città del Vaticano",
+      "spiegazione": "Si trova nella Basilica di San Pietro."
+    },
+    {
+      "id": "geo_x08",
+      "categoria": "Geografia",
+      "difficolta": "adulti",
+      "domanda": "Qual è il fiume più lungo d'Italia?",
+      "opzioni": [
+        "Po",
+        "Tevere",
+        "Adige",
+        "Arno"
+      ],
+      "risposta_corretta": "Po",
+      "gruppo": "geo_x08",
+      "spiegazione": "Scorre per circa 650 km dal Monviso all'Adriatico."
+    },
+    {
+      "id": "sto_x02",
+      "categoria": "Storia",
+      "difficolta": "bambini",
+      "domanda": "Roma fu fondata secondo la leggenda da…",
+      "opzioni": [
+        "Romolo",
+        "Remo",
+        "Cesare",
+        "Nerone"
+      ],
+      "risposta_corretta": "Romolo",
+      "gruppo": "sto_b_05",
+      "spiegazione": "Il nome di Roma viene collegato a Romolo."
+    },
+    {
+      "id": "sto_x08",
+      "categoria": "Storia",
+      "difficolta": "bambini",
+      "domanda": "I gladiatori combattevano nell'antica…",
+      "opzioni": [
+        "Roma",
+        "Atene",
+        "Cartagine",
+        "Troia"
+      ],
+      "risposta_corretta": "Roma",
+      "gruppo": "sto_k_01",
+      "spiegazione": "A Roma si trova il Colosseo."
+    },
+    {
+      "id": "art_x05",
+      "categoria": "Arte",
+      "difficolta": "adulti",
+      "domanda": "La Scala di Milano è un teatro di…",
+      "opzioni": [
+        "Opera",
+        "Cinema",
+        "Cabaret",
+        "Balletto solo"
+      ],
+      "risposta_corretta": "Opera",
+      "spiegazione": "Fu inaugurata a Milano nel 1778."
+    },
+    {
+      "id": "art_x06",
+      "categoria": "Arte",
+      "difficolta": "adulti",
+      "domanda": "Chi ha scritto la Divina Commedia?",
+      "opzioni": [
+        "Dante Alighieri",
+        "Petrarca",
+        "Boccaccio",
+        "Manzoni"
+      ],
+      "risposta_corretta": "Dante Alighieri",
+      "gruppo": "art_h04",
+      "spiegazione": "Il poema è diviso in Inferno, Purgatorio e Paradiso."
+    },
+    {
+      "id": "geo_h09",
+      "categoria": "Geografia",
+      "difficolta": "adulti",
+      "domanda": "Quale arcipelago italiano si trova nell'Adriatico, al largo del Gargano?",
+      "opzioni": [
+        "Isole Tremiti",
+        "Isole Eolie",
+        "Isole Pelagie",
+        "Arcipelago Toscano"
+      ],
+      "risposta_corretta": "Isole Tremiti",
+      "spiegazione": "Fanno parte della provincia di Foggia."
+    },
+    {
+      "id": "art_h02",
+      "categoria": "Arte",
+      "difficolta": "adulti",
+      "domanda": "In quale museo si trova la 'Gioconda' di Leonardo da Vinci?",
+      "opzioni": [
+        "Louvre",
+        "Uffizi",
+        "Prado",
+        "Metropolitan"
+      ],
+      "risposta_corretta": "Louvre",
+      "gruppo": "art_a_02",
+      "spiegazione": "Il dipinto di Leonardo è protetto da una teca."
+    },
+    {
+      "id": "art_h05",
+      "categoria": "Arte",
+      "difficolta": "adulti",
+      "domanda": "Quale scultore realizzò il 'David' di Firenze?",
+      "opzioni": [
+        "Michelangelo",
+        "Donatello",
+        "Bernini",
+        "Canova"
+      ],
+      "risposta_corretta": "Michelangelo",
+      "gruppo": "art_h05",
+      "spiegazione": "Lo completò nel 1504."
+    },
+    {
+      "id": "spo_h06",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale ciclista italiano ha vinto cinque Tour de France?",
+      "opzioni": [
+        "Nessuno",
+        "Fausto Coppi",
+        "Gino Bartali",
+        "Vincenzo Nibali"
+      ],
+      "risposta_corretta": "Nessuno",
+      "spiegazione": "Nessun italiano è mai arrivato a cinque vittorie al Tour."
+    },
+    {
+      "id": "int_h06",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale cantante italiano ha vinto l'Eurovision Song Contest nel 2021?",
+      "opzioni": [
+        "Måneskin",
+        "Mahmood",
+        "Il Volo",
+        "Emma"
+      ],
+      "risposta_corretta": "Måneskin",
+      "spiegazione": "Vinsero con Zitti e buoni."
+    },
+    {
+      "id": "int_h13",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale attore italiano ha vinto l'Oscar per 'La vita è bella'?",
+      "opzioni": [
+        "Roberto Benigni",
+        "Marcello Mastroianni",
+        "Sophia Loren",
+        "Federico Fellini"
+      ],
+      "risposta_corretta": "Roberto Benigni",
+      "gruppo": "int_h13",
+      "spiegazione": "Il film gli valse l'Oscar come miglior attore."
+    },
+    {
+      "id": "geo_h19",
+      "categoria": "Geografia",
+      "difficolta": "adulti",
+      "domanda": "Quale città è soprannominata 'La Città Eterna'?",
+      "opzioni": [
+        "Roma",
+        "Atene",
+        "Gerusalemme",
+        "Istanbul"
+      ],
+      "risposta_corretta": "Roma",
+      "spiegazione": "Il titolo di Città Eterna risale alla poesia latina."
+    },
+    {
+      "id": "sto_h21",
+      "categoria": "Storia",
+      "difficolta": "adulti",
+      "domanda": "In quale secolo visse Leonardo da Vinci?",
+      "opzioni": [
+        "XV-XVI",
+        "XIV",
+        "XVII",
+        "XIII"
+      ],
+      "risposta_corretta": "XV-XVI",
+      "spiegazione": "Visse dal 1452 al 1519."
+    },
+    {
+      "id": "art_h23",
+      "categoria": "Arte",
+      "difficolta": "esperto",
+      "domanda": "Quale scrittore italiano vinse il Premio Nobel per la Letteratura nel 1926?",
+      "opzioni": [
+        "Grazia Deledda",
+        "Luigi Pirandello",
+        "Giosuè Carducci",
+        "Eugenio Montale"
+      ],
+      "risposta_corretta": "Grazia Deledda",
+      "spiegazione": "È la scrittrice sarda di Canne al vento."
+    },
+    {
+      "id": "spo_h17",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale atleta italiano ha vinto l'oro olimpico nei 100 metri a Tokyo 2020?",
+      "opzioni": [
+        "Marcell Jacobs",
+        "Filippo Tortu",
+        "Lamont Marcell Jacobs",
+        "Nessuno"
+      ],
+      "risposta_corretta": "Marcell Jacobs",
+      "gruppo": "spo_h17",
+      "spiegazione": "Vinse in 9\"80."
+    },
+    {
+      "id": "sci_h24",
+      "categoria": "Scienza",
+      "difficolta": "adulti",
+      "domanda": "Quale scienziato italiano è considerato il padre della radio?",
+      "opzioni": [
+        "Guglielmo Marconi",
+        "Alessandro Volta",
+        "Galileo Ferraris",
+        "Antonio Pacinotti"
+      ],
+      "risposta_corretta": "Guglielmo Marconi",
+      "spiegazione": "Ricevette il Nobel per la Fisica nel 1909."
+    },
+    {
+      "id": "int_h24",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale regista italiano è noto per film come 'La dolce vita' e '8½'?",
+      "opzioni": [
+        "Federico Fellini",
+        "Luchino Visconti",
+        "Michelangelo Antonioni",
+        "Pier Paolo Pasolini"
+      ],
+      "risposta_corretta": "Federico Fellini",
+      "gruppo": "int_h24",
+      "spiegazione": "È uno dei registi italiani più premiati al mondo."
+    },
+    {
+      "id": "art_n_33",
+      "categoria": "Arte",
+      "difficolta": "adulti",
+      "domanda": "Chi dipinse la Gioconda?",
+      "opzioni": [
+        "Raffaello",
+        "Leonardo da Vinci",
+        "Michelangelo",
+        "Tiziano"
+      ],
+      "risposta_corretta": "Leonardo da Vinci",
+      "gruppo": "art_b_02",
+      "spiegazione": "Il ritratto è oggi al Louvre."
+    },
+    {
+      "id": "spo_n_46",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Di che colore è la maglia del leader del Giro d'Italia?",
+      "opzioni": [
+        "Rossa",
+        "Gialla",
+        "Rosa",
+        "Verde"
+      ],
+      "risposta_corretta": "Rosa",
+      "gruppo": "spo_n_46",
+      "spiegazione": "Richiama la carta della Gazzetta dello Sport."
+    },
+    {
+      "id": "int_n_58",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale attore interpreta Jack in Titanic?",
+      "opzioni": [
+        "Johnny Depp",
+        "Brad Pitt",
+        "Leonardo DiCaprio",
+        "Tom Cruise"
+      ],
+      "risposta_corretta": "Leonardo DiCaprio",
+      "spiegazione": "Jack Dawson è un giovane artista in terza classe."
+    },
+    {
+      "id": "geo_k_05",
+      "categoria": "Geografia",
+      "difficolta": "bambini",
+      "domanda": "Quale vulcano si vede da Napoli?",
+      "opzioni": [
+        "Etna",
+        "Vesuvio",
+        "Stromboli",
+        "Monte Bianco"
+      ],
+      "risposta_corretta": "Vesuvio",
+      "gruppo": "geo_k_05",
+      "spiegazione": "L'eruzione più famosa è quella del 79 dopo Cristo."
+    },
+    {
+      "id": "geo_k_09",
+      "categoria": "Geografia",
+      "difficolta": "bambini",
+      "domanda": "Quale catena di montagne separa l'Italia dal resto d'Europa?",
+      "opzioni": [
+        "Appennini",
+        "Alpi",
+        "Pirenei",
+        "Ande"
+      ],
+      "risposta_corretta": "Alpi",
+      "spiegazione": "Le Alpi formano un grande arco nel nord."
+    },
+    {
+      "id": "int_f_24",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Chi ha creato il fumetto italiano Corto Maltese?",
+      "opzioni": [
+        "Hugo Pratt",
+        "Milo Manara",
+        "Guido Crepax",
+        "Bonvi"
+      ],
+      "risposta_corretta": "Hugo Pratt",
+      "spiegazione": "Il marinaio esordì in Una ballata del mare salato."
+    },
+    {
+      "id": "spo_h_03",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "In quale anno Roma ha ospitato le Olimpiadi estive?",
+      "opzioni": [
+        "1964",
+        "1956",
+        "1960",
+        "1952"
+      ],
+      "risposta_corretta": "1960",
+      "spiegazione": "Abebe Bikila vinse la maratona correndo scalzo."
+    },
+    {
+      "id": "int_h_02",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale film italiano vinse l'Oscar nel 2014?",
+      "opzioni": [
+        "La vita è bella",
+        "Gomorra",
+        "Il capitale umano",
+        "La grande bellezza"
+      ],
+      "risposta_corretta": "La grande bellezza",
+      "spiegazione": "È diretto da Paolo Sorrentino."
+    }
+  ]
+}

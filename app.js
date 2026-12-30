@@ -2795,6 +2795,90 @@ function importQuestions(parsed, mode, packOpts = {}) {
     renderDailyBadge();
     document.getElementById('dailyChallengeBtn')?.addEventListener('click', startDailyChallenge);
 
+    // —— Reduced motion ——
+    (function initMotion() {
+      const saved = localStorage.getItem('orbita_motion');
+      const prefers = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reduce = saved === 'reduce' || (saved == null && prefers);
+      document.body.classList.toggle('reduce-motion', !!reduce);
+      const btn = document.getElementById('motionToggle');
+      if (btn) {
+        btn.textContent = reduce ? '💤' : '✨';
+        btn.title = reduce ? 'Animazioni ridotte (tocca per riattivare)' : 'Riduci animazioni';
+        btn.addEventListener('click', () => {
+          const on = !document.body.classList.contains('reduce-motion');
+          document.body.classList.toggle('reduce-motion', on);
+          localStorage.setItem('orbita_motion', on ? 'reduce' : 'full');
+          btn.textContent = on ? '💤' : '✨';
+          if (typeof showToast === 'function') showToast(on ? 'Animazioni ridotte' : 'Animazioni complete');
+        });
+      }
+    })();
+
+    // —— Onboarding 30s (4 step) ——
+    (function initOnboarding() {
+      if (localStorage.getItem('orbita_onboarded') === '1') return;
+      const root = document.getElementById('onboarding');
+      if (!root) return;
+      const steps = [
+        { title: 'Benvenuto in Sophia', text: 'Quiz in stile Trivial Pursuit: categorie, spicchi e sfide tra amici.' },
+        { title: 'Sedi e spicchi', text: 'Sul tabellone le Sedi di Categoria ti fanno conquistare gli spicchi. Chi li ha tutti va alla sfida finale.' },
+        { title: 'Scommesse', text: 'Gli altri giocatori possono scommettere se indovinerai. Indovina (o fallisci) e i gettoni cambiano padrone.' },
+        { title: 'Daily & Voice', text: 'Prova la Daily Challenge ogni giorno. Attiva 🗣️ Voice per ascoltare le domande.' },
+      ];
+      let i = 0;
+      const title = document.getElementById('obTitle');
+      const textEl = document.getElementById('obText');
+      const label = document.getElementById('obStepLabel');
+      const dots = document.getElementById('obDots');
+      const next = document.getElementById('obNext');
+      const skip = document.getElementById('obSkip');
+      function render() {
+        const s = steps[i];
+        title.textContent = s.title;
+        textEl.textContent = s.text;
+        label.textContent = (i + 1) + ' / ' + steps.length;
+        dots.innerHTML = steps.map((_, d) => '<span class="' + (d === i ? 'on' : '') + '"></span>').join('');
+        next.textContent = i === steps.length - 1 ? 'Inizia' : 'Avanti';
+      }
+      function close() {
+        localStorage.setItem('orbita_onboarded', '1');
+        root.classList.add('hidden');
+      }
+      next.addEventListener('click', () => {
+        if (i >= steps.length - 1) close();
+        else { i++; render(); }
+      });
+      skip.addEventListener('click', close);
+      root.classList.remove('hidden');
+      render();
+    })();
+
+    // —— Seed pack ufficiali in libreria (una volta) ——
+    (async function seedOfficialPacks() {
+      if (localStorage.getItem('orbita_packs_seeded') === '1') {
+        renderPackLibrary();
+        return;
+      }
+      const files = [
+        './packs/anni_80_e_90.sophia-pack.json',
+        './packs/cartoni_anime.sophia-pack.json',
+        './packs/sport.sophia-pack.json',
+        './packs/italia.sophia-pack.json',
+      ];
+      for (const url of files) {
+        try {
+          const res = await fetch(url, { cache: 'no-store' });
+          if (!res.ok) continue;
+          const data = await res.json();
+          const { pack, mapped } = normalizePack(data);
+          savePackToLibrary({ ...pack, questions: mapped, id: 'official_' + (pack.name || url).toLowerCase().replace(/[^\w]+/g, '_').slice(0, 40) });
+        } catch (_) {}
+      }
+      localStorage.setItem('orbita_packs_seeded', '1');
+      renderPackLibrary();
+    })();
+
     registerSW();
         if (typeof showToast === 'function') showToast('SW registrato');
         return;

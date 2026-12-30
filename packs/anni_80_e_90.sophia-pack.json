@@ -1,0 +1,663 @@
+{
+  "format": "sophia-pack-v1",
+  "name": "Anni 80 e 90",
+  "author": "Sophia Official",
+  "version": "1.0",
+  "description": "Cultura pop, eventi e riferimenti degli anni 80 e 90.",
+  "createdAt": "2026-12-30",
+  "questionCount": 46,
+  "questions": [
+    {
+      "id": "sto_a_08",
+      "categoria": "Storia",
+      "difficolta": "adulti",
+      "domanda": "Quale trattato del 1992 ha istituito formalmente l'Unione Europea?",
+      "opzioni": [
+        "Trattato di Roma",
+        "Trattato di Maastricht",
+        "Trattato di Lisbona",
+        "Trattato di Versailles"
+      ],
+      "risposta_corretta": "Trattato di Maastricht",
+      "gruppo": "sto_90_04",
+      "spiegazione": "Entrò in vigore nel 1993."
+    },
+    {
+      "id": "int_a_04",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale film italiano di Roberto Benigni ha vinto 3 Premi Oscar nel 1999?",
+      "opzioni": [
+        "Nuovo Cinema Paradiso",
+        "La vita è bella",
+        "La grande bellezza",
+        "Il postino"
+      ],
+      "risposta_corretta": "La vita è bella",
+      "gruppo": "int_a_04",
+      "spiegazione": "Vinse film straniero, attore protagonista e colonna sonora."
+    },
+    {
+      "id": "int_80_01",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale film di Steven Spielberg del 1982 racconta l'amicizia tra un bambino e un alieno?",
+      "opzioni": [
+        "Close Encounters",
+        "E.T. l'extra-terrestre",
+        "Incontri ravvicinati",
+        "Starman"
+      ],
+      "risposta_corretta": "E.T. l'extra-terrestre",
+      "spiegazione": "La corsa in bici davanti alla luna è diventata un'icona."
+    },
+    {
+      "id": "int_80_02",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Nel 1985 quale film di fantascienza ha reso famoso il DeLorean che viaggia nel tempo?",
+      "opzioni": [
+        "Terminator",
+        "Ritorno al futuro",
+        "Tron",
+        "Blade Runner"
+      ],
+      "risposta_corretta": "Ritorno al futuro",
+      "spiegazione": "L'auto viaggia nel tempo raggiungendo 88 miglia orarie."
+    },
+    {
+      "id": "int_80_03",
+      "categoria": "Intrattenimento",
+      "difficolta": "bambini",
+      "domanda": "Come si chiama il topo di Disney famoso in tutto il mondo?",
+      "opzioni": [
+        "Topolino",
+        "Paperino",
+        "Pippo",
+        "Minni"
+      ],
+      "risposta_corretta": "Topolino",
+      "spiegazione": "Topolino è nato nel 1928."
+    },
+    {
+      "id": "int_80_04",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale cantante è stata chiamata la 'Regina del Pop' e ha pubblicato 'Like a Virgin' negli anni '80?",
+      "opzioni": [
+        "Madonna",
+        "Whitney Houston",
+        "Cyndi Lauper",
+        "Cher"
+      ],
+      "risposta_corretta": "Madonna",
+      "spiegazione": "Il brano dà il titolo al disco del 1984."
+    },
+    {
+      "id": "int_80_05",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale gruppo britannico ha pubblicato l'album 'The Joshua Tree' nel 1987?",
+      "opzioni": [
+        "The Police",
+        "U2",
+        "Queen",
+        "Duran Duran"
+      ],
+      "risposta_corretta": "U2",
+      "spiegazione": "Contiene With or Without You."
+    },
+    {
+      "id": "int_80_06",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "In quale film del 1980 Jack Nicholson interpreta Jack Torrance in un hotel infestato?",
+      "opzioni": [
+        "Carrie",
+        "Shining",
+        "Poltergeist",
+        "Halloween"
+      ],
+      "risposta_corretta": "Shining",
+      "spiegazione": "È tratto dal romanzo di Stephen King."
+    },
+    {
+      "id": "int_80_07",
+      "categoria": "Intrattenimento",
+      "difficolta": "bambini",
+      "domanda": "Quale console Nintendo è diventata famosissima alla fine degli anni '80?",
+      "opzioni": [
+        "PlayStation",
+        "Nintendo Entertainment System (NES)",
+        "Xbox",
+        "Sega Dreamcast"
+      ],
+      "risposta_corretta": "Nintendo Entertainment System (NES)",
+      "spiegazione": "È conosciuta anche con la sigla NES."
+    },
+    {
+      "id": "int_80_08",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale idraulico baffuto è il protagonista dei videogiochi Nintendo lanciati negli anni '80?",
+      "opzioni": [
+        "Sonic",
+        "Mario",
+        "Link",
+        "Donkey Kong"
+      ],
+      "risposta_corretta": "Mario",
+      "gruppo": "int_b_01",
+      "spiegazione": "Debuttò in Donkey Kong nel 1981."
+    },
+    {
+      "id": "int_90_01",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale sitcom americana degli anni '90 ha come protagonisti sei amici a New York?",
+      "opzioni": [
+        "Seinfeld",
+        "Friends",
+        "The Office",
+        "How I Met Your Mother"
+      ],
+      "risposta_corretta": "Friends",
+      "spiegazione": "La serie andò in onda dal 1994 al 2004."
+    },
+    {
+      "id": "int_90_02",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale film di James Cameron del 1997 è ambientato sul Titanic?",
+      "opzioni": [
+        "Abyss",
+        "Titanic",
+        "Avatar",
+        "True Lies"
+      ],
+      "risposta_corretta": "Titanic",
+      "spiegazione": "Vinse 11 Oscar."
+    },
+    {
+      "id": "int_90_03",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale boy band ha portato al successo canzoni come 'I Want It That Way' alla fine degli anni '90?",
+      "opzioni": [
+        "NSYNC",
+        "Backstreet Boys",
+        "Westlife",
+        "Take That"
+      ],
+      "risposta_corretta": "Backstreet Boys",
+      "spiegazione": "Il brano è del 1999."
+    },
+    {
+      "id": "int_90_04",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Nel 1999 quale film di fantascienza ha reso celebre la frase 'There is no spoon'?",
+      "opzioni": [
+        "Matrix",
+        "Fight Club",
+        "eXistenZ",
+        "Dark City"
+      ],
+      "risposta_corretta": "Matrix",
+      "gruppo": "int_90_04",
+      "spiegazione": "Il film è uscito nel 1999."
+    },
+    {
+      "id": "int_90_05",
+      "categoria": "Intrattenimento",
+      "difficolta": "bambini",
+      "domanda": "Quale dinosauro è il protagonista del film 'Jurassic Park' (1993)?",
+      "opzioni": [
+        "T-Rex",
+        "Brontosauro",
+        "Stegosauro",
+        "Triceratopo"
+      ],
+      "risposta_corretta": "T-Rex",
+      "spiegazione": "Il suo nome completo è Tyrannosaurus rex."
+    },
+    {
+      "id": "int_90_06",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale cantante britannica ha pubblicato 'Baby One More Time' nel 1998?",
+      "opzioni": [
+        "Christina Aguilera",
+        "Britney Spears",
+        "Jessica Simpson",
+        "Avril Lavigne"
+      ],
+      "risposta_corretta": "Britney Spears",
+      "spiegazione": "Fu il suo singolo d'esordio."
+    },
+    {
+      "id": "int_90_07",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale serie TV italiana degli anni '90 ha come protagonista un maresciallo dei Carabinieri interpretato da Gigi Proietti?",
+      "opzioni": [
+        "Il maresciallo Rocca",
+        "Don Matteo",
+        "La piovra",
+        "Distretto di Polizia"
+      ],
+      "risposta_corretta": "Il maresciallo Rocca",
+      "spiegazione": "La serie era ambientata a Viterbo."
+    },
+    {
+      "id": "int_90_08",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale film d'animazione Disney del 1994 è ambientato nella savana africana e ha come protagonista Simba?",
+      "opzioni": [
+        "Aladdin",
+        "Il Re Leone",
+        "Pocahontas",
+        "Hercules"
+      ],
+      "risposta_corretta": "Il Re Leone",
+      "spiegazione": "La storia ha echi dell'Amleto."
+    },
+    {
+      "id": "int_80_09",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale cantante di 'Thriller' ha rivoluzionato i video musicali negli anni '80?",
+      "opzioni": [
+        "Prince",
+        "Michael Jackson",
+        "George Michael",
+        "David Bowie"
+      ],
+      "risposta_corretta": "Michael Jackson",
+      "gruppo": "int_80_09",
+      "spiegazione": "Il video di Thriller dura quasi 14 minuti."
+    },
+    {
+      "id": "int_80_10",
+      "categoria": "Intrattenimento",
+      "difficolta": "bambini",
+      "domanda": "Come si chiama il riccio blu velocissimo dei videogiochi SEGA degli anni '90?",
+      "opzioni": [
+        "Mario",
+        "Sonic",
+        "Pikachu",
+        "Crash"
+      ],
+      "risposta_corretta": "Sonic",
+      "gruppo": "int_80_10",
+      "spiegazione": "Sonic è un riccio famoso per la velocità."
+    },
+    {
+      "id": "sto_80_02",
+      "categoria": "Storia",
+      "difficolta": "adulti",
+      "domanda": "Chi era il presidente degli Stati Uniti per gran parte degli anni '80, ex attore di Hollywood?",
+      "opzioni": [
+        "Jimmy Carter",
+        "Ronald Reagan",
+        "George H. W. Bush",
+        "Bill Clinton"
+      ],
+      "risposta_corretta": "Ronald Reagan",
+      "spiegazione": "Fu presidente dal 1981 al 1989."
+    },
+    {
+      "id": "sto_90_01",
+      "categoria": "Storia",
+      "difficolta": "adulti",
+      "domanda": "In quale anno si è dissolta ufficialmente l'Unione Sovietica?",
+      "opzioni": [
+        "1989",
+        "1990",
+        "1991",
+        "1993"
+      ],
+      "risposta_corretta": "1991",
+      "spiegazione": "L'URSS cessò di esistere nel dicembre di quell'anno."
+    },
+    {
+      "id": "sto_90_02",
+      "categoria": "Storia",
+      "difficolta": "adulti",
+      "domanda": "Chi era il leader sovietico della 'perestroika' e della 'glasnost' negli anni '80?",
+      "opzioni": [
+        "Breznev",
+        "Gorbaciov",
+        "Eltsin",
+        "Andropov"
+      ],
+      "risposta_corretta": "Gorbaciov",
+      "spiegazione": "Guidò l'URSS dal 1985 al 1991."
+    },
+    {
+      "id": "sto_90_03",
+      "categoria": "Storia",
+      "difficolta": "adulti",
+      "domanda": "Chi è stato eletto presidente del Sudafrica nel 1994, simbolo della fine dell'apartheid?",
+      "opzioni": [
+        "Desmond Tutu",
+        "Nelson Mandela",
+        "Thabo Mbeki",
+        "Steve Biko"
+      ],
+      "risposta_corretta": "Nelson Mandela",
+      "spiegazione": "Aveva trascorso 27 anni in carcere."
+    },
+    {
+      "id": "sto_80_03",
+      "categoria": "Storia",
+      "difficolta": "bambini",
+      "domanda": "Quale città tedesca fu divisa in due da un famoso muro?",
+      "opzioni": [
+        "Monaco",
+        "Berlino",
+        "Amburgo",
+        "Francoforte"
+      ],
+      "risposta_corretta": "Berlino",
+      "spiegazione": "Il muro divideva la città in Est e Ovest."
+    },
+    {
+      "id": "spo_80_01",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale nazionale ha vinto i Mondiali di calcio del 1982 in Spagna?",
+      "opzioni": [
+        "Germania Ovest",
+        "Italia",
+        "Brasile",
+        "Argentina"
+      ],
+      "risposta_corretta": "Italia",
+      "spiegazione": "Gli Azzurri hanno vinto il Mondiale in quell'occasione."
+    },
+    {
+      "id": "spo_90_01",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Chi ha vinto i Mondiali di calcio del 1994 negli Stati Uniti?",
+      "opzioni": [
+        "Italia",
+        "Brasile",
+        "Germania",
+        "Argentina"
+      ],
+      "risposta_corretta": "Brasile",
+      "spiegazione": "Ha vinto cinque Mondiali."
+    },
+    {
+      "id": "spo_90_02",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale cestista dei Chicago Bulls ha dominato l'NBA negli anni '90?",
+      "opzioni": [
+        "Magic Johnson",
+        "Michael Jordan",
+        "Larry Bird",
+        "Kobe Bryant"
+      ],
+      "risposta_corretta": "Michael Jordan",
+      "spiegazione": "Vinse sei titoli NBA con i Bulls."
+    },
+    {
+      "id": "spo_80_02",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale tennista tedesco ha vinto Wimbledon per la prima volta nel 1985 a soli 17 anni?",
+      "opzioni": [
+        "Boris Becker",
+        "Stefan Edberg",
+        "Ivan Lendl",
+        "John McEnroe"
+      ],
+      "risposta_corretta": "Boris Becker",
+      "spiegazione": "Fu il primo tedesco a vincere il singolare maschile."
+    },
+    {
+      "id": "spo_90_03",
+      "categoria": "Sport",
+      "difficolta": "bambini",
+      "domanda": "Di che colore è la maglia della nazionale italiana di calcio?",
+      "opzioni": [
+        "Rossa",
+        "Azzurra",
+        "Verde",
+        "Bianca"
+      ],
+      "risposta_corretta": "Azzurra",
+      "gruppo": "spo_90_03",
+      "spiegazione": "Per questo i giocatori sono chiamati gli Azzurri."
+    },
+    {
+      "id": "sci_80_01",
+      "categoria": "Scienza",
+      "difficolta": "adulti",
+      "domanda": "Nel 1981 quale azienda ha presentato il primo IBM Personal Computer?",
+      "opzioni": [
+        "Apple",
+        "IBM",
+        "Microsoft",
+        "Commodore"
+      ],
+      "risposta_corretta": "IBM",
+      "spiegazione": "Il modello 5150 diede il nome allo standard dei PC."
+    },
+    {
+      "id": "sci_80_02",
+      "categoria": "Scienza",
+      "difficolta": "adulti",
+      "domanda": "Quale computer home degli anni '80, con il suo caratteristico colore beige e tastiera, è stato amatissimo in Italia?",
+      "opzioni": [
+        "Commodore 64",
+        "Amiga 500",
+        "ZX Spectrum",
+        "Atari ST"
+      ],
+      "risposta_corretta": "Commodore 64",
+      "spiegazione": "Lanciato nel 1982, è tra i computer più venduti di sempre."
+    },
+    {
+      "id": "sci_90_01",
+      "categoria": "Scienza",
+      "difficolta": "adulti",
+      "domanda": "Nel 1991 è nato il World Wide Web. Chi ne è considerato l'inventore?",
+      "opzioni": [
+        "Bill Gates",
+        "Tim Berners-Lee",
+        "Steve Jobs",
+        "Linus Torvalds"
+      ],
+      "risposta_corretta": "Tim Berners-Lee",
+      "spiegazione": "Lo sviluppò al CERN di Ginevra."
+    },
+    {
+      "id": "sci_90_02",
+      "categoria": "Scienza",
+      "difficolta": "bambini",
+      "domanda": "Come si chiama la rete mondiale che usiamo per navigare sui siti web?",
+      "opzioni": [
+        "Telefono",
+        "Internet",
+        "Radio",
+        "Televisione"
+      ],
+      "risposta_corretta": "Internet",
+      "spiegazione": "Internet collega computer di tutto il mondo."
+    },
+    {
+      "id": "art_80_01",
+      "categoria": "Arte",
+      "difficolta": "adulti",
+      "domanda": "Quale artista di street art e graffiti newyorkese, attivo negli anni '80, è famoso per le figure stilizzate e le corone?",
+      "opzioni": [
+        "Banksy",
+        "Jean-Michel Basquiat",
+        "Keith Haring",
+        "Andy Warhol"
+      ],
+      "risposta_corretta": "Keith Haring",
+      "spiegazione": "Cominciò disegnando con il gesso nella metropolitana."
+    },
+    {
+      "id": "art_80_02",
+      "categoria": "Arte",
+      "difficolta": "adulti",
+      "domanda": "Quale stile musicale e di moda degli anni '80 è legato a synth, colori fluo e look vistosi?",
+      "opzioni": [
+        "Grunge",
+        "New Wave",
+        "Punk",
+        "Disco"
+      ],
+      "risposta_corretta": "New Wave",
+      "spiegazione": "Unì l'eredità del punk ai sintetizzatori."
+    },
+    {
+      "id": "int_90_09",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale girl group ha portato al successo 'Wannabe' nel 1996?",
+      "opzioni": [
+        "Destiny's Child",
+        "Spice Girls",
+        "All Saints",
+        "TLC"
+      ],
+      "risposta_corretta": "Spice Girls",
+      "spiegazione": "Era il loro singolo d'esordio."
+    },
+    {
+      "id": "sto_90_04",
+      "categoria": "Storia",
+      "difficolta": "adulti",
+      "domanda": "Nel 1992 a Maastricht è stato firmato il trattato che ha posto le basi di quale unione?",
+      "opzioni": [
+        "ONU",
+        "Unione Europea",
+        "NATO",
+        "OCSE"
+      ],
+      "risposta_corretta": "Unione Europea",
+      "gruppo": "sto_90_04",
+      "spiegazione": "Il trattato preparò anche la moneta unica."
+    },
+    {
+      "id": "spo_90_04",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale ciclista americano ha vinto il Tour de France per 7 volte consecutive (titoli poi revocati) a partire dal 1999?",
+      "opzioni": [
+        "Miguel Indurain",
+        "Lance Armstrong",
+        "Marco Pantani",
+        "Jan Ullrich"
+      ],
+      "risposta_corretta": "Lance Armstrong",
+      "spiegazione": "I titoli furono revocati nel 2012 per doping."
+    },
+    {
+      "id": "rag_192",
+      "categoria": "Arte",
+      "difficolta": "ragazzi",
+      "domanda": "Il romanzo \"1984\" è di",
+      "opzioni": [
+        "Orwell",
+        "Huxley",
+        "Bradbury",
+        "Kafka"
+      ],
+      "risposta_corretta": "Orwell",
+      "spiegazione": "1984 immagina una società controllata dal Grande Fratello."
+    },
+    {
+      "id": "spo_vh07",
+      "categoria": "Sport",
+      "difficolta": "esperto",
+      "domanda": "Quale velocista italiano vinse l'oro nei 200 metri a Mosca 1980?",
+      "opzioni": [
+        "Pietro Mennea",
+        "Livio Berruti",
+        "Stefano Tilli",
+        "Maurizio Damilano"
+      ],
+      "risposta_corretta": "Pietro Mennea",
+      "spiegazione": "Era già primatista mondiale della distanza dal 1979."
+    },
+    {
+      "id": "spo_es04",
+      "categoria": "Sport",
+      "difficolta": "esperto",
+      "domanda": "Chi fu il portiere dell'Italia campione del mondo nel 1982?",
+      "opzioni": [
+        "Dino Zoff",
+        "Ivano Bordon",
+        "Giovanni Galli",
+        "Enrico Albertosi"
+      ],
+      "risposta_corretta": "Dino Zoff",
+      "spiegazione": "Aveva 40 anni."
+    },
+    {
+      "id": "spo_es05",
+      "categoria": "Sport",
+      "difficolta": "esperto",
+      "domanda": "Chi fu il capocannoniere dei Mondiali 1982?",
+      "opzioni": [
+        "Paolo Rossi",
+        "Karl-Heinz Rummenigge",
+        "Zico",
+        "Francesco Graziani"
+      ],
+      "risposta_corretta": "Paolo Rossi",
+      "spiegazione": "Segnò sei gol."
+    },
+    {
+      "id": "spo_es07",
+      "categoria": "Sport",
+      "difficolta": "esperto",
+      "domanda": "Quale squadra vinse lo scudetto nel 1985, unico della sua storia?",
+      "opzioni": [
+        "Verona",
+        "Sampdoria",
+        "Cagliari",
+        "Napoli"
+      ],
+      "risposta_corretta": "Verona",
+      "spiegazione": "L'allenatore era Osvaldo Bagnoli."
+    },
+    {
+      "id": "spo_es15",
+      "categoria": "Sport",
+      "difficolta": "esperto",
+      "domanda": "Quale pilota brasiliano morì a Imola nel 1994?",
+      "opzioni": [
+        "Ayrton Senna",
+        "Nelson Piquet",
+        "Rubens Barrichello",
+        "Carlos Pace"
+      ],
+      "risposta_corretta": "Ayrton Senna",
+      "spiegazione": "Aveva vinto tre titoli mondiali."
+    },
+    {
+      "id": "int_es02",
+      "categoria": "Intrattenimento",
+      "difficolta": "esperto",
+      "domanda": "Chi diresse Mediterraneo, premio Oscar nel 1992?",
+      "opzioni": [
+        "Gabriele Salvatores",
+        "Giuseppe Tornatore",
+        "Carlo Verdone",
+        "Pupi Avati"
+      ],
+      "risposta_corretta": "Gabriele Salvatores",
+      "spiegazione": "È ambientato su un'isola greca durante la guerra."
+    }
+  ]
+}

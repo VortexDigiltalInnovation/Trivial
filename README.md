@@ -2,40 +2,43 @@
 
 PWA quiz multiplayer basata sulle meccaniche di **Trivial Pursuit: Bet You Know It**.
 
-## Versione corrente: 12.21.0
+## Versione 12.23.0
 
-- Tabellone 3D (three.js), pedine animate, dadi 3D
-- 42 caselle, Sedi di Categoria, scommesse, spicchi, power-up
-- ~1227 domande · 6 categorie · 4 difficoltà
-- Offline PWA, album, achievement, editor, bot
-
-## Struttura (v12.21)
-
-```
-src/
-  constants.js       categorie, chiavi storage, achievement
-  audio/sfx.js       Web Audio + haptic
-  data/quiz.js       load / pack / pickQuestion
-  game/board.js      logica pura tabellone
-  game/state.js      stato partita + save
-  utils/storage.js   localStorage tipizzato
-  utils/dom.js       helper DOM
-app.js               monolite (ancora entry point principale)
-board3d.js           rendering Three.js
-index.html           shell UI
-quiz.json            mazzo domande
-```
-
-Vedi `IMPROVEMENTS.md` per il piano di modularizzazione e le prossime feature.
+- Tabellone 3D, scommesse, spicchi, power-up, offline
+- Pack community + libreria (Anni 80/90, Cartoni, Sport, Italia)
+- Difficoltà adattiva + bot smart
+- Daily Challenge + Voice
+- Onboarding + reduced motion
+- Build statico (`npm run build` → `dist/`)
 
 ## Avvio
 
-Apri `index.html` in un browser moderno, oppure:
-
 ```bash
-npm run dev
+npm run dev          # http://127.0.0.1:5173
+npm run build        # genera dist/
+npm run preview      # serve dist/
 ```
 
-## Installazione PWA
+In alternativa apri `index.html` tramite un server HTTP locale.
 
-Su Android: “Installa app”. Su iOS: Condividi → Aggiungi a Home.
+## Vite (opzionale)
+
+`vite.config.js` è pronto. Su macchina con symlink ok:
+
+```bash
+npm install
+npm run build:vite
+```
+
+## Pack ufficiali
+
+In `packs/`:
+
+| File | Contenuto |
+|------|-----------|
+| `anni_80_e_90.sophia-pack.json` | 46 domande |
+| `cartoni_anime.sophia-pack.json` | 25 domande |
+| `sport.sophia-pack.json` | 40 domande |
+| `italia.sophia-pack.json` | 50 domande |
+
+Si caricano automaticamente in **Editor → Libreria pack** alla prima apertura.

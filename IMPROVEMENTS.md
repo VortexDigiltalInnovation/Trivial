@@ -79,3 +79,35 @@ import { getState, setState, saveGame } from './src/game/state.js';
 ## Prossimo passo consigliato
 
 Collegare `app.js` ai moduli (Fase 1.2) mantenendo 100% di compatibilità funzionale, poi estrarre il rendering del tabellone SVG in `src/ui/board-svg.js`.
+
+## v12.22 — Feature pack
+
+### Pack community + import migliorato
+- Formato `sophia-pack-v1` (`name`, `author`, `version`, `questions`)
+- Import array legacy o pack object
+- Merge / replace / solo-libreria
+- Esporta pack + libreria locale (max 20)
+
+### Difficoltà adattiva + bot smart
+- `adaptiveDifficulty()` su streak e accuracy per categoria
+- Bot con categorie forti/deboli e skill differenziata
+- Toggle 🎯 Adapt ON/OFF in partita
+
+### Voice + Daily Challenge
+- Web Speech API (🗣️ Voice + 🔊 Leggi)
+- Daily 10 domande seedate dalla data UTC
+- Record giornaliero in localStorage
+
+## v12.23 — Build, UX, contenuti
+
+### Build
+- `scripts/build.mjs` → `dist/` (senza dipendenze native)
+- `scripts/dev.mjs` → server statico porta 5173
+- `vite.config.js` opzionale (`npm run build:vite` se Vite installabile)
+
+### UX polish
+- Onboarding 4 step (prima visita)
+- Toggle reduced motion (✨/💤) + `prefers-reduced-motion`
+
+### Pack tematici ufficiali
+- Anni 80 e 90 · Cartoni & Anime · Sport · Italia
