@@ -180,12 +180,22 @@ export function analyzeFrame(videoEl, canvasEl) {
 }
 
 
-/* —— Real-time detection loop —— */
+/* —— Real-time detection + stillness + auto-confirm —— */
 let liveRaf = null;
 let liveRunning = false;
 let liveFrozen = false;
-const liveHist = []; // last votes {v1,v2,conf,t}
-const LIVE_HIST = 8;
+let autoEnabled = true;
+let prevGraySmall = null;
+let stillMs = 0;
+let lastMotionTs = 0;
+let stableCount = 0;
+let autoFired = false;
+const liveHist = [];
+const LIVE_HIST = 10;
+const MOTION_THRESH = 12; // mean abs diff on 64px gray
+const STILL_NEED_MS = 650;
+const STABLE_NEED = 4; // same vote consecutive still frames
+const AUTO_CONF = 0.62;
 
 function majorityVote(hist) {
   if (!hist.length) return null;
@@ -202,44 +212,123 @@ function majorityVote(hist) {
   return {
     v1: a,
     v2: b,
-    confidence: Math.min(0.99, (bestN / hist.length) * (sumConf / hist.length + 0.15)),
+    confidence: Math.min(0.99, (bestN / hist.length) * (sumConf / hist.length + 0.2)),
     votes: bestN,
     samples: hist.length,
   };
 }
 
+function frameMotionScore(videoEl, canvasEl) {
+  const w = 64, h = 48;
+  const ctx = canvasEl.getContext('2d', { willReadFrequently: true });
+  const cw = canvasEl.width, ch = canvasEl.height;
+  // sample into small buffer using existing canvas if sized, else temp draw
+  const tmp = document.createElement('canvas');
+  tmp.width = w; tmp.height = h;
+  const tctx = tmp.getContext('2d', { willReadFrequently: true });
+  tctx.drawImage(videoEl, 0, 0, w, h);
+  const data = tctx.getImageData(0, 0, w, h).data;
+  const gray = new Float32Array(w * h);
+  for (let i = 0, p = 0; i < data.length; i += 4, p++) {
+    gray[p] = data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
+  }
+  let score = 999;
+  if (prevGraySmall && prevGraySmall.length === gray.length) {
+    let sum = 0;
+    for (let i = 0; i < gray.length; i++) sum += Math.abs(gray[i] - prevGraySmall[i]);
+    score = sum / gray.length;
+  }
+  prevGraySmall = gray;
+  return score;
+}
+
 export function isLiveFrozen() { return liveFrozen; }
-export function setLiveFrozen(on) { liveFrozen = !!on; }
+export function setLiveFrozen(on) {
+  liveFrozen = !!on;
+  if (!liveFrozen) {
+    autoFired = false;
+    stableCount = 0;
+    stillMs = 0;
+  }
+}
+export function setAutoCapture(on) { autoEnabled = !!on; }
+export function isAutoCapture() { return autoEnabled; }
 
 export function startLiveDetect(videoEl, canvasEl, onResult) {
   stopLiveDetect();
   liveRunning = true;
   liveFrozen = false;
+  autoFired = false;
+  stableCount = 0;
+  stillMs = 0;
+  prevGraySmall = null;
   liveHist.length = 0;
+  lastMotionTs = performance.now();
   let lastTs = 0;
-  const INTERVAL = 220; // ~4.5 fps — bilanciato per mobile + CNN
+  const INTERVAL = 180;
 
   const tick = (ts) => {
     if (!liveRunning) return;
     liveRaf = requestAnimationFrame(tick);
     if (liveFrozen) return;
     if (ts - lastTs < INTERVAL) return;
+    const dt = lastTs ? (ts - lastTs) : INTERVAL;
     lastTs = ts;
     if (!videoEl || videoEl.readyState < 2) return;
+
     try {
+      const motion = frameMotionScore(videoEl, canvasEl);
+      const isStill = motion < MOTION_THRESH;
+      if (isStill) stillMs += dt;
+      else {
+        stillMs = 0;
+        stableCount = 0;
+        lastMotionTs = ts;
+      }
+
       const r = analyzeFrame(videoEl, canvasEl);
       if (!r || r.error) return;
       liveHist.push({ v1: r.v1, v2: r.v2, conf: r.confidence || 0, t: ts, method: r.method });
       if (liveHist.length > LIVE_HIST) liveHist.shift();
       const voted = majorityVote(liveHist);
-      if (voted && typeof onResult === 'function') {
-        onResult({
-          ...voted,
-          method: r.method,
-          live: true,
-          raw: r,
-        });
+      if (!voted) return;
+
+      // track consecutive agreement while still
+      if (isStill && stillMs >= 200) {
+        const last = liveHist[liveHist.length - 2];
+        if (last && last.v1 === voted.v1 && last.v2 === voted.v2) stableCount++;
+        else stableCount = 1;
       }
+
+      const payload = {
+        ...voted,
+        method: r.method,
+        live: true,
+        motion,
+        still: isStill,
+        stillMs,
+        stableCount,
+        autoReady: false,
+        raw: r,
+      };
+
+      // Auto: dadi fermi + lettura stabile + confidenza
+      if (
+        autoEnabled &&
+        !autoFired &&
+        isStill &&
+        stillMs >= STILL_NEED_MS &&
+        stableCount >= STABLE_NEED &&
+        voted.confidence >= AUTO_CONF
+      ) {
+        autoFired = true;
+        liveFrozen = true;
+        payload.autoReady = true;
+        payload.confidence = Math.max(voted.confidence, 0.75);
+        lastValues = { v1: voted.v1, v2: voted.v2, confidence: payload.confidence };
+      }
+
+      if (typeof onResult === 'function') onResult(payload);
     } catch (e) {
       console.warn('live detect', e);
     }
@@ -250,11 +339,15 @@ export function startLiveDetect(videoEl, canvasEl, onResult) {
 export function stopLiveDetect() {
   liveRunning = false;
   liveFrozen = false;
+  autoFired = false;
   if (liveRaf) {
     cancelAnimationFrame(liveRaf);
     liveRaf = null;
   }
   liveHist.length = 0;
+  prevGraySmall = null;
+  stillMs = 0;
+  stableCount = 0;
 }
 
 export function getLastValues() {

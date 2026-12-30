@@ -231,7 +231,7 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
       confBtn?.classList.remove('hidden');
       scanBtn?.classList.remove('hidden');
       if (scanBtn) scanBtn.textContent = 'Blocca lettura';
-      if (help) help.textContent = 'Riconoscimento in tempo reale — tieni i dadi fermi nel riquadro.';
+      if (help) help.textContent = 'Lancia i dadi nel riquadro: quando sono fermi, leggo e lancio da solo.';
       document.getElementById('diceLiveBadge')?.classList.remove('frozen');
       overlay.classList.remove('hidden');
       updateDiceCamUI('?', '?', 0);
@@ -242,13 +242,42 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
         diceCam.startLiveDetect(video, canvas, (r) => {
           window._lastDiceMethod = r.method || 'cnn';
           diceCam.setManualValues(r.v1, r.v2);
-          // keep confidence from vote
-          const last = diceCam.getLastValues();
-          updateDiceCamUI(r.v1, r.v2, r.confidence);
+          updateDiceCamUI(r.v1, r.v2, r.confidence, r);
           const l = document.getElementById('diceLiveL');
           const rr = document.getElementById('diceLiveR');
           if (l) l.textContent = r.v1;
           if (rr) rr.textContent = r.v2;
+          const badge = document.getElementById('diceLiveBadge');
+          if (badge) {
+            badge.classList.toggle('frozen', !!r.autoReady || diceCam.isLiveFrozen());
+            badge.textContent = r.autoReady ? 'AUTO' : (r.still ? 'STILL' : 'LIVE');
+          }
+          // Auto-conferma quando i dadi sono fermi e la lettura è stabile
+          if (r.autoReady && !window._diceAutoConfirming) {
+            window._diceAutoConfirming = true;
+            if (typeof showToast === 'function') showToast(`Dadi fermi: ${r.v1}+${r.v2} — lancio…`);
+            try { sfxDiceLand(r.v1); } catch (_) {}
+            setTimeout(async () => {
+              try {
+                const { v1, v2 } = diceCam.getLastValues();
+                closeDiceCamera();
+                if (rollingDice || gameMode !== 'board') return;
+                setDiceEnabled(false);
+                rollingDice = true;
+                try {
+                  try { sfxDice(); } catch (_) {}
+                  await applyDiceResult(v1, v2);
+                } catch (err) {
+                  console.error(err);
+                  setDiceEnabled(true);
+                } finally {
+                  rollingDice = false;
+                }
+              } finally {
+                window._diceAutoConfirming = false;
+              }
+            }, 450);
+          }
         });
       } catch (err) {
         console.error(err);
@@ -267,7 +296,7 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
       document.getElementById('diceCamOverlay')?.classList.add('hidden');
     }
 
-    function updateDiceCamUI(v1, v2, conf) {
+    function updateDiceCamUI(v1, v2, conf, meta) {
       const el1 = document.getElementById('diceCamV1');
       const el2 = document.getElementById('diceCamV2');
       const tot = document.getElementById('diceCamTotal');
@@ -286,12 +315,14 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
         const frozen = diceCam.isLiveFrozen && diceCam.isLiveFrozen();
         if (v1 === '?' || v2 === '?') {
           confEl.textContent = 'Analisi in corso…';
+        } else if (meta && meta.autoReady) {
+          confEl.textContent = `Dadi fermi · ${n1}+${n2} · auto-lancio`;
         } else if (frozen) {
-          confEl.textContent = `Bloccato · ${method} · ~${pct}% — conferma o correggi`;
+          confEl.textContent = `Bloccato · ${method} · ~${pct}%`;
+        } else if (meta && meta.still) {
+          confEl.textContent = `Fermi… ${method} · ~${pct}% · stabilizzazione ${meta.stableCount || 0}`;
         } else {
-          confEl.textContent = pct < 45
-            ? `LIVE ${method} · instabile — tieni fermi i dadi`
-            : `LIVE ${method} · confidenza ~${pct}%`;
+          confEl.textContent = `In movimento · ${method} — aspetta che i dadi si fermino`;
         }
       }
     }
@@ -3446,6 +3477,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
     })();
     wireDiceCameraUI();
     registerSW();
+    
     if (typeof renderHistory === 'function') renderHistory();
     checkResumeBanner();
     updateAlbumBadge();
@@ -3477,7 +3509,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
   document.addEventListener('click', (e) => {
     const el = e.target.closest?.('.cta, .rule-btn, .icon-btn, .count-btn, .pick-btn, .pwr-btn, .tabbar button, .die, .dice-tap');
     if (!el) return;
-    if (el.id === 'rollDiceBtn' || el.classList.contains('dice-tap') || el.classList.contains('die')) return; // dadi hanno già sfx
+    if (el.id === 'rollDiceBtn' || el.classList.contains('dice-tap') || el.classList.contains('die')) return;
     try { sfxClick(); } catch (_) {}
   }, true);
 })();
