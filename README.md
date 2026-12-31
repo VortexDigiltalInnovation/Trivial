@@ -68,3 +68,11 @@ Si caricano automaticamente in **Editor → Libreria pack** alla prima apertura.
 - Rifinitura dei dettagli procedurali dei modelli fantasy: rune luminose del mago, accessori e bussola dell'esploratrice, stemma in rilievo e rivetti del cavaliere.
 - Versione UI e cache-busting aggiornati per evitare di servire script precedenti.
 - Verifica tecnica: sintassi JS e build statica. Test visivo reale su Android non eseguito.
+
+
+## Sophia Quiz 15.5.0 — Mondo Fantasy 3D
+- Aggiunta una selezione separata per il mondo del tabellone: Classico o Fantasy 3D.
+- In Fantasy 3D il percorso è composto da 42 tessere rialzate, con materiali e dettagli dedicati alle categorie e alle caselle speciali.
+- Scenografia procedurale con castello, foresta, fiume, ponte, cristalli e portali magici.
+- La scelta viene salvata localmente; il tabellone Classico originale resta selezionabile e invariato.
+- Il movimento tra le caselle e gli impulsi luminosi già presenti sono mantenuti.

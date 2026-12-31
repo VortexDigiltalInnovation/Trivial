@@ -110,6 +110,8 @@ const haptic = sfx.haptic;
 // ——— Trivial Pursuit board (Bet You Know It) ———
 // Outer ring 42 caselle (classic PDF), 6 Sedi di Categoria (HQ) equidistanti, Tira Ancora
 let boardPositions = []; // {catKey, isHq, kind, angle, x, y}
+let boardWorldMode = localStorage.getItem('sophia_board_world') === 'fantasy' ? 'fantasy' : 'classic';
+window.Board3D?.setWorldMode?.(boardWorldMode);
 let rollingDice = false;
 // Bet You Know It: gettoni scommessa e stato
 let betTokens = {};   // playerIdx -> number
@@ -117,6 +119,7 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
 
     function buildBoardPositions() {
       boardPositions = _buildBoardPositions();
+      window.Board3D?.setWorldMode?.(boardWorldMode);
     }
 
     function renderBoardSvg(preferredHost) {
@@ -1507,6 +1510,7 @@ async function botRollAndPlay() {
     document.getElementById('toStep2Btn').addEventListener('click', () => {
       // il pulsante principale porta sempre a Trivial, anche dopo una partita rapida o la Daily
       gameMode = 'board';
+      syncBoardWorldUI();
       document.querySelectorAll('#modeGrid .mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === 'board'));
       document.getElementById('matchTimeGrid').classList.add('hidden');
       document.getElementById('botDiffGrid')?.classList.add('hidden');
@@ -1570,12 +1574,37 @@ async function botRollAndPlay() {
       else document.getElementById('guideBtn')?.click();
     });
 
+    // —— Modalità del mondo: indipendente dalle regole e dallo stile delle pedine ——
+    function syncBoardWorldUI() {
+      document.querySelectorAll('#boardWorldSwitch .board-world-btn').forEach(b => {
+        const active = b.dataset.world === boardWorldMode;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      const label = document.querySelector('.board-world-label');
+      const switcher = document.getElementById('boardWorldSwitch');
+      const visible = gameMode === 'board';
+      if (label) label.classList.toggle('hidden', !visible);
+      if (switcher) switcher.classList.toggle('hidden', !visible);
+    }
+    document.querySelectorAll('#boardWorldSwitch .board-world-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        boardWorldMode = btn.dataset.world === 'fantasy' ? 'fantasy' : 'classic';
+        try { localStorage.setItem('sophia_board_world', boardWorldMode); } catch (_) {}
+        window.Board3D?.setWorldMode?.(boardWorldMode);
+        syncBoardWorldUI();
+        if (typeof showToast === 'function') showToast(boardWorldMode === 'fantasy' ? '✨ Mondo Fantasy 3D attivato' : '🎲 Tabellone Classico ripristinato');
+      });
+    });
+    syncBoardWorldUI();
+
     // —— Mode selection ——
     document.querySelectorAll('#modeGrid .mode-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#modeGrid .mode-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         gameMode = btn.dataset.mode;
+        syncBoardWorldUI();
         document.getElementById('matchTimeGrid').classList.toggle('hidden', gameMode !== 'timed');
         const bdg = document.getElementById('botDiffGrid');
         if (bdg) bdg.classList.toggle('hidden', gameMode !== 'bot');
