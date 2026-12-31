@@ -738,6 +738,9 @@ async function botRollAndPlay() {
           cam.className = 'avatar-cam'; cam.textContent = '📷';
           dot.appendChild(cam);
         }
+        const del = document.createElement('span');
+        del.className = 'avatar-del'; del.textContent = '×'; del.title = 'Togli la foto';
+        dot.appendChild(del);
       } else {
         dot.style.backgroundImage = '';
         dot.style.backgroundColor = color || '#333';
@@ -1426,7 +1429,7 @@ async function botRollAndPlay() {
           <div class="avatar-dot" id="avatar_${i}" role="button" tabindex="0" title="Tocca per aggiungere foto" aria-label="Foto giocatore ${i+1}">
             <span class="avatar-cam">📷</span>
           </div>
-          <input type="file" class="avatar-file" id="pphoto_${i}" accept="image/*" capture="user" />
+          <input type="file" class="avatar-file" id="pphoto_${i}" accept="image/*" />
           <input class="p-input" id="pname_${i}" value="Giocatore ${i+1}" maxlength="18" />
           <select class="field-select" id="pdiff_${i}" style="width:auto;">
             <option value="bambini">Bambino</option>
@@ -1444,21 +1447,15 @@ async function botRollAndPlay() {
         applyAvatarPhoto(dot, look.photo, look.color, `G${i + 1}`);
 
         const openPicker = () => fileInput.click();
-        dot.addEventListener('click', openPicker);
-        dot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPicker(); } });
-
-        // long-press / double-tap to clear photo
-        let lastTap = 0;
-        dot.addEventListener('click', () => {
-          const now = Date.now();
-          if (now - lastTap < 350 && looks[i]?.photo) {
-            looks[i].photo = null;
-            try { localStorage.setItem('orbita_looks', JSON.stringify(looks)); } catch {}
-            applyAvatarPhoto(dot, null, looks[i].color, `G${i + 1}`);
-            if (document.body.classList.contains('lobby-live')) setLobbyAmbient(true);
-          }
-          lastTap = now;
+        // la × toglie la foto, il resto del cerchio ne sceglie una
+        dot.addEventListener('click', e => {
+          if (!e.target.closest('.avatar-del')) return openPicker();
+          looks[i].photo = null;
+          try { localStorage.setItem('orbita_looks', JSON.stringify(looks)); } catch {}
+          applyAvatarPhoto(dot, null, looks[i].color, `G${i + 1}`);
+          if (document.body.classList.contains('lobby-live')) setLobbyAmbient(true);
         });
+        dot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPicker(); } });
 
         fileInput.addEventListener('change', async () => {
           const file = fileInput.files && fileInput.files[0];
@@ -1781,9 +1778,12 @@ async function botRollAndPlay() {
       clearSave(); renderPlayersStrip(); updateComboUI(); show('wheel');
       setBoardModeUI(gameMode === 'board');
       saveGame();
+      announceTurn();
       startMatchTimer();
       if (gameMode === 'board') {
         renderBoardTokens();
+        // un fotogramma di attesa: il tabellone deve avere già la sua dimensione
+        setTimeout(() => window.Board3D?.intro?.(), 120);
         setDiceEnabled(!players[0]?.isBot);
         if (players[0]?.isBot) setTimeout(() => botRollAndPlay(), 600);
       } else {
@@ -2104,7 +2104,7 @@ async function botRollAndPlay() {
           </div>
         </div>`;
       overlay.classList.remove('hidden');
-      try { if (voiceOn) announce('maxBet'); } catch (_) {}
+      try { if (voiceOn) announce('bets'); } catch (_) {}
       const list = document.getElementById('betList');
       others.forEach(({ p, i }) => {
         const row = document.createElement('div');
@@ -2179,8 +2179,18 @@ async function botRollAndPlay() {
       });
     }
 
-    function openTradingCard(catKey, saved = null) {
+    function openTradingCard(catKey, saved = null, lifted = false) {
       const cp = players[currentPlayerIdx];
+      if (!saved && !lifted && gameMode === 'board' && window.Board3D?.lift) {
+        window._pendingBet = catKey; saveGame();
+        const token = turnToken;
+        window.Board3D.lift(currentPlayerIdx, catKey, (CAT_MAP[catKey] || CATS[0]).color).then(() => {
+          if (token !== turnToken) return;
+          window._pendingBet = null;
+          openTradingCard(catKey, null, true);
+        });
+        return;
+      }
       let baseDiff = cp.diff;
       if (gameMode === 'board' && window._boardFinal && cp.diff !== 'bambini' && cp.diff !== 'ragazzi' && cp.diff !== 'esperto') {
         baseDiff = cp.finale?.marks.filter(Boolean).length === 3 ? 'esperto' : 'adulti';
@@ -2465,12 +2475,12 @@ async function botRollAndPlay() {
         }
         if (gameMode === 'board' && window._boardHq && isNew && typeof showToast === 'function') {
           showToast('💎 Spicchio conquistato: ' + q.categoria);
-          try { if (voiceOn) announce('wedge'); } catch (_) {}
         }
         try {
           if (voiceOn) {
             if (cp.streak >= 3) announce('combo');
             else announce('correct');
+            if (gameMode === 'board' && window._boardHq && isNew) announce('wedge');
           }
         } catch (_) {}
         // Sorpasso in classifica
@@ -2520,7 +2530,7 @@ async function botRollAndPlay() {
           : `Esatto! Carta in Album (+${pts} pt)`;
       } else {
         btn.classList.add('wrong'); cp.streak = 0;
-        try { if (voiceOn) announce('twist'); } catch (_) {}
+        try { if (voiceOn) announce('wrong'); } catch (_) {}
         if (gameMode === 'board' && !inFinale) {
           const back = window._boardKind === 'trap' ? 2 : 1;
           cp.boardPos = ((cp.boardPos || 0) - back + BOARD_SIZE * 3) % BOARD_SIZE;
@@ -2691,6 +2701,11 @@ async function botRollAndPlay() {
       f.marks.push(ok); return true;
     }
 
+    // il presentatore chiama chi gioca (nelle squadre anche il componente)
+    function announceTurn() {
+      const p = players[currentPlayerIdx];
+      if (voiceOn && p) try { announce(`Tocca a ${p.name.replace(' · ', ', ')}.`); } catch (_) {}
+    }
     function advanceTurn() {
       const fp = players[currentPlayerIdx];
       if (finaleReady(fp) && !fp.finaleLost) return finaleStep();
@@ -2700,6 +2715,15 @@ async function botRollAndPlay() {
       });
 
       if (winner) {
+        if (gameMode === 'board' && !winner._orbited && window.Board3D?.orbit) {
+          winner._orbited = true;
+          show('wheel');
+          renderBoardTokens();
+          setDiceEnabled(false);
+          const token = turnToken;
+          window.Board3D.orbit(players.indexOf(winner)).then(() => { if (token === turnToken) advanceTurn(); });
+          return;
+        }
         celebrateWin(winner);
         inMatch = false; turnToken++; stopMatchTimer();
         stats.games++; saveStats(); if (!winner.isBot) unlockAch('win_game'); clearSave();
@@ -2744,6 +2768,7 @@ async function botRollAndPlay() {
         renderPlayersStrip(); updateComboUI(); show('wheel');
         setBoardModeUI(gameMode === 'board');
         saveGame();
+        announceTurn();
         if (finaleReady(players[currentPlayerIdx])) finaleStep();
         else maybeAskHq(botMaybeSpin);
       }
@@ -3343,7 +3368,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_VERSION = '12.87.0';
+    const APP_VERSION = '12.94.0';
     const APP_BUILD = 'v' + APP_VERSION;
     function detectDevice() {
       return detectDeviceMod();

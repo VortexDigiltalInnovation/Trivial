@@ -4,36 +4,35 @@
  */
 import { CATS, BOARD_SIZE } from '../constants.js';
 
+// Sequenza letta dal tabellone dipinto (img/board-wow.webp), in senso orario dall'alto.
+// Lettera = categoria: G Geografia, T Storia, C Scienza, A Arte, S Sport, I Intrattenimento.
+// Suffisso = tipo: h sede, r tira ancora, t trappola, b boost, w jolly, p divisa.
+const LAYOUT = (
+  'T C Ar St Ip Gb Th Cw A S I Gp T Ch At S Ir Gw Tb C ' +
+  'Ah S Ip G Tw Ct A Sh I Gw Tr Cb Ap S Ih G Tt C Aw Sp I Gh'
+).split(' ');
+const CAT_CODE = { G: 'Geografia', T: 'Storia', C: 'Scienza', A: 'Arte', S: 'Sport', I: 'Intrattenimento' };
+const KIND_CODE = { h: 'hq', r: 'rollagain', t: 'trap', b: 'boost', w: 'wild', p: 'split' };
+const ANGLE_OFFSET = (1.5 * Math.PI) / 180;
+
 /**
  * Costruisce le posizioni del percorso esterno.
  * @returns {Array<{idx:number, catKey:string, kind:string, isHq:boolean, angle:number, x:number, y:number}>}
  */
 export function buildBoardPositions() {
-  const order = CATS.map((c) => c.key);
-  const positions = [];
-  for (let i = 0; i < BOARD_SIZE; i++) {
-    const catKey = order[i % order.length];
-    const angle = (i / BOARD_SIZE) * Math.PI * 2 - Math.PI / 2;
-    const r = 118;
-    let kind = 'normal';
-    if (i % 7 === 0) kind = 'hq'; // Sede di Categoria → spicchio
-    else if (i % 14 === 3) kind = 'rollagain'; // Tira Ancora
-    else if (i % 11 === 4) kind = 'trap';
-    else if (i % 13 === 6) kind = 'boost';
-    else if ([8, 18, 25, 30, 39].includes(i)) kind = 'wild'; // Jolly
-    else if ([5, 12, 23, 33, 40].includes(i)) kind = 'split'; // Divisa
-
-    positions.push({
+  return LAYOUT.map((code, i) => {
+    const angle = (i / BOARD_SIZE) * Math.PI * 2 - Math.PI / 2 + ANGLE_OFFSET;
+    const kind = KIND_CODE[code[1]] || 'normal';
+    return {
       idx: i,
-      catKey,
+      catKey: CAT_CODE[code[0]],
       kind,
       isHq: kind === 'hq',
       angle,
-      x: 160 + Math.cos(angle) * r,
-      y: 160 + Math.sin(angle) * r,
-    });
-  }
-  return positions;
+      x: 160 + Math.cos(angle) * 118,
+      y: 160 + Math.sin(angle) * 118,
+    };
+  });
 }
 
 /** Conversione posizione angolare → percentuali CSS sul contenitore */
@@ -49,12 +48,12 @@ export function nextBoardPos(current, steps) {
 
 /** Indici delle Sedi di Categoria */
 export function hqIndices() {
-  return Array.from({ length: 6 }, (_, i) => i * 7);
+  return Array.from({ length: 6 }, (_, i) => i * 7 + 6);
 }
 
 /** True se la casella è una Sede */
 export function isHq(pos) {
-  return (pos % BOARD_SIZE) % 7 === 0;
+  return (pos % BOARD_SIZE) % 7 === 6;
 }
 
 /**

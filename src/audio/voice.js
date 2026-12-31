@@ -3,6 +3,7 @@
  */
 let preferredVoice = null;
 let enabled = true;
+let readingQuestion = false;
 
 export function isVoiceSupported() {
   return typeof window !== 'undefined' && 'speechSynthesis' in window;
@@ -41,7 +42,8 @@ export function stopSpeaking() {
 export function speak(text, opts = {}) {
   if (!enabled || !isVoiceSupported() || !text) return;
   try {
-    window.speechSynthesis.cancel();
+    // i commenti si mettono in coda, il resto interrompe quello che si sta dicendo
+    if (!opts.queue) window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(String(text));
     u.lang = 'it-IT';
     u.rate = opts.rate != null ? opts.rate : 1.02;
@@ -59,11 +61,12 @@ export function speakQuestion(q, withOptions = false) {
     t += '. Opzioni: ' + q.opzioni.map((o, i) => `${i + 1}: ${o}`).join('. ');
   }
   speak(t);
+  readingQuestion = true;
 }
 
 /** Annunci brevi da presentatore (Piano esperienza §4) */
 const CUES = {
-  maxBet: 'Scommessa massima.',
+  bets: 'Fate le vostre scommesse.',
   twist: 'Colpo di scena.',
   overtakes: 'Sorpasso.',
   diceLock: 'Dadi fermi.',
@@ -82,7 +85,11 @@ const CUES = {
 export function announce(key, opts = {}) {
   const text = CUES[key] || String(key || '');
   if (!text) return;
+  // un commento interrompe la lettura della domanda, ma non un altro commento
+  if (readingQuestion) stopSpeaking();
+  readingQuestion = false;
   speak(text, {
+    queue: true,
     rate: opts.rate != null ? opts.rate : 1.08,
     pitch: opts.pitch != null ? opts.pitch : 1.05,
   });

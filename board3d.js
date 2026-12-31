@@ -39,7 +39,7 @@ window.Board3D = (() => {
   const ICON = { Geografia: '🌍', Storia: '🏛️', Scienza: '🔬', Arte: '🎨', Sport: '⚽', Intrattenimento: '🎬',
     rollagain: '🎲', trap: '⚠️', boost: '🚀', wild: '❓', split: '🔀' };
   // smalti opachi, da tabellone usato
-  const PAINT = { Geografia: '#2c8fc0', Storia: '#dca624', Scienza: '#378c50', Arte: '#77449b', Sport: '#da701c', Intrattenimento: '#c93871' };
+  const PAINT = { Geografia: '#2c8fc0', Storia: '#dca624', Scienza: '#378c50', Arte: '#77449b', Sport: '#da701c', Intrattenimento: '#b3203a' };
   const ORDER = ['Storia', 'Scienza', 'Sport', 'Arte', 'Intrattenimento', 'Geografia']; // ordine dei castoni laurea
   const EMOJI = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
 
@@ -348,10 +348,11 @@ window.Board3D = (() => {
   function updateTray(players, current) {
     const key = String(players.length);
     const fresh = !tray || trayKey !== key;
-    if (fresh) { buildTray(players); trayKey = key; }
+    const painted = players.length <= 4;
+    if (fresh) { (painted ? buildSeats : buildTray)(players); trayKey = key; }
     const step = TAU / seats.length;
     // la corona gira: lo spicchio di turno arriva davanti
-    const want = (current || 0) * step;
+    const want = painted ? 0 : (current || 0) * step;
     const turn = Math.atan2(Math.sin(want - trayTarget), Math.cos(want - trayTarget));
     trayTarget += turn;
     if (fresh) tray.rotation.y = trayTarget;
@@ -359,15 +360,21 @@ window.Board3D = (() => {
       const p = players[i]; if (!p) return;
       const name = String(p.name || `Giocatore ${i + 1}`).toUpperCase();
       const text = `G${i + 1}: ${name.length > 14 ? name.slice(0, 13) + '…' : name} • ${p.score || 0} PT`;
-      const flip = Math.cos((i - (current || 0)) * step) < -.3, active = i === current;
+      const flip = painted ? s.slot === 2 : Math.cos((i - (current || 0)) * step) < -.3, active = i === current;
       const label = [text, flip, active].join();
       if (label !== s.label) {
         s.label = label;
         const m = s.face.material; if (m.map) m.map.dispose();
-        m.map = plaqueTexture(text, s.arc, flip, active); m.needsUpdate = true;
+        m.map = painted ? engraving(text, flip) : plaqueTexture(text, s.arc, flip, active); m.needsUpdate = true;
       }
       s.glow.visible = active;
-      s.coins.forEach(c => { c.coin.visible = !!p.earned?.has?.(c.key); });
+      s.coins.forEach(c => {
+        const has = !!p.earned?.has?.(c.key);
+        // solo uno spicchio appena preso vola; quelli già posseduti sono al loro posto
+        if (has && c.had === false && !fresh && !calm() && pawns[i]) flyCoin(s, c, pawns[i]);
+        c.had = has;
+        c.coin.visible = has && !c.flying;
+      });
     });
   }
   function dispose(group) {
@@ -451,7 +458,7 @@ window.Board3D = (() => {
     window.addEventListener('deviceorientation', tilt, { passive: true });
     die = [dieMesh(), dieMesh()];
     die.forEach(d => { d.userData.blob = blob(1.7, pivot); });
-    die.forEach((d, i) => { d.position.set(i ? .78 : -.78, .58, .1); d.quaternion.copy(restQuat(i + 1, 0)); });
+    die.forEach((d, i) => { d.position.set(i ? 1.5 : -1.5, .58, .1); d.quaternion.copy(restQuat(i + 1, 0)); });
     let x0 = null, start = null, moved = false;
     const canvas = renderer.domElement;
     canvas.style.touchAction = 'none';
@@ -475,7 +482,7 @@ window.Board3D = (() => {
     }
 
     function tryRollFrom3D() {
-      if (rolling) return;
+      if (rolling || cine || performance.now() < mutedUntil) return;
       if (typeof window.rollDice === 'function') {
         window.rollDice();
         return;
@@ -531,32 +538,138 @@ window.Board3D = (() => {
     if (statics) { dispose(statics); pivot.remove(statics); }
     statics = new THREE.Group(); pivot.add(statics);
     tray = null; trayKey = '';
-    // tagliere rotondo in noce con bordo tornito
-    const side = walnutMat(1, 0x9a8070);
-    mesh(cyl(R1 + .32, R1 + .46, .5, 160), [side, walnutMat(2, 0x8a7060), side], 0, -.32);
-    const rim = mesh(new THREE.TorusGeometry(R1 + .2, .15, 20, 200), walnutMat(2, 0xf0e0d0, .28), 0, -.05);
-    rim.rotation.x = Math.PI / 2; rim.scale.z = .8;
-    const step = TAU / list.length, half = step * .474;
-    list.forEach((sp, i) => {
-      const color = PAINT[sp.catKey] || (cats.find(c => c.key === sp.catKey) || cats[0]).color;
-      const special = ['rollagain', 'trap', 'boost', 'wild', 'split'].includes(sp.kind);
-      // le sedi sporgono e restano in colore pieno, le speciali sono in acero con una fascetta
-      const h = sp.isHq ? .32 : .16, y = -.02;
-      heights[i] = h + y + .03;
-      tile(R0, sp.isHq ? R1 + .14 : R1, sp.angle - half, sp.angle + half, y, h, tileMap(special ? '#e6d7b4' : color, i + 1, special ? .7 : 1.15));
-      if (special) {
-        const outer = i % 2 === 0;
-        tile(outer ? R1 - .46 : R0 + .07, outer ? R1 - .08 : R0 + .46, sp.angle - half * .8, sp.angle + half * .8,
-          heights[i] - .014, .006, tileMap(color, i + 60, .8));
-      }
-      const ic = decal(.74, .74, badge(ICON[special ? sp.kind : sp.catKey] || '❓'));
-      flat(ic, sp.angle, (R0 + R1) / 2 + (special ? (i % 2 ? .18 : -.18) : .12), heights[i] + .014 + (i % 2) * .002);
-      ic.rotation.z = 0;
-    });
-    ringShadow(CROWN_R - .02, CROWN_R + .42, [[0, .8], [.35, .35], [1, 0]], .176);
-    centerpiece();
+    buildPaintedBoard(list);
     if (last) updateTray(last[0], last[1]);
     return true;
+  }
+
+  /* ── Tabellone dipinto: l'immagine fa da piano, sopra restano pedine, dadi, nomi e spicchi ── */
+  // misure in pixel sull'originale (raggio esterno 900 px) convertite in unità 3D
+  const BOARD_R = 5.8, px = v => v * BOARD_R / 900, TOP = .09;
+  let boardTex = null, ringMat = null, glow = null;
+  /* Luce disegnata sopra l'immagine: la somma segue i colori del tabellone, quindi ottone e smalti brillano */
+  function boardGlow() {
+    glow = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: {
+        map: { value: boardTex }, time: { value: 0 }, lamp: { value: new THREE.Vector2(-2, 2) },
+        turn: { value: new THREE.Vector2(0, -4.9) }, turnColor: { value: new THREE.Color(0xffc56e) },
+        burst: { value: 0 }, radius: { value: BOARD_R }
+      },
+      vertexShader: `varying vec2 vUv; varying vec2 vPos;
+        void main() { vUv = uv; vPos = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `uniform sampler2D map; uniform float time, burst, radius; uniform vec2 lamp, turn; uniform vec3 turnColor;
+        varying vec2 vUv; varying vec2 vPos;
+        void main() {
+          vec4 t = texture2D(map, vUv);
+          if (t.a < .5) discard;
+          float gold = smoothstep(.12, .42, min(t.r, t.g * 1.25) - t.b);
+          float r = length(vPos) / radius;
+          float warm = exp(-dot(vPos - lamp, vPos - lamp) / 7.0);
+          float a = atan(vPos.y, vPos.x);
+          float sweep = pow(max(0.0, cos(a - time * .75)), 40.0) * smoothstep(.42, .5, r);
+          float spot = exp(-dot(vPos - turn, vPos - turn) / .75) * (.8 + .2 * sin(time * 3.4));
+          float ring = exp(-pow((r - fract(1.0 - burst)) * 11.0, 2.0)) * burst;
+          vec3 c = t.rgb * vec3(1.0, .82, .56) * warm * (.22 + gold * .3)
+                 + vec3(1.0, .86, .52) * gold * sweep * .8
+                 + (t.rgb * .6 + .4) * turnColor * spot
+                 + vec3(1.0, .8, .45) * ring * (.25 + gold * .6);
+          gl_FragColor = vec4(c, 1.0);
+        }`
+    });
+    return glow;
+  }
+  let burstLevel = 0;
+  function animateGlow(dt, now, still) {
+    if (!glow || !boardTex) return;
+    // il lampo dei dadi o di uno spicchio diventa un'onda che attraversa il tabellone
+    if (flash.intensity > 1.9 && burstLevel < .1) burstLevel = 1;
+    burstLevel = Math.max(0, burstLevel - dt / .9);
+    const u = glow.uniforms;
+    u.burst.value = still ? 0 : burstLevel;
+    u.time.value = still ? 0 : now;
+    u.lamp.value.set(Math.cos(now * .35) * 2.6 + aimX * 2, Math.sin(now * .35) * 2.6 - aimZ * 2);
+    if (still) u.lamp.value.set(-2, 2);
+    const i = last ? last[1] || 0 : 0, pawn = pawns[i];
+    if (pawn) {
+      // coordinate del disco: x come il mondo, y invertita rispetto a z
+      u.turn.value.set(pawn.group.position.x, -pawn.group.position.z);
+      u.turnColor.value.set(pawn.color);
+    }
+    if (ringMat) ringMat.opacity = still ? 1 : .65 + .35 * Math.sin(now * 2.6);
+  }
+  function buildPaintedBoard(list) {
+    if (!boardTex) {
+      boardTex = new THREE.TextureLoader().load('./img/board-wow.webp');
+      boardTex.encoding = THREE.sRGBEncoding; boardTex.anisotropy = 8; boardTex.userData.keep = true;
+    }
+    mesh(cyl(BOARD_R - .02, BOARD_R + .06, .42, 160), walnutMat(2, 0x8a7060), 0, TOP - .225);
+    const flatDisc = (material, y) => {
+      const m = new THREE.Mesh(new THREE.CircleGeometry(BOARD_R, 160), material);
+      m.rotation.x = -Math.PI / 2; m.position.y = y; statics.add(m); return m;
+    };
+    // colori fedeli all'immagine (luci già dipinte), ombre su un velo separato
+    flatDisc(new THREE.MeshBasicMaterial({ map: boardTex, transparent: true, alphaTest: .5, toneMapped: false }), TOP);
+    flatDisc(new THREE.ShadowMaterial({ opacity: .28, depthWrite: false }), TOP + .002).receiveShadow = true;
+    flatDisc(boardGlow(), TOP + .004).renderOrder = 2;
+    ringMat = new THREE.MeshBasicMaterial({ color: 0xffd77a, toneMapped: false, transparent: true });
+    list.forEach((sp, i) => {
+      heights[i] = TOP;
+      if (!sp.isHq) return;
+      const r = px(711);
+      const o = new THREE.Mesh(new THREE.TorusGeometry(px(50), .04, 10, 48), ringMat);
+      o.position.set(Math.cos(sp.angle) * r, TOP + .03, Math.sin(sp.angle) * r); o.rotation.x = Math.PI / 2; statics.add(o);
+    });
+    const hint = decal(1.7, .32, keep('hint', () => tex(512, 96, x => {
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '700 58px system-ui, sans-serif';
+      x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 8; x.fillStyle = '#f4ecd6'; x.fillText('Tocca i dadi', 256, 48);
+    })));
+    hint.rotation.x = -Math.PI / 2; hint.position.set(0, TOP + .012, px(285));
+  }
+
+  // fino a 4 giocatori si usano le targhette dipinte (basso, alto, sinistra, destra)
+  const SLOTS = { 1: [0], 2: [0, 2], 3: [0, 1, 2], 4: [0, 1, 2, 3] };
+  function engraving(text, flip) {
+    const S = 1024, k = S / 2 / CROWN_R, R = px(423) * k;
+    return tex(S, S, x => {
+      x.translate(S / 2, S / 2);
+      let size = 34;
+      x.font = `700 ${size}px Georgia, serif`;
+      while (x.measureText(text).width > .95 * R && size > 18) x.font = `700 ${--size}px Georgia, serif`;
+      const total = x.measureText(text).width;
+      let run = 0;
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      for (const ch of text) {
+        const w = x.measureText(ch).width, off = (run + w / 2 - total / 2) / R;
+        const a = flip ? Math.PI / 2 + off : Math.PI / 2 - off;
+        x.save(); x.translate(Math.cos(a) * R, Math.sin(a) * R); x.rotate(a + (flip ? Math.PI / 2 : -Math.PI / 2));
+        x.fillStyle = '#2b1903'; x.fillText(ch, 0, 0); x.restore(); run += w;
+      }
+    });
+  }
+  function buildSeats(players) {
+    if (tray) { dispose(tray); statics.remove(tray); }
+    tray = new THREE.Group(); statics.add(tray); seats = [];
+    const brass = brassPBR(), sweep = 1.15;
+    SLOTS[Math.max(1, players.length)].forEach((slot, i) => {
+      const at = Math.PI / 2 + slot * Math.PI / 2;
+      const face = new THREE.Mesh(new THREE.CircleGeometry(CROWN_R, 96),
+        new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false }));
+      face.rotation.set(-Math.PI / 2, 0, Math.PI / 2 - at); face.position.y = TOP + .008 + i * .001; tray.add(face);
+      // i sei fori dipinti: uno ogni 9 gradi, raggio 514 px
+      const coins = ORDER.map((key, d) => {
+        const a = at + (d - 2.5) * (9.05 * Math.PI / 180);
+        const coin = polar(mesh(cyl(px(24), px(26), .08, 32), mat(PAINT[key], { roughness: .28, metalness: .45 }), 0, 0, 0, tray), a, px(514), TOP + .04);
+        const rim = mesh(new THREE.TorusGeometry(px(20), .012, 8, 32), brass, 0, .042, 0, coin); rim.rotation.x = Math.PI / 2;
+        return { key, coin };
+      });
+      const glow = polar(mesh(new THREE.TorusGeometry(px(366), .03, 10, 64, sweep),
+        new THREE.MeshBasicMaterial({ color: 0xffc56e, toneMapped: false }), 0, 0, 0, tray), 0, 0, TOP + .03);
+      const halo = new THREE.Mesh(new THREE.TorusGeometry(px(366), .12, 10, 64, sweep),
+        new THREE.MeshBasicMaterial({ color: 0xff9a26, transparent: true, opacity: .22, blending: THREE.AdditiveBlending, depthWrite: false }));
+      glow.rotation.x = Math.PI / 2; glow.rotation.z = at - sweep / 2; glow.visible = false; glow.castShadow = false; glow.add(halo);
+      seats.push({ at, slot, face, coins, glow, halo, label: '' });
+    });
   }
 
   function studio(r, target) {
@@ -613,50 +726,6 @@ window.Board3D = (() => {
           float pulse = 0.75 + 0.25 * sin(uTime * 3.5);
           float a = fres * uIntensity * pulse;
           gl_FragColor = vec4(uColor * (0.6 + fres), a);
-        }`
-    });
-    shaderUniforms.push(m.uniforms);
-    return m;
-  }
-
-  /** Iridescenza / holo per cornice avatar e dettagli */
-  function holoMat(hex = '#88ccff') {
-    const base = col(hex);
-    const m = new THREE.ShaderMaterial({
-      transparent: true,
-      side: THREE.DoubleSide,
-      uniforms: {
-        uTime: { value: 0 },
-        uBase: { value: new THREE.Vector3(base.r, base.g, base.b) }
-      },
-      vertexShader: `
-        varying vec2 vUv;
-        varying vec3 vNormal;
-        varying vec3 vView;
-        void main() {
-          vUv = uv;
-          vec4 mv = modelViewMatrix * vec4(position, 1.0);
-          vNormal = normalize(normalMatrix * normal);
-          vView = normalize(-mv.xyz);
-          gl_Position = projectionMatrix * mv;
-        }`,
-      fragmentShader: `
-        uniform float uTime;
-        uniform vec3 uBase;
-        varying vec2 vUv;
-        varying vec3 vNormal;
-        varying vec3 vView;
-        // pseudo rainbow da angolo di vista
-        vec3 irid(float t) {
-          return 0.5 + 0.5 * cos(6.28318 * (t + vec3(0.0, 0.33, 0.67)));
-        }
-        void main() {
-          float fres = pow(1.0 - max(dot(normalize(vNormal), normalize(vView)), 0.0), 1.6);
-          float band = sin(vUv.x * 12.0 + vUv.y * 8.0 + uTime * 1.6) * 0.5 + 0.5;
-          vec3 rainbow = irid(band * 0.35 + fres * 0.5 + uTime * 0.08);
-          vec3 col = mix(uBase, rainbow, 0.55 + fres * 0.35);
-          float a = 0.55 + fres * 0.4;
-          gl_FragColor = vec4(col, a);
         }`
     });
     shaderUniforms.push(m.uniforms);
@@ -909,53 +978,26 @@ window.Board3D = (() => {
     } catch (_) { return null; }
   }
 
-  /** Pedina avatar: disco foto + anello colore + base animabile */
+  /** Pedina con foto: medaglione in cornice sopra un piedino di noce */
   function makeAvatarPawn(color, photo) {
     const group = new THREE.Group(); pivot.add(group);
     const body = new THREE.Group(); group.add(body);
-    // base colorata
-    mesh(cyl(.38, .42, .08, 32), enamel(color, scene), 0, .04, 0, body);
-    // bordo dorato
-    const rim = mesh(new THREE.TorusGeometry(.4, .04, 8, 40), gold(), 0, .1, 0, body);
-    rim.rotation.x = Math.PI / 2;
-    // disco foto (sopra)
-    const tex = photoTexture(photo);
-    const faceMat = tex
-      ? new THREE.MeshStandardMaterial({ map: tex, roughness: 0.45, metalness: 0.05 })
-      : enamel(color, scene);
-    const face = mesh(new THREE.CircleGeometry(.34, 48), faceMat, 0, .12, 0, body);
-    face.rotation.x = -Math.PI / 2;
-    // leggero stand
-    mesh(cyl(.12, .16, .18, 16), mat('#1a1a1a', { roughness: .7 }), 0, .2, 0, body);
-    let upright = null;
-    let portrait = null;
-    // foto verticale (billboard verso camera)
-    if (tex) {
-      portrait = new THREE.Group();
-      body.add(portrait);
-      portrait.position.set(0, .48, 0);
-      upright = new THREE.Mesh(
-        new THREE.PlaneGeometry(.55, .55),
-        new THREE.MeshStandardMaterial({ map: tex, roughness: 0.4, metalness: 0.05, side: THREE.DoubleSide })
-      );
-      upright.castShadow = true;
-      portrait.add(upright);
-      // cornice olografica (shader iridescente)
-      const frame = new THREE.Mesh(new THREE.PlaneGeometry(.64, .64), holoMat(color));
-      frame.position.z = -0.012;
-      portrait.add(frame);
-      // alone soft dietro la foto
-      const halo = new THREE.Mesh(new THREE.CircleGeometry(.4, 32), fresnelRingMat(color));
-      halo.position.z = -0.02;
-      portrait.add(halo);
-    }
-    body.scale.setScalar(.9);
-    // anello attivo con shader Fresnel
-    const ring = mesh(new THREE.TorusGeometry(.43, .05, 12, 64), fresnelRingMat(GOLD), 0, .04, 0, group);
+    base(body, enamel(color, scene));
+    mesh(cyl(.09, .17, .3, 24), walnutMat(1), 0, .25, 0, body);
+    const portrait = new THREE.Group(); portrait.position.y = .86; body.add(portrait);
+    const map = photoTexture(photo);
+    // colori della foto fedeli: non risente di luci e correzione tono
+    const face = new THREE.Mesh(new THREE.CircleGeometry(.46, 64), new THREE.MeshBasicMaterial({ map, toneMapped: false }));
+    face.position.z = .045; portrait.add(face);
+    const disc = mesh(cyl(.5, .5, .08, 64), enamel(color, scene), 0, 0, 0, portrait); disc.rotation.x = Math.PI / 2;
+    mesh(new THREE.TorusGeometry(.49, .055, 16, 64), gold(), 0, 0, .045, portrait);
+    shine(body, scene);
+    blob(1.35, group).position.set(.1, .006, .06);
+    const ring = mesh(new THREE.TorusGeometry(.5, .05, 12, 64), fresnelRingMat(GOLD), 0, .04, 0, group);
     ring.rotation.x = Math.PI / 2;
     ring.visible = false;
     return {
-      group, body, ring, portrait, upright, color, photo,
+      group, body, ring, portrait, color, photo,
       token: 'avatar', isAvatar: true,
       from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, placed: false,
       phase: Math.random() * Math.PI * 2
@@ -987,7 +1029,7 @@ window.Board3D = (() => {
     players.forEach((pl, i) => {
       const token = pl.token ?? i;
       const photo = pl.photo || null;
-      const photoKey = photo ? photo.slice(0, 48) : '';
+      const photoKey = photo || ''; // intera: l'inizio di due JPEG è identico
       if (!pawns[i] || pawns[i].color !== pl.color || pawns[i].token !== token || pawns[i].photoKey !== photoKey) {
         if (pawns[i]) pivot.remove(pawns[i].group);
         pawns[i] = makePawn(pl.color, token, photo);
@@ -998,7 +1040,7 @@ window.Board3D = (() => {
       const mates = players.map((q, j) => j).filter(j => at(players[j]) === idx);
       // fino a 6 sulla stessa casella: due file affiancate
       const k = mates.indexOf(i), crowd = mates.length > 2, rows = Math.ceil(mates.length / 2);
-      const r = (R0 + R1) / 2 + (crowd ? (Math.floor(k / 2) - (rows - 1) / 2) * .48 : (k - (mates.length - 1) / 2) * .6);
+      const r = px(805) + (crowd ? (Math.floor(k / 2) - (rows - 1) / 2) * .36 : (k - (mates.length - 1) / 2) * .45);
       const side = crowd ? (k % 2 ? .18 : -.18) : 0;
       p.group.scale.setScalar(crowd ? .7 : 1);
       const to = new THREE.Vector3(Math.cos(a) * r - Math.sin(a) * side, heights[idx] + .03, Math.sin(a) * r + Math.cos(a) * side);
@@ -1013,7 +1055,7 @@ window.Board3D = (() => {
     if (!renderer) return Promise.resolve();
     const axis = () => new THREE.Vector3(Math.random() - .5, Math.random() - .5, Math.random() - .5).normalize();
     return new Promise(done => {
-      const me = rolling = { t: 0, done, d: [v1, v2].map((v, i) => ({ end: restQuat(v, (Math.random() - .5) * .5), axis: axis(), x: i ? .78 : -.78 })) };
+      const me = rolling = { t: 0, done, d: [v1, v2].map((v, i) => ({ end: restQuat(v, (Math.random() - .5) * .5), axis: axis(), x: i ? 1.5 : -1.5 })) };
       // se la scheda non disegna, il gioco continua lo stesso
       setTimeout(() => { if (rolling === me) { me.d.forEach((o, i) => { die[i].quaternion.copy(o.end); die[i].position.set(o.x, .58, .1); }); rolling = null; } done(); }, 1600);
     });
@@ -1050,6 +1092,7 @@ window.Board3D = (() => {
         d *= Math.max(Math.max(...xs), (top - low) / 2) / .99;
       }
       camera.position.copy(dir).multiplyScalar(d); camera.position.z += mid; camera.lookAt(0, 0, mid); camera.updateProjectionMatrix();
+      camBase = { pos: camera.position.clone(), look: new THREE.Vector3(0, 0, mid) };
     }
     if (tray) {
       tray.rotation.y += (trayTarget - tray.rotation.y) * Math.min(1, dt * 5);
@@ -1106,21 +1149,8 @@ window.Board3D = (() => {
       p.body.position.y = Math.sin(ph) * bobAmp;
       p.body.rotation.z = Math.sin(ph * 0.7) * swayAmp * 0.35;
       p.body.rotation.x = Math.cos(ph * 0.55) * swayAmp * 0.2;
-      // avatar: ritratto guarda verso la camera (billboard Y)
-      if (p.portrait && camera) {
-        const wx = p.group.position.x;
-        const wz = p.group.position.z;
-        // direzione camera nello spazio mondo → locale (pivot può ruotare)
-        const camDir = new THREE.Vector3().subVectors(camera.position, p.group.getWorldPosition(new THREE.Vector3()));
-        // inverti rotazione pivot per spazio locale
-        const inv = new THREE.Matrix4().copy(pivot.matrixWorld).invert();
-        camDir.applyMatrix4(inv);
-        const ang = Math.atan2(camDir.x, camDir.z);
-        p.portrait.rotation.y = ang - p.group.rotation.y;
-        // leggero “respiro” della foto
-        const s = 1 + Math.sin(ph * 1.2) * 0.03;
-        p.portrait.scale.set(s, s, 1);
-      }
+      // il medaglione guarda sempre la camera, anche se il tabellone è ruotato
+      if (p.portrait && camera) p.portrait.quaternion.copy(p.body.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(camera.quaternion));
       // anello attivo: pulsa e gira
       if (p.ring) {
         if (p.ring.visible) {
@@ -1139,7 +1169,122 @@ window.Board3D = (() => {
       v.m.material.opacity = Math.max(0, 1 - v.t);
       if (v.t >= 1) { pivot.remove(v.m); v.m.geometry.dispose(); v.m.material.dispose(); waves.splice(i, 1); }
     }
+    animateGlow(dt, now, reduceMotion);
+    runFlights(dt);
+    runCine();
     renderer.render(scene, camera);
   }
-  return { build, update, roll, thumb, names: NAMES, setIdle, attachTo };
+  /* ── Transizioni: volo iniziale, casella che diventa carta, gettone nel foro, orbita di vittoria ── */
+  let cine = null, camBase = null, mutedUntil = 0;
+  const flights = [];
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  function play(ms, step, clean) {
+    endCine();
+    if (!renderer || !camBase || calm() || !host?.clientWidth) return Promise.resolve();
+    return new Promise(done => {
+      const me = cine = { t0: null, ms, step, clean, done };
+      // se la scheda non disegna, il gioco continua lo stesso
+      me.guard = setTimeout(() => { if (cine === me) endCine(); }, ms + 1500);
+    });
+  }
+  function endCine() {
+    const c = cine;
+    if (!c) return;
+    cine = null; clearTimeout(c.guard); c.clean?.();
+    if (camBase) { camera.position.copy(camBase.pos); camera.lookAt(camBase.look); }
+    c.done();
+  }
+  // un tocco salta l'animazione senza lanciare i dadi per sbaglio
+  document.addEventListener('pointerdown', () => { if (cine) { mutedUntil = performance.now() + 600; endCine(); } }, true);
+
+  function runCine() {
+    if (!cine) return;
+    const now = performance.now();
+    if (cine.t0 === null) cine.t0 = now;
+    const t = Math.min(1, (now - cine.t0) / cine.ms);
+    cine.step(t);
+    if (t === 1) endCine();
+  }
+
+  function intro() {
+    const spin = pivot?.rotation.y || 0;
+    return play(2500, t => {
+      const e = ease(t);
+      const high = new THREE.Vector3(0, camBase.pos.length() * 1.55, .05);
+      camera.position.lerpVectors(high, camBase.pos, e);
+      camera.lookAt(new THREE.Vector3().lerp(camBase.look, e));
+      pivot.rotation.y = spin - (1 - e) * 2.4;
+    }, () => { pivot.rotation.y = spin; });
+  }
+
+  function orbit(i) {
+    const pawn = pawns[i];
+    if (!pawn) return Promise.resolve();
+    return play(3200, t => {
+      const target = pawn.group.getWorldPosition(new THREE.Vector3());
+      const a0 = Math.atan2(target.z, target.x), a = a0 - .9 + ease(t) * 4.2;
+      const want = new THREE.Vector3(target.x + Math.cos(a) * 6.4, 5.4, target.z + Math.sin(a) * 6.4);
+      const k = ease(Math.min(1, t * 3));
+      camera.position.lerpVectors(camBase.pos, want, k);
+      camera.lookAt(new THREE.Vector3().lerpVectors(camBase.look, target.setY(.5), k));
+    });
+  }
+
+  function lift(i, name, color) {
+    const pawn = pawns[i];
+    if (!pawn) return Promise.resolve();
+    const face = tex(384, 540, x => {
+      x.fillStyle = color; x.fillRect(0, 0, 384, 540);
+      x.strokeStyle = '#e6c77a'; x.lineWidth = 14; x.strokeRect(18, 18, 348, 504); x.lineWidth = 3; x.strokeRect(38, 38, 308, 464);
+      x.fillStyle = '#fff8e6'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      let size = 56; x.font = `700 ${size}px Georgia, serif`;
+      while (x.measureText(name).width > 290) x.font = `700 ${--size}px Georgia, serif`;
+      x.fillText(name, 192, 270);
+    });
+    const flatMat = o => new THREE.MeshBasicMaterial({ toneMapped: false, depthTest: false, ...o });
+    const edge = flatMat({ color: 0x8a6a2c }), back = flatMat({ color: col(color) });
+    const card = new THREE.Mesh(new THREE.BoxGeometry(1, .02, 1.4), [edge, edge, flatMat({ map: face }), back, edge, edge]);
+    card.renderOrder = 30; scene.add(card);
+    const from = pawn.group.getWorldPosition(new THREE.Vector3()).setY(.2);
+    return play(750, t => {
+      const e = ease(t);
+      const dist = camera.position.distanceTo(camBase.look) * .45;
+      const to = camBase.look.clone().sub(camera.position).normalize().multiplyScalar(dist).add(camera.position);
+      card.position.lerpVectors(from, to, e); card.position.y += Math.sin(t * Math.PI) * .8;
+      const facing = camera.quaternion.clone().multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2));
+      card.quaternion.identity().slerp(facing, e)
+        .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), e * Math.PI * 2));
+      card.scale.setScalar(.45 + e * 1.9);
+    }, () => { scene.remove(card); card.geometry.dispose(); face.dispose(); edge.dispose(); back.dispose(); card.material[2].dispose(); });
+  }
+
+  function flyCoin(slot, c, pawn) {
+    c.flying = true; c.coin.visible = false;
+    const m = new THREE.Mesh(c.coin.geometry.clone(), c.coin.material.clone());
+    m.visible = false; m.renderOrder = 25; pivot.add(m);
+    flights.push({ m, c, pawn, t: 0 });
+  }
+  function runFlights(dt) {
+    if (!flights.length || document.querySelector('.wow-layer')) return;
+    for (let i = flights.length - 1; i >= 0; i--) {
+      const f = flights[i];
+      f.t = Math.min(1, f.t + dt / 1.1);
+      if (!f.c.coin.parent || !f.pawn.group.parent) f.t = 1;
+      const from = f.pawn.group.position.clone(); from.y += 1.4;
+      const to = pivot.worldToLocal(f.c.coin.getWorldPosition(new THREE.Vector3()));
+      const e = ease(f.t);
+      f.m.visible = true;
+      f.m.position.lerpVectors(from, to, e); f.m.position.y += Math.sin(f.t * Math.PI) * 2.4;
+      f.m.rotation.x = (1 - e) * Math.PI * 6;
+      f.m.scale.setScalar(1 + Math.sin(f.t * Math.PI) * 2.2);
+      if (f.t === 1) {
+        f.c.flying = false; f.c.coin.visible = true;
+        flash.intensity = 2.6; wave(to, 0xffd77a, 3.5);
+        pivot.remove(f.m); f.m.geometry.dispose(); f.m.material.dispose(); flights.splice(i, 1);
+      }
+    }
+  }
+  return { build, update, roll, thumb, names: NAMES, setIdle, attachTo, intro, orbit, lift };
 })();
