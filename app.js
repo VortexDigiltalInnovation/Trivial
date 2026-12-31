@@ -3375,7 +3375,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_VERSION = '13.1.0';
+    const APP_VERSION = '13.2.0';
     const APP_BUILD = 'v' + APP_VERSION;
     function detectDevice() {
       return detectDeviceMod();
@@ -3905,7 +3905,8 @@ function importQuestions(parsed, mode, packOpts = {}) {
 
     // —— Seed pack ufficiali in libreria (una volta) ——
     (async function seedOfficialPacks() {
-      if (localStorage.getItem('orbita_packs_seeded') === '1') {
+      const seeded = localStorage.getItem('orbita_packs_seeded');
+      if (seeded === '2') {
         renderPackLibrary();
         return;
       }
@@ -3914,8 +3915,13 @@ function importQuestions(parsed, mode, packOpts = {}) {
         './packs/cartoni_anime.sophia-pack.json',
         './packs/sport.sophia-pack.json',
         './packs/italia.sophia-pack.json',
+        './packs/disney_e_pixar.sophia-pack.json',
+        './packs/musica_italiana.sophia-pack.json',
+        './packs/cucina_e_sapori.sophia-pack.json',
+        './packs/animali_e_natura.sophia-pack.json',
+        './packs/misteri_e_leggende.sophia-pack.json',
       ];
-      for (const url of files) {
+      for (const url of seeded === '1' ? files.slice(-5) : files) {
         try {
           const res = await fetch(url, { cache: 'no-store' });
           if (!res.ok) continue;
@@ -3924,7 +3930,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
           savePackToLibrary({ ...pack, questions: mapped, id: 'official_' + (pack.name || url).toLowerCase().replace(/[^\w]+/g, '_').slice(0, 40) });
         } catch (_) {}
       }
-      localStorage.setItem('orbita_packs_seeded', '1');
+      localStorage.setItem('orbita_packs_seeded', '2');
       renderPackLibrary();
     })();
 

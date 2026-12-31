@@ -1,0 +1,191 @@
+{
+ "format": "sophia-pack-v1",
+ "name": "Disney e Pixar",
+ "author": "Sophia Official",
+ "version": "1.0",
+ "description": "Disney e Pixar: 12 domande sulle sei categorie.",
+ "createdAt": "2026-12-31",
+ "questionCount": 12,
+ "questions": [
+  {
+   "id": "disney_e_pixar_00",
+   "categoria": "Geografia",
+   "difficolta": "ragazzi",
+   "domanda": "In quale paese è ambientato «Coco»?",
+   "opzioni": [
+    "Spagna",
+    "Cuba",
+    "Perù",
+    "Messico"
+   ],
+   "risposta_corretta": "Messico",
+   "gruppo": "disney_e_pixar_00",
+   "spiegazione": "La storia ruota attorno al Día de Muertos."
+  },
+  {
+   "id": "disney_e_pixar_01",
+   "categoria": "Geografia",
+   "difficolta": "adulti",
+   "domanda": "«Ribelle - The Brave» è ambientato in quale terra?",
+   "opzioni": [
+    "Galles",
+    "Scozia",
+    "Islanda",
+    "Norvegia"
+   ],
+   "risposta_corretta": "Scozia",
+   "gruppo": "disney_e_pixar_01",
+   "spiegazione": "Merida è una principessa scozzese."
+  },
+  {
+   "id": "disney_e_pixar_02",
+   "categoria": "Storia",
+   "difficolta": "ragazzi",
+   "domanda": "In che anno uscì «Biancaneve e i sette nani»?",
+   "opzioni": [
+    "1950",
+    "1937",
+    "1928",
+    "1945"
+   ],
+   "risposta_corretta": "1937",
+   "gruppo": "disney_e_pixar_02",
+   "spiegazione": "Fu il primo lungometraggio animato Disney."
+  },
+  {
+   "id": "disney_e_pixar_03",
+   "categoria": "Storia",
+   "difficolta": "adulti",
+   "domanda": "Quale fu il primo lungometraggio Pixar?",
+   "opzioni": [
+    "Monsters & Co.",
+    "Toy Story",
+    "A Bug's Life",
+    "Alla ricerca di Nemo"
+   ],
+   "risposta_corretta": "Toy Story",
+   "gruppo": "disney_e_pixar_03",
+   "spiegazione": "Uscì nel 1995."
+  },
+  {
+   "id": "disney_e_pixar_04",
+   "categoria": "Scienza",
+   "difficolta": "ragazzi",
+   "domanda": "In «Nemo», di che specie è il protagonista?",
+   "opzioni": [
+    "Pesce pagliaccio",
+    "Pesce angelo",
+    "Pesce chirurgo",
+    "Pesce palla"
+   ],
+   "risposta_corretta": "Pesce pagliaccio",
+   "gruppo": "disney_e_pixar_04",
+   "spiegazione": "Dory invece è un pesce chirurgo."
+  },
+  {
+   "id": "disney_e_pixar_05",
+   "categoria": "Scienza",
+   "difficolta": "adulti",
+   "domanda": "In «Up», che cosa solleva in volo la casa?",
+   "opzioni": [
+    "Un tornado",
+    "Aquiloni",
+    "Palloncini",
+    "Un dirigibile"
+   ],
+   "risposta_corretta": "Palloncini",
+   "gruppo": "disney_e_pixar_05",
+   "spiegazione": "Carl era un venditore di palloncini."
+  },
+  {
+   "id": "disney_e_pixar_06",
+   "categoria": "Arte",
+   "difficolta": "ragazzi",
+   "domanda": "Chi è il celebre topo disegnato da Disney nel 1928?",
+   "opzioni": [
+    "Remy",
+    "Speedy Gonzales",
+    "Jerry",
+    "Topolino"
+   ],
+   "risposta_corretta": "Topolino",
+   "gruppo": "disney_e_pixar_06",
+   "spiegazione": "Debuttò al cinema con «Steamboat Willie»."
+  },
+  {
+   "id": "disney_e_pixar_07",
+   "categoria": "Arte",
+   "difficolta": "adulti",
+   "domanda": "In «Ratatouille», che cosa sogna di diventare Remy?",
+   "opzioni": [
+    "Chef",
+    "Musicista",
+    "Pittore",
+    "Scrittore"
+   ],
+   "risposta_corretta": "Chef",
+   "gruppo": "disney_e_pixar_07",
+   "spiegazione": "Cucina di nascosto in un ristorante di Parigi."
+  },
+  {
+   "id": "disney_e_pixar_08",
+   "categoria": "Sport",
+   "difficolta": "ragazzi",
+   "domanda": "In «Cars», che cosa fa di mestiere Saetta McQueen?",
+   "opzioni": [
+    "Il carro attrezzi",
+    "Il poliziotto",
+    "Il pilota da corsa",
+    "Il pompiere"
+   ],
+   "risposta_corretta": "Il pilota da corsa",
+   "gruppo": "disney_e_pixar_08",
+   "spiegazione": "Sogna di vincere la Piston Cup."
+  },
+  {
+   "id": "disney_e_pixar_09",
+   "categoria": "Sport",
+   "difficolta": "adulti",
+   "domanda": "Quale sport pratica Luca Paguro nella gara finale di «Luca»?",
+   "opzioni": [
+    "Una regata",
+    "Una partita di calcio",
+    "Una maratona",
+    "Un triathlon"
+   ],
+   "risposta_corretta": "Un triathlon",
+   "gruppo": "disney_e_pixar_09",
+   "spiegazione": "Le prove sono nuoto, pasta e bicicletta."
+  },
+  {
+   "id": "disney_e_pixar_10",
+   "categoria": "Intrattenimento",
+   "difficolta": "ragazzi",
+   "domanda": "Come si chiama il cowboy di «Toy Story»?",
+   "opzioni": [
+    "Slinky",
+    "Buzz",
+    "Rex",
+    "Woody"
+   ],
+   "risposta_corretta": "Woody",
+   "gruppo": "disney_e_pixar_10",
+   "spiegazione": "Buzz è lo space ranger."
+  },
+  {
+   "id": "disney_e_pixar_11",
+   "categoria": "Intrattenimento",
+   "difficolta": "adulti",
+   "domanda": "In «Frozen», come si chiama il pupazzo di neve?",
+   "opzioni": [
+    "Sven",
+    "Hans",
+    "Olaf",
+    "Kristoff"
+   ],
+   "risposta_corretta": "Olaf",
+   "gruppo": "disney_e_pixar_11",
+   "spiegazione": "Ama i caldi abbracci."
+  }
+ ]
+}

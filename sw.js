@@ -1,5 +1,5 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v13-01';
+const SW_VERSION = 'sophia-v13-02';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
@@ -29,6 +29,11 @@ const ASSETS = [
   './packs/cartoni_anime.sophia-pack.json',
   './packs/sport.sophia-pack.json',
   './packs/italia.sophia-pack.json',
+  './packs/disney_e_pixar.sophia-pack.json',
+  './packs/musica_italiana.sophia-pack.json',
+  './packs/cucina_e_sapori.sophia-pack.json',
+  './packs/animali_e_natura.sophia-pack.json',
+  './packs/misteri_e_leggende.sophia-pack.json',
   './src/game/daily.js',
   './src/game/adaptive.js',
   './src/data/packs.js',
