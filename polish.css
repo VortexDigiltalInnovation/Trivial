@@ -926,3 +926,10 @@ body.lobby-live:not(.light) .lobby-glass :is(.title,.sub,.lobby-kicker,label,.ct
 body.lobby-live:not(.light) .lobby-glass .title{background:none}
 body.lobby-live:not(.light) .lobby-glass input::placeholder{color:#c3cbe0;-webkit-text-fill-color:#c3cbe0;opacity:1}
 body.light.lobby-live .lobby-glass{background:#fbf7ee}
+
+/* v13.0: copertina illustrata dell'album */
+#albumCover:not(.hidden){display:block;width:min(100%,46vh,440px);margin:0 auto;padding:0;min-height:0;height:auto;aspect-ratio:auto;background:none;border:0;border-radius:10px}
+#albumCover .album-cover-img{display:block;width:100%;height:auto;border-radius:10px}
+#albumCover .album-cover-inner{padding:8px 0 0}
+#albumCover .album-cover-progress{margin:0}
+body.light #albumCover :is(.album-cover-progress,.album-cover-hint){color:#1d2440}
