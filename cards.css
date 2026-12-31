@@ -11,7 +11,7 @@
 .tc-foil{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:.18;background:linear-gradient(115deg,transparent 30%,#0ff calc(var(--mx,40%) - 8%),#f0f var(--mx,50%),#ff0 calc(var(--mx,60%) + 8%),transparent 75%)}
 .tcard.holo-active .tc-foil{opacity:.5}
 .tcard.locked{background:#201c4d;border:4px solid #4a4482;justify-content:flex-end;box-shadow:inset 0 0 0 2px #14112e;cursor:default}
-.tc-back{position:absolute;inset:22% 20% 26%;width:60%;height:52%;opacity:.18}
+.tcard .tc-back{position:absolute;inset:22% 20% 26%;width:60%;height:52%;opacity:.18}
 .tc-zoom{border:0;border-radius:18px;padding:16px;width:min(88vw,340px);max-height:92vh;background:#1d1a45;color:#fff;text-align:center}
 .tc-zoom::backdrop{background:#000c}
 .tc-zoom .tcard{width:min(100%,250px);margin:0 auto}
@@ -20,34 +20,30 @@
 @media (prefers-reduced-motion:reduce){.tcard{transform:none;transition:none}}
 
 
-/* FIX v13.4: retro carta leggibile su WebView/Android durante il flip */
-#tradingCard .tc-flipper {
-  position: relative;
-  width: 100%;
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
-  isolation: isolate;
-}
+/* Flip carta domanda/risposta.
+   Il cambio faccia usa opacity a metà giro: su WebView/Android backface-visibility
+   da sola lascia il fronte visibile e specchiato. */
+#tradingCard .tc-flipper { position: relative; width: 100%; }
 #tradingCard .tc-face {
-  position: relative;
   width: 100%;
-  backface-visibility: hidden !important;
-  -webkit-backface-visibility: hidden !important;
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: opacity 0s linear .34s;
 }
-#tradingCard .tc-front {
-  transform: rotateY(0deg) translateZ(0.1px);
-  z-index: 2;
-}
+#tradingCard .tc-front { position: relative; z-index: 2; opacity: 1; }
 #tradingCard .tc-back {
   position: absolute;
   inset: 0;
-  transform: rotateY(180deg) translateZ(0.1px);
-  -webkit-transform: rotateY(180deg) translateZ(0.1px);
-  z-index: 1;
-}
-#tradingCard.is-flipped .tc-flipper {
   transform: rotateY(180deg);
-  -webkit-transform: rotateY(180deg);
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
 }
+#tradingCard.is-flipped .tc-flipper { transform: rotateY(180deg); }
+#tradingCard.is-flipped .tc-front { opacity: 0; pointer-events: none; }
+#tradingCard.is-flipped .tc-back { opacity: 1; z-index: 3; pointer-events: auto; }
+/* carta nuova: torna subito sul fronte, senza mostrare il retro precedente */
+#tradingCard:not(.is-flipped) .tc-face,
+#tradingCard:not(.is-flipped) .tc-flipper { transition: none; }
+body.reduce-motion #tradingCard .tc-face { transition-delay: 0s; }
+body.reduce-motion #tradingCard .tc-flipper { transition: none; }

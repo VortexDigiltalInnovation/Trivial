@@ -1,5 +1,5 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v13-03';
+const SW_VERSION = 'sophia-v13-05';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
@@ -38,7 +38,7 @@ const ASSETS = [
   './src/game/adaptive.js',
   './src/data/packs.js',
   './polish.css?v=12',
-  './anim3d.css?v=2',
+  './anim3d.css?v=3',
   './gestures.js?v=1',
   './board3d.js?v=196',
   './vendor/three.min.js',
@@ -49,7 +49,7 @@ const ASSETS = [
   './img/laurel.svg',
   './img/board-wow.webp',
   './img/album-cover.webp',
-  './cards.css?v=1',
+  './cards.css?v=2',
   './img/cards/earth-africa-europe.svg',
   './img/cards/compass.svg',
   './img/cards/mountains.svg',

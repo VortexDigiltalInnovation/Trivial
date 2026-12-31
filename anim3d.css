@@ -567,29 +567,4 @@ EOF
   animation: none !important;
 }
 
-/* Reduced motion: niente rotazione 3D, mostra subito il retro */
-@media (prefers-reduced-motion: reduce) {
-  .tc-flipper {
-    transition: none !important;
-  }
-  .trading-card.is-flipped .tc-front {
-    display: none;
-  }
-  .trading-card.is-flipped .tc-back {
-    position: relative;
-    transform: none;
-  }
-}
-body.reduce-motion .tc-flipper {
-  transition: opacity 0.2s ease !important;
-}
-body.reduce-motion .trading-card.is-flipped .tc-flipper {
-  transform: none !important;
-}
-body.reduce-motion .trading-card.is-flipped .tc-front {
-  display: none;
-}
-body.reduce-motion .trading-card.is-flipped .tc-back {
-  position: relative;
-  transform: none;
-}
+/* Reduced motion: il cambio faccia senza rotazione animata è in cards.css */
