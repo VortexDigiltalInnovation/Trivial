@@ -4031,6 +4031,30 @@ function importQuestions(parsed, mode, packOpts = {}) {
       window.setDiceEnabled = setDiceEnabled;
     })();
     wireDiceCameraUI();
+    // Otto interazioni vere, legate allo stato della partita e con utilizzo singolo.
+    (() => {
+      const used = new Set();
+      const status = document.getElementById('siStatus');
+      const panel = document.getElementById('sophiaInteractions');
+      const lines = ['La tua cultura è brillante. Il tuo ego? Da illuminare ancora 😏','Sophia ha controllato le risposte: niente trucchi, solo neuroni!','Il tabellone ti osserva. E sta prendendo appunti…'];
+      const announceResult = msg => { if(status) status.textContent = msg; if(typeof showToast==='function') showToast(msg); };
+      panel?.querySelectorAll('[data-si]').forEach(btn => btn.addEventListener('click', () => {
+        const key=btn.dataset.si, cp=players[currentPlayerIdx];
+        if(!inMatch || !cp || cp.isBot){ announceResult('Avvia una partita e usa l’interazione nel tuo turno.'); return; }
+        if(used.has(key)){ announceResult('Questa interazione è già stata usata in questa partita.'); return; }
+        let msg='';
+        if(key==='event'){ const n=Math.random(); if(n<.5){cp.score+=15;msg='🎲 Evento positivo: +15 punti! Sophia oggi è di buon umore.';}else{cp.score=Math.max(0,cp.score-5);msg='🌪️ Imprevisto: -5 punti. Sophia dice: capita anche ai geni.';} }
+        if(key==='duel'){ const rivals=players.filter((p,i)=>i!==currentPlayerIdx&&!p.isBot); if(!rivals.length){msg='⚔️ La sfida richiede almeno un altro giocatore umano.';announceResult(msg);return;} const rival=rivals.sort((a,b)=>b.score-a.score)[0];const stake=Math.min(10,rival.score);rival.score-=stake;cp.score+=stake;msg=`⚔️ Duello vinto contro ${rival.name}: trasferiti ${stake} punti!`; }
+        if(key==='chest'){ const prize=[10,20,30,40][Math.floor(Math.random()*4)];cp.score+=prize;msg=`🧰 Scrigno aperto: dentro c’erano ${prize} punti e un biglietto: “Non spenderli tutti in cultura!”`; }
+        if(key==='wheel'){ const prize=[-10,0,15,25,40][Math.floor(Math.random()*5)];cp.score=Math.max(0,cp.score+prize);msg=prize>0?`🎡 La ruota premia: +${prize} punti!`:`🎡 La ruota gira… ${prize===0?'e non regala nulla.':'-10 punti! La fortuna ha preso una pausa.'}`; }
+        if(key==='trophy'){cp.score+=25;cp.trophies=(cp.trophies||0)+1;msg='🏆 Trofeo “Mente audace” conquistato: +25 punti!'; }
+        if(key==='move'){if(gameMode!=='board'){msg='🚀 Scatto pedina disponibile solo in modalità Tabellone.';announceResult(msg);return;}cp.boardPos=((cp.boardPos||0)+2)%BOARD_SIZE;renderBoardTokens();msg='🚀 Sophia ti fa avanzare di 2 caselle!';}
+        if(key==='timer'){timeLeft=Math.min(questionTime,timeLeft+10);const fill=document.getElementById('timerFill');if(fill)fill.style.transform=`scaleX(${Math.min(1,Math.max(0,timeLeft/questionTime))})`;msg='⏱️ +10 secondi di respiro. Anche i geni hanno bisogno di tempo!';}
+        if(key==='quip'){msg='😏 '+lines[Math.floor(Math.random()*lines.length)];try{announce(msg,{rate:1.08,pitch:1.18});}catch{}}
+        used.add(key);btn.disabled=true;renderPlayersStrip();saveGame();announceResult(msg);
+      }));
+      const launch=document.getElementById('launchGameBtn');launch?.addEventListener('click',()=>{used.clear();panel?.querySelectorAll('[data-si]').forEach(b=>b.disabled=false);if(status)status.textContent='Nuova partita: le 8 interazioni sono di nuovo disponibili.';});
+    })();
     registerSW();
     
     if (typeof renderHistory === 'function') renderHistory();

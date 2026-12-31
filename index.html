@@ -311,6 +311,16 @@
             <!-- nascosto: usato solo da codice / accessibilità -->
             <button type="button" id="rollDiceBtn" class="visually-hidden" tabindex="-1" aria-hidden="true">Lancia i dadi</button>
             <div class="tp-legend" id="tpLegend"></div>
+            <section class="sophia-interactions" id="sophiaInteractions" aria-label="Interazioni speciali">
+              <div class="si-head"><strong>✨ Eventi di Sophia</strong><small>8 interazioni bonus — una volta ciascuna a partita</small></div>
+              <div class="si-grid">
+                <button type="button" data-si="event">🎲 Evento sorpresa</button><button type="button" data-si="duel">⚔️ Sfida rivale</button>
+                <button type="button" data-si="chest">🧰 Scrigno</button><button type="button" data-si="wheel">🎡 Fortuna</button>
+                <button type="button" data-si="trophy">🏆 Trofeo</button><button type="button" data-si="move">🚀 Scatto pedina</button>
+                <button type="button" data-si="timer">⏱️ Tempo extra</button><button type="button" data-si="quip">😏 Battuta di Sophia</button>
+              </div>
+              <p class="si-status" id="siStatus" role="status">Le interazioni si attivano durante una partita.</p>
+            </section>
             <ul class="sym-key" aria-label="Legenda dei simboli">
               <li class="k-geo">🌍 Geografia</li><li class="k-sto">🏛️ Storia</li><li class="k-sci">🔬 Scienza</li><li class="k-art">🎨 Arte</li><li class="k-spo">⚽ Sport</li><li class="k-int">🎬 Spettacolo</li>
               <li>🎲 Tira ancora</li><li>🚀 Avanti di 1</li><li>⚠️ Trappola</li><li>❓ Jolly</li><li>🔀 Divisa</li><li class="k-sede">🟡 Disco oro: sede</li>
