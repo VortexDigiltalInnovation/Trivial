@@ -27,6 +27,7 @@ import {
   buildTokensHtml,
   buildHubWedgesHtml,
 } from './src/ui/board-svg.js';
+import { initThemes, applyTheme, toggleLight } from './src/ui/themes.js';
 import {
   loadQuizJson,
   pickQuestion as _pickQuestionFromMod,
@@ -1085,27 +1086,31 @@ async function botRollAndPlay() {
       requestAnimationFrame(loop);
     })();
 
-    // Theme & Sound
-    if (localStorage.getItem('orbita_theme') === 'light') document.body.classList.add('light');
-    document.getElementById('themeToggle').addEventListener('click', () => {
-      document.body.classList.toggle('light');
-      localStorage.setItem('orbita_theme', document.body.classList.contains('light') ? 'light' : 'dark');
-      const bar = getComputedStyle(document.body).getPropertyValue('--bg').trim();
-      if (bar) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bar);
-    });
+    // Theme & Sound (temi → initThemes più sotto)
+
     function syncSoundBtn() {
       const b = document.getElementById('soundToggle');
-      b.textContent = soundOn ? '🔊' : '🔇';
-      b.classList.toggle('muted-on', !soundOn);
+      if (b) {
+        b.textContent = soundOn ? '🔊' : '🔇';
+        b.classList.toggle('muted-on', !soundOn);
+      }
+      const sb = document.getElementById('settingsSoundToggle');
+      if (sb) {
+        sb.textContent = soundOn ? '🔊 Suoni attivi' : '🔇 Suoni disattivati';
+        sb.classList.toggle('active', soundOn);
+        sb.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+      }
     }
-    syncSoundBtn();
-    document.getElementById('soundToggle').addEventListener('click', () => {
-      soundOn = !soundOn;
+    function setSoundOn(on) {
+      soundOn = !!on;
       sfx.setSoundEnabled(soundOn);
       localStorage.setItem('orbita_sound', soundOn ? 'on' : 'off');
       syncSoundBtn();
-      if (soundOn) { ensureAudio(); beep(660, 0.07); }
-    });
+      if (soundOn) { try { ensureAudio(); beep(660, 0.07); } catch (_) {} }
+    }
+    syncSoundBtn();
+    document.getElementById('soundToggle')?.addEventListener('click', () => setSoundOn(!soundOn));
+
 
     // 3D tilt + glare
     const tc = document.getElementById('tradingCard');
@@ -1156,7 +1161,9 @@ async function botRollAndPlay() {
       step3: document.getElementById('step3Screen'), wheel: document.getElementById('wheelScreen'),
       card: document.getElementById('cardScreen'), album: document.getElementById('albumScreen'),
       ach: document.getElementById('achScreen'),
-      editor: document.getElementById('editorScreen'), end: document.getElementById('endScreen')
+      editor: document.getElementById('editorScreen'),
+      settings: document.getElementById('settingsScreen'),
+      end: document.getElementById('endScreen')
     };
     function leaveMatch() {
       inMatch = false; turnToken++; botThinking = false; rollingDice = false; stopSpeaking();
@@ -1180,18 +1187,20 @@ async function botRollAndPlay() {
         s.classList.add('hidden');
       });
       const next = screens[name];
+      if (!next) return;
       next.classList.remove('hidden');
       // re-trigger enter animation
       next.style.animation = 'none';
       void next.offsetWidth;
       next.style.animation = '';
       document.querySelectorAll('.hud-actions .icon-btn').forEach(b => {
-        if (!['soundToggle','themeToggle'].includes(b.id)) b.classList.remove('active-tab');
+        if (!['soundToggle','openSettingsBtn'].includes(b.id)) b.classList.remove('active-tab');
       });
       document.querySelectorAll('.tabbar .tab-btn, .tabbar .icon-btn').forEach(b => b.classList.remove('active-tab'));
       if (name === 'album') { document.getElementById('tabAlbum').classList.add('active-tab'); renderAlbum(); }
       else if (name === 'ach') { document.getElementById('tabAch').classList.add('active-tab'); renderAch(); }
       else if (name === 'editor') { document.getElementById('tabEditor').classList.add('active-tab'); renderCustomList(); updateStatsRow(); }
+      else if (name === 'settings') { document.getElementById('tabSettings')?.classList.add('active-tab'); try { syncSettingsUI(); } catch (_) {} }
       else document.getElementById('tabPlay').classList.add('active-tab');
       if (name === 'step1') checkResumeBanner();
     }
@@ -1200,6 +1209,9 @@ async function botRollAndPlay() {
     document.getElementById('tabAlbum').addEventListener('click', () => show('album'));
     document.getElementById('tabAch').addEventListener('click', () => show('ach'));
     document.getElementById('tabEditor').addEventListener('click', () => show('editor'));
+    document.getElementById('tabSettings')?.addEventListener('click', () => show('settings'));
+    document.getElementById('openSettingsBtn')?.addEventListener('click', () => show('settings'));
+    document.getElementById('openSettingsHint')?.addEventListener('click', () => show('settings'));
 
     document.getElementById('resumeBtn').addEventListener('click', () => {
       const data = loadSave(); if (!data) return;
@@ -1270,40 +1282,49 @@ async function botRollAndPlay() {
       b.classList.add('active'); winGoal = parseInt(b.dataset.goal, 10);
     }));
 
-    
-    // —— Themes ——
-    function applyTheme(name) {
-      const THEME_CLASSES = ['theme-aurora', 'theme-sunset', 'theme-neon', 'theme-laguna', 'theme-vesuvio', 'theme-costellazione'];
-      document.body.classList.remove(...THEME_CLASSES);
-      const pref = name || 'default';
-      localStorage.setItem('orbita_gfx_theme', pref);
-      let wantLight = localStorage.getItem('orbita_theme') === 'light';
-      if (pref === 'system') {
-        const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        wantLight = !dark;
-        document.body.classList.toggle('light', wantLight);
-      } else {
-        // temi grafici + modalità chiaro/scuro ortogonali
-        if (pref !== 'default') document.body.classList.add('theme-' + pref);
-        document.body.classList.toggle('light', wantLight);
+
+    // —— Themes (src/ui/themes.js) ——
+    initThemes({ grid: '#themeGrid', toggle: '#settingsThemeToggle' });
+
+    function syncSettingsUI() {
+      try { syncSoundBtn(); } catch (_) {}
+      try { syncVoiceBtn(); } catch (_) {}
+      try { setAdaptiveOn(adaptiveOn); } catch (_) {}
+      try { setMotionReduced(isMotionReduced()); } catch (_) {}
+      const light = document.body.classList.contains('light');
+      const st = document.getElementById('settingsThemeToggle');
+      if (st) {
+        st.textContent = light ? '☀️ Modalità chiara' : '🌙 Modalità scura';
+        st.classList.toggle('active', light);
+        st.setAttribute('aria-pressed', light ? 'true' : 'false');
       }
-      const bar = getComputedStyle(document.body).getPropertyValue('--bg').trim();
-      if (bar) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bar);
-      document.querySelectorAll('#themeGrid .theme-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.theme === pref);
-      });
+      const dev = document.getElementById('devicePill')?.textContent || '';
+      const line = document.getElementById('settingsDeviceLine');
+      if (line) line.textContent = dev ? ('Dispositivo: ' + dev) : '';
     }
-    (function initTheme() {
-      const t = localStorage.getItem('orbita_gfx_theme') || 'default';
-      applyTheme(t);
-      if (window.matchMedia) {
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-          if (localStorage.getItem('orbita_gfx_theme') === 'system') applyTheme('system');
-        });
-      }
-    })();
-    document.querySelectorAll('#themeGrid .theme-btn').forEach(btn => {
-      btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+
+    document.getElementById('settingsSoundToggle')?.addEventListener('click', () => {
+      try { setSoundOn(!soundOn); } catch (_) { document.getElementById('soundToggle')?.click(); }
+    });
+    document.getElementById('settingsVoiceToggle')?.addEventListener('click', () => {
+      try { setVoiceOn(!voiceOn); } catch (_) {}
+    });
+    document.getElementById('settingsAdaptiveToggle')?.addEventListener('click', () => {
+      try {
+        setAdaptiveOn(!adaptiveOn);
+        if (typeof showToast === 'function') showToast(adaptiveOn ? 'Difficoltà adattiva attiva' : 'Difficoltà fissa');
+      } catch (_) {}
+    });
+    document.getElementById('settingsMotionToggle')?.addEventListener('click', () => {
+      try {
+        const next = !isMotionReduced();
+        setMotionReduced(next);
+        if (typeof showToast === 'function') showToast(next ? 'Animazioni ridotte' : 'Animazioni complete');
+      } catch (_) {}
+    });
+    document.getElementById('settingsGuideBtn')?.addEventListener('click', () => {
+      if (typeof openGuide === 'function') openGuide(true);
+      else document.getElementById('guideBtn')?.click();
     });
 
     // —— Mode selection ——
@@ -3168,35 +3189,45 @@ function importQuestions(parsed, mode, packOpts = {}) {
 
     // —— Voice toggle ——
     function syncVoiceBtn() {
-      const b = document.getElementById('voiceToggle');
-      if (!b) return;
-      b.textContent = voiceOn ? '🗣️ Voice ON' : '🗣️ Voice OFF';
-      b.classList.toggle('active', voiceOn);
-      if (!isVoiceSupported()) { b.disabled = true; b.title = 'Non supportato'; }
+      const ids = ['voiceToggle', 'settingsVoiceToggle'];
+      ids.forEach((id) => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        const onLabel = id.startsWith('settings') ? '🗣️ Lettura vocale ON' : '🗣️ Voice ON';
+        const offLabel = id.startsWith('settings') ? '🗣️ Lettura vocale OFF' : '🗣️ Voice OFF';
+        b.textContent = voiceOn ? onLabel : offLabel;
+        b.classList.toggle('active', voiceOn);
+        b.setAttribute('aria-pressed', voiceOn ? 'true' : 'false');
+        if (!isVoiceSupported()) { b.disabled = true; b.title = 'Non supportato su questo dispositivo'; }
+      });
     }
-    syncVoiceBtn();
-    document.getElementById('voiceToggle')?.addEventListener('click', () => {
-      voiceOn = !voiceOn;
+    function setVoiceOn(on) {
+      voiceOn = !!on;
       setVoiceEnabled(voiceOn);
       localStorage.setItem('orbita_voice', voiceOn ? 'on' : 'off');
       syncVoiceBtn();
       if (!voiceOn) stopSpeaking();
       else if (currentQuestion) speakQuestion(currentQuestion, false);
-    });
+    }
+    syncVoiceBtn();
     document.getElementById('speakQuestionBtn')?.addEventListener('click', () => {
       if (currentQuestion) speakQuestion(currentQuestion, true);
     });
 
-    // —— Adaptive toggle ——
-    document.getElementById('adaptiveToggle')?.addEventListener('click', () => {
-      adaptiveOn = !adaptiveOn;
-      const b = document.getElementById('adaptiveToggle');
-      if (b) {
-        b.textContent = adaptiveOn ? '🎯 Adapt ON' : '🎯 Adapt OFF';
+    function setAdaptiveOn(on) {
+      adaptiveOn = !!on;
+      ['adaptiveToggle', 'settingsAdaptiveToggle'].forEach((id) => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        const onLabel = id.startsWith('settings') ? '🎯 Difficoltà adattiva ON' : '🎯 Adapt ON';
+        const offLabel = id.startsWith('settings') ? '🎯 Difficoltà adattiva OFF' : '🎯 Adapt OFF';
+        b.textContent = adaptiveOn ? onLabel : offLabel;
         b.classList.toggle('active', adaptiveOn);
-      }
-      if (typeof showToast === 'function') showToast(adaptiveOn ? 'Difficoltà adattiva attiva' : 'Difficoltà fissa');
-    });
+        b.setAttribute('aria-pressed', adaptiveOn ? 'true' : 'false');
+      });
+    }
+    setAdaptiveOn(adaptiveOn);
+
 
     // —— Daily Challenge ——
     function startDailyChallenge() {
@@ -3326,24 +3357,26 @@ function importQuestions(parsed, mode, packOpts = {}) {
     document.getElementById('dailyChallengeBtn')?.addEventListener('click', startDailyChallenge);
 
     // —— Reduced motion ——
+    function isMotionReduced() {
+      return document.body.classList.contains('reduce-motion');
+    }
+    function setMotionReduced(on) {
+      document.body.classList.toggle('reduce-motion', !!on);
+      localStorage.setItem('orbita_motion', on ? 'reduce' : 'full');
+      const btn = document.getElementById('settingsMotionToggle');
+      if (btn) {
+        btn.textContent = on ? '💤 Animazioni ridotte' : '✨ Animazioni complete';
+        btn.classList.toggle('active', !on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    }
     (function initMotion() {
       const saved = localStorage.getItem('orbita_motion');
       const prefers = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const reduce = saved === 'reduce' || (saved == null && prefers);
-      document.body.classList.toggle('reduce-motion', !!reduce);
-      const btn = document.getElementById('motionToggle');
-      if (btn) {
-        btn.textContent = reduce ? '💤' : '✨';
-        btn.title = reduce ? 'Animazioni ridotte (tocca per riattivare)' : 'Riduci animazioni';
-        btn.addEventListener('click', () => {
-          const on = !document.body.classList.contains('reduce-motion');
-          document.body.classList.toggle('reduce-motion', on);
-          localStorage.setItem('orbita_motion', on ? 'reduce' : 'full');
-          btn.textContent = on ? '💤' : '✨';
-          if (typeof showToast === 'function') showToast(on ? 'Animazioni ridotte' : 'Animazioni complete');
-        });
-      }
+      setMotionReduced(!!reduce);
     })();
+
 
     // —— Onboarding 30s (4 step) ——
     (function initGuideAndPacks() {

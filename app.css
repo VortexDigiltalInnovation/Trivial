@@ -338,95 +338,14 @@
       outline: 2px solid #a855f7; outline-offset: 2px;
     }
 
+    /* Temi: vedi themes.css */
 
-    /* ——— Temi grafici (base + atmosfera) ——— */
-    body.theme-aurora {
-      background:
-        radial-gradient(ellipse 80% 60% at 15% 10%, rgba(45,212,191,0.22), transparent 55%),
-        radial-gradient(ellipse 70% 50% at 90% 85%, rgba(56,189,248,0.18), transparent 50%),
-        radial-gradient(circle at 50% 50%, rgba(99,102,241,0.08), transparent 65%),
-        linear-gradient(168deg, var(--bg2), var(--bg));
-    }
-    body.theme-sunset {
-      background:
-        radial-gradient(ellipse 90% 55% at 20% 0%, rgba(251,146,60,0.28), transparent 50%),
-        radial-gradient(ellipse 60% 45% at 95% 70%, rgba(244,63,94,0.2), transparent 48%),
-        radial-gradient(circle at 40% 90%, rgba(253,224,71,0.1), transparent 55%),
-        linear-gradient(168deg, var(--bg2), var(--bg));
-    }
-    body.theme-neon {
-      background:
-        radial-gradient(ellipse 70% 50% at 25% 5%, rgba(232,121,249,0.25), transparent 45%),
-        radial-gradient(ellipse 60% 45% at 80% 95%, rgba(34,211,238,0.2), transparent 45%),
-        radial-gradient(circle at 50% 40%, rgba(168,85,247,0.12), transparent 55%),
-        linear-gradient(168deg, #030008, #12081f);
-    }
-    body.theme-laguna {
-      background:
-        radial-gradient(ellipse 85% 55% at 10% 15%, rgba(20,184,166,0.22), transparent 50%),
-        radial-gradient(ellipse 70% 50% at 90% 80%, rgba(212,160,23,0.14), transparent 48%),
-        radial-gradient(circle at 50% 60%, rgba(14,116,144,0.12), transparent 60%),
-        linear-gradient(168deg, var(--bg2), var(--bg));
-    }
-    body.theme-vesuvio {
-      background:
-        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(245,158,11,0.22), transparent 48%),
-        radial-gradient(ellipse 65% 55% at 15% 90%, rgba(220,38,38,0.18), transparent 50%),
-        radial-gradient(circle at 85% 40%, rgba(120,53,15,0.2), transparent 45%),
-        linear-gradient(168deg, var(--bg2), var(--bg));
-    }
-    body.theme-costellazione {
-      background:
-        radial-gradient(circle at 12% 18%, rgba(253,230,138,0.16), transparent 28%),
-        radial-gradient(circle at 78% 22%, rgba(196,181,253,0.14), transparent 32%),
-        radial-gradient(circle at 55% 72%, rgba(99,102,241,0.18), transparent 40%),
-        radial-gradient(ellipse 90% 60% at 50% 100%, rgba(30,27,75,0.5), transparent 55%),
-        linear-gradient(168deg, var(--bg2), var(--bg));
-    }
-    body.theme-neon .title,
-    body.theme-aurora .title,
-    body.theme-sunset .title,
-    body.theme-laguna .title,
-    body.theme-vesuvio .title,
-    body.theme-costellazione .title {
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-    }
-    body.theme-neon .title {
-      background-image: linear-gradient(100deg, #22d3ee, #e879f9 45%, #f472b6 85%);
-    }
-    body.theme-aurora .title {
-      background-image: linear-gradient(100deg, #5eead4, #38bdf8 50%, #a5b4fc);
-    }
-    body.theme-sunset .title {
-      background-image: linear-gradient(100deg, #fdba74, #fb7185 40%, #fde047);
-    }
-    body.theme-laguna .title {
-      background-image: linear-gradient(100deg, #5eead4, #2dd4bf 35%, #eab308 90%);
-    }
-    body.theme-vesuvio .title {
-      background-image: linear-gradient(100deg, #fbbf24, #f97316 40%, #ef4444 85%);
-    }
-    body.theme-costellazione .title {
-      background-image: linear-gradient(100deg, #c4b5fd, #a5b4fc 40%, #fde68a 90%);
-    }
-
-    .theme-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px;
-    }
-    .theme-btn {
-      padding: 12px 6px; border-radius: 14px; border: 2px solid var(--border);
-      background: rgba(255,255,255,0.05); cursor: pointer; font-weight: 800; font-size: 0.72rem;
-      color: var(--text); text-align: center;
-    }
-    .theme-btn.active { border-color: var(--accent2, #e8b450); box-shadow: 0 0 14px color-mix(in srgb, var(--accent2, #e8b450) 45%, transparent); }
-    .theme-btn .swatch {
-      width: 100%; height: 18px; border-radius: 8px; margin-bottom: 6px;
-    }
+    
 
     .mode-grid {
       display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 14px;
     }
-    @media (max-width: 480px) { .mode-grid { grid-template-columns: 1fr; } .theme-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .mode-grid { grid-template-columns: 1fr; } }
     .mode-btn {
       padding: 12px; border-radius: 14px; border: 1px solid var(--border);
       background: rgba(255,255,255,0.05); color: var(--text); font-weight: 800; cursor: pointer; font-size: 0.85rem;
@@ -1352,10 +1271,6 @@
     .pack-btn.active small { color: rgba(255,255,255,0.9); }
     .pack-btn:hover { transform: translateY(-2px); }
 
-
-    .theme-grid { grid-template-columns: repeat(4, 1fr); }
-    @media (max-width: 560px) { .theme-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 380px) { .theme-grid { grid-template-columns: repeat(2, 1fr); } }
     .weak-list { display: grid; gap: 6px; margin-top: 8px; }
     .weak-row {
       display: flex; justify-content: space-between; align-items: center;
@@ -1699,10 +1614,6 @@ a.cta.primary { color: #fff; }
 :root, body { --bg:#0c2117; --bg2:#163b2a; --glass:rgba(22,59,42,.9); --border:rgba(232,180,80,.32); --text:#f8f1de; --muted:#b9c7b5; --accent:#b44a20; --accent2:#e8b450; --gold:#e8b450; }
 body.light { --bg:#efe5cc; --bg2:#f8f1de; --glass:rgba(255,251,240,.95); --border:rgba(22,59,42,.22); --text:#163b2a; --muted:#4f6355; --accent2:#8a5a0c; --gold:#8a5a0c; }
 body, body.light { background:linear-gradient(170deg,var(--bg2),var(--bg)) fixed; }
-/* Temi con atmosfera: mantengono i radial definiti sopra; fallback se manca */
-body[class*="theme-"]:not(.theme-aurora):not(.theme-sunset):not(.theme-neon):not(.theme-laguna):not(.theme-vesuvio):not(.theme-costellazione) {
-  background:linear-gradient(170deg,var(--bg2),var(--bg)) fixed;
-}
 .wordmark, h1, h2, h3 { font-family:Georgia,"Times New Roman",serif; letter-spacing:.02em; }
 .cta.primary { background:#b44a20; color:#fff8e8; box-shadow:0 4px 0 #6f2a10; }
 button, .cta { min-height:44px; }
@@ -1716,8 +1627,8 @@ button, .cta { min-height:44px; }
 .hud .icon-btn { border-radius:12px; min-width:44px; }
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-  padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
   background: linear-gradient(180deg, rgba(15,30,22,0.92), rgba(8,18,14,0.98));
   border-top: 1px solid rgba(217,152,43,0.28);
   backdrop-filter: blur(12px);
@@ -2021,100 +1932,9 @@ body:not(.show-bars) .tp-board.is-3d,
 
 /* v12.51: ogni tema ha i suoi colori */
 body { --accent-dark:#6f2a10; --on-accent:#fff8e8; --bar:#0c2117; --board:#2f6247; --card1:#1d4a35; --card2:#0b1c13; }
-/* ——— Palette temi (scuri) ——— */
-body.theme-aurora:not(.light) {
-  --bg:#04101f; --bg2:#0a2744; --glass:rgba(8,36,68,.93);
-  --border:rgba(94,234,212,.32); --text:#e8f7ff; --muted:#8fb4d4;
-  --accent:#0d9488; --accent-dark:#0f5c56; --accent2:#5eead4; --gold:#99f6e4;
-  --on-accent:#042f2e; --bar:#04101f; --board:#145a8a; --card1:#0c3558; --card2:#061828;
-}
-body.theme-sunset:not(.light) {
-  --bg:#1a0810; --bg2:#4a1528; --glass:rgba(74,21,40,.93);
-  --border:rgba(251,191,36,.38); --text:#fff5eb; --muted:#e8b4b8;
-  --accent:#e11d48; --accent-dark:#9f1239; --accent2:#fb923c; --gold:#fbbf24;
-  --on-accent:#fff7ed; --bar:#1a0810; --board:#8b2e3e; --card1:#5c1a2e; --card2:#1f0a12;
-}
-body.theme-neon:not(.light) {
-  --bg:#030008; --bg2:#12081f; --glass:rgba(14,8,28,.96);
-  --border:rgba(232,121,249,.55); --text:#faf5ff; --muted:#c4b5d9;
-  --accent:#d946ef; --accent-dark:#a21caf; --accent2:#22d3ee; --gold:#67e8f9;
-  --on-accent:#fdf4ff; --bar:#030008; --board:#3b1166; --card1:#1a0a30; --card2:#05000c;
-}
-body.theme-laguna:not(.light) {
-  --bg:#061a1e; --bg2:#0c3d45; --glass:rgba(10,45,52,.94);
-  --border:rgba(45,212,191,.36); --text:#ecfdf9; --muted:#99c9c0;
-  --accent:#0f766e; --accent-dark:#115e59; --accent2:#2dd4bf; --gold:#eab308;
-  --on-accent:#f0fdfa; --bar:#061a1e; --board:#0e6b75; --card1:#0a4550; --card2:#041416;
-}
-body.theme-vesuvio:not(.light) {
-  --bg:#0c0808; --bg2:#2a1210; --glass:rgba(36,16,14,.94);
-  --border:rgba(245,158,11,.4); --text:#fef3c7; --muted:#d4b896;
-  --accent:#dc2626; --accent-dark:#991b1b; --accent2:#f59e0b; --gold:#fbbf24;
-  --on-accent:#fffbeb; --bar:#0c0808; --board:#6b1f1a; --card1:#3d1512; --card2:#120808;
-}
-body.theme-costellazione:not(.light) {
-  --bg:#0a0a16; --bg2:#1e1b4b; --glass:rgba(30,27,75,.94);
-  --border:rgba(196,181,253,.38); --text:#eef2ff; --muted:#a5b4d4;
-  --accent:#6366f1; --accent-dark:#3730a3; --accent2:#a5b4fc; --gold:#fde68a;
-  --on-accent:#eef2ff; --bar:#0a0a16; --board:#312e81; --card1:#1e1b4b; --card2:#0c0a1e;
-}
+/* Temi palette/glow: vedi themes.css */
 
-/* ——— Varianti light per ogni tema ——— */
-body.theme-aurora.light {
-  --bg:#e0f7fa; --bg2:#f0fdfa; --glass:rgba(240,253,250,.95);
-  --border:rgba(13,148,136,.28); --text:#0f3d3a; --muted:#4a7a74;
-  --accent:#0d9488; --accent-dark:#0f766e; --accent2:#14b8a6; --gold:#0f766e;
-  --on-accent:#f0fdfa; --bar:#ccfbf1; --board:#99f6e4; --card1:#e6fffa; --card2:#f0fdfa;
-}
-body.theme-sunset.light {
-  --bg:#fff1f2; --bg2:#fff7ed; --glass:rgba(255,247,237,.95);
-  --border:rgba(225,29,72,.22); --text:#4c0519; --muted:#9f5b5e;
-  --accent:#e11d48; --accent-dark:#be123c; --accent2:#f97316; --gold:#c2410c;
-  --on-accent:#fff1f2; --bar:#ffe4e6; --board:#fecdd3; --card1:#fff1f2; --card2:#fff7ed;
-}
-body.theme-neon.light {
-  --bg:#faf5ff; --bg2:#f5f3ff; --glass:rgba(245,243,255,.96);
-  --border:rgba(192,38,211,.28); --text:#3b0764; --muted:#7e5a9a;
-  --accent:#c026d3; --accent-dark:#a21caf; --accent2:#0891b2; --gold:#0e7490;
-  --on-accent:#fdf4ff; --bar:#f3e8ff; --board:#e9d5ff; --card1:#faf5ff; --card2:#f5f3ff;
-}
-body.theme-laguna.light {
-  --bg:#ecfeff; --bg2:#f0fdfa; --glass:rgba(240,253,250,.95);
-  --border:rgba(15,118,110,.26); --text:#134e4a; --muted:#4d7c77;
-  --accent:#0f766e; --accent-dark:#115e59; --accent2:#0d9488; --gold:#a16207;
-  --on-accent:#f0fdfa; --bar:#ccfbf1; --board:#99f6e4; --card1:#ecfeff; --card2:#f0fdfa;
-}
-body.theme-vesuvio.light {
-  --bg:#fffbeb; --bg2:#fef3c7; --glass:rgba(255,251,235,.95);
-  --border:rgba(180,83,9,.28); --text:#451a03; --muted:#92400e;
-  --accent:#dc2626; --accent-dark:#b91c1c; --accent2:#d97706; --gold:#b45309;
-  --on-accent:#fffbeb; --bar:#ffedd5; --board:#fed7aa; --card1:#fff7ed; --card2:#fffbeb;
-}
-body.theme-costellazione.light {
-  --bg:#eef2ff; --bg2:#f8fafc; --glass:rgba(238,242,255,.96);
-  --border:rgba(99,102,241,.28); --text:#1e1b4b; --muted:#5b5f8a;
-  --accent:#4f46e5; --accent-dark:#3730a3; --accent2:#6366f1; --gold:#a16207;
-  --on-accent:#eef2ff; --bar:#e0e7ff; --board:#c7d2fe; --card1:#eef2ff; --card2:#f8fafc;
-}
-.cta.primary { background:var(--accent) !important; color:var(--on-accent); box-shadow:0 4px 0 var(--accent-dark); }
-.tabbar { background:var(--bar); border-top-color:var(--border); }
-.tabbar .active-tab { background:var(--accent) !important; box-shadow:0 4px 0 var(--accent-dark); }
-body .tp-board.is-3d { background:radial-gradient(circle at 50% 40%,var(--board),var(--bg)) !important; border-color:var(--accent2); }
-#cardScreen .tc-inner { background:linear-gradient(165deg,var(--card1),var(--card2)) !important; border-color:var(--border); }
-body.theme-neon:not(.light) .stage { box-shadow:0 0 28px rgba(217,70,239,.28), 0 0 8px rgba(34,211,238,.15); }
-body.theme-aurora:not(.light) .stage { box-shadow:0 0 22px rgba(94,234,212,.18); }
-body.theme-sunset:not(.light) .stage { box-shadow:0 0 22px rgba(251,146,60,.2); }
-body.theme-laguna:not(.light) .stage { box-shadow:0 0 22px rgba(45,212,191,.18); }
-body.theme-vesuvio:not(.light) .stage { box-shadow:0 0 24px rgba(245,158,11,.22); }
-body.theme-costellazione:not(.light) .stage { box-shadow:0 0 26px rgba(165,180,252,.22), 0 0 8px rgba(253,230,138,.12); }
 
-/* Board 3D tint per tema */
-body.theme-aurora .tp-board.is-3d { background:radial-gradient(circle at 50% 40%,var(--board),var(--bg)) !important; border-color:var(--accent2) !important; }
-body.theme-sunset .tp-board.is-3d { background:radial-gradient(circle at 50% 40%,var(--board),var(--bg)) !important; border-color:var(--accent2) !important; }
-body.theme-neon .tp-board.is-3d { background:radial-gradient(circle at 50% 40%,var(--board),var(--bg)) !important; border-color:var(--accent2) !important; }
-body.theme-laguna .tp-board.is-3d { background:radial-gradient(circle at 50% 40%,var(--board),var(--bg)) !important; border-color:var(--gold) !important; }
-body.theme-vesuvio .tp-board.is-3d { background:radial-gradient(circle at 50% 40%,var(--board),var(--bg)) !important; border-color:var(--accent2) !important; }
-body.theme-costellazione .tp-board.is-3d { background:radial-gradient(circle at 50% 40%,var(--board),var(--bg)) !important; border-color:var(--gold) !important; }
 .turn-banner .bars-btn { background:var(--bg2); color:var(--text); }
 body.light .turn-banner .bars-btn { background:#163b2a; color:#f8f1de; }
 
@@ -2135,3 +1955,66 @@ body .stage .title { background:none; -webkit-text-fill-color:currentColor; colo
 body .board-layout:has(.is-3d) #rollDiceBtn { width:100% !important; min-height:56px !important; border:0; border-radius:14px; background:var(--accent) !important; color:var(--on-accent) !important; box-shadow:0 4px 0 var(--accent-dark); font:800 1.1rem system-ui,sans-serif; cursor:pointer; }
 body .board-layout:has(.is-3d) #rollDiceBtn:disabled { opacity:.45; cursor:default; }
 body #diceCamBtn { background:var(--glass) !important; color:var(--text) !important; border:1px solid var(--border) !important; }
+
+
+/* ——— Impostazioni ——— */
+.settings-block {
+  margin: 14px 0 18px;
+  padding: 14px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--glass);
+}
+.settings-h {
+  font-size: 1.05rem;
+  margin: 0 0 10px;
+  color: var(--gold, var(--accent2));
+}
+.settings-label {
+  margin: 10px 0 6px !important;
+  font-weight: 800 !important;
+  text-align: left !important;
+}
+.settings-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.settings-row .cta,
+.settings-toggle {
+  flex: 1 1 140px;
+  min-height: 48px;
+}
+.settings-toggle.active {
+  border-color: var(--accent2);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  box-shadow: 0 0 0 1px var(--accent2);
+}
+#settingsScreen {
+  max-width: 560px;
+  margin: 0 auto;
+  padding-bottom: 24px;
+}
+#settingsScreen .theme-grid {
+  margin-bottom: 4px;
+}
+.settings-block + .settings-block {
+  margin-top: 12px;
+}
+.settings-actions .cta { flex: 1 1 120px; }
+button.linkish {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--accent2);
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media (max-width: 400px) {
+  .tabbar .tab-label { font-size: 0.58rem; }
+  .tabbar .tab-ico { width: 22px; height: 22px; }
+}
+

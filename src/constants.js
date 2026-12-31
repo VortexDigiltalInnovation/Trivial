@@ -56,6 +56,7 @@ export const STORAGE_KEYS = {
   bets: 'orbita_bets',
   save: 'orbita_save',
   theme: 'orbita_theme',
+  gfxTheme: 'orbita_gfx_theme',
   looks: 'orbita_looks',
   history: 'orbita_history',
 };

@@ -125,3 +125,19 @@ Collegare `app.js` ai moduli (Fase 1.2) mantenendo 100% di compatibilità funzio
 - Varianti **light** dedicate per Aurora, Tramonto, Neon, Laguna, Vesuvio, Costellazione
 - Tema chiaro/scuro ortogonale al tema grafico (toggle Tema + griglia)
 - Nuovo tema **Costellazione**: indaco notturno, viola e stelle d'oro
+
+## v12.74 — Riorganizzazione temi
+
+- `src/ui/themes.js`: catalogo unico, applyTheme / toggleLight / initThemes / renderThemeGrid
+- `themes.css`: tutte le palette, atmosfere, glow e layout griglia
+- Griglia temi generata dal catalogo (niente bottoni hard-coded in HTML)
+- Chiaro/scuro ortogonale al tema grafico; system segue prefers-color-scheme
+- app.js delega tutto a `initThemes()`
+
+## v12.75 — Sezione Impostazioni
+
+- Nuova tab **Impostazioni** (e scorciatoia ⚙️ in header)
+- Tema grafico, chiaro/scuro, animazioni, suoni, voce, difficoltà adattiva
+- Aggiornamenti, cache, installazione PWA, download mazzo, guida
+- Step 3 partita resta su modalità / mazzo / timer / nuclei
+- Voice/Adapt rimossi dalla schermata carta (solo “Leggi”)

@@ -115,11 +115,19 @@ export const store = {
     removeKey(STORAGE_KEYS.save);
   },
 
+  /** Modalità chiaro/scuro ('light' | 'dark') */
   getTheme() {
-    return loadString(STORAGE_KEYS.theme, 'default');
+    return loadString(STORAGE_KEYS.theme, 'dark');
   },
   setTheme(theme) {
     return saveString(STORAGE_KEYS.theme, theme);
+  },
+  /** Id tema grafico (default|aurora|…|system) */
+  getGfxTheme() {
+    return loadString(STORAGE_KEYS.gfxTheme || 'orbita_gfx_theme', 'default');
+  },
+  setGfxTheme(id) {
+    return saveString(STORAGE_KEYS.gfxTheme || 'orbita_gfx_theme', id);
   },
 
   getLooks() {

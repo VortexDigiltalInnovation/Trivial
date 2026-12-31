@@ -25,6 +25,7 @@ const FILES = [
   'index.html',
   'app.js',
   'app.css',
+  'themes.css',
   'polish.css',
   'wow.css',
   'wow.js',
