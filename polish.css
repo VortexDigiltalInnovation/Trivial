@@ -917,3 +917,12 @@ body .tp-board.is-3d{background:radial-gradient(ellipse at 50% 48%,#1f5a40 0%,#1
 /* v12.98: foto avatar ben visibile */
 .player-row .photo-btn{grid-column:1/-1;flex:1 0 100%;min-height:44px}
 .avatar-dot .avatar-cam{opacity:1!important;inset:auto -4px -4px auto!important;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:rgba(0,0,0,.65)}
+
+/* v12.99: testi leggibili in lobby */
+.player-row .photo-row{grid-column:1/-1;flex:1 0 100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+body.lobby-live .ambient-board{opacity:.28}
+body.lobby-live .lobby-glass{background:#121a30;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.lobby-live:not(.light) .lobby-glass :is(.title,.sub,.lobby-kicker,label,.cta,.token-name,input,select){color:#fff;-webkit-text-fill-color:#fff;background-clip:border-box;-webkit-background-clip:border-box;opacity:1;text-shadow:none}
+body.lobby-live:not(.light) .lobby-glass .title{background:none}
+body.lobby-live:not(.light) .lobby-glass input::placeholder{color:#c3cbe0;-webkit-text-fill-color:#c3cbe0;opacity:1}
+body.light.lobby-live .lobby-glass{background:#fbf7ee}

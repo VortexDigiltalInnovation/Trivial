@@ -1439,7 +1439,7 @@ async function botRollAndPlay() {
             <option value="mista">Misto</option>
           </select>
           <input class="p-input p-team" id="pteam_${i}" placeholder="Squadra: Anna, Luca* (* bambino, + ragazzo)" aria-label="Componenti della squadra ${i+1}" maxlength="60" />
-          <button type="button" class="cta photo-btn">📷 Foto avatar</button>
+          <div class="photo-row"><button type="button" class="cta photo-cam">📷 Scatta foto</button><button type="button" class="cta photo-btn">🖼️ Galleria</button></div>
           <div class="look-box" data-player="${i}"></div>`;
         form.appendChild(row);
 
@@ -1447,8 +1447,14 @@ async function botRollAndPlay() {
         const fileInput = row.querySelector(`#pphoto_${i}`);
         applyAvatarPhoto(dot, look.photo, look.color, `G${i + 1}`);
 
-        const openPicker = () => fileInput.click();
-        row.querySelector('.photo-btn').addEventListener('click', openPicker);
+        const openPicker = camera => {
+          // capture apre direttamente la fotocamera; senza, il selettore di foto
+          if (camera === true) fileInput.setAttribute('capture', 'user'); else fileInput.removeAttribute('capture');
+          fileInput.value = '';
+          fileInput.click();
+        };
+        row.querySelector('.photo-btn').addEventListener('click', () => openPicker());
+        row.querySelector('.photo-cam').addEventListener('click', () => openPicker(true));
         // la × toglie la foto, il resto del cerchio ne sceglie una
         dot.addEventListener('click', e => {
           if (!e.target.closest('.avatar-del')) return openPicker();
@@ -3360,7 +3366,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_VERSION = '12.94.0';
+    const APP_VERSION = '12.99.0';
     const APP_BUILD = 'v' + APP_VERSION;
     function detectDevice() {
       return detectDeviceMod();
