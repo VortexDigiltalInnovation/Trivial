@@ -41,6 +41,7 @@ const FILES = [
   'icon-maskable.png',
   'icon.svg',
   'README.md',
+  'cards.css',
 ];
 
 const DIRS = ['src', 'img', 'vendor', 'packs'];

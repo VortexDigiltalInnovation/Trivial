@@ -880,7 +880,7 @@ async function botRollAndPlay() {
       const btn = document.getElementById('openPackBtn');
       if (btn) {
         btn.disabled = packKeys <= 0;
-        btn.textContent = packKeys > 0 ? `🎁 Apri busta (${packKeys})` : '🎁 Nessuna busta';
+        btn.textContent = packKeys > 0 ? `Apri busta (${packKeys})` : 'Nessuna busta';
       }
     }
     function grantPackProgress(correct) {
@@ -2908,7 +2908,7 @@ async function botRollAndPlay() {
       g.fillText(line, x, y);
     }
 
-    const ALBUM_PAGE_SIZE = 12;
+    const ALBUM_PAGE_SIZE = 9;
     let albumPage = 0;
 
     function renderAlbum() {
@@ -2919,7 +2919,7 @@ async function botRollAndPlay() {
       const filterEl = document.getElementById('albumFilter');
       const filter = filterEl ? filterEl.value : 'all';
       const all = allQuestions();
-      const filtered = filter === 'all' ? all : all.filter(q => q.categoria === filter);
+      const filtered = filter === 'all' ? all : all.filter(q => filter === 'owned' ? unlockedAlbum.has(q.id) : q.categoria === filter);
       const progressEl = document.getElementById('albumProgress');
       if (progressEl) progressEl.textContent = `Sbloccate: ${unlockedAlbum.size} / ${all.length}`;
       const coverProg = document.getElementById('albumCoverProgress');
@@ -2934,28 +2934,49 @@ async function botRollAndPlay() {
       const pageLabel = document.getElementById('albumPageLabel');
       if (pageLabel) pageLabel.textContent = `Pagina ${albumPage + 1} / ${totalPages}`;
 
+      const ART = {"Geografia": ["earth-africa-europe", "compass", "mountains", "island", "treasure-map", "volcano"], "Storia": ["spartan-helmet", "castle", "crown", "ancient-columns", "scroll-unfurled", "egyptian-pyramids"], "Scienza": ["atom", "microscope", "fizzing-flask", "dna1", "ringed-planet", "rocket"], "Arte": ["palette", "quill-ink", "violin", "drama-masks", "paint-brush", "lyre"], "Sport": ["soccer-ball", "basketball-ball", "tennis-racket", "trophy-cup", "cycling", "bowling-pin"], "Intrattenimento": ["film-projector", "clapperboard", "popcorn", "game-console", "musical-notes", "dice-six-faces-five"], "_": ["owl", "open-book", "light-bulb"]};
       pageItems.forEach(q => {
         const isUnl = unlockedAlbum.has(q.id);
         const ci = CAT_MAP[q.categoria] || CATS[0];
-        const card = document.createElement('div');
-        card.className = `mini-card ${isUnl ? 'unlocked holo-card' : 'locked'}`;
+        const num = all.indexOf(q) + 1;
+        const pool = ART[q.categoria] || ART._;
+        const art = `./img/cards/${pool[num % pool.length]}.svg`;
+        const rank = q.difficolta === 'bambini' ? 'bronze' : q.difficolta === 'esperto' ? 'gold' : 'silver';
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `tcard ${isUnl ? `unlocked ${rank}` : 'locked'}`;
         card.style.setProperty('--cat', ci.color || '#a855f7');
-        card.innerHTML = `
-          <div class="holo-layer" aria-hidden="true"></div>
-          <div class="holo-glare" aria-hidden="true"></div>
-          <div class="mini-card-body">
-            <div class="mini-card-top"><span style="color:${ci.color}">${ci.short}</span><span>${isUnl ? '★' : '🔒'}</span></div>
-            <div style="font-weight:800; line-height:1.25;">${isUnl ? esc(q.domanda) : 'Carta bloccata'}</div>
-            <div style="font-size:0.66rem; color:var(--muted);">${esc(q.id.toUpperCase())}</div>
-            ${isUnl ? '<div class="mini-card-actions"><button type="button" data-dl="1">⬇ PNG</button></div>' : ''}
-          </div>
-        `;
+        card.setAttribute('aria-label', isUnl ? q.risposta_corretta : `Carta ${num} da scoprire`);
+        card.innerHTML = isUnl ? `
+          <span class="tc-name">${esc(q.risposta_corretta)}</span>
+          <span class="tc-art"><img src="${art}" alt="" loading="lazy"></span>
+          <span class="tc-foot"><span>${esc(q.categoria)}</span><span>${num}</span></span>
+          <span class="tc-foil" aria-hidden="true"></span>` : `
+          <img class="tc-back" src="./img/cards/owl.svg" alt="">
+          <span class="tc-foot"><span>${esc(q.categoria)}</span><span>${num}</span></span>`;
         if (isUnl) {
-          card.querySelector('[data-dl]')?.addEventListener('click', (e) => { e.stopPropagation(); downloadCardPng(q); });
           wireHoloCard(card);
+          card.addEventListener('click', () => zoomCard(q, card));
         }
         grid.appendChild(card);
       });
+      if (!pageItems.length) grid.textContent = 'Nessuna carta trovata qui. Rispondi bene a una domanda per scoprirne una.';
+    }
+
+    function zoomCard(q, card) {
+      const d = document.createElement('dialog');
+      d.className = 'tc-zoom';
+      const big = card.cloneNode(true);
+      wireHoloCard(big);
+      const info = document.createElement('div');
+      info.innerHTML = `<p><b>${esc(q.domanda)}</b></p><p>${esc(q.spiegazione || '')}</p>
+        <button type="button" data-dl>Scarica immagine</button> <button type="button" data-x>Chiudi</button>`;
+      d.append(big, info);
+      info.querySelector('[data-dl]').onclick = () => downloadCardPng(q);
+      info.querySelector('[data-x]').onclick = () => d.close();
+      d.addEventListener('close', () => d.remove());
+      document.body.appendChild(d);
+      d.showModal();
     }
 
     /** Tilt + glare olografico interattivo sulle figurine sbloccate */
