@@ -1,5 +1,5 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v15-5-1-fix-trivial';
+const SW_VERSION = 'sophia-v15-5-2-pedine';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
@@ -41,7 +41,7 @@ const ASSETS = [
   './anim3d.css?v=3',
   './fantasy-world.css?v=1',
   './gestures.js?v=1',
-  './board3d.js?v=209',
+  './board3d.js?v=210',
   './vendor/three.min.js',
   './wow.js?v=116',
   './wow.css?v=117',

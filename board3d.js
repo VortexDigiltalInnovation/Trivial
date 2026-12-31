@@ -1136,9 +1136,11 @@ window.Board3D = (() => {
       }
     } catch (e) { shot = null; return ''; }
     const g = new THREE.Group(); shot.sc.add(g);
-    TOKENS[i](g, enamel(color, shot.sc)); if (i >= 6) fantasyFinish(g, i); shine(g, shot.sc);
-    g.rotation.y = -.35;
-    shot.r.render(shot.sc, shot.cam); shot.sc.remove(g);
+    try {
+      TOKENS[i](g, enamel(color, shot.sc)); if (i >= 6) fantasyFinish(g, i); shine(g, shot.sc);
+      g.rotation.y = -.35;
+      shot.r.render(shot.sc, shot.cam);
+    } finally { shot.sc.remove(g); }
     return thumbs[key] = shot.r.domElement.toDataURL();
   }
   function photoTexture(dataUrl) {
@@ -1216,6 +1218,7 @@ window.Board3D = (() => {
     } else if (index === 8) { // Robot: joint rings, chest LEDs, articulated-looking knees
       [-.25,.25].forEach(x=>{torus(x,.63,0,.07,.012,gold);bead(x,.24,.055,.03,cyan);});
       eye(-.075,.75,.245,.035); eye(.075,.75,.245,.035);
+      const blue = mat('#13bce8', { metalness: .4, roughness: .22 });
       [-.13,.13].forEach(x=>{torus(x,.43,.205,.045,.009,blue);bead(x,.43,.225,.012,ivory);});
       // pannelli e viti sul torso
       seam(-.105,.48,.205,.025,.12,gold); seam(.105,.48,.205,.025,.12,gold);
