@@ -210,9 +210,13 @@ window.Board3D = (() => {
     return mesh(g, mats, 0, 0, 0, pivot);
   }
   function restQuat(v, yaw) {
-    const up = new THREE.Vector3(0, 1, 0);
-    return new THREE.Quaternion().setFromAxisAngle(up, yaw)
-      .multiply(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(...NORMAL[v]), up));
+    // Il valore del dado deve essere leggibile dalla camera anche quando si ferma:
+    // orientiamo la normale della faccia scelta verso il lato frontale/alto del giocatore,
+    // non soltanto verso l'alto del tavolo (che lasciava sempre il 2 in primo piano).
+    const view = new THREE.Vector3(0, .855, .52).normalize();
+    const face = new THREE.Vector3(...NORMAL[v]);
+    const align = new THREE.Quaternion().setFromUnitVectors(face, view);
+    return new THREE.Quaternion().setFromAxisAngle(view, yaw).multiply(align);
   }
 
   /** Feltro centrale con fibre, stemma d'alloro e invito al lancio */

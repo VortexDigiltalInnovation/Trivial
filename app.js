@@ -92,6 +92,7 @@ const sfxDiceLand = sfx.sfxDiceLand;
 const sfxBoardStep = sfx.sfxBoardStep;
 const sfxHqLand = sfx.sfxHqLand;
 const sfxWin = sfx.sfxWin;
+const sfxTriumph = sfx.sfxTriumph;
 const sfxPower = sfx.sfxPower;
 const sfxCardReveal = sfx.sfxCardReveal;
 const sfxCardFlip = sfx.sfxCardFlip;
@@ -1167,7 +1168,7 @@ async function botRollAndPlay() {
     }
     function celebrateWin(winner) {
       window.Wow?.victory(winner.name, winner.color);
-      cannons(); setTimeout(cannons, 700); fireworks(3); sfxWin();
+      cannons(); setTimeout(cannons, 700); setTimeout(cannons, 1400); fireworks(7); sfxWin(); sfxTriumph();
     }
     function fireworks(times = 3) {
       const colors = ['#fde047', '#ec4899', '#06b6d4', '#a855f7', '#22c55e'];
@@ -2532,9 +2533,12 @@ async function botRollAndPlay() {
         setTimeout(() => flipCardToBack(q, true), 380);
         sfxCorrect(); haptic(15);
         fb.style.color = 'var(--ok)';
-        fb.textContent = isNew
+        const praise = isNew
+          ? ['Un colpo da campione! La categoria è tua! 🏆', 'Sophia applaude: cervellone inarrestabile! 🧠✨', 'Risposta da enciclopedia con le gambe! 📚', 'Punto, applauso e corona immaginaria! 👑', 'Che memoria! Hai appena umiliato il quiz! 😎']
+          : ['Esatto! La carta è tua: collezionista di sapere! 📚', 'Il tuo neurone oggi lavora in modalità turbo! ⚡', 'Sophia segna: qui non si improvvisa! 🎯', 'La cultura fa punti… e tu fai bottino! 💎'];
+        fb.textContent = (isNew
           ? `${cp.name === 'Tu' ? 'Hai conquistato' : cp.name + ' conquista'} ${q.categoria}! (+${pts} pt)`
-          : `Esatto! Carta in Album (+${pts} pt)`;
+          : `Esatto! Carta in Album (+${pts} pt)`) + '\\n' + praise[Math.floor(Math.random() * praise.length)];
       } else {
         btn.classList.add('wrong'); cp.streak = 0;
         try { announce('wrong'); } catch (_) {}
@@ -2559,7 +2563,12 @@ async function botRollAndPlay() {
         setTimeout(() => flipCardToBack(q, false), 380);
         sfxWrong(); haptic(40);
         fb.style.color = 'var(--err)';
-        fb.textContent = `Sbagliato! Era: ${q.risposta_corretta}`;
+        const roasts = ['Ops! La risposta giusta era lì… nascosta dietro un neurone in ferie! 🏖️',
+          'Questa l’ha indovinata il cugino del dado? 😅 Dai, si recupera!',
+          'Il sapere ha fatto una curva imprevista! La prossima è tua! 🧭',
+          'Sophia scuote la testa, ma ti concede la rivincita! 🤓',
+          'Risposta sbagliata, autostima intatta: avanti tutta! 🚀'];
+        fb.textContent = `Sbagliato! Era: ${q.risposta_corretta}\\n${roasts[Math.floor(Math.random() * roasts.length)]}`;
       }
       // Bet You Know It: risolvi scommesse
       resolveBets(chosen === q.risposta_corretta);
@@ -2683,7 +2692,7 @@ async function botRollAndPlay() {
       }
       const ok = f.marks.filter(Boolean).length, err = f.marks.length - ok;
       if (ok >= FINAL_WIN) {
-        try { sfxWin(); } catch (_) {}
+        try { sfxWin(); sfxTriumph(); } catch (_) {}
         return finalePanel('La corona è tua', `${ok} risposte giuste al Gran Finale.`, 'Alza la coppa', () => {
           cp.finalOk = true; cp.finale = null; advanceTurn();
         });
