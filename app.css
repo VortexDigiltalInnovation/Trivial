@@ -1565,6 +1565,16 @@
   z-index: 8;
   transform: translateZ(36px);
 }
+.tp-token.has-photo {
+  width: 26px; height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 50%;
+  border: 2.5px solid #fff;
+  box-shadow:
+    0 0 0 2px rgba(217,152,43,0.7),
+    0 4px 0 rgba(0,0,0,0.25),
+    0 8px 14px rgba(0,0,0,0.4);
+}
 .tp-token.active {
   transform: translateZ(48px) scale(1.28);
   box-shadow:
@@ -1573,6 +1583,11 @@
     inset 0 2px 3px rgba(255,255,255,0.4);
   z-index: 10;
   animation: tokenBounce 1.2s ease-in-out infinite;
+}
+.tp-token.has-photo.active {
+  box-shadow:
+    0 0 0 3px rgba(253,224,71,0.75),
+    0 8px 18px rgba(0,0,0,0.5);
 }
 @keyframes tokenBounce {
   0%, 100% { transform: translateZ(48px) scale(1.28) translateY(0); }

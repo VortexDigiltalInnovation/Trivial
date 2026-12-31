@@ -368,13 +368,61 @@ window.Board3D = (() => {
     shot.r.render(shot.sc, shot.cam); shot.sc.remove(g);
     return thumbs[key] = shot.r.domElement.toDataURL();
   }
-  function makePawn(color, i) {
+  function photoTexture(dataUrl) {
+    if (!dataUrl || !window.THREE) return null;
+    try {
+      const tex = new THREE.TextureLoader().load(dataUrl);
+      tex.encoding = THREE.sRGBEncoding;
+      tex.anisotropy = 4;
+      return tex;
+    } catch (_) { return null; }
+  }
+
+  /** Pedina avatar: disco foto + anello colore + base */
+  function makeAvatarPawn(color, photo) {
+    const group = new THREE.Group(); pivot.add(group);
+    const body = new THREE.Group(); group.add(body);
+    // base colorata
+    mesh(cyl(.38, .42, .08, 32), enamel(color, scene), 0, .04, 0, body);
+    // bordo dorato
+    const rim = mesh(new THREE.TorusGeometry(.4, .04, 8, 40), gold(), 0, .1, 0, body);
+    rim.rotation.x = Math.PI / 2;
+    // disco foto (sopra)
+    const tex = photoTexture(photo);
+    const faceMat = tex
+      ? new THREE.MeshStandardMaterial({ map: tex, roughness: 0.45, metalness: 0.05 })
+      : enamel(color, scene);
+    const face = mesh(new THREE.CircleGeometry(.34, 48), faceMat, 0, .12, 0, body);
+    face.rotation.x = -Math.PI / 2;
+    // leggero stand
+    mesh(cyl(.12, .16, .18, 16), mat('#1a1a1a', { roughness: .7 }), 0, .2, 0, body);
+    // seconda faccia foto verticale (stile meeple/foto)
+    if (tex) {
+      const upright = new THREE.Mesh(
+        new THREE.PlaneGeometry(.55, .55),
+        new THREE.MeshStandardMaterial({ map: tex, roughness: 0.4, metalness: 0.05, side: THREE.DoubleSide })
+      );
+      upright.position.set(0, .48, 0);
+      upright.castShadow = true;
+      body.add(upright);
+      // cornice colore
+      const frame = mesh(new THREE.PlaneGeometry(.62, .62), enamel(color, scene), 0, .48, -0.01, body);
+      frame.material.side = THREE.DoubleSide;
+    }
+    body.scale.setScalar(.9);
+    const ring = mesh(new THREE.TorusGeometry(.43, .045, 8, 48), new THREE.MeshBasicMaterial({ color: col(GOLD) }), 0, .04, 0, group);
+    ring.rotation.x = Math.PI / 2;
+    return { group, ring, color, photo, token: 'avatar', from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, placed: false };
+  }
+
+  function makePawn(color, i, photo) {
+    if (photo) return makeAvatarPawn(color, photo);
     const group = new THREE.Group(); pivot.add(group);
     const body = new THREE.Group(); group.add(body); body.scale.setScalar(.85);
     TOKENS[i % TOKENS.length](body, enamel(color, scene)); shine(body, scene);
     const ring = mesh(new THREE.TorusGeometry(.43, .045, 8, 48), new THREE.MeshBasicMaterial({ color: col(GOLD) }), 0, .04, 0, group);
     ring.rotation.x = Math.PI / 2;
-    return { group, ring, color, from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, placed: false };
+    return { group, ring, color, photo: null, token: i, from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, placed: false };
   }
 
   function update(players, current, earned) {
@@ -385,9 +433,13 @@ window.Board3D = (() => {
     const at = q => (q.boardPos || 0) % spaces.length;
     players.forEach((pl, i) => {
       const token = pl.token ?? i;
-      if (!pawns[i] || pawns[i].color !== pl.color || pawns[i].token !== token) {
+      const photo = pl.photo || null;
+      const photoKey = photo ? photo.slice(0, 48) : '';
+      if (!pawns[i] || pawns[i].color !== pl.color || pawns[i].token !== token || pawns[i].photoKey !== photoKey) {
         if (pawns[i]) pivot.remove(pawns[i].group);
-        pawns[i] = makePawn(pl.color, token); pawns[i].token = token;
+        pawns[i] = makePawn(pl.color, token, photo);
+        pawns[i].token = token;
+        pawns[i].photoKey = photoKey;
       }
       const p = pawns[i], idx = at(pl), a = spaces[idx].angle;
       const mates = players.map((q, j) => j).filter(j => at(players[j]) === idx);

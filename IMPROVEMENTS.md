@@ -183,3 +183,21 @@ Collegare `app.js` ai moduli (Fase 1.2) mantenendo 100% di compatibilità funzio
 - `Board3D.setIdle()` + `Board3D.attachTo()` per passare da ambient a partita
 - Veil leggero per leggibilità dei controlli
 - Copy: «Sei al tavolo»
+
+## v12.80 — Avatar come pedine
+
+- Se il giocatore ha una foto, sul tabellone 3D appare una pedina-avatar (disco + foto verticale + anello colore)
+- Stesso avatar sulle pedine 2D SVG (`.tp-token.has-photo`)
+- Lobby ambient mostra le foto già salvate in `looks`
+- Toast: «Avatar pronto — sarà la tua pedina sul tabellone»
+
+## v12.81 — Firma dadi + presentatore vocale (Direzioni 2 e 4)
+
+### Dadi reali come firma
+- Micro-zoom + flash sul fermo (`dice-cam-view.is-locked`)
+- Scia di particelle dalla camera verso la pedina corrente
+- Suono land + annuncio «Dadi fermi.»
+
+### Voice presentatore
+- `announce()` in voice.js: Scommessa massima, Colpo di scena, Sorpasso, Esatto, Combo, Spicchio…
+- Hook su fase scommesse, risposta corretta/sbagliata, sorpasso in classifica

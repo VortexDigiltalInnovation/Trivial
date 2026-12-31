@@ -779,15 +779,40 @@ body:has(#cardScreen:not(.hidden)) .shell {
   background: #000;
   aspect-ratio: 4/3;
   border: 2px solid rgba(217,152,43,.35);
+  transition: transform .35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .35s;
 }
 .dice-cam-view video {
   width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dice-cam-view.is-locked {
+  border-color: rgba(253,224,71,.85);
+  box-shadow: 0 0 0 3px rgba(253,224,71,.35), 0 0 28px rgba(253,224,71,.25);
+  transform: scale(1.02);
+}
+.dice-cam-view.is-locked video {
+  transform: scale(1.12);
+}
+.dice-cam-view.is-locked::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.35), transparent 55%);
+  animation: diceFlash .45s ease-out both;
+  pointer-events: none;
+}
+@keyframes diceFlash {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 .dice-cam-frame {
   position: absolute; inset: 12% 8%;
   border: 2px dashed rgba(253,230,138,.55);
   border-radius: 12px;
   pointer-events: none;
+}
+.dice-cam-view.is-locked .dice-cam-frame {
+  border-style: solid;
+  border-color: rgba(253,224,71,.9);
 }
 .dice-cam-result {
   margin-top: 12px; text-align: center;

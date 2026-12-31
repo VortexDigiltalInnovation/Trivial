@@ -61,6 +61,35 @@ export function speakQuestion(q, withOptions = false) {
   speak(t);
 }
 
+/** Annunci brevi da presentatore (Piano esperienza §4) */
+const CUES = {
+  maxBet: 'Scommessa massima.',
+  twist: 'Colpo di scena.',
+  overtakes: 'Sorpasso.',
+  diceLock: 'Dadi fermi.',
+  wedge: 'Spicchio conquistato.',
+  combo: 'Combo!',
+  wrong: 'Risposta sbagliata.',
+  correct: 'Esatto!',
+  yourTurn: 'Tocca a te.',
+};
+
+/**
+ * Annuncio scenico breve.
+ * @param {keyof typeof CUES | string} key
+ * @param {{ rate?: number, pitch?: number }} opts
+ */
+export function announce(key, opts = {}) {
+  const text = CUES[key] || String(key || '');
+  if (!text) return;
+  speak(text, {
+    rate: opts.rate != null ? opts.rate : 1.08,
+    pitch: opts.pitch != null ? opts.pitch : 1.05,
+  });
+}
+
+export { CUES as ANNOUNCE_CUES };
+
 // Chrome carica le voci in async
 if (typeof window !== 'undefined' && isVoiceSupported()) {
   try {

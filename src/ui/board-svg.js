@@ -124,7 +124,11 @@ export function buildTokensHtml(players, currentPlayerIdx, boardPositions, space
       const ox = (i - (players.length - 1) / 2) * 3;
       const oy = (i - (players.length - 1) / 2) * 3;
       const active = i === currentPlayerIdx ? 'active' : '';
-      return `<div class="tp-token ${active}" data-pi="${i}" style="left:calc(${pct.left}% + ${ox}px);top:calc(${pct.top}% + ${oy}px);background:${p.color}"></div>`;
+      const photoClass = p.photo ? ' has-photo' : '';
+      const bg = p.photo
+        ? `background-image:url(${p.photo});background-size:cover;background-position:center;background-color:${p.color}`
+        : `background:${p.color}`;
+      return `<div class="tp-token${photoClass} ${active}" data-pi="${i}" style="left:calc(${pct.left}% + ${ox}px);top:calc(${pct.top}% + ${oy}px);${bg}" title="${(p.name || '').replace(/"/g, '')}"></div>`;
     })
     .join('');
 }

@@ -77,6 +77,7 @@ import {
   stopSpeaking,
   setVoiceEnabled,
   isVoiceEnabled,
+  announce,
 } from './src/audio/voice.js';
 
 
@@ -141,11 +142,22 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
         window.Board3D?.build(boardPositions, CATS, 'ambientBoard');
         window.Board3D?.attachTo?.('ambientBoard');
         window.Board3D?.setIdle?.(true);
-        // pedine demo leggera (colori di default) se non in partita
+        // pedine demo (usa foto da looks se presenti)
         if (!players.length) {
-          const demo = PLAYER_COLORS.slice(0, 4).map((color, i) => ({
-            color, token: i, boardPos: (i * 7) % (BOARD_SIZE || 42), earned: new Set(), name: 'P' + (i + 1)
+          const demo = (looks || []).slice(0, 4).map((l, i) => ({
+            color: l.color || PLAYER_COLORS[i],
+            token: typeof l.token === 'number' ? l.token : i,
+            photo: l.photo || null,
+            boardPos: (i * 7) % (BOARD_SIZE || 42),
+            earned: new Set(),
+            name: 'P' + (i + 1)
           }));
+          if (!demo.length) {
+            for (let i = 0; i < 4; i++) demo.push({
+              color: PLAYER_COLORS[i], token: i, photo: null,
+              boardPos: (i * 7) % (BOARD_SIZE || 42), earned: new Set(), name: 'P' + (i + 1)
+            });
+          }
           window.Board3D?.update?.(demo, 0, null);
         }
       } catch (_) {}
@@ -284,6 +296,7 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
             window._diceAutoConfirming = true;
             if (typeof showToast === 'function') showToast(`Dadi fermi: ${r.v1}+${r.v2} — lancio…`);
             try { sfxDiceLand(r.v1); } catch (_) {}
+            try { diceLockFX(); } catch (_) {}
             setTimeout(async () => {
               try {
                 const { v1, v2 } = diceCam.getLastValues();
@@ -303,7 +316,7 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
               } finally {
                 window._diceAutoConfirming = false;
               }
-            }, 450);
+            }, 520);
           }
         });
       } catch (err) {
@@ -400,6 +413,9 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
       document.getElementById('diceCamConfirm')?.addEventListener('click', async () => {
         const { v1, v2 } = diceCam.getLastValues();
         if (v1 == null || v2 == null) return;
+        try { diceLockFX(); } catch (_) {}
+        try { sfxDiceLand(v1); } catch (_) {}
+        await new Promise(r => setTimeout(r, 280));
         closeDiceCamera();
         if (rollingDice || gameMode !== 'board') return;
         setDiceEnabled(false);
@@ -1066,6 +1082,59 @@ async function botRollAndPlay() {
         });
       }
     }
+
+    /** Scia particelle dal punto di lettura dadi verso la pedina corrente */
+    function trailToCurrentPawn(color = '#e8b450') {
+      if (window.Wow?.calm) return;
+      const view = document.querySelector('.dice-cam-view') || document.getElementById('tpBoard');
+      const from = view?.getBoundingClientRect?.();
+      const token = document.querySelector('.tp-token.active') || document.querySelector('.p-chip.active');
+      const to = token?.getBoundingClientRect?.();
+      const x0 = from ? from.left + from.width / 2 : window.innerWidth / 2;
+      const y0 = from ? from.top + from.height / 2 : window.innerHeight * 0.35;
+      const x1 = to ? to.left + to.width / 2 : window.innerWidth / 2;
+      const y1 = to ? to.top + to.height / 2 : window.innerHeight * 0.55;
+      const n = 28;
+      for (let i = 0; i < n; i++) {
+        const t = i / n;
+        const delay = i * 12;
+        setTimeout(() => {
+          const x = x0 + (x1 - x0) * t + (Math.random() - 0.5) * 18;
+          const y = y0 + (y1 - y0) * t + (Math.random() - 0.5) * 18;
+          particles.push({
+            x, y,
+            vx: (x1 - x0) * 0.02 + (Math.random() - 0.5) * 1.5,
+            vy: (y1 - y0) * 0.02 + (Math.random() - 0.5) * 1.5 - 0.5,
+            life: 1, maxLife: 1,
+            color,
+            size: 2 + Math.random() * 5,
+            star: Math.random() > 0.6,
+            spark: Math.random() > 0.7,
+            confetti: false,
+            rot: Math.random() * Math.PI * 2,
+            vr: (Math.random() - 0.5) * 0.2,
+            gravity: 0.06,
+            glow: true
+          });
+        }, delay);
+      }
+      setTimeout(() => burst(color, 22, { x: x1, y: y1, spread: 0.7, gravity: 0.12 }), n * 12 + 40);
+    }
+
+    /** Micro-zoom + flash sul fermo dei dadi reali */
+    function diceLockFX() {
+      const view = document.querySelector('.dice-cam-view');
+      if (view) {
+        view.classList.remove('is-locked');
+        void view.offsetWidth;
+        view.classList.add('is-locked');
+        setTimeout(() => view.classList.remove('is-locked'), 700);
+      }
+      try { announce('diceLock'); } catch (_) {}
+      const col = players[currentPlayerIdx]?.color || '#e8b450';
+      trailToCurrentPawn(col);
+      haptic(20);
+    }
     function confettiRain(duration = 80) {
       if (window.Wow?.calm) return;
       const colors = ['#e8b450', '#f8f1de', ...CATS.map(c => c.color)];
@@ -1386,6 +1455,7 @@ async function botRollAndPlay() {
             looks[i].photo = null;
             try { localStorage.setItem('orbita_looks', JSON.stringify(looks)); } catch {}
             applyAvatarPhoto(dot, null, looks[i].color, `G${i + 1}`);
+            if (document.body.classList.contains('lobby-live')) setLobbyAmbient(true);
           }
           lastTap = now;
         });
@@ -1398,7 +1468,8 @@ async function botRollAndPlay() {
             looks[i].photo = dataUrl;
             try { localStorage.setItem('orbita_looks', JSON.stringify(looks)); } catch {}
             applyAvatarPhoto(dot, dataUrl, looks[i].color, `G${i + 1}`);
-            if (typeof showToast === 'function') showToast('Foto giocatore aggiornata');
+            if (typeof showToast === 'function') showToast('Avatar pronto — sarà la tua pedina sul tabellone');
+            if (document.body.classList.contains('lobby-live')) setLobbyAmbient(true);
           } catch (_) {
             if (typeof showToast === 'function') showToast('Impossibile caricare la foto');
           }
@@ -2030,6 +2101,7 @@ async function botRollAndPlay() {
           </div>
         </div>`;
       overlay.classList.remove('hidden');
+      try { if (voiceOn) announce('maxBet'); } catch (_) {}
       const list = document.getElementById('betList');
       others.forEach(({ p, i }) => {
         const row = document.createElement('div');
@@ -2367,6 +2439,12 @@ async function botRollAndPlay() {
       /* flip gestito dopo esito con flipCardToBack */
       const cp = players[currentPlayerIdx], fb = document.getElementById('feedbackBar');
       const inFinale = finaleMark(chosen === q.risposta_corretta);
+      // classifica prima della risposta (per "Sorpasso")
+      const rankBefore = [...players]
+        .map((p, i) => ({ i, n: p.earned?.size || 0, s: p.score || 0 }))
+        .sort((a, b) => b.n - a.n || b.s - a.s)
+        .findIndex(r => r.i === currentPlayerIdx);
+
       if (chosen === q.risposta_corretta) {
         btn.classList.add('correct'); cp.streak++;
         const pts = 10 + Math.round(Math.max(0, timeLeft)) + cp.streak * 5;
@@ -2384,7 +2462,22 @@ async function botRollAndPlay() {
         }
         if (gameMode === 'board' && window._boardHq && isNew && typeof showToast === 'function') {
           showToast('💎 Spicchio conquistato: ' + q.categoria);
+          try { if (voiceOn) announce('wedge'); } catch (_) {}
         }
+        try {
+          if (voiceOn) {
+            if (cp.streak >= 3) announce('combo');
+            else announce('correct');
+          }
+        } catch (_) {}
+        // Sorpasso in classifica
+        try {
+          const rankAfter = [...players]
+            .map((p, i) => ({ i, n: p.earned?.size || 0, s: p.score || 0 }))
+            .sort((a, b) => b.n - a.n || b.s - a.s)
+            .findIndex(r => r.i === currentPlayerIdx);
+          if (voiceOn && rankBefore > 0 && rankAfter === 0) announce('overtakes');
+        } catch (_) {}
         // Board advanced rules
         if (gameMode === 'board') {
           if (window._boardKind === 'boost' && !missingHq(cp, ((cp.boardPos || 0) + 1) % BOARD_SIZE)) {
@@ -2424,6 +2517,7 @@ async function botRollAndPlay() {
           : `Esatto! Carta in Album (+${pts} pt)`;
       } else {
         btn.classList.add('wrong'); cp.streak = 0;
+        try { if (voiceOn) announce('twist'); } catch (_) {}
         if (gameMode === 'board' && !inFinale) {
           const back = window._boardKind === 'trap' ? 2 : 1;
           cp.boardPos = ((cp.boardPos || 0) - back + BOARD_SIZE * 3) % BOARD_SIZE;
@@ -3208,7 +3302,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_VERSION = '12.79.0';
+    const APP_VERSION = '12.81.0';
     const APP_BUILD = 'v' + APP_VERSION;
     function detectDevice() {
       return detectDeviceMod();
