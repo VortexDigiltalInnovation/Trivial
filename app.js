@@ -487,8 +487,19 @@ async function botRollAndPlay() {
     async function animateDiceRoll() {
       const d1 = document.getElementById('dice1');
       const d2 = document.getElementById('dice2');
-      const v1 = 1 + Math.floor(Math.random() * 6);
-      const v2 = 1 + Math.floor(Math.random() * 6);
+      // Generatore indipendente e senza bias modulo: crypto se disponibile, fallback browser.
+      const rollFairDie = () => {
+        if (globalThis.crypto?.getRandomValues) {
+          const a = new Uint32Array(1);
+          // Scarta la coda per evitare bias nella riduzione a 1..6.
+          const limit = 0x100000000 - (0x100000000 % 6);
+          do { crypto.getRandomValues(a); } while (a[0] >= limit);
+          return (a[0] % 6) + 1;
+        }
+        return 1 + Math.floor(Math.random() * 6);
+      };
+      const v1 = rollFairDie();
+      const v2 = rollFairDie();
       [d1, d2].forEach(d => d && d.classList.add('rolling'));
       try { ensureAudio(); } catch (_) {}
       sfxDice();
@@ -692,7 +703,7 @@ async function botRollAndPlay() {
     const PLAYER_COLORS = ['#06b6d4', '#ec4899', '#f59e0b', '#10b981', '#8b5cf6', '#f97316'];
     const PICK_COLORS = [...PLAYER_COLORS, '#ef4444', '#a16207'];
     const COLOR_NAMES = ['azzurro', 'rosa', 'giallo', 'verde', 'viola', 'arancione', 'rosso', 'marrone'];
-    const TOKEN_NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo'];
+    const TOKEN_NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere'];
     // scelte di ogni posto: restano anche tornando indietro nel menu
     let looks = PLAYER_COLORS.map((color, i) => ({ color, token: i, photo: null }));
     try {
@@ -3418,7 +3429,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_VERSION = '14.4.0';
+    const APP_VERSION = '14.6.0';
     const APP_BUILD = 'v' + APP_VERSION;
     function detectDevice() {
       return detectDeviceMod();

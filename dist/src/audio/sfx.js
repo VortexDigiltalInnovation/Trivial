@@ -240,11 +240,27 @@ export function sfxHqLand() {
 }
 
 export function sfxWin() {
-  [523, 659, 784, 1046, 1318].forEach((f, i) =>
-    setTimeout(() => beep(f, 0.14, 'triangle', 0.1), i * 95)
-  );
-  setTimeout(() => beep(1568, 0.28, 'sine', 0.09), 520);
-  setTimeout(() => noise(0.25, 0.05, 'highpass', 2000, 0.5), 100);
+  if (!soundOn) return;
+  // Fanfarina da vittoria: arpeggio brillante + accordi "ottoni" sintetici.
+  const melody = [523, 659, 784, 1046, 1318, 1568, 1318, 1568, 1760];
+  melody.forEach((f, i) => setTimeout(() => beep(f, i > 5 ? 0.24 : 0.16, 'triangle', 0.11), i * 100));
+  [0, 260, 520, 820].forEach((at, i) => setTimeout(() => {
+    [196, 247, 294].forEach((f, j) => beep(f * (i === 3 ? 2 : 1), 0.32, 'sawtooth', 0.025));
+    noise(0.18, 0.045, 'highpass', 2100, 0.6);
+  }, at));
+  setTimeout(() => beep(1760, 0.42, 'sine', 0.12), 980);
+  setTimeout(() => noise(0.3, 0.06, 'highpass', 2400, 0.5), 120);
+}
+
+/** Piccolo crescendo trionfale per jackpot, combo o conquista importante. */
+export function sfxTriumph() {
+  if (!soundOn) return;
+  const notes = [392, 494, 587, 784, 988, 1175, 1568];
+  notes.forEach((f, i) => setTimeout(() => beep(f, 0.22, i > 4 ? 'sine' : 'triangle', 0.085), i * 85));
+  setTimeout(() => {
+    [523, 659, 784, 1046].forEach(f => beep(f, 0.48, 'sawtooth', 0.025));
+    noise(0.38, 0.055, 'highpass', 2600, 0.6);
+  }, 650);
 }
 
 export function sfxPower() {

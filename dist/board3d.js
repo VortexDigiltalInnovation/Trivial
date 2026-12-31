@@ -1013,7 +1013,7 @@ window.Board3D = (() => {
       mesh(new THREE.BoxGeometry(.22,.06,.06),goldm,.35,.63,0,g);
     }
   ];
-  const NAMES = ['Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere', 'Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo'];
+  const NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere'];
   // anteprima della pedina per la scelta a inizio partita
   let shot; const thumbs = {};
   function thumb(i, color) {
