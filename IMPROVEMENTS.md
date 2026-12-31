@@ -250,3 +250,7 @@ Allineato al design dell’immagine e al pack `sophia_board_assets_3d`:
 - **Commenti più vivaci**: battute casuali su risposte giuste e sbagliate, coerenti con la situazione e alternate per ridurre la ripetizione.
 - **Gran Finale più spettacolare**: 8 salve di fuochi d'artificio, cannoni celebrativi multipli e annuncio vocale personalizzato del campione.
 - Modifiche integrate nel flusso partita esistente; nessun nuovo permesso o servizio esterno.
+
+## Family Fantasy style
+- Look and feel tuned for mixed ages: warm parchment panels, rich fantasy-night palette, gold accents, cheerful color balance, clearer focus states and touch targets.
+- Keeps the existing gameplay and quiz data; styling enhancement only.

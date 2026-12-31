@@ -49,3 +49,6 @@ Si caricano automaticamente in **Editor → Libreria pack** alla prima apertura.
 - **Adattamento dispositivo**: phone / tablet / desktop (classi `is-phone`, `is-tablet`, safe-area, hit target touch)
 - **Carte ridisegnate**: cornice foil, glare, glow categoria, opzioni più leggibili
 - **Mazzo**: ~2710 domande (era ~1227)
+
+### Family Fantasy visual style
+A welcoming fantasy palette designed to appeal to younger players and adults together, with warm quiz panels, elegant gold trim, readable controls and accessible keyboard focus.
