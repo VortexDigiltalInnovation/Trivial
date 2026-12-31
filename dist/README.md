@@ -56,9 +56,15 @@ Si caricano automaticamente in **Editor → Libreria pack** alla prima apertura.
 - La selezione è salvata localmente e resta disponibile nel menu giocatori.
 - Integrato il modulo 3D aggiornato con undici modelli/varianti di pedina.
 
-## Sophia Quiz 15.0.0 — Dual Edition Polish
+## Sophia Quiz 15.2.0 — Dual Edition Polish
 - Classica e Fantasy 3D selezionabili liberamente nella lobby; preferenza memorizzata.
 - Mantenuti i modelli classici e i cinque modelli fantasy procedurali con accessori/dettagli.
 - Pedine con movimento tra caselle, salto, bobbing, sway, anello attivo pulsante, effetti di arrivo e raccolta monete.
 - Versione app e cache service worker aggiornate per evitare che installazioni PWA restino bloccate su vecchi asset.
 - Build statica pronta per hosting/PWA.
+
+
+## Sophia Quiz 15.2.0 — Fantasy Pawn Art Pass
+- Rifinitura dei dettagli procedurali dei modelli fantasy: rune luminose del mago, accessori e bussola dell'esploratrice, stemma in rilievo e rivetti del cavaliere.
+- Versione UI e cache-busting aggiornati per evitare di servire script precedenti.
+- Verifica tecnica: sintassi JS e build statica. Test visivo reale su Android non eseguito.

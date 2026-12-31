@@ -966,6 +966,9 @@ window.Board3D = (() => {
       mesh(new THREE.CapsuleGeometry(.055,.22,6,12),robe,.27,.62,0,g).rotation.z=-.65;
       mesh(cyl(.025,.03,.62,16),walnutMat(1),.42,.58,0,g); mesh(new THREE.IcosahedronGeometry(.095,1),mat('#42d9ff',{emissive:'#145a88'}),.42,.94,0,g);
       mesh(new THREE.TorusGeometry(.13,.012,8,24),goldm,.42,.94,0,g);
+      // rune beads and layered sleeve cuffs add readable silhouette detail
+      [-.12,.12].forEach(x=>mesh(new THREE.OctahedronGeometry(.025),mat('#a9f4ff',{emissive:'#246b8a'}),x,.54,.19,g));
+      mesh(new THREE.TorusGeometry(.07,.018,8,24),goldm,.27,.49,0,g).rotation.x=Math.PI/2;
     },
     function esploratrice(g,m) {
       base(g,m); const cloth=mat('#a8793f'), leather=mat('#60391f'), skin=mat('#efb78d'), green=mat('#426b42'), cream=mat('#e9d4a9');
@@ -983,7 +986,10 @@ window.Board3D = (() => {
       // braccia, guanti, zaino, cinghie e bussola
       [-.25,.25].forEach(x=>{mesh(new THREE.CapsuleGeometry(.05,.2,6,12),cloth,x,.48,0,g).rotation.z=x<0?.45:-.45;mesh(new THREE.SphereGeometry(.055,16,12),leather,x,.35,.04,g);});
       mesh(new THREE.BoxGeometry(.2,.25,.16),green,0,.52,-.19,g); mesh(new THREE.BoxGeometry(.22,.045,.18),leather,0,.65,-.19,g);
-      mesh(new THREE.TorusGeometry(.065,.012,8,24),gold(),.16,.54,.2,g); mesh(new THREE.SphereGeometry(.035,16,12),mat('#48c9db'),.16,.54,.2,g);
+      mesh(new THREE.TorusGeometry(.065,.012,8,24),gold(),.16,.54,.2,g); mesh(new THREE.SphereGeometry(.035,16,12),mat('#48c9db',{emissive:'#164b68'}),.16,.54,.2,g);
+      // map case and embossed compass rose on the explorer's belt
+      mesh(new THREE.BoxGeometry(.12,.1,.07),cloth,-.18,.34,.19,g);
+      mesh(new THREE.OctahedronGeometry(.035),gold(),-.18,.35,.23,g);
     },
     function robot(g,m) {
       base(g,m); const shell=mat('#e5f4fa',{metalness:.65,roughness:.2}), blue=mat('#13bce8',{metalness:.4,roughness:.22}), darkface=mat('#14283d',{metalness:.35}), joint=mat('#73899b',{metalness:.7});
@@ -1029,6 +1035,10 @@ window.Board3D = (() => {
       side([[-.3,.52],[-.43,.61],[-.43,.37],[-.3,.25],[-.17,.37],[-.17,.61]],.07,steel,g,.025); mesh(new THREE.OctahedronGeometry(.07),goldm,-.3,.44,.08,g);
       mesh(new THREE.CapsuleGeometry(.05,.22,6,12),steel,.25,.58,0,g).rotation.z=-.5; mesh(cyl(.025,.04,.48,16),shadow,.39,.72,0,g); mesh(new THREE.ConeGeometry(.055,.16,16),ivory,.39,.99,0,g);
       mesh(new THREE.BoxGeometry(.16,.045,.045),goldm,.39,.7,0,g); mesh(new THREE.SphereGeometry(.045,16,12),goldm,.39,.47,0,g);
+      // raised heraldic cross and engraved armor rivets
+      mesh(new THREE.BoxGeometry(.035,.13,.025),goldm,-.3,.44,.12,g);
+      mesh(new THREE.BoxGeometry(.11,.035,.025),goldm,-.3,.44,.12,g);
+      [-.16,.16].forEach(x=>mesh(new THREE.SphereGeometry(.018,12,10),ivory,x,.39,.2,g));
       // piastre e borchie
       [-.12,.12].forEach(x=>mesh(new THREE.SphereGeometry(.025,12,10),goldm,x,.48,.19,g));
     }
@@ -1093,11 +1103,55 @@ window.Board3D = (() => {
     };
   }
 
+
+  // Finishing pass: richer silhouettes and readable miniature-scale details for fantasy pawns.
+  function fantasyFinish(g, index) {
+    if (index < 6) return;
+    const gold = mat('#d7ad55', { metalness: .72, roughness: .28 });
+    const ivory = mat('#fff0d6', { roughness: .42 });
+    const dark = mat('#2a2634', { roughness: .38 });
+    const cyan = mat('#75e8ff', { emissive: '#1b6685', roughness: .22 });
+    const red = mat('#a92d43', { roughness: .34 });
+    const bead = (x,y,z,r,m) => mesh(new THREE.SphereGeometry(r,20,16),m,x,y,z,g);
+    const torus = (x,y,z,r,t,m) => mesh(new THREE.TorusGeometry(r,t,10,32),m,x,y,z,g);
+    // miniature embellishments deliberately use low polygon counts for mobile GPU.
+    if (index === 6) { // Wizard: embroidered robe, bright eyes, layered beard and staff halo
+      [-.1,.1].forEach(x=>bead(x,.72,.185,.025,ivory));
+      torus(0,.39,.02,.17,.012,gold);
+      [-.14,.14].forEach(x=>bead(x,.48,.19,.018,gold));
+      torus(.42,.94,0,.115,.012,cyan);
+      bead(0,.57,.19,.025,ivory);
+    } else if (index === 7) { // Explorer: belt buckles, cheek highlights, backpack straps and compass
+      [-.075,.075].forEach(x=>bead(x,.74,.19,.022,dark));
+      torus(0,.34,.19,.055,.012,gold);
+      bead(-.18,.36,.23,.025,gold);
+      [-.12,.12].forEach(x=>mesh(new THREE.BoxGeometry(.025,.2,.018),gold,x,.52,.185,g));
+      bead(0,.58,-.26,.035,red);
+    } else if (index === 8) { // Robot: joint rings, chest LEDs, articulated-looking knees
+      [-.25,.25].forEach(x=>{torus(x,.63,0,.07,.012,gold);bead(x,.24,.055,.03,cyan);});
+      [-.065,.065].forEach(x=>bead(x,.75,.245,.012,ivory));
+      mesh(new THREE.BoxGeometry(.12,.025,.02),gold,0,.52,.2,g);
+      bead(0,.52,.22,.022,cyan);
+    } else if (index === 9) { // Fox: cheeks, fur tufts, glossy eyes and collar medallion
+      [-.09,.09].forEach(x=>{bead(x,.76,.25,.03,ivory);bead(x,.77,.277,.012,dark);});
+      mesh(new THREE.ConeGeometry(.055,.13,12),ivory,-.1,.59,.22,g).rotation.z=.4;
+      mesh(new THREE.ConeGeometry(.055,.13,12),ivory,.1,.59,.22,g).rotation.z=-.4;
+      bead(0,.62,.27,.025,dark); torus(0,.63,.035,.16,.018,gold);
+    } else if (index === 10) { // Knight: heraldic shoulder plates, crest and embossed shield
+      [-.22,.22].forEach(x=>{mesh(new THREE.SphereGeometry(.09,20,16),gold,x,.59,0,g);bead(x,.59,.075,.025,ivory);});
+      mesh(new THREE.BoxGeometry(.06,.16,.03),ivory,-.3,.44,.145,g);
+      mesh(new THREE.BoxGeometry(.13,.04,.03),ivory,-.3,.44,.145,g);
+      torus(0,.84,0,.2,.014,gold);
+    }
+  }
+
   function makePawn(color, i, photo) {
     if (photo) return makeAvatarPawn(color, photo);
     const group = new THREE.Group(); pivot.add(group);
     const body = new THREE.Group(); group.add(body); body.scale.setScalar(.85);
-    TOKENS[i % TOKENS.length](body, enamel(color, scene)); shine(body, scene);
+    TOKENS[i % TOKENS.length](body, enamel(color, scene));
+    if (i % TOKENS.length >= 6) fantasyFinish(body, i % TOKENS.length);
+    shine(body, scene);
     blob(1.35, group).position.set(.1, .006, .06);
     const ring = mesh(new THREE.TorusGeometry(.43, .05, 12, 64), fresnelRingMat(GOLD), 0, .04, 0, group);
     ring.rotation.x = Math.PI / 2;

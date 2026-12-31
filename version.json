@@ -1,5 +1,7 @@
 {
   "name": "sophia-quiz",
-  "version": "15.0.0",
-  "edition": "dual-classic-fantasy"
+  "version": "15.2.0",
+  "edition": "dual-classic-fantasy",
+  "update": "fantasy-model-detail-pass",
+  "notes": "Rifinitura dettagli pedine fantasy e build aggiornata"
 }

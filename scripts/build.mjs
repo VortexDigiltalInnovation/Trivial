@@ -94,7 +94,7 @@ if (existsSync(swPath)) {
 // version
 writeFileSync(
   join(dist, 'version.json'),
-  JSON.stringify({ name: 'sophia-quiz', version: '12.23.0' }, null, 2) + '\n'
+  JSON.stringify({ name: 'sophia-quiz', version: '15.2.0' }, null, 2) + '\n'
 );
 
 console.log('Done. Serve with: npx serve dist');
