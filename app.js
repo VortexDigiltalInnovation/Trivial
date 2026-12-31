@@ -2104,7 +2104,7 @@ async function botRollAndPlay() {
           </div>
         </div>`;
       overlay.classList.remove('hidden');
-      try { if (voiceOn) announce('bets'); } catch (_) {}
+      try { announce('bets'); } catch (_) {}
       const list = document.getElementById('betList');
       others.forEach(({ p, i }) => {
         const row = document.createElement('div');
@@ -2477,7 +2477,7 @@ async function botRollAndPlay() {
           showToast('💎 Spicchio conquistato: ' + q.categoria);
         }
         try {
-          if (voiceOn) {
+          {
             if (cp.streak >= 3) announce('combo');
             else announce('correct');
             if (gameMode === 'board' && window._boardHq && isNew) announce('wedge');
@@ -2489,7 +2489,7 @@ async function botRollAndPlay() {
             .map((p, i) => ({ i, n: p.earned?.size || 0, s: p.score || 0 }))
             .sort((a, b) => b.n - a.n || b.s - a.s)
             .findIndex(r => r.i === currentPlayerIdx);
-          if (voiceOn && rankBefore > 0 && rankAfter === 0) announce('overtakes');
+          if (rankBefore > 0 && rankAfter === 0) announce('overtakes');
         } catch (_) {}
         // Board advanced rules
         if (gameMode === 'board') {
@@ -2530,7 +2530,7 @@ async function botRollAndPlay() {
           : `Esatto! Carta in Album (+${pts} pt)`;
       } else {
         btn.classList.add('wrong'); cp.streak = 0;
-        try { if (voiceOn) announce('wrong'); } catch (_) {}
+        try { announce('wrong'); } catch (_) {}
         if (gameMode === 'board' && !inFinale) {
           const back = window._boardKind === 'trap' ? 2 : 1;
           cp.boardPos = ((cp.boardPos || 0) - back + BOARD_SIZE * 3) % BOARD_SIZE;
@@ -2704,7 +2704,7 @@ async function botRollAndPlay() {
     // il presentatore chiama chi gioca (nelle squadre anche il componente)
     function announceTurn() {
       const p = players[currentPlayerIdx];
-      if (voiceOn && p) try { announce(`Tocca a ${p.name.replace(' · ', ', ')}.`); } catch (_) {}
+      if (p) try { announce(`Tocca a ${p.name.replace(' · ', ', ')}.`); } catch (_) {}
     }
     function advanceTurn() {
       const fp = players[currentPlayerIdx];

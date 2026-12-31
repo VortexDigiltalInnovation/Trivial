@@ -40,7 +40,9 @@ export function stopSpeaking() {
  * @param {{ rate?: number, pitch?: number }} opts
  */
 export function speak(text, opts = {}) {
-  if (!enabled || !isVoiceSupported() || !text) return;
+  // i commenti non dipendono dal pulsante Voce: li zittisce solo il pulsante Suoni
+  const muted = opts.comment ? localStorage.getItem('orbita_sound') === 'off' : !enabled;
+  if (muted || !isVoiceSupported() || !text) return;
   try {
     // i commenti si mettono in coda, il resto interrompe quello che si sta dicendo
     if (!opts.queue) window.speechSynthesis.cancel();
@@ -90,6 +92,7 @@ export function announce(key, opts = {}) {
   readingQuestion = false;
   speak(text, {
     queue: true,
+    comment: true,
     rate: opts.rate != null ? opts.rate : 1.08,
     pitch: opts.pitch != null ? opts.pitch : 1.05,
   });

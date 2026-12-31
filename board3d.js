@@ -434,6 +434,7 @@ window.Board3D = (() => {
   }
 
   function setIdle(on) {
+    if (idle && !on && pivot) pivot.rotation.y = 0; // in partita: chi gioca sta davanti
     idle = !!on;
     if (idle) idleT = 0;
   }
@@ -600,7 +601,8 @@ window.Board3D = (() => {
   }
   function buildPaintedBoard(list) {
     if (!boardTex) {
-      boardTex = new THREE.TextureLoader().load('./img/board-wow.webp');
+      boardTex = new THREE.TextureLoader().load('./img/board-wow.webp',
+        () => requestAnimationFrame(() => requestAnimationFrame(() => dispatchEvent(new Event('sophia:board')))));
       boardTex.encoding = THREE.sRGBEncoding; boardTex.anisotropy = 8; boardTex.userData.keep = true;
     }
     mesh(cyl(BOARD_R - .02, BOARD_R + .06, .42, 160), walnutMat(2, 0x8a7060), 0, TOP - .225);
@@ -1040,9 +1042,9 @@ window.Board3D = (() => {
       const mates = players.map((q, j) => j).filter(j => at(players[j]) === idx);
       // fino a 6 sulla stessa casella: due file affiancate
       const k = mates.indexOf(i), crowd = mates.length > 2, rows = Math.ceil(mates.length / 2);
-      const r = px(805) + (crowd ? (Math.floor(k / 2) - (rows - 1) / 2) * .36 : (k - (mates.length - 1) / 2) * .45);
-      const side = crowd ? (k % 2 ? .18 : -.18) : 0;
-      p.group.scale.setScalar(crowd ? .7 : 1);
+      const r = px(711) + (crowd ? (Math.floor(k / 2) - (rows - 1) / 2) * .34 : (k - (mates.length - 1) / 2) * .5);
+      const side = crowd ? (k % 2 ? .13 : -.13) : 0;
+      p.group.scale.setScalar(crowd ? .46 : mates.length > 1 ? .55 : .66);
       const to = new THREE.Vector3(Math.cos(a) * r - Math.sin(a) * side, heights[idx] + .03, Math.sin(a) * r + Math.cos(a) * side);
       p.ring.visible = i === current;
       p.group.rotation.y = -a - Math.PI / 2; // rivolto nel verso di marcia
@@ -1051,13 +1053,55 @@ window.Board3D = (() => {
     });
   }
 
+  // lancio nel cerchio: urti su parete e tra i dadi; l'orientamento si ricava all'indietro dalla faccia uscita
+  const WALL = FELT_R - .78, GAP = 1.2, STEPS = 90, ROLL_S = 1.5;
+  function simulate(values) {
+    const dt = ROLL_S / STEPS, rnd = (a, b) => a + Math.random() * (b - a);
+    const d = values.map((v, i) => ({ v, x: i ? .8 : -.8, z: 1.2, vx: rnd(2.5, 7) * (i ? 1 : -1), vz: rnd(-8, -5), y: rnd(1.6, 2.4), vy: rnd(0, 2), path: [], w: [], hits: [] }));
+    for (let k = 0; k <= STEPS; k++) {
+      for (const o of d) {
+        o.vy -= 22 * dt; o.y += o.vy * dt;
+        if (o.y < 0) { o.y = 0; o.vy = Math.abs(o.vy) > 1.2 ? -o.vy * .48 : 0; }
+        const drag = Math.exp(-(o.y < .05 ? 2.4 : .5) * dt);
+        o.vx *= drag; o.vz *= drag; o.x += o.vx * dt; o.z += o.vz * dt;
+        const r = Math.hypot(o.x, o.z);
+        if (r > WALL) {
+          const nx = o.x / r, nz = o.z / r, vn = o.vx * nx + o.vz * nz;
+          o.x = nx * WALL; o.z = nz * WALL;
+          if (vn > 0) { o.vx -= 1.7 * vn * nx; o.vz -= 1.7 * vn * nz; if (vn > 1) { o.vy += vn * .25; o.hits.push(k); } }
+        }
+      }
+      const [a, b] = d, dx = b.x - a.x, dz = b.z - a.z, dist = Math.hypot(dx, dz) || .01;
+      if (dist < GAP && Math.abs(a.y - b.y) < 1) {
+        const nx = dx / dist, nz = dz / dist, push = (GAP - dist) / 2, vn = (b.vx - a.vx) * nx + (b.vz - a.vz) * nz;
+        a.x -= nx * push; a.z -= nz * push; b.x += nx * push; b.z += nz * push;
+        if (vn < 0) { const j = -.85 * vn; a.vx -= j * nx; a.vz -= j * nz; b.vx += j * nx; b.vz += j * nz; }
+      }
+      for (const o of d) {
+        const r = Math.hypot(o.x, o.z); if (r > WALL) { o.x *= WALL / r; o.z *= WALL / r; }
+        const speed = Math.hypot(o.vx, o.vz), calm = Math.min(1, (STEPS - k) / 25);
+        o.path.push(new THREE.Vector3(o.x, .58 + o.y + Math.min(.22, speed * .08) * calm, o.z));
+        o.w.push(new THREE.Vector3(o.vz, 0, -o.vx).multiplyScalar(calm / .6));
+      }
+    }
+    for (const o of d) {
+      const q = o.q = [];
+      q[STEPS] = restQuat(o.v, (Math.random() - .5) * .5);
+      for (let k = STEPS - 1; k >= 0; k--) {
+        const w = o.w[k], n = w.length();
+        q[k] = n > .001 ? new THREE.Quaternion().setFromAxisAngle(w.clone().divideScalar(n), -n * dt).multiply(q[k + 1]) : q[k + 1].clone();
+      }
+    }
+    return d;
+  }
+  const settle = d => d.forEach((o, i) => { die[i].quaternion.copy(o.q[STEPS]); die[i].position.copy(o.path[STEPS]).setY(.58); });
+
   function roll(v1, v2) {
     if (!renderer) return Promise.resolve();
-    const axis = () => new THREE.Vector3(Math.random() - .5, Math.random() - .5, Math.random() - .5).normalize();
     return new Promise(done => {
-      const me = rolling = { t: 0, done, d: [v1, v2].map((v, i) => ({ end: restQuat(v, (Math.random() - .5) * .5), axis: axis(), x: i ? 1.5 : -1.5 })) };
+      const me = rolling = { t: 0, k: 0, done, d: simulate([v1, v2]) };
       // se la scheda non disegna, il gioco continua lo stesso
-      setTimeout(() => { if (rolling === me) { me.d.forEach((o, i) => { die[i].quaternion.copy(o.end); die[i].position.set(o.x, .58, .1); }); rolling = null; } done(); }, 1600);
+      setTimeout(() => { if (rolling === me) { settle(me.d); rolling = null; } done(); }, 2200);
     });
   }
 
@@ -1099,12 +1143,15 @@ window.Board3D = (() => {
       seats.forEach(s => { s.halo.material.opacity = .2 + .09 * Math.sin(performance.now() / 290); });
     }
     if (rolling) {
-      rolling.t = Math.min(1, rolling.t + dt / 1.2);
-      const left = 1 - rolling.t;
+      rolling.t = Math.min(1, rolling.t + dt / ROLL_S);
+      const k = Math.round(rolling.t * STEPS);
       rolling.d.forEach((o, i) => {
-        die[i].quaternion.setFromAxisAngle(o.axis, left * left * 18).multiply(o.end);
-        die[i].position.set(o.x + left * (i ? 1 : -1), .58 + Math.abs(Math.sin(rolling.t * Math.PI * 3)) * left * 2.6, .1 + left * 1.4);
+        die[i].position.copy(o.path[k]); die[i].quaternion.copy(o.q[k]);
+        // scintilla dove il dado colpisce la parete
+        o.hits.forEach(h => { if (h > rolling.k && h <= k) wave(new THREE.Vector3(o.path[h].x * 1.3, .02, o.path[h].z * 1.3), 0xe8b450, 1.2); });
       });
+      rolling.k = k;
+      if (rolling.t === 1) settle(rolling.d);
       if (rolling.t === 1) {
         flash.intensity = 2.2;
         die.forEach(d => wave(new THREE.Vector3(d.position.x, .02, d.position.z), 0xe8b450, 3));
@@ -1209,7 +1256,8 @@ window.Board3D = (() => {
   }
 
   function intro() {
-    const spin = pivot?.rotation.y || 0;
+    const spin = 0; // il volo finisce sempre con la targhetta di turno davanti e leggibile
+    if (pivot) pivot.rotation.y = spin;
     return play(2500, t => {
       const e = ease(t);
       const high = new THREE.Vector3(0, camBase.pos.length() * 1.55, .05);

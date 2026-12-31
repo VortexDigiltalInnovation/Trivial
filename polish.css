@@ -904,3 +904,12 @@ body > .shell, .shell > .stage { flex-shrink: 0; }
   color: #f8f1de; font: 700 .85rem system-ui, sans-serif; cursor: pointer;
 }
 .dice-cam-switch:disabled { opacity: .5; }
+
+/* v12.95: meno vuoti */
+.cta{padding:8px 14px!important;margin-block:4px!important;line-height:1.2;gap:6px}
+#cardScreen .tc-opt,body.is-phone .tc-opt{min-height:44px;padding:8px 12px}
+.turn-banner{min-height:0!important;padding-block:4px!important;margin-block:4px!important}
+.turn-banner .bars-btn{width:44px;height:44px;min-height:44px;padding:0}
+
+/* v12.96: panno verde attorno al tabellone */
+body .tp-board.is-3d{background:radial-gradient(ellipse at 50% 48%,#1f5a40 0%,#143d2b 55%,#081c13 100%)!important}
