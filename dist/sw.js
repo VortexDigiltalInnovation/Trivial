@@ -1,5 +1,5 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v15-5-fantasy-world';
+const SW_VERSION = 'sophia-v15-5-1-fix-trivial';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
@@ -139,6 +139,7 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('index.html') ||
     url.pathname.endsWith('quiz.json') ||
     url.pathname.endsWith('app.js') ||
+    url.pathname.includes('/src/') ||
     url.pathname.endsWith('board3d.js') ||
     url.pathname.endsWith('app.css') ||
     url.pathname.endsWith('sw.js') ||

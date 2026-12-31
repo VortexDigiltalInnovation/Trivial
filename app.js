@@ -779,7 +779,8 @@ async function botRollAndPlay() {
           <div class="pawn-style-switch" role="group" aria-label="Stile pedine"><button type="button" class="pawn-style-btn ${pawnStyle === 'classic' ? 'active' : ''}" data-style="classic">🎲 Classica</button><button type="button" class="pawn-style-btn ${pawnStyle === 'fantasy' ? 'active' : ''}" data-style="fantasy">✨ Fantasy 3D</button></div>
           <div class="look-row">${(pawnStyle === 'classic' ? CLASSIC_TOKENS : FANTASY_TOKENS).map((name, n) => {
             const t = pawnStyle === 'classic' ? n : n + 6;
-            const img = window.Board3D?.thumb(t, look.color);
+            let img = '';
+            try { img = window.Board3D?.thumb(t, look.color); } catch (e) { console.warn('[sophia] anteprima pedina', e); }
             return `<button type="button" class="look-token ${t === look.token ? 'on' : ''}" data-token="${t}" aria-label="Pedina ${name}" aria-pressed="${t === look.token}">${img ? `<img src="${img}" alt="">` : ''}<small>${name}</small></button>`;
           }).join('')}</div>
           <div class="look-row">${PICK_COLORS.map((c, n) =>
@@ -1514,7 +1515,9 @@ async function botRollAndPlay() {
       document.querySelectorAll('#modeGrid .mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === 'board'));
       document.getElementById('matchTimeGrid').classList.add('hidden');
       document.getElementById('botDiffGrid')?.classList.add('hidden');
-      buildPlayersForm(); renderLooks(); show('step2');
+      // la schermata si apre subito: un errore nelle pedine non deve bloccare il pulsante
+      show('step2');
+      try { buildPlayersForm(); renderLooks(); } catch (e) { console.error('[sophia] pedine', e); }
     });
     document.getElementById('backToStep1').addEventListener('click', () => show('step1'));
     document.getElementById('toStep3Btn').addEventListener('click', () => show('step3'));
