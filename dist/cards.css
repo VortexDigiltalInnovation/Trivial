@@ -1,0 +1,49 @@
+/* v13.3: album a carte collezionabili */
+#albumSpread #albumGrid.album-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-height:none;overflow:visible;padding:2px;max-width:520px;margin:0 auto}
+.tcard{position:relative;aspect-ratio:5/7;min-width:0;min-height:0;display:flex;flex-direction:column;gap:4px;padding:5px;border:0;border-radius:11px;color:#fff;font:inherit;overflow:hidden;touch-action:pan-y;box-shadow:0 6px 14px #0007;transform:perspective(600px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s}
+.tcard.bronze{background:linear-gradient(145deg,#f3c49a,#8a4f2a 45%,#e0a271 70%,#6d3b1d)}
+.tcard.silver{background:linear-gradient(145deg,#fff,#8d97a8 45%,#e3e8f0 70%,#6b7486)}
+.tcard.gold{background:linear-gradient(145deg,#fff2b0,#b07d12 45%,#ffe27a 70%,#8a5d05)}
+.tc-name{height:2.5em;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:0 3px;border-radius:7px 7px 3px 3px;background:#14112e;font-weight:800;font-size:clamp(10px,3vw,14px);line-height:1.2}
+.tc-art{flex:1;min-height:0;display:grid;place-items:center;border-radius:4px;background:radial-gradient(circle at 50% 40%,#fff6,transparent 60%),repeating-conic-gradient(from 0deg at 50% 45%,#fff1 0 9deg,transparent 9deg 18deg),var(--cat);box-shadow:inset 0 0 14px #0008}
+.tc-art img{width:68%;height:68%;object-fit:contain;filter:drop-shadow(0 4px 3px #0009)}
+.tc-foot{display:flex;justify-content:space-between;gap:4px;padding:2px 5px;border-radius:3px 3px 7px 7px;background:#14112e;font-size:clamp(8px,2.2vw,11px)}
+.tc-foil{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:.18;background:linear-gradient(115deg,transparent 30%,#0ff calc(var(--mx,40%) - 8%),#f0f var(--mx,50%),#ff0 calc(var(--mx,60%) + 8%),transparent 75%)}
+.tcard.holo-active .tc-foil{opacity:.5}
+.tcard.locked{background:#201c4d;border:4px solid #4a4482;justify-content:flex-end;box-shadow:inset 0 0 0 2px #14112e;cursor:default}
+.tcard .tc-back{position:absolute;inset:22% 20% 26%;width:60%;height:52%;opacity:.18}
+.tc-zoom{border:0;border-radius:18px;padding:16px;width:min(88vw,340px);max-height:92vh;background:#1d1a45;color:#fff;text-align:center}
+.tc-zoom::backdrop{background:#000c}
+.tc-zoom .tcard{width:min(100%,250px);margin:0 auto}
+.tc-zoom .tc-name,.tc-zoom .tc-foot{font-size:15px}
+.tc-zoom button:not(.tcard){min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #8b84c9;background:#2d2866;color:#fff;font-weight:800}
+@media (prefers-reduced-motion:reduce){.tcard{transform:none;transition:none}}
+
+
+/* Flip carta domanda/risposta.
+   Il cambio faccia usa opacity a metà giro: su WebView/Android backface-visibility
+   da sola lascia il fronte visibile e specchiato. */
+#tradingCard .tc-flipper { position: relative; width: 100%; }
+#tradingCard .tc-face {
+  width: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: opacity 0s linear .34s;
+}
+#tradingCard .tc-front { position: relative; z-index: 2; opacity: 1; }
+#tradingCard .tc-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+#tradingCard.is-flipped .tc-flipper { transform: rotateY(180deg); }
+#tradingCard.is-flipped .tc-front { opacity: 0; pointer-events: none; }
+#tradingCard.is-flipped .tc-back { opacity: 1; z-index: 3; pointer-events: auto; }
+/* carta nuova: torna subito sul fronte, senza mostrare il retro precedente */
+#tradingCard:not(.is-flipped) .tc-face,
+#tradingCard:not(.is-flipped) .tc-flipper { transition: none; }
+body.reduce-motion #tradingCard .tc-face { transition-delay: 0s; }
+body.reduce-motion #tradingCard .tc-flipper { transition: none; }

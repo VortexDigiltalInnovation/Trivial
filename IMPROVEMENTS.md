@@ -243,3 +243,10 @@ Allineato al design dell’immagine e al pack `sophia_board_assets_3d`:
 - Dadi in legno acero
 - Categorie con colori `painted_tiles`
 - Barra turno stile pergamena/ottone
+
+## v14.0 — Sophia Interactive Deluxe (2026-12-31)
+
+- **Sophia Surprise**: streak dispari da 3 in su attiva un evento bonus casuale (+15/+20/+25 punti), toast, scintille, mini-fuochi e commento vocale contestuale.
+- **Commenti più vivaci**: battute casuali su risposte giuste e sbagliate, coerenti con la situazione e alternate per ridurre la ripetizione.
+- **Gran Finale più spettacolare**: 8 salve di fuochi d'artificio, cannoni celebrativi multipli e annuncio vocale personalizzato del campione.
+- Modifiche integrate nel flusso partita esistente; nessun nuovo permesso o servizio esterno.

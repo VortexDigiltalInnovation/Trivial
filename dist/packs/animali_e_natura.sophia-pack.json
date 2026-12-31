@@ -1,0 +1,191 @@
+{
+ "format": "sophia-pack-v1",
+ "name": "Animali e natura",
+ "author": "Sophia Official",
+ "version": "1.0",
+ "description": "Animali e natura: 12 domande sulle sei categorie.",
+ "createdAt": "2026-12-31",
+ "questionCount": 12,
+ "questions": [
+  {
+   "id": "animali_e_natura_00",
+   "categoria": "Geografia",
+   "difficolta": "ragazzi",
+   "domanda": "In quale isola vivono in natura i lemuri?",
+   "opzioni": [
+    "Madagascar",
+    "Borneo",
+    "Sri Lanka",
+    "Tasmania"
+   ],
+   "risposta_corretta": "Madagascar",
+   "gruppo": "animali_e_natura_00",
+   "spiegazione": "Sono primati endemici."
+  },
+  {
+   "id": "animali_e_natura_01",
+   "categoria": "Geografia",
+   "difficolta": "adulti",
+   "domanda": "In quale continente vive in natura il canguro?",
+   "opzioni": [
+    "Asia",
+    "Oceania",
+    "Sud America",
+    "Africa"
+   ],
+   "risposta_corretta": "Oceania",
+   "gruppo": "animali_e_natura_01",
+   "spiegazione": "È un marsupiale."
+  },
+  {
+   "id": "animali_e_natura_02",
+   "categoria": "Storia",
+   "difficolta": "ragazzi",
+   "domanda": "Chi scrisse «L'origine delle specie»?",
+   "opzioni": [
+    "Charles Darwin",
+    "Linneo",
+    "Gregor Mendel",
+    "Lamarck"
+   ],
+   "risposta_corretta": "Charles Darwin",
+   "gruppo": "animali_e_natura_02",
+   "spiegazione": "Uscì nel 1859."
+  },
+  {
+   "id": "animali_e_natura_03",
+   "categoria": "Storia",
+   "difficolta": "adulti",
+   "domanda": "Quale uccello estinto viveva a Mauritius?",
+   "opzioni": [
+    "Il dodo",
+    "Il moa",
+    "Il kiwi",
+    "L'alca gigante"
+   ],
+   "risposta_corretta": "Il dodo",
+   "gruppo": "animali_e_natura_03",
+   "spiegazione": "Scomparve nel Seicento."
+  },
+  {
+   "id": "animali_e_natura_04",
+   "categoria": "Scienza",
+   "difficolta": "ragazzi",
+   "domanda": "Qual è l'animale più grande oggi vivente?",
+   "opzioni": [
+    "Lo squalo balena",
+    "La balenottera azzurra",
+    "L'elefante africano",
+    "La giraffa"
+   ],
+   "risposta_corretta": "La balenottera azzurra",
+   "gruppo": "animali_e_natura_04",
+   "spiegazione": "Può superare i 25 metri."
+  },
+  {
+   "id": "animali_e_natura_05",
+   "categoria": "Scienza",
+   "difficolta": "adulti",
+   "domanda": "Quanti cuori ha un polpo?",
+   "opzioni": [
+    "2",
+    "1",
+    "3",
+    "4"
+   ],
+   "risposta_corretta": "3",
+   "gruppo": "animali_e_natura_05",
+   "spiegazione": "Due servono le branchie."
+  },
+  {
+   "id": "animali_e_natura_06",
+   "categoria": "Arte",
+   "difficolta": "ragazzi",
+   "domanda": "Quale animale compare nella celebre incisione di Dürer del 1515?",
+   "opzioni": [
+    "Un rinoceronte",
+    "Un cammello",
+    "Un leone",
+    "Un elefante"
+   ],
+   "risposta_corretta": "Un rinoceronte",
+   "gruppo": "animali_e_natura_06",
+   "spiegazione": "Dürer non lo vide mai dal vero."
+  },
+  {
+   "id": "animali_e_natura_07",
+   "categoria": "Arte",
+   "difficolta": "adulti",
+   "domanda": "Di quale animale Leonardo ritrasse la «Dama»?",
+   "opzioni": [
+    "Un ermellino",
+    "Un gatto",
+    "Un cagnolino",
+    "Un furetto nero"
+   ],
+   "risposta_corretta": "Un ermellino",
+   "gruppo": "animali_e_natura_07",
+   "spiegazione": "Il quadro è a Cracovia."
+  },
+  {
+   "id": "animali_e_natura_08",
+   "categoria": "Sport",
+   "difficolta": "ragazzi",
+   "domanda": "Quale animale dà il nome allo stile di nuoto «a farfalla» in inglese?",
+   "opzioni": [
+    "La rana",
+    "La farfalla",
+    "La foca",
+    "Il delfino"
+   ],
+   "risposta_corretta": "La farfalla",
+   "gruppo": "animali_e_natura_08",
+   "spiegazione": "In inglese si dice butterfly."
+  },
+  {
+   "id": "animali_e_natura_09",
+   "categoria": "Sport",
+   "difficolta": "adulti",
+   "domanda": "Quale animale è il simbolo della Juventus?",
+   "opzioni": [
+    "Il toro",
+    "La zebra",
+    "L'aquila",
+    "Il lupo"
+   ],
+   "risposta_corretta": "La zebra",
+   "gruppo": "animali_e_natura_09",
+   "spiegazione": "Richiama le strisce bianconere."
+  },
+  {
+   "id": "animali_e_natura_10",
+   "categoria": "Intrattenimento",
+   "difficolta": "ragazzi",
+   "domanda": "Che animale è Baloo ne «Il libro della giungla»?",
+   "opzioni": [
+    "Un elefante",
+    "Un orso",
+    "Una pantera",
+    "Una tigre"
+   ],
+   "risposta_corretta": "Un orso",
+   "gruppo": "animali_e_natura_10",
+   "spiegazione": "Bagheera è la pantera."
+  },
+  {
+   "id": "animali_e_natura_11",
+   "categoria": "Intrattenimento",
+   "difficolta": "adulti",
+   "domanda": "Che razza di cani è al centro de «La carica dei 101»?",
+   "opzioni": [
+    "Collie",
+    "Dalmata",
+    "Barboncino",
+    "Beagle"
+   ],
+   "risposta_corretta": "Dalmata",
+   "gruppo": "animali_e_natura_11",
+   "spiegazione": "Hanno il mantello a macchie."
+  }
+ ]
+}

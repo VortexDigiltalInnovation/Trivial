@@ -1,0 +1,594 @@
+{
+  "format": "sophia-pack-v1",
+  "name": "Sport",
+  "author": "Sophia Official",
+  "version": "1.0",
+  "description": "Calcio, olimpiadi, sport olimpici e leggende.",
+  "createdAt": "2026-12-30",
+  "questionCount": 40,
+  "questions": [
+    {
+      "id": "spo_b_01",
+      "categoria": "Sport",
+      "difficolta": "bambini",
+      "domanda": "Quanti giocatori di una stessa squadra scendono in campo in una partita di calcio?",
+      "opzioni": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "risposta_corretta": "11",
+      "gruppo": "spo_b_01",
+      "spiegazione": "Uno degli undici è il portiere."
+    },
+    {
+      "id": "spo_b_02",
+      "categoria": "Sport",
+      "difficolta": "bambini",
+      "domanda": "In quale sport si usa una racchetta e una pallina gialla pelosa?",
+      "opzioni": [
+        "Tennis",
+        "Golf",
+        "Basket",
+        "Pallavolo"
+      ],
+      "risposta_corretta": "Tennis",
+      "gruppo": "spo_b_02",
+      "spiegazione": "La pallina da tennis è coperta di feltro."
+    },
+    {
+      "id": "spo_b_03",
+      "categoria": "Sport",
+      "difficolta": "bambini",
+      "domanda": "Quanti sono gli anelli intrecciati nella bandiera olimpica?",
+      "opzioni": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "risposta_corretta": "5",
+      "gruppo": "spo_b_03",
+      "spiegazione": "I cerchi rappresentano i continenti uniti nello sport."
+    },
+    {
+      "id": "spo_b_04",
+      "categoria": "Sport",
+      "difficolta": "bambini",
+      "domanda": "In quale sport si deve fare canestro con un pallone arancione?",
+      "opzioni": [
+        "Pallamano",
+        "Pallacanestro",
+        "Rugby",
+        "Hockey"
+      ],
+      "risposta_corretta": "Pallacanestro",
+      "gruppo": "spo_b_04",
+      "spiegazione": "Il canestro si trova a poco più di tre metri d'altezza."
+    },
+    {
+      "id": "spo_b_05",
+      "categoria": "Sport",
+      "difficolta": "bambini",
+      "domanda": "Ogni quanti anni si disputano i Giochi Olimpici estivi?",
+      "opzioni": [
+        "2 anni",
+        "3 anni",
+        "4 anni",
+        "5 anni"
+      ],
+      "risposta_corretta": "4 anni",
+      "gruppo": "spo_n_43",
+      "spiegazione": "Le Olimpiadi estive e invernali si alternano ogni due anni."
+    },
+    {
+      "id": "spo_b_06",
+      "categoria": "Sport",
+      "difficolta": "bambini",
+      "domanda": "In quale sport si nuota stile libero, dorso, rana e farfalla?",
+      "opzioni": [
+        "Pallanuoto",
+        "Nuoto",
+        "Tuffi",
+        "Canottaggio"
+      ],
+      "risposta_corretta": "Nuoto",
+      "gruppo": "spo_b_06",
+      "spiegazione": "Sono i quattro stili delle gare di nuoto."
+    },
+    {
+      "id": "spo_b_07",
+      "categoria": "Sport",
+      "difficolta": "bambini",
+      "domanda": "Come si chiama il giocatore che nel calcio può toccare la palla con le mani in area?",
+      "opzioni": [
+        "Attaccante",
+        "Portiere",
+        "Difensore",
+        "Centrocampista"
+      ],
+      "risposta_corretta": "Portiere",
+      "gruppo": "spo_b_07",
+      "spiegazione": "Il portiere può usare le mani solo nella sua area."
+    },
+    {
+      "id": "spo_b_08",
+      "categoria": "Sport",
+      "difficolta": "bambini",
+      "domanda": "Quale mezzo si usa nel Giro d'Italia?",
+      "opzioni": [
+        "Moto",
+        "Bicicletta",
+        "Auto da corsa",
+        "Sci"
+      ],
+      "risposta_corretta": "Bicicletta",
+      "gruppo": "spo_b_08",
+      "spiegazione": "Il Giro d'Italia si corre dal 1909."
+    },
+    {
+      "id": "spo_b_09",
+      "categoria": "Sport",
+      "difficolta": "bambini",
+      "domanda": "Nel judo e nel karate, di che colore è la cintura del primo dan?",
+      "opzioni": [
+        "Bianca",
+        "Gialla",
+        "Nera",
+        "Verde"
+      ],
+      "risposta_corretta": "Nera",
+      "spiegazione": "La cintura nera si ottiene dopo anni di allenamento."
+    },
+    {
+      "id": "spo_b_10",
+      "categoria": "Sport",
+      "difficolta": "bambini",
+      "domanda": "In quale sport si cerca di mandare la palla oltre una rete alta senza farla cadere nel proprio campo?",
+      "opzioni": [
+        "Pallavolo",
+        "Calcio",
+        "Golf",
+        "Baseball"
+      ],
+      "risposta_corretta": "Pallavolo",
+      "spiegazione": "Ogni squadra ha al massimo tre tocchi."
+    },
+    {
+      "id": "spo_a_01",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale nazione ha vinto il maggior numero di Mondiali di calcio maschile?",
+      "opzioni": [
+        "Germania",
+        "Italia",
+        "Brasile",
+        "Argentina"
+      ],
+      "risposta_corretta": "Brasile",
+      "gruppo": "spo_a_01",
+      "spiegazione": "Ha vinto cinque Mondiali."
+    },
+    {
+      "id": "spo_a_02",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Qual è la distanza ufficiale esatta di una maratona?",
+      "opzioni": [
+        "40,000 km",
+        "42,195 km",
+        "45,500 km",
+        "38,200 km"
+      ],
+      "risposta_corretta": "42,195 km",
+      "gruppo": "spo_a_02",
+      "spiegazione": "La misura deriva dal percorso di Londra 1908."
+    },
+    {
+      "id": "spo_a_03",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "In quale città si sono svolti i primi Giochi Olimpici dell'era moderna nel 1896?",
+      "opzioni": [
+        "Parigi",
+        "Londra",
+        "Atene",
+        "Roma"
+      ],
+      "risposta_corretta": "Atene",
+      "gruppo": "spo_a_03",
+      "spiegazione": "Le gare principali si tennero allo stadio Panathinaiko."
+    },
+    {
+      "id": "spo_a_04",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale tennista detiene il record maschile di titoli vinti al Roland Garros?",
+      "opzioni": [
+        "Roger Federer",
+        "Novak Djokovic",
+        "Rafael Nadal",
+        "Björn Borg"
+      ],
+      "risposta_corretta": "Rafael Nadal",
+      "spiegazione": "Ha conquistato 14 titoli a Parigi."
+    },
+    {
+      "id": "spo_a_05",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "In quale sport si assegna il trofeo noto come 'Insalatiera d'argento'?",
+      "opzioni": [
+        "Rugby (Sei Nazioni)",
+        "Tennis (Coppa Davis)",
+        "Ciclismo (Giro d'Italia)",
+        "Vela (America's Cup)"
+      ],
+      "risposta_corretta": "Tennis (Coppa Davis)",
+      "gruppo": "spo_h16",
+      "spiegazione": "Il trofeo nacque nel 1900."
+    },
+    {
+      "id": "spo_a_06",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quanti punti vale una 'meta' (try) nel rugby a 15?",
+      "opzioni": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "risposta_corretta": "5",
+      "gruppo": "spo_a_06",
+      "spiegazione": "La trasformazione ne aggiunge altri 2."
+    },
+    {
+      "id": "spo_a_07",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale scuderia di Formula 1 ha vinto il maggior numero di campionati costruttori nella storia?",
+      "opzioni": [
+        "McLaren",
+        "Mercedes",
+        "Ferrari",
+        "Red Bull"
+      ],
+      "risposta_corretta": "Ferrari",
+      "gruppo": "spo_a_07",
+      "spiegazione": "È presente in Formula 1 dal 1950."
+    },
+    {
+      "id": "spo_a_08",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "In quale sport invernale si usa una pietra di granito liscia e delle scope?",
+      "opzioni": [
+        "Hockey",
+        "Curling",
+        "Biathlon",
+        "Slittino"
+      ],
+      "risposta_corretta": "Curling",
+      "spiegazione": "Le scope modificano la scivolata della pietra."
+    },
+    {
+      "id": "spo_a_09",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quante buche ci sono in un giro completo standard di golf?",
+      "opzioni": [
+        "9",
+        "12",
+        "18",
+        "24"
+      ],
+      "risposta_corretta": "18",
+      "gruppo": "spo_a_09",
+      "spiegazione": "Di solito si dividono in due metà da 9."
+    },
+    {
+      "id": "spo_a_10",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "In che anno l'Italia ha vinto il suo quarto Mondiale di calcio maschile?",
+      "opzioni": [
+        "1994",
+        "2002",
+        "2006",
+        "2010"
+      ],
+      "risposta_corretta": "2006",
+      "gruppo": "spo_a_10",
+      "spiegazione": "La finale di Berlino contro la Francia finì ai rigori."
+    },
+    {
+      "id": "spo_80_01",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale nazionale ha vinto i Mondiali di calcio del 1982 in Spagna?",
+      "opzioni": [
+        "Germania Ovest",
+        "Italia",
+        "Brasile",
+        "Argentina"
+      ],
+      "risposta_corretta": "Italia",
+      "spiegazione": "Gli Azzurri hanno vinto il Mondiale in quell'occasione."
+    },
+    {
+      "id": "spo_90_01",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Chi ha vinto i Mondiali di calcio del 1994 negli Stati Uniti?",
+      "opzioni": [
+        "Italia",
+        "Brasile",
+        "Germania",
+        "Argentina"
+      ],
+      "risposta_corretta": "Brasile",
+      "spiegazione": "Ha vinto cinque Mondiali."
+    },
+    {
+      "id": "spo_90_02",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale cestista dei Chicago Bulls ha dominato l'NBA negli anni '90?",
+      "opzioni": [
+        "Magic Johnson",
+        "Michael Jordan",
+        "Larry Bird",
+        "Kobe Bryant"
+      ],
+      "risposta_corretta": "Michael Jordan",
+      "spiegazione": "Vinse sei titoli NBA con i Bulls."
+    },
+    {
+      "id": "spo_80_02",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale tennista tedesco ha vinto Wimbledon per la prima volta nel 1985 a soli 17 anni?",
+      "opzioni": [
+        "Boris Becker",
+        "Stefan Edberg",
+        "Ivan Lendl",
+        "John McEnroe"
+      ],
+      "risposta_corretta": "Boris Becker",
+      "spiegazione": "Fu il primo tedesco a vincere il singolare maschile."
+    },
+    {
+      "id": "spo_90_03",
+      "categoria": "Sport",
+      "difficolta": "bambini",
+      "domanda": "Di che colore è la maglia della nazionale italiana di calcio?",
+      "opzioni": [
+        "Rossa",
+        "Azzurra",
+        "Verde",
+        "Bianca"
+      ],
+      "risposta_corretta": "Azzurra",
+      "gruppo": "spo_90_03",
+      "spiegazione": "Per questo i giocatori sono chiamati gli Azzurri."
+    },
+    {
+      "id": "spo_90_04",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale ciclista americano ha vinto il Tour de France per 7 volte consecutive (titoli poi revocati) a partire dal 1999?",
+      "opzioni": [
+        "Miguel Indurain",
+        "Lance Armstrong",
+        "Marco Pantani",
+        "Jan Ullrich"
+      ],
+      "risposta_corretta": "Lance Armstrong",
+      "spiegazione": "I titoli furono revocati nel 2012 per doping."
+    },
+    {
+      "id": "spo_new_03",
+      "categoria": "Sport",
+      "difficolta": "bambini",
+      "domanda": "Quanti canestri ci sono in un campo da basket?",
+      "opzioni": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "risposta_corretta": "2",
+      "spiegazione": "C'è un canestro a ogni estremità del campo."
+    },
+    {
+      "id": "spo_new_04",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quanto dura un tempo di una partita di calcio regolamentare (senza recupero)?",
+      "opzioni": [
+        "40 minuti",
+        "45 minuti",
+        "30 minuti",
+        "60 minuti"
+      ],
+      "risposta_corretta": "45 minuti",
+      "gruppo": "spo_new_04",
+      "spiegazione": "I tempi sono due, con un intervallo."
+    },
+    {
+      "id": "spo_new_05",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale nazione ha vinto i Mondiali di calcio del 2006 in Germania?",
+      "opzioni": [
+        "Francia",
+        "Italia",
+        "Brasile",
+        "Germania"
+      ],
+      "risposta_corretta": "Italia",
+      "gruppo": "spo_a_10",
+      "spiegazione": "Gli Azzurri hanno vinto il Mondiale in quell'occasione."
+    },
+    {
+      "id": "spo_new_06",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "In quale città si trovano gli stadi San Siro e Giuseppe Meazza (stesso impianto)?",
+      "opzioni": [
+        "Roma",
+        "Torino",
+        "Milano",
+        "Napoli"
+      ],
+      "risposta_corretta": "Milano",
+      "gruppo": "spo_new_06",
+      "spiegazione": "Lo stadio è nel quartiere San Siro."
+    },
+    {
+      "id": "spo_new_07",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quanti Grand Slam esistono nel tennis professionistico annuale?",
+      "opzioni": [
+        "3",
+        "4",
+        "5",
+        "2"
+      ],
+      "risposta_corretta": "4",
+      "spiegazione": "Australian Open, Roland Garros, Wimbledon e US Open."
+    },
+    {
+      "id": "spo_new_09",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale ciclista italiano è soprannominato 'Il Pirata'?",
+      "opzioni": [
+        "Fausto Coppi",
+        "Marco Pantani",
+        "Gino Bartali",
+        "Vincenzo Nibali"
+      ],
+      "risposta_corretta": "Marco Pantani",
+      "spiegazione": "Nel 1998 vinse Giro e Tour."
+    },
+    {
+      "id": "spo_new_10",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "In quale sport si disputa la Champions League?",
+      "opzioni": [
+        "Basket",
+        "Calcio",
+        "Pallavolo",
+        "Rugby"
+      ],
+      "risposta_corretta": "Calcio",
+      "spiegazione": "Si gioca undici contro undici."
+    },
+    {
+      "id": "spo_new_11",
+      "categoria": "Sport",
+      "difficolta": "bambini",
+      "domanda": "Con quale parte del corpo non si può toccare la palla nel calcio (tranne il portiere)?",
+      "opzioni": [
+        "Piede",
+        "Testa",
+        "Mano",
+        "Petto"
+      ],
+      "risposta_corretta": "Mano",
+      "spiegazione": "Solo il portiere può usare le mani, e solo nella sua area.",
+      "gruppo": "spo_b_07"
+    },
+    {
+      "id": "spo_new_12",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale formula motoristica è considerata il top del motorsport a ruote scoperte?",
+      "opzioni": [
+        "MotoGP",
+        "Formula 1",
+        "Rally WRC",
+        "IndyCar"
+      ],
+      "risposta_corretta": "Formula 1",
+      "spiegazione": "Il campionato mondiale esiste dal 1950."
+    },
+    {
+      "id": "spo_new_13",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quante giocatrici in campo ha una squadra di pallavolo?",
+      "opzioni": [
+        "5",
+        "6",
+        "7",
+        "11"
+      ],
+      "risposta_corretta": "6",
+      "gruppo": "spo_new_13",
+      "spiegazione": "Tre stanno vicino a rete e tre in seconda linea."
+    },
+    {
+      "id": "spo_new_14",
+      "categoria": "Sport",
+      "difficolta": "bambini",
+      "domanda": "Le Olimpiadi si svolgono ogni quanti anni?",
+      "opzioni": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "risposta_corretta": "4",
+      "gruppo": "spo_n_43",
+      "spiegazione": "Le Olimpiadi estive e invernali si alternano ogni due anni."
+    },
+    {
+      "id": "spo_new_15",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale boxeur è rimasto famoso per la frase 'Flotta come una farfalla, pungilo come un'ape'?",
+      "opzioni": [
+        "Mike Tyson",
+        "Muhammad Ali",
+        "Rocky Marciano",
+        "Floyd Mayweather"
+      ],
+      "risposta_corretta": "Muhammad Ali",
+      "spiegazione": "La frase descriveva il suo stile agile ed efficace."
+    },
+    {
+      "id": "spo_b_22",
+      "categoria": "Sport",
+      "difficolta": "bambini",
+      "domanda": "Il basket si gioca con…",
+      "opzioni": [
+        "Le mani",
+        "I piedi",
+        "Una mazza",
+        "Una racchetta"
+      ],
+      "risposta_corretta": "Le mani",
+      "spiegazione": "Con la palla in mano bisogna palleggiare per muoversi."
+    },
+    {
+      "id": "spo_a_21",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quanti set si giocano al massimo nel tennis maschile Slam?",
+      "opzioni": [
+        "5",
+        "3",
+        "7",
+        "4"
+      ],
+      "risposta_corretta": "5",
+      "spiegazione": "Vince chi ne conquista tre."
+    }
+  ]
+}

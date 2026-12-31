@@ -1,0 +1,18 @@
+{
+  "name": "sophia-quiz",
+  "version": "12.52.0",
+  "private": true,
+  "type": "module",
+  "description": "Sophia Quiz — Trivial Pursuit Bet You Know It PWA",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "build:vite": "vite build",
+    "preview": "npx --yes serve dist -l 5173",
+    "check": "node --check app.js && node --check src/data/packs.js && node --check src/game/adaptive.js"
+  },
+  "devDependencies": {
+    "vite": "^6.0.11"
+  },
+  "license": "UNLICENSED"
+}

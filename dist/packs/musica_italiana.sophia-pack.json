@@ -1,0 +1,191 @@
+{
+ "format": "sophia-pack-v1",
+ "name": "Musica italiana",
+ "author": "Sophia Official",
+ "version": "1.0",
+ "description": "Musica italiana: 12 domande sulle sei categorie.",
+ "createdAt": "2026-12-31",
+ "questionCount": 12,
+ "questions": [
+  {
+   "id": "musica_italiana_00",
+   "categoria": "Geografia",
+   "difficolta": "ragazzi",
+   "domanda": "In quale regione si trova Sanremo?",
+   "opzioni": [
+    "Lazio",
+    "Toscana",
+    "Marche",
+    "Liguria"
+   ],
+   "risposta_corretta": "Liguria",
+   "gruppo": "musica_italiana_00",
+   "spiegazione": "Il Festival si tiene lì ogni inverno."
+  },
+  {
+   "id": "musica_italiana_01",
+   "categoria": "Geografia",
+   "difficolta": "adulti",
+   "domanda": "Di quale città era Pino Daniele?",
+   "opzioni": [
+    "Palermo",
+    "Roma",
+    "Bari",
+    "Napoli"
+   ],
+   "risposta_corretta": "Napoli",
+   "gruppo": "musica_italiana_01",
+   "spiegazione": "Fuse blues e tradizione napoletana."
+  },
+  {
+   "id": "musica_italiana_02",
+   "categoria": "Storia",
+   "difficolta": "ragazzi",
+   "domanda": "In che anno si tenne il primo Festival di Sanremo?",
+   "opzioni": [
+    "1961",
+    "1948",
+    "1951",
+    "1958"
+   ],
+   "risposta_corretta": "1951",
+   "gruppo": "musica_italiana_02",
+   "spiegazione": "Vinse Nilla Pizzi."
+  },
+  {
+   "id": "musica_italiana_03",
+   "categoria": "Storia",
+   "difficolta": "adulti",
+   "domanda": "Con quale canzone Domenico Modugno vinse Sanremo nel 1958?",
+   "opzioni": [
+    "Piove",
+    "Vecchio frack",
+    "Nel blu dipinto di blu",
+    "La lontananza"
+   ],
+   "risposta_corretta": "Nel blu dipinto di blu",
+   "gruppo": "musica_italiana_03",
+   "spiegazione": "È nota anche come «Volare»."
+  },
+  {
+   "id": "musica_italiana_04",
+   "categoria": "Scienza",
+   "difficolta": "ragazzi",
+   "domanda": "Quante corde ha di norma un violino?",
+   "opzioni": [
+    "7",
+    "5",
+    "4",
+    "6"
+   ],
+   "risposta_corretta": "4",
+   "gruppo": "musica_italiana_04",
+   "spiegazione": "Sono Sol, Re, La, Mi."
+  },
+  {
+   "id": "musica_italiana_05",
+   "categoria": "Scienza",
+   "difficolta": "adulti",
+   "domanda": "Quante note ha la scala di Do maggiore, senza ripetere il Do?",
+   "opzioni": [
+    "8",
+    "12",
+    "7",
+    "5"
+   ],
+   "risposta_corretta": "7",
+   "gruppo": "musica_italiana_05",
+   "spiegazione": "Con i semitoni si arriva a 12."
+  },
+  {
+   "id": "musica_italiana_06",
+   "categoria": "Arte",
+   "difficolta": "ragazzi",
+   "domanda": "Chi compose «La traviata»?",
+   "opzioni": [
+    "Giacomo Puccini",
+    "Giuseppe Verdi",
+    "Vincenzo Bellini",
+    "Gioachino Rossini"
+   ],
+   "risposta_corretta": "Giuseppe Verdi",
+   "gruppo": "musica_italiana_06",
+   "spiegazione": "Debuttò a Venezia nel 1853."
+  },
+  {
+   "id": "musica_italiana_07",
+   "categoria": "Arte",
+   "difficolta": "adulti",
+   "domanda": "Chi compose «Le quattro stagioni»?",
+   "opzioni": [
+    "Antonio Vivaldi",
+    "Niccolò Paganini",
+    "Arcangelo Corelli",
+    "Tomaso Albinoni"
+   ],
+   "risposta_corretta": "Antonio Vivaldi",
+   "gruppo": "musica_italiana_07",
+   "spiegazione": "Sono quattro concerti per violino."
+  },
+  {
+   "id": "musica_italiana_08",
+   "categoria": "Sport",
+   "difficolta": "ragazzi",
+   "domanda": "Quale tenore cantò «Nessun dorma» legandolo ai Mondiali di Italia 90?",
+   "opzioni": [
+    "Luciano Pavarotti",
+    "Andrea Bocelli",
+    "Beniamino Gigli",
+    "Enrico Caruso"
+   ],
+   "risposta_corretta": "Luciano Pavarotti",
+   "gruppo": "musica_italiana_08",
+   "spiegazione": "Fu la sigla della BBC per il torneo."
+  },
+  {
+   "id": "musica_italiana_09",
+   "categoria": "Sport",
+   "difficolta": "adulti",
+   "domanda": "Chi cantò con Gianna Nannini «Un'estate italiana»?",
+   "opzioni": [
+    "Lucio Dalla",
+    "Vasco Rossi",
+    "Antonello Venditti",
+    "Edoardo Bennato"
+   ],
+   "risposta_corretta": "Edoardo Bennato",
+   "gruppo": "musica_italiana_09",
+   "spiegazione": "Era l'inno di Italia 90."
+  },
+  {
+   "id": "musica_italiana_10",
+   "categoria": "Intrattenimento",
+   "difficolta": "ragazzi",
+   "domanda": "Quale gruppo italiano vinse l'Eurovision 2021?",
+   "opzioni": [
+    "Il Volo",
+    "Måneskin",
+    "Negramaro",
+    "Pooh"
+   ],
+   "risposta_corretta": "Måneskin",
+   "gruppo": "musica_italiana_10",
+   "spiegazione": "Il brano era «Zitti e buoni»."
+  },
+  {
+   "id": "musica_italiana_11",
+   "categoria": "Intrattenimento",
+   "difficolta": "adulti",
+   "domanda": "Chi cantò «Azzurro», scritta da Paolo Conte?",
+   "opzioni": [
+    "Gianni Morandi",
+    "Adriano Celentano",
+    "Little Tony",
+    "Bobby Solo"
+   ],
+   "risposta_corretta": "Adriano Celentano",
+   "gruppo": "musica_italiana_11",
+   "spiegazione": "Uscì nel 1968."
+  }
+ ]
+}

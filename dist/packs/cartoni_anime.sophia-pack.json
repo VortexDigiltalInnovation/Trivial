@@ -1,0 +1,368 @@
+{
+  "format": "sophia-pack-v1",
+  "name": "Cartoni & Anime",
+  "author": "Sophia Official",
+  "version": "1.0",
+  "description": "Cartoni animati, anime e personaggi iconici.",
+  "createdAt": "2026-12-30",
+  "questionCount": 25,
+  "questions": [
+    {
+      "id": "int_b_04",
+      "categoria": "Intrattenimento",
+      "difficolta": "bambini",
+      "domanda": "Di che colore è principalmente Pikachu nei Pokémon?",
+      "opzioni": [
+        "Rosso",
+        "Blu",
+        "Giallo",
+        "Verde"
+      ],
+      "risposta_corretta": "Giallo",
+      "gruppo": "int_b_04",
+      "spiegazione": "Pikachu è un Pokémon di tipo Elettro."
+    },
+    {
+      "id": "int_cart_02",
+      "categoria": "Intrattenimento",
+      "difficolta": "bambini",
+      "domanda": "Chi è il rivale perenne di Tom nei cartoni 'Tom & Jerry'?",
+      "opzioni": [
+        "Jerry",
+        "Spike",
+        "Butch",
+        "Nibbles"
+      ],
+      "risposta_corretta": "Jerry",
+      "spiegazione": "Tom è il gatto e Jerry il topo."
+    },
+    {
+      "id": "int_cart_03",
+      "categoria": "Intrattenimento",
+      "difficolta": "bambini",
+      "domanda": "Come si chiama il cane di Topolino?",
+      "opzioni": [
+        "Pluto",
+        "Goofy",
+        "Bolt",
+        "Snoopy"
+      ],
+      "risposta_corretta": "Pluto",
+      "spiegazione": "Pluto, a differenza di Pippo, si comporta come un vero cane."
+    },
+    {
+      "id": "int_cart_05",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Come si chiama la città in cui vivono i Simpson?",
+      "opzioni": [
+        "Quahog",
+        "Springfield",
+        "Shelbyville",
+        "Capital City"
+      ],
+      "risposta_corretta": "Springfield",
+      "gruppo": "int_cart_05",
+      "spiegazione": "È un nome comune a molte città americane."
+    },
+    {
+      "id": "int_cart_06",
+      "categoria": "Intrattenimento",
+      "difficolta": "bambini",
+      "domanda": "Quale Pokémon è di tipo Elettro e mascotte del franchise?",
+      "opzioni": [
+        "Charmander",
+        "Pikachu",
+        "Squirtle",
+        "Bulbasaur"
+      ],
+      "risposta_corretta": "Pikachu",
+      "spiegazione": "Il suo verso è Pika."
+    },
+    {
+      "id": "int_cart_07",
+      "categoria": "Intrattenimento",
+      "difficolta": "bambini",
+      "domanda": "Come si chiama il ninja vestito di arancione protagonista di Naruto?",
+      "opzioni": [
+        "Sasuke",
+        "Naruto",
+        "Kakashi",
+        "Goku"
+      ],
+      "risposta_corretta": "Naruto",
+      "gruppo": "int_cart_07",
+      "spiegazione": "Il sogno di Naruto è diventare Hokage."
+    },
+    {
+      "id": "int_cart_08",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale cartone giapponese ha come protagonista un ragazzo con i capelli spiky che cerca le Sfere del Drago?",
+      "opzioni": [
+        "One Piece",
+        "Dragon Ball",
+        "Bleach",
+        "Yu-Gi-Oh!"
+      ],
+      "risposta_corretta": "Dragon Ball",
+      "spiegazione": "Il protagonista è Goku."
+    },
+    {
+      "id": "int_cart_09",
+      "categoria": "Intrattenimento",
+      "difficolta": "bambini",
+      "domanda": "Come si chiama il pirata cappello di paglia di One Piece?",
+      "opzioni": [
+        "Zoro",
+        "Monkey D. Luffy",
+        "Sanji",
+        "Shanks"
+      ],
+      "risposta_corretta": "Monkey D. Luffy",
+      "spiegazione": "Il suo corpo si allunga come la gomma."
+    },
+    {
+      "id": "int_cart_13",
+      "categoria": "Intrattenimento",
+      "difficolta": "bambini",
+      "domanda": "Come si chiamano le quattro Tartarughe Ninja?",
+      "opzioni": [
+        "Leonardo, Michelangelo, Donatello, Raffaello",
+        "Mario, Luigi, Wario, Waluigi",
+        "Tom, Jerry, Spike, Tyke",
+        "Ash, Misty, Brock, Pikachu"
+      ],
+      "risposta_corretta": "Leonardo, Michelangelo, Donatello, Raffaello",
+      "spiegazione": "I loro nomi vengono da artisti del Rinascimento."
+    },
+    {
+      "id": "int_cart_14",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale cartone della Warner Bros. ha come protagonista un coyote che insegue un uccello velocissimo?",
+      "opzioni": [
+        "Speedy Gonzales",
+        "Wile E. Coyote e Beep Beep",
+        "Bugs Bunny",
+        "Daffy Duck"
+      ],
+      "risposta_corretta": "Wile E. Coyote e Beep Beep",
+      "spiegazione": "Le trappole Acme si ritorcono sempre contro il coyote."
+    },
+    {
+      "id": "int_csport_02",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Nel cartone Holly e Benji, quale sport praticano i protagonisti?",
+      "opzioni": [
+        "Basket",
+        "Calcio",
+        "Tennis",
+        "Baseball"
+      ],
+      "risposta_corretta": "Calcio",
+      "spiegazione": "Si gioca undici contro undici."
+    },
+    {
+      "id": "int_csport_03",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale manga/anime di basket ha come protagonista Hanamichi Sakuragi?",
+      "opzioni": [
+        "Kuroko's Basket",
+        "Slam Dunk",
+        "Haikyuu",
+        "Ace of Diamond"
+      ],
+      "risposta_corretta": "Slam Dunk",
+      "spiegazione": "È opera di Takehiko Inoue."
+    },
+    {
+      "id": "int_csport_04",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale anime di pallavolo è diventato un successo mondiale negli anni 2010?",
+      "opzioni": [
+        "Haikyuu!!",
+        "Slam Dunk",
+        "Free!",
+        "Baby Steps"
+      ],
+      "risposta_corretta": "Haikyuu!!",
+      "spiegazione": "Segue il piccolo schiacciatore Shoyo Hinata."
+    },
+    {
+      "id": "int_csport_05",
+      "categoria": "Intrattenimento",
+      "difficolta": "bambini",
+      "domanda": "In Holly e Benji, Holly è soprattutto un...?",
+      "opzioni": [
+        "Portiere",
+        "Attaccante",
+        "Arbitro",
+        "Allenatore"
+      ],
+      "risposta_corretta": "Attaccante",
+      "spiegazione": "Il suo vero nome giapponese è Tsubasa."
+    },
+    {
+      "id": "int_x09",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Chi ha creato i personaggi Disney Topolino?",
+      "opzioni": [
+        "Walt Disney",
+        "Pixar",
+        "Miyazaki",
+        "Hanna-Barbera"
+      ],
+      "risposta_corretta": "Walt Disney",
+      "spiegazione": "Topolino fu sviluppato con il disegnatore Ub Iwerks."
+    },
+    {
+      "id": "int_n_51",
+      "categoria": "Intrattenimento",
+      "difficolta": "bambini",
+      "domanda": "Che animale è Topolino?",
+      "opzioni": [
+        "Coniglio",
+        "Cane",
+        "Gatto",
+        "Topo"
+      ],
+      "risposta_corretta": "Topo",
+      "spiegazione": "Il suo nome originale è Mickey Mouse."
+    },
+    {
+      "id": "int_f_02",
+      "categoria": "Intrattenimento",
+      "difficolta": "bambini",
+      "domanda": "Chi è il migliore amico di Pikachu nel cartone?",
+      "opzioni": [
+        "Goku",
+        "Nobita",
+        "Ash",
+        "Conan"
+      ],
+      "risposta_corretta": "Ash",
+      "spiegazione": "In Italia è conosciuto anche come Ash Ketchum."
+    },
+    {
+      "id": "int_f_13",
+      "categoria": "Intrattenimento",
+      "difficolta": "bambini",
+      "domanda": "Che animale è Garfield?",
+      "opzioni": [
+        "Una tigre",
+        "Un leone",
+        "Un cane",
+        "Un gatto"
+      ],
+      "risposta_corretta": "Un gatto",
+      "spiegazione": "È arancione con le strisce nere."
+    },
+    {
+      "id": "int_f_14",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Chi è l'autore del manga Dragon Ball?",
+      "opzioni": [
+        "Masashi Kishimoto",
+        "Eiichiro Oda",
+        "Akira Toriyama",
+        "Go Nagai"
+      ],
+      "risposta_corretta": "Akira Toriyama",
+      "gruppo": "int_f_14",
+      "spiegazione": "Aveva già creato Dr. Slump."
+    },
+    {
+      "id": "int_f_15",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Chi ha creato One Piece?",
+      "opzioni": [
+        "Akira Toriyama",
+        "Eiichiro Oda",
+        "Tite Kubo",
+        "Hajime Isayama"
+      ],
+      "risposta_corretta": "Eiichiro Oda",
+      "gruppo": "int_f_15",
+      "spiegazione": "Il manga è pubblicato dal 1997."
+    },
+    {
+      "id": "int_f_16",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Qual è il sogno di Naruto?",
+      "opzioni": [
+        "Diventare Hokage",
+        "Diventare il re dei pirati",
+        "Diventare Shinigami",
+        "Vincere il torneo Tenkaichi"
+      ],
+      "risposta_corretta": "Diventare Hokage",
+      "spiegazione": "L'Hokage è il capo del Villaggio della Foglia."
+    },
+    {
+      "id": "rag_108",
+      "categoria": "Intrattenimento",
+      "difficolta": "ragazzi",
+      "domanda": "Il manga \"One Piece\" è di",
+      "opzioni": [
+        "Eiichiro Oda",
+        "Masashi Kishimoto",
+        "Akira Toriyama",
+        "Hajime Isayama"
+      ],
+      "risposta_corretta": "Eiichiro Oda",
+      "gruppo": "int_f_15",
+      "spiegazione": "One Piece è pubblicato dal 1997."
+    },
+    {
+      "id": "rag_116",
+      "categoria": "Intrattenimento",
+      "difficolta": "ragazzi",
+      "domanda": "Pikachu è un Pokémon di tipo",
+      "opzioni": [
+        "Elettro",
+        "Fuoco",
+        "Acqua",
+        "Erba"
+      ],
+      "risposta_corretta": "Elettro",
+      "spiegazione": "Pikachu lancia scariche elettriche dalle guance."
+    },
+    {
+      "id": "rag_204",
+      "categoria": "Sport",
+      "difficolta": "ragazzi",
+      "domanda": "Lo \"slam dunk\" è una",
+      "opzioni": [
+        "schiacciata a canestro",
+        "battuta nel tennis",
+        "virata nel nuoto",
+        "parata nel calcio"
+      ],
+      "risposta_corretta": "schiacciata a canestro",
+      "spiegazione": "Il giocatore infila la palla nel canestro dall'alto."
+    },
+    {
+      "id": "rag_227",
+      "categoria": "Intrattenimento",
+      "difficolta": "ragazzi",
+      "domanda": "Il creatore di \"Dragon Ball\" è",
+      "opzioni": [
+        "Akira Toriyama",
+        "Eiichiro Oda",
+        "Hayao Miyazaki",
+        "Go Nagai"
+      ],
+      "risposta_corretta": "Akira Toriyama",
+      "gruppo": "int_f_14",
+      "spiegazione": "Dragon Ball uscì a partire dal 1984."
+    }
+  ]
+}
