@@ -2,7 +2,6 @@
  * Voice: lettura domande con Web Speech API.
  */
 let preferredVoice = null;
-let voiceGender = localStorage.getItem('sophia_voice_gender') || 'auto';
 let enabled = true;
 let readingQuestion = false;
 
@@ -19,31 +18,13 @@ export function isVoiceEnabled() {
   return enabled;
 }
 
-/** Seleziona il timbro preferito; 'auto' usa la prima voce italiana disponibile. */
-export function setVoiceGender(value) {
-  voiceGender = ['male', 'female', 'auto'].includes(value) ? value : 'auto';
-  try { localStorage.setItem('sophia_voice_gender', voiceGender); } catch (_) {}
-  preferredVoice = null;
-  pickVoice();
-}
-export function getVoiceGender() { return voiceGender; }
-export function getAvailableVoices() {
-  if (!isVoiceSupported()) return [];
-  return (window.speechSynthesis.getVoices() || []).filter(v => /^it/i.test(v.lang) || /italian/i.test(v.name));
-}
-
 function pickVoice() {
   if (!isVoiceSupported()) return null;
   const voices = window.speechSynthesis.getVoices() || [];
   if (!voices.length) return null;
-  // Prima voci italiane, poi preferenza di timbro. La classificazione per nome è euristica: i sistemi non espongono sempre il genere della voce.
-  const italian = voices.filter((v) => /^it/i.test(v.lang) || /italian/i.test(v.name));
-  const pool = italian.length ? italian : voices;
-  const femaleHints = /female|donna|woman|femmin|alice|elsa|lucia|chiara|paola|giulia|silvia/i;
-  const maleHints = /male|uomo|man|maschil|luca|marco|paolo|giorgio|alessandro/i;
-  if (voiceGender === 'female') preferredVoice = pool.find(v => femaleHints.test(v.name)) || pool.find(v => /female/i.test(v.name)) || pool[0];
-  else if (voiceGender === 'male') preferredVoice = pool.find(v => maleHints.test(v.name)) || pool.find(v => /male/i.test(v.name)) || pool[0];
-  else preferredVoice = pool[0];
+  // preferisci italiano
+  const it = voices.find((v) => /^it/i.test(v.lang)) || voices.find((v) => /italian/i.test(v.name));
+  preferredVoice = it || voices[0];
   return preferredVoice;
 }
 

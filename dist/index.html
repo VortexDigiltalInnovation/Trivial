@@ -9,13 +9,13 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-maskable.png" />
-  <link rel="stylesheet" href="app.css?v=14.6.0" />
-  <link rel="stylesheet" href="themes.css?v=14.6.0" />
-  <link rel="stylesheet" href="wow.css?v=14.6.0" />
-  <link rel="stylesheet" href="polish.css?v=14.6.0">
-  <link rel="stylesheet" href="anim3d.css?v=14.6.0">
-  <link rel="stylesheet" href="sophia_theme.css?v=14.6.0" />
-  <link rel="stylesheet" href="cards.css?v=14.6.0" />
+  <link rel="stylesheet" href="app.css?v=189" />
+  <link rel="stylesheet" href="themes.css?v=3" />
+  <link rel="stylesheet" href="wow.css?v=117" />
+  <link rel="stylesheet" href="polish.css?v=12">
+  <link rel="stylesheet" href="anim3d.css?v=3">
+  <link rel="stylesheet" href="sophia_theme.css?v=1" />
+  <link rel="stylesheet" href="cards.css?v=2" />
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
 </head>
@@ -120,7 +120,7 @@
       <div class="brand">
         <img src="icon-192.png" alt="Logo" />
         <span class="wordmark">SOPHIA</span>
-        <span class="app-version" id="appVersion">v14.6.0</span>
+        <span class="app-version" id="appVersion">v14.9.0</span>
         <span class="offline-pill" id="offlinePill">OFFLINE</span>
       </div>
       <div class="hud-actions">
@@ -311,16 +311,6 @@
             <!-- nascosto: usato solo da codice / accessibilità -->
             <button type="button" id="rollDiceBtn" class="visually-hidden" tabindex="-1" aria-hidden="true">Lancia i dadi</button>
             <div class="tp-legend" id="tpLegend"></div>
-            <section class="sophia-interactions" id="sophiaInteractions" aria-label="Interazioni speciali">
-              <div class="si-head"><strong>✨ Eventi di Sophia</strong><small>8 interazioni bonus — una volta ciascuna a partita</small></div>
-              <div class="si-grid">
-                <button type="button" data-si="event">🎲 Evento sorpresa</button><button type="button" data-si="duel">⚔️ Sfida rivale</button>
-                <button type="button" data-si="chest">🧰 Scrigno</button><button type="button" data-si="wheel">🎡 Fortuna</button>
-                <button type="button" data-si="trophy">🏆 Trofeo</button><button type="button" data-si="move">🚀 Scatto pedina</button>
-                <button type="button" data-si="timer">⏱️ Tempo extra</button><button type="button" data-si="quip">😏 Battuta di Sophia</button>
-              </div>
-              <p class="si-status" id="siStatus" role="status">Le interazioni si attivano durante una partita.</p>
-            </section>
             <ul class="sym-key" aria-label="Legenda dei simboli">
               <li class="k-geo">🌍 Geografia</li><li class="k-sto">🏛️ Storia</li><li class="k-sci">🔬 Scienza</li><li class="k-art">🎨 Arte</li><li class="k-spo">⚽ Sport</li><li class="k-int">🎬 Spettacolo</li>
               <li>🎲 Tira ancora</li><li>🚀 Avanti di 1</li><li>⚠️ Trappola</li><li>❓ Jolly</li><li>🔀 Divisa</li><li class="k-sede">🟡 Disco oro: sede</li>
@@ -452,9 +442,6 @@
         <div class="settings-row">
           <button type="button" class="cta settings-toggle" id="settingsVoiceToggle" aria-pressed="false">🗣️ Lettura vocale OFF</button>
         </div>
-        <label class="sub" for="voiceGenderSelect">Voce del narratore</label>
-        <div class="settings-row"><select class="cta" id="voiceGenderSelect" aria-label="Scegli timbro voce"><option value="auto">Automatica / voce italiana disponibile</option><option value="female">Timbro femminile</option><option value="male">Timbro maschile</option></select><button type="button" class="cta" id="voicePreviewBtn">▶️ Prova voce</button></div>
-        <p class="sub" style="font-size:.78rem">Le voci disponibili dipendono da Android o dal browser. Se il sistema non offre una voce italiana del timbro scelto, Sophia userà quella più vicina disponibile.</p>
         <div class="settings-row">
           <button type="button" class="cta settings-toggle active" id="settingsAdaptiveToggle" aria-pressed="true">🎯 Difficoltà adattiva ON</button>
         </div>
@@ -629,8 +616,8 @@
 
   <script src="vendor/three.min.js" defer></script>
   <script src="wow.js?v=116" defer></script>
-  <script src="board3d.js?v=206" defer></script>
-  <script type="module" src="app.js?v=146"></script>
+  <script src="board3d.js?v=215" defer></script>
+  <script type="module" src="app.js?v=150"></script>
   <script src="gestures.js?v=1" defer></script>
 </body>
 </html>

@@ -946,71 +946,91 @@ window.Board3D = (() => {
       mesh(new THREE.SphereGeometry(.062, 20, 14), dark(), 0, .52, .19, g);
     },
 
-    // Personaggi cartoon originali costruiti con geometrie Three.js: modelli 3D veri, non immagini piatte.
-    function (g, m) {
-      base(g,m);
-      const purple=mat('#5524a5'), skin=mat('#f3b88a'), white=mat('#f4ead8'), beard=mat('#e8e2d6');
-      mesh(new THREE.SphereGeometry(.22,24,18),skin,0,.68,0,g);
-      mesh(new THREE.ConeGeometry(.34,.48,32),purple,0,.48,0,g).scale.set(1,.72,1);
-      mesh(new THREE.ConeGeometry(.24,.62,32),purple,0,1.02,0,g);
-      mesh(new THREE.TorusGeometry(.24,.045,12,32),gold(),0,.78,0,g);
-      mesh(new THREE.SphereGeometry(.19,24,18),beard,0,.52,.12,g).scale.set(.85,1.2,.7);
-      [-.085,.085].forEach(x=>mesh(new THREE.SphereGeometry(.035,16,12),dark(),x,.7,.19,g));
-      mesh(cyl(.035,.045,.65,16),walnutMat(1),.38,.42,0,g);
-      mesh(new THREE.SphereGeometry(.09,20,16),gold(),.38,.78,0,g);
+    // Fantasy collection: silhouette leggibili, volumi stratificati, accessori e dettagli scolpiti.
+    function mago(g,m) {
+      base(g,m); const robe=mat('#54249a',{roughness:.32}), violet=mat('#7d45c8'), skin=mat('#efbd91'), ivory=mat('#f3e8d4'), goldm=gold();
+      // tunica, pieghe e cintura
+      mesh(new THREE.ConeGeometry(.34,.58,40),robe,0,.39,0,g); mesh(new THREE.ConeGeometry(.27,.34,40),violet,0,.63,0,g);
+      mesh(new THREE.TorusGeometry(.23,.035,12,40),goldm,0,.49,0,g).rotation.x=Math.PI/2;
+      mesh(new THREE.SphereGeometry(.19,32,24),skin,0,.79,0,g);
+      // barba a punta, baffi, occhi e naso
+      mesh(new THREE.ConeGeometry(.13,.29,24),ivory,0,.61,.12,g);
+      [-.075,.075].forEach(x=>{mesh(new THREE.SphereGeometry(.027,16,12),dark(),x,.81,.17,g);mesh(new THREE.SphereGeometry(.045,16,12),ivory,x,.86,.12,g);});
+      mesh(new THREE.SphereGeometry(.035,16,12),skin,0,.76,.19,g);
+      // cappello largo, corona, punta e stella
+      mesh(new THREE.CylinderGeometry(.31,.31,.055,40),violet,0,.96,0,g);
+      mesh(new THREE.ConeGeometry(.24,.57,40),robe,0,1.24,0,g); mesh(new THREE.TorusGeometry(.22,.025,12,40),goldm,0,1.03,0,g);
+      mesh(new THREE.OctahedronGeometry(.055),goldm,0,1.53,.03,g);
+      [-.16,.16].forEach(x=>mesh(new THREE.OctahedronGeometry(.045),goldm,x,.39,.2,g));
+      // braccio e bastone magico con gemma
+      mesh(new THREE.CapsuleGeometry(.055,.22,6,12),robe,.27,.62,0,g).rotation.z=-.65;
+      mesh(cyl(.025,.03,.62,16),walnutMat(1),.42,.58,0,g); mesh(new THREE.IcosahedronGeometry(.095,1),mat('#42d9ff',{emissive:'#145a88'}),.42,.94,0,g);
+      mesh(new THREE.TorusGeometry(.13,.012,8,24),goldm,.42,.94,0,g);
     },
-    function (g,m) {
-      base(g,m);
-      const khaki=mat('#9a6933'), skin=mat('#f0b68a'), brown=mat('#4b2d19');
-      mesh(new THREE.SphereGeometry(.22,24,18),skin,0,.72,0,g);
-      mesh(new THREE.CylinderGeometry(.22,.27,.34,24),khaki,0,.42,0,g);
-      mesh(new THREE.CylinderGeometry(.28,.28,.07,32),brown,0,.91,0,g);
-      mesh(new THREE.ConeGeometry(.22,.2,32),khaki,0,1.03,0,g);
-      mesh(new THREE.SphereGeometry(.08,16,12),brown,0,.83,.2,g);
-      [-.08,.08].forEach(x=>mesh(new THREE.SphereGeometry(.03,12,10),dark(),x,.74,.19,g));
-      mesh(new THREE.BoxGeometry(.09,.42,.09),brown,.27,.48,0,g);
-      mesh(new THREE.SphereGeometry(.12,18,14),khaki,.27,.73,0,g);
+    function esploratrice(g,m) {
+      base(g,m); const cloth=mat('#a8793f'), leather=mat('#60391f'), skin=mat('#efb78d'), green=mat('#426b42'), cream=mat('#e9d4a9');
+      // stivali, gambe, busto e giacca a pannelli
+      [-.11,.11].forEach(x=>{mesh(new THREE.CylinderGeometry(.065,.08,.23,20),leather,x,.2,0,g);mesh(new THREE.SphereGeometry(.075,20,16),leather,x,.105,.07,g);});
+      mesh(new THREE.CylinderGeometry(.17,.22,.34,32),cloth,0,.43,0,g); mesh(new THREE.BoxGeometry(.08,.33,.24),leather,0,.45,.17,g);
+      mesh(new THREE.TorusGeometry(.18,.025,10,32),gold(),0,.31,0,g).rotation.x=Math.PI/2;
+      mesh(new THREE.SphereGeometry(.19,32,24),skin,0,.72,0,g);
+      // capelli e trecce
+      mesh(new THREE.SphereGeometry(.2,24,18),mat('#5a321d'),0,.79,-.035,g); mesh(new THREE.CapsuleGeometry(.045,.22,6,12),mat('#7b4828'),-.18,.66,-.02,g);
+      [-.07,.07].forEach(x=>mesh(new THREE.SphereGeometry(.025,12,10),dark(),x,.74,.17,g)); mesh(new THREE.SphereGeometry(.03,12,10),skin,0,.7,.19,g);
+      // cappello da esploratrice con fascia e fibbia
+      mesh(new THREE.CylinderGeometry(.3,.3,.055,40),leather,0,.94,0,g); mesh(new THREE.ConeGeometry(.21,.22,32),cloth,0,1.06,0,g); mesh(new THREE.TorusGeometry(.2,.022,10,32),gold(),0,1.01,0,g);
+      mesh(new THREE.BoxGeometry(.07,.045,.025),gold(),.02,1.01,.21,g);
+      // braccia, guanti, zaino, cinghie e bussola
+      [-.25,.25].forEach(x=>{mesh(new THREE.CapsuleGeometry(.05,.2,6,12),cloth,x,.48,0,g).rotation.z=x<0?.45:-.45;mesh(new THREE.SphereGeometry(.055,16,12),leather,x,.35,.04,g);});
+      mesh(new THREE.BoxGeometry(.2,.25,.16),green,0,.52,-.19,g); mesh(new THREE.BoxGeometry(.22,.045,.18),leather,0,.65,-.19,g);
+      mesh(new THREE.TorusGeometry(.065,.012,8,24),gold(),.16,.54,.2,g); mesh(new THREE.SphereGeometry(.035,16,12),mat('#48c9db'),.16,.54,.2,g);
     },
-    function (g,m) {
-      base(g,m);
-      const ivory=mat('#e7f2f6',{metalness:.5,roughness:.25}), blue=mat('#12b9ef',{metalness:.3}), black=mat('#10233a');
-      mesh(new THREE.SphereGeometry(.22,24,18),ivory,0,.65,0,g);
-      mesh(new THREE.SphereGeometry(.19,24,18),black,0,.68,.12,g);
-      [-.075,.075].forEach(x=>mesh(new THREE.SphereGeometry(.045,16,12),blue,x,.7,.27,g));
-      mesh(new THREE.CylinderGeometry(.18,.22,.3,24),ivory,0,.38,0,g);
-      [-.27,.27].forEach(x=>{mesh(new THREE.SphereGeometry(.07,16,12),blue,x,.48,0,g);mesh(new THREE.CylinderGeometry(.045,.045,.24,16),ivory,x,.31,0,g);});
-      mesh(new THREE.CylinderGeometry(.045,.045,.24,16),ivory,0,.16,0,g);
-      mesh(new THREE.SphereGeometry(.09,16,12),blue,0,.08,0,g);
-      mesh(new THREE.CylinderGeometry(.018,.018,.2,12),ivory,0,.94,0,g);
-      mesh(new THREE.SphereGeometry(.05,16,12),blue,0,1.06,0,g);
+    function robot(g,m) {
+      base(g,m); const shell=mat('#e5f4fa',{metalness:.65,roughness:.2}), blue=mat('#13bce8',{metalness:.4,roughness:.22}), darkface=mat('#14283d',{metalness:.35}), joint=mat('#73899b',{metalness:.7});
+      // corpo con corazza, pancia luminosa e pannelli
+      mesh(new THREE.CylinderGeometry(.19,.24,.34,32),shell,0,.43,0,g); mesh(new THREE.BoxGeometry(.27,.17,.035),blue,0,.43,.19,g); mesh(new THREE.SphereGeometry(.045,20,16),mat('#b9ff74',{emissive:'#377d1c'}),0,.43,.22,g);
+      mesh(new THREE.SphereGeometry(.22,32,24),shell,0,.72,0,g); mesh(new THREE.BoxGeometry(.29,.2,.035),darkface,0,.73,.19,g);
+      [-.075,.075].forEach(x=>{mesh(new THREE.SphereGeometry(.045,20,16),blue,x,.75,.22,g);mesh(new THREE.SphereGeometry(.018,12,8),mat('#ffffff',{emissive:'#ffffff'}),x-.01,.765,.24,g);});
+      mesh(new THREE.BoxGeometry(.12,.035,.035),blue,0,.65,.21,g); mesh(new THREE.CylinderGeometry(.17,.17,.04,32),joint,0,.9,0,g);
+      // antenne e cuffie laterali
+      mesh(new THREE.CylinderGeometry(.018,.025,.18,16),joint,0,1.01,0,g); mesh(new THREE.SphereGeometry(.055,20,16),blue,0,1.12,0,g);
+      [-.25,.25].forEach(x=>{mesh(new THREE.SphereGeometry(.075,20,16),blue,x,.63,0,g);mesh(new THREE.CapsuleGeometry(.045,.2,6,12),shell,x,.48,0,g);mesh(new THREE.SphereGeometry(.065,20,16),joint,x,.36,0,g);mesh(new THREE.CapsuleGeometry(.04,.2,6,12),shell,x,.25,0,g);});
+      mesh(new THREE.CylinderGeometry(.05,.05,.22,20),shell,0,.19,0,g); mesh(new THREE.SphereGeometry(.075,20,16),blue,0,.1,0,g);
+      // spalline e piccoli bulloni
+      [-.12,.12].forEach(x=>mesh(new THREE.SphereGeometry(.025,12,10),gold(),x,.55,.18,g));
     },
-    function (g,m) {
-      base(g,m);
-      const orange=mat('#e66a20'), cream=mat('#fff0d6'), darkbrown=mat('#47251a');
-      mesh(new THREE.SphereGeometry(.24,24,18),orange,0,.65,0,g).scale.set(1,.95,.8);
-      mesh(new THREE.SphereGeometry(.16,20,16),cream,0,.57,.15,g);
-      mesh(new THREE.ConeGeometry(.12,.28,24),orange,-.14,.91,0,g);
-      mesh(new THREE.ConeGeometry(.12,.28,24),orange,.14,.91,0,g);
-      mesh(new THREE.SphereGeometry(.12,20,16),cream,0,.65,.19,g);
-      [-.075,.075].forEach(x=>mesh(new THREE.SphereGeometry(.028,12,10),darkbrown,x,.71,.26,g));
-      mesh(new THREE.SphereGeometry(.035,12,10),darkbrown,0,.61,.29,g);
-      const tail=mesh(new THREE.ConeGeometry(.15,.55,24),orange,.27,.35,-.18,g); tail.rotation.z=-1.05;
-      mesh(new THREE.SphereGeometry(.09,16,12),cream,.48,.12,-.32,g);
+    function volpe(g,m) {
+      base(g,m); const orange=mat('#e96a1e',{roughness:.34}), cream=mat('#fff0d6'), darkbrown=mat('#492719'), green=mat('#28744b');
+      // corpo allungato, quattro zampette e petto bianco
+      mesh(new THREE.SphereGeometry(.25,32,24),orange,0,.52,-.02,g).scale.set(1.25,.82,.86);
+      mesh(new THREE.SphereGeometry(.16,24,18),cream,0,.49,.15,g).scale.set(.8,1.1,.65);
+      [-.16,.16].forEach(x=>[-.11,.11].forEach(z=>{mesh(new THREE.CapsuleGeometry(.045,.16,6,12),orange,x,.27,z,g);mesh(new THREE.SphereGeometry(.05,16,12),darkbrown,x,.17,z,g);}));
+      // testa, muso, occhi, orecchie e sorriso
+      mesh(new THREE.SphereGeometry(.22,32,24),orange,0,.72,.08,g); mesh(new THREE.SphereGeometry(.12,24,18),cream,0,.65,.23,g);
+      [-.1,.1].forEach(x=>{mesh(new THREE.ConeGeometry(.09,.22,24),orange,x,.93,.04,g);mesh(new THREE.SphereGeometry(.025,12,10),darkbrown,x,.75,.25,g);});
+      mesh(new THREE.SphereGeometry(.035,16,12),darkbrown,0,.64,.31,g);
+      // sciarpa verde e nodo
+      mesh(new THREE.TorusGeometry(.17,.045,12,32),green,0,.63,.03,g).rotation.x=Math.PI/2; mesh(new THREE.ConeGeometry(.07,.22,20),green,.17,.48,.12,g).rotation.z=-.6;
+      // coda folta a punta con punta bianca
+      const tail=mesh(new THREE.ConeGeometry(.16,.52,32),orange,.29,.45,-.22,g); tail.rotation.z=-1.05; tail.rotation.x=-.35;
+      mesh(new THREE.SphereGeometry(.09,20,16),cream,.48,.17,-.37,g);
     },
-    function (g,m) {
-      base(g,m);
-      const steel=mat('#aebdca',{metalness:.82,roughness:.22}), red=mat('#b92338'), goldm=gold();
-      mesh(new THREE.SphereGeometry(.22,24,18),steel,0,.7,0,g);
-      mesh(new THREE.BoxGeometry(.3,.18,.28),steel,0,.73,0,g);
-      mesh(new THREE.ConeGeometry(.1,.18,24),steel,0,.91,0,g);
-      mesh(new THREE.CylinderGeometry(.2,.25,.34,24),steel,0,.43,0,g);
-      mesh(new THREE.BoxGeometry(.28,.25,.04),red,0,.44,.17,g);
-      mesh(new THREE.SphereGeometry(.045,16,12),goldm,0,.45,.2,g);
-      [-.25,.25].forEach(x=>mesh(new THREE.CylinderGeometry(.055,.055,.28,16),steel,x,.42,0,g));
-      mesh(new THREE.CylinderGeometry(.045,.045,.24,16),steel,0,.17,0,g);
-      mesh(new THREE.BoxGeometry(.08,.3,.06),goldm,.35,.57,0,g);
-      mesh(new THREE.ConeGeometry(.07,.22,16),steel,.35,.83,0,g);
-      mesh(new THREE.BoxGeometry(.22,.06,.06),goldm,.35,.63,0,g);
+    function cavaliere(g,m) {
+      base(g,m); const steel=mat('#b9c9d8',{metalness:.82,roughness:.2}), shadow=mat('#596b7d',{metalness:.7}), red=mat('#b92338'), ivory=mat('#edf3f7'), goldm=gold();
+      // stivali, gambe, armatura e mantello
+      mesh(new THREE.ConeGeometry(.25,.42,32),red,0,.35,-.12,g); mesh(new THREE.CylinderGeometry(.19,.24,.36,32),steel,0,.48,0,g);
+      [-.11,.11].forEach(x=>{mesh(new THREE.CylinderGeometry(.07,.09,.22,20),steel,x,.22,0,g);mesh(new THREE.SphereGeometry(.07,16,12),shadow,x,.12,.05,g);});
+      mesh(new THREE.BoxGeometry(.3,.1,.07),shadow,0,.58,.17,g); mesh(new THREE.SphereGeometry(.22,32,24),steel,0,.76,0,g);
+      // elmo, visiera, occhi, cresta rossa
+      mesh(new THREE.ConeGeometry(.23,.25,32),steel,0,.94,0,g); mesh(new THREE.TorusGeometry(.2,.025,10,32),goldm,0,.84,0,g);
+      mesh(new THREE.BoxGeometry(.25,.07,.045),shadow,0,.75,.19,g); [-.07,.07].forEach(x=>mesh(new THREE.SphereGeometry(.018,12,10),mat('#ffcf59',{emissive:'#a15b11'}),x,.76,.22,g));
+      mesh(new THREE.ConeGeometry(.08,.27,20),red,0,1.12,-.03,g).rotation.z=.22;
+      // scudo con bordo dorato e stemma, spada e braccia articolate
+      side([[-.3,.52],[-.43,.61],[-.43,.37],[-.3,.25],[-.17,.37],[-.17,.61]],.07,steel,g,.025); mesh(new THREE.OctahedronGeometry(.07),goldm,-.3,.44,.08,g);
+      mesh(new THREE.CapsuleGeometry(.05,.22,6,12),steel,.25,.58,0,g).rotation.z=-.5; mesh(cyl(.025,.04,.48,16),shadow,.39,.72,0,g); mesh(new THREE.ConeGeometry(.055,.16,16),ivory,.39,.99,0,g);
+      mesh(new THREE.BoxGeometry(.16,.045,.045),goldm,.39,.7,0,g); mesh(new THREE.SphereGeometry(.045,16,12),goldm,.39,.47,0,g);
+      // piastre e borchie
+      [-.12,.12].forEach(x=>mesh(new THREE.SphereGeometry(.025,12,10),goldm,x,.48,.19,g));
     }
   ];
   const NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere'];

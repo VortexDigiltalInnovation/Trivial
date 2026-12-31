@@ -1,5 +1,5 @@
 {
-  "version": "14.6.0-fantasy-characters-dice-engine",
-  "build": "2026-12-31",
-  "notes": "Integra cinque pedine fantasy 3D e conserva le sei pedine classiche e il motore dadi 14.5.0."
+  "name": "sophia-quiz",
+  "version": "15.0.0",
+  "edition": "dual-classic-fantasy"
 }

@@ -104,7 +104,7 @@ export function analyzeFrame(videoEl, canvasEl) {
   const vh = videoEl.videoHeight;
   if (!vw || !vh) return { v1: null, v2: null, confidence: 0, error: 'Nessun frame', method: 'none' };
 
-  const scale = Math.min(1, 640 / Math.max(vw, vh));
+  const scale = Math.min(1, 400 / Math.max(vw, vh));
   const w = Math.max(48, Math.floor(vw * scale));
   const h = Math.max(36, Math.floor(vh * scale));
   canvasEl.width = w;
@@ -133,11 +133,8 @@ export function analyzeFrame(videoEl, canvasEl) {
       return false;
     }
   };
-  const neural = [agrees(dice[0]), agrees(dice[1])];
-  // La lettura geometrica è la prima opinione; la rete deve confermare o
-  // abbassare l'affidabilità. Evita l'auto-conferma di letture deboli.
-  const confidence = neural.every(Boolean) ? 0.94 : neural.some(Boolean) ? 0.78 : 0.62;
-  return { v1: dice[0].value, v2: dice[1].value, confidence, method: neural.every(Boolean) ? 'puntini+rete' : 'puntini' };
+  const confidence = 0.7 + (agrees(dice[0]) ? 0.12 : 0) + (agrees(dice[1]) ? 0.12 : 0);
+  return { v1: dice[0].value, v2: dice[1].value, confidence, method: 'puntini' };
 }
 
 /* —— Real-time detection + stillness + auto-confirm —— */
@@ -151,11 +148,11 @@ let lastMotionTs = 0;
 let stableCount = 0;
 let autoFired = false;
 const liveHist = [];
-const LIVE_HIST = 14;
+const LIVE_HIST = 10;
 const MOTION_THRESH = 12; // mean abs diff on 64px gray
-const STILL_NEED_MS = 850;
-const STABLE_NEED = 5; // same vote consecutive still frames
-const AUTO_CONF = 0.82;
+const STILL_NEED_MS = 550;
+const STABLE_NEED = 3; // same vote consecutive still frames
+const AUTO_CONF = 0.55;
 
 function majorityVote(hist) {
   if (!hist.length) return null;

@@ -50,10 +50,15 @@ Si caricano automaticamente in **Editor → Libreria pack** alla prima apertura.
 - **Carte ridisegnate**: cornice foil, glare, glow categoria, opzioni più leggibili
 - **Mazzo**: ~2710 domande (era ~1227)
 
-### Family Fantasy visual style
-A welcoming fantasy palette designed to appeal to younger players and adults together, with warm quiz panels, elegant gold trim, readable controls and accessible keyboard focus.
 
-## Versione 14.6.0 – Personaggi fantasy integrati
-- La selezione pedine include 11 opzioni: sei pedine classiche e cinque personaggi 3D (Mago, Esploratrice, Robot, Volpe, Cavaliere).
-- Corretto l'ordine dei nomi rispetto ai modelli 3D per evitare etichette sbagliate.
-- Conservato il motore dadi della 14.5.0.
+## Versione 14.9.0 – Dual Edition
+- Scelta tra anima Classica (6 pedine originali) e Fantasy 3D (5 personaggi).
+- La selezione è salvata localmente e resta disponibile nel menu giocatori.
+- Integrato il modulo 3D aggiornato con undici modelli/varianti di pedina.
+
+## Sophia Quiz 15.0.0 — Dual Edition Polish
+- Classica e Fantasy 3D selezionabili liberamente nella lobby; preferenza memorizzata.
+- Mantenuti i modelli classici e i cinque modelli fantasy procedurali con accessori/dettagli.
+- Pedine con movimento tra caselle, salto, bobbing, sway, anello attivo pulsante, effetti di arrivo e raccolta monete.
+- Versione app e cache service worker aggiornate per evitare che installazioni PWA restino bloccate su vecchi asset.
+- Build statica pronta per hosting/PWA.

@@ -77,8 +77,6 @@ import {
   stopSpeaking,
   setVoiceEnabled,
   isVoiceEnabled,
-  setVoiceGender,
-  getVoiceGender,
   announce,
 } from './src/audio/voice.js';
 
@@ -94,6 +92,7 @@ const sfxDiceLand = sfx.sfxDiceLand;
 const sfxBoardStep = sfx.sfxBoardStep;
 const sfxHqLand = sfx.sfxHqLand;
 const sfxWin = sfx.sfxWin;
+const sfxTriumph = sfx.sfxTriumph;
 const sfxPower = sfx.sfxPower;
 const sfxCardReveal = sfx.sfxCardReveal;
 const sfxCardFlip = sfx.sfxCardFlip;
@@ -487,19 +486,8 @@ async function botRollAndPlay() {
     async function animateDiceRoll() {
       const d1 = document.getElementById('dice1');
       const d2 = document.getElementById('dice2');
-      // Generatore indipendente e senza bias modulo: crypto se disponibile, fallback browser.
-      const rollFairDie = () => {
-        if (globalThis.crypto?.getRandomValues) {
-          const a = new Uint32Array(1);
-          // Scarta la coda per evitare bias nella riduzione a 1..6.
-          const limit = 0x100000000 - (0x100000000 % 6);
-          do { crypto.getRandomValues(a); } while (a[0] >= limit);
-          return (a[0] % 6) + 1;
-        }
-        return 1 + Math.floor(Math.random() * 6);
-      };
-      const v1 = rollFairDie();
-      const v2 = rollFairDie();
+      const v1 = 1 + Math.floor(Math.random() * 6);
+      const v2 = 1 + Math.floor(Math.random() * 6);
       [d1, d2].forEach(d => d && d.classList.add('rolling'));
       try { ensureAudio(); } catch (_) {}
       sfxDice();
@@ -704,6 +692,9 @@ async function botRollAndPlay() {
     const PICK_COLORS = [...PLAYER_COLORS, '#ef4444', '#a16207'];
     const COLOR_NAMES = ['azzurro', 'rosa', 'giallo', 'verde', 'viola', 'arancione', 'rosso', 'marrone'];
     const TOKEN_NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere'];
+    let pawnStyle = localStorage.getItem('sophia_pawn_style') === 'fantasy' ? 'fantasy' : 'classic';
+    const CLASSIC_TOKENS = TOKEN_NAMES.slice(0, 6);
+    const FANTASY_TOKENS = TOKEN_NAMES.slice(6);
     // scelte di ogni posto: restano anche tornando indietro nel menu
     let looks = PLAYER_COLORS.map((color, i) => ({ color, token: i, photo: null }));
     try {
@@ -782,7 +773,9 @@ async function botRollAndPlay() {
       document.querySelectorAll('.look-box').forEach(box => {
         const i = Number(box.dataset.player), look = looks[i];
         box.innerHTML = `
-          <div class="look-row">${TOKEN_NAMES.map((name, t) => {
+          <div class="pawn-style-switch" role="group" aria-label="Stile pedine"><button type="button" class="pawn-style-btn ${pawnStyle === 'classic' ? 'active' : ''}" data-style="classic">🎲 Classica</button><button type="button" class="pawn-style-btn ${pawnStyle === 'fantasy' ? 'active' : ''}" data-style="fantasy">✨ Fantasy 3D</button></div>
+          <div class="look-row">${(pawnStyle === 'classic' ? CLASSIC_TOKENS : FANTASY_TOKENS).map((name, n) => {
+            const t = pawnStyle === 'classic' ? n : n + 6;
             const img = window.Board3D?.thumb(t, look.color);
             return `<button type="button" class="look-token ${t === look.token ? 'on' : ''}" data-token="${t}" aria-label="Pedina ${name}" aria-pressed="${t === look.token}">${img ? `<img src="${img}" alt="">` : ''}<small>${name}</small></button>`;
           }).join('')}</div>
@@ -790,6 +783,13 @@ async function botRollAndPlay() {
             `<button type="button" class="look-color ${c === look.color ? 'on' : ''}" data-color="${c}" style="background:${c}" aria-label="Colore ${COLOR_NAMES[n]}" aria-pressed="${c === look.color}"></button>`
           ).join('')}</div>`;
         box.querySelectorAll('.look-token').forEach(b => b.onclick = () => setLook(i, 'token', Number(b.dataset.token)));
+        box.querySelectorAll('.pawn-style-btn').forEach(b => b.onclick = () => {
+          const next = b.dataset.style; if (next === pawnStyle) return; pawnStyle = next;
+          try { localStorage.setItem('sophia_pawn_style', pawnStyle); } catch {}
+          looks.forEach((l, j) => { if (pawnStyle === 'classic' && l.token > 5) l.token = j % 6; if (pawnStyle === 'fantasy' && l.token < 6) l.token = 6 + (j % 5); });
+          try { localStorage.setItem('orbita_looks', JSON.stringify(looks)); } catch {}
+          renderLooks();
+        });
         box.querySelectorAll('.look-color').forEach(b => b.onclick = () => setLook(i, 'color', b.dataset.color));
         const dot = box.parentElement.querySelector('.avatar-dot');
         applyAvatarPhoto(dot, look.photo, look.color, `G${i + 1}`);
@@ -1180,8 +1180,7 @@ async function botRollAndPlay() {
     }
     function celebrateWin(winner) {
       window.Wow?.victory(winner.name, winner.color);
-      cannons(); setTimeout(cannons, 500); setTimeout(cannons, 1100); fireworks(8); sfxWin();
-      try { announce(`${winner.name} è il campione di Sophia! Applausi, fuochi e gloria eterna!`, { rate: 0.94, pitch: 1.12 }); } catch (_) {}
+      cannons(); setTimeout(cannons, 700); setTimeout(cannons, 1400); fireworks(7); sfxWin(); sfxTriumph();
     }
     function fireworks(times = 3) {
       const colors = ['#fde047', '#ec4899', '#06b6d4', '#a855f7', '#22c55e'];
@@ -1550,9 +1549,6 @@ async function botRollAndPlay() {
     document.getElementById('settingsSoundToggle')?.addEventListener('click', () => {
       try { setSoundOn(!soundOn); } catch (_) { document.getElementById('soundToggle')?.click(); }
     });
-    const voiceGenderSelect = document.getElementById('voiceGenderSelect');
-    if (voiceGenderSelect) { voiceGenderSelect.value = getVoiceGender(); voiceGenderSelect.addEventListener('change', () => setVoiceGender(voiceGenderSelect.value)); }
-    document.getElementById('voicePreviewBtn')?.addEventListener('click', () => { setVoiceGender(voiceGenderSelect?.value || 'auto'); setVoiceEnabled(true); speakQuestion({ domanda: 'Ciao! Sono la voce di Sophia. Preparati alla sfida, campione!' }); setTimeout(() => setVoiceEnabled(voiceOn), 2600); });
     document.getElementById('settingsVoiceToggle')?.addEventListener('click', () => {
       try { setVoiceOn(!voiceOn); } catch (_) {}
     });
@@ -2515,21 +2511,6 @@ async function botRollAndPlay() {
             .findIndex(r => r.i === currentPlayerIdx);
           if (rankBefore > 0 && rankAfter === 0) announce('overtakes');
         } catch (_) {}
-        // Sophia Surprise: piccoli eventi bonus quando la combo cresce (senza interrompere la domanda).
-        if (cp.streak >= 3 && cp.streak % 2 === 1) {
-          const surprises = [
-            { text: '🎁 Sophia ti regala 20 punti bonus!', points: 20, line: 'Colpo di fortuna! Sophia oggi ti vuole bene: venti punti bonus!' },
-            { text: '✨ Stella della conoscenza: +15 punti!', points: 15, line: 'Brilla, campione! Quindici punti extra per la tua mente scintillante!' },
-            { text: '🎉 Mini-jackpot: +25 punti!', points: 25, line: 'Jackpot! La cultura paga… e oggi paga in punti!' }
-          ];
-          const prize = surprises[Math.floor(Math.random() * surprises.length)];
-          cp.score += prize.points;
-          if (typeof showToast === 'function') showToast(prize.text);
-          burst('#fde047', 65, { spread: 1.15 });
-          fireworks(2);
-          try { sfxPower(); announce(prize.line, { rate: 1.02, pitch: 1.12 }); } catch (_) {}
-          saveGame();
-        }
         // Board advanced rules
         if (gameMode === 'board') {
           if (window._boardKind === 'boost' && !missingHq(cp, ((cp.boardPos || 0) + 1) % BOARD_SIZE)) {
@@ -2563,14 +2544,16 @@ async function botRollAndPlay() {
         if (tc) { tc.classList.remove('wow-glow', 'float-3d'); void tc.offsetWidth; tc.classList.add('wow-glow'); }
         setTimeout(() => flipCardToBack(q, true), 380);
         sfxCorrect(); haptic(15);
-        if (cp.streak < 3) { try { announce(['Perfetto! La cultura è dalla tua parte!', 'Risposta centrata! Sophia applaude!', 'Ecco una mente in forma smagliante!', 'Giusto! L’avversario comincia a sudare!', 'Boom! Questa risposta aveva il mantello da supereroe!', 'Punto elegante: l’avversario sta già cercando scuse!', 'La tua materia grigia oggi viaggia in prima classe!', 'Sophia conferma: cervello acceso, rivali in allarme!', 'Risposta così precisa che ci vorrebbe il laser!', 'Attenzione: qui si sta formando un campione!'][Math.floor(Math.random() * 4)]); } catch (_) {} }
         fb.style.color = 'var(--ok)';
-        fb.textContent = isNew
+        const praise = isNew
+          ? ['Un colpo da campione! La categoria è tua! 🏆', 'Sophia applaude: cervellone inarrestabile! 🧠✨', 'Risposta da enciclopedia con le gambe! 📚', 'Punto, applauso e corona immaginaria! 👑', 'Che memoria! Hai appena umiliato il quiz! 😎']
+          : ['Esatto! La carta è tua: collezionista di sapere! 📚', 'Il tuo neurone oggi lavora in modalità turbo! ⚡', 'Sophia segna: qui non si improvvisa! 🎯', 'La cultura fa punti… e tu fai bottino! 💎'];
+        fb.textContent = (isNew
           ? `${cp.name === 'Tu' ? 'Hai conquistato' : cp.name + ' conquista'} ${q.categoria}! (+${pts} pt)`
-          : `Esatto! Carta in Album (+${pts} pt)`;
+          : `Esatto! Carta in Album (+${pts} pt)`) + '\\n' + praise[Math.floor(Math.random() * praise.length)];
       } else {
         btn.classList.add('wrong'); cp.streak = 0;
-        try { announce(['Ops! La risposta è scappata più veloce dei dadi!', 'Questa era un tranello? No, era proprio la domanda!', 'Il cervello ha fatto una pausa caffè. Ritenta!', 'Punto all’avversario… ma niente festeggiamenti prematuri!', 'Risposta sbagliata! La sicurezza era tanta, la precisione un po’ meno!', 'Il tuo intuito oggi ha preso una strada panoramica!', 'Quasi! Ma il quasi non entra in classifica, purtroppo!', 'Sophia non giudica… però quella risposta farà storia!', 'L’avversario ringrazia. Non montarti la testa, però!', 'La risposta giusta era lì: si è nascosta molto bene, eh?'][Math.floor(Math.random() * 4)]); } catch (_) {}
+        try { announce('wrong'); } catch (_) {}
         if (gameMode === 'board' && !inFinale) {
           const back = window._boardKind === 'trap' ? 2 : 1;
           cp.boardPos = ((cp.boardPos || 0) - back + BOARD_SIZE * 3) % BOARD_SIZE;
@@ -2592,7 +2575,12 @@ async function botRollAndPlay() {
         setTimeout(() => flipCardToBack(q, false), 380);
         sfxWrong(); haptic(40);
         fb.style.color = 'var(--err)';
-        fb.textContent = `Sbagliato! Era: ${q.risposta_corretta}`;
+        const roasts = ['Ops! La risposta giusta era lì… nascosta dietro un neurone in ferie! 🏖️',
+          'Questa l’ha indovinata il cugino del dado? 😅 Dai, si recupera!',
+          'Il sapere ha fatto una curva imprevista! La prossima è tua! 🧭',
+          'Sophia scuote la testa, ma ti concede la rivincita! 🤓',
+          'Risposta sbagliata, autostima intatta: avanti tutta! 🚀'];
+        fb.textContent = `Sbagliato! Era: ${q.risposta_corretta}\\n${roasts[Math.floor(Math.random() * roasts.length)]}`;
       }
       // Bet You Know It: risolvi scommesse
       resolveBets(chosen === q.risposta_corretta);
@@ -2716,7 +2704,7 @@ async function botRollAndPlay() {
       }
       const ok = f.marks.filter(Boolean).length, err = f.marks.length - ok;
       if (ok >= FINAL_WIN) {
-        try { sfxWin(); } catch (_) {}
+        try { sfxWin(); sfxTriumph(); } catch (_) {}
         return finalePanel('La corona è tua', `${ok} risposte giuste al Gran Finale.`, 'Alza la coppa', () => {
           cp.finalOk = true; cp.finale = null; advanceTurn();
         });
@@ -3429,7 +3417,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_VERSION = '14.6.0';
+    const APP_VERSION = '15.0.0';
     const APP_BUILD = 'v' + APP_VERSION;
     function detectDevice() {
       return detectDeviceMod();
@@ -4042,30 +4030,6 @@ function importQuestions(parsed, mode, packOpts = {}) {
       window.setDiceEnabled = setDiceEnabled;
     })();
     wireDiceCameraUI();
-    // Otto interazioni vere, legate allo stato della partita e con utilizzo singolo.
-    (() => {
-      const used = new Set();
-      const status = document.getElementById('siStatus');
-      const panel = document.getElementById('sophiaInteractions');
-      const lines = ['La tua cultura è brillante. Il tuo ego? Da illuminare ancora 😏','Sophia ha controllato le risposte: niente trucchi, solo neuroni!','Il tabellone ti osserva. E sta prendendo appunti…'];
-      const announceResult = msg => { if(status) status.textContent = msg; if(typeof showToast==='function') showToast(msg); };
-      panel?.querySelectorAll('[data-si]').forEach(btn => btn.addEventListener('click', () => {
-        const key=btn.dataset.si, cp=players[currentPlayerIdx];
-        if(!inMatch || !cp || cp.isBot){ announceResult('Avvia una partita e usa l’interazione nel tuo turno.'); return; }
-        if(used.has(key)){ announceResult('Questa interazione è già stata usata in questa partita.'); return; }
-        let msg='';
-        if(key==='event'){ const n=Math.random(); if(n<.5){cp.score+=15;msg='🎲 Evento positivo: +15 punti! Sophia oggi è di buon umore.';}else{cp.score=Math.max(0,cp.score-5);msg='🌪️ Imprevisto: -5 punti. Sophia dice: capita anche ai geni.';} }
-        if(key==='duel'){ const rivals=players.filter((p,i)=>i!==currentPlayerIdx&&!p.isBot); if(!rivals.length){msg='⚔️ La sfida richiede almeno un altro giocatore umano.';announceResult(msg);return;} const rival=rivals.sort((a,b)=>b.score-a.score)[0];const stake=Math.min(10,rival.score);rival.score-=stake;cp.score+=stake;msg=`⚔️ Duello vinto contro ${rival.name}: trasferiti ${stake} punti!`; }
-        if(key==='chest'){ const prize=[10,20,30,40][Math.floor(Math.random()*4)];cp.score+=prize;msg=`🧰 Scrigno aperto: dentro c’erano ${prize} punti e un biglietto: “Non spenderli tutti in cultura!”`; }
-        if(key==='wheel'){ const prize=[-10,0,15,25,40][Math.floor(Math.random()*5)];cp.score=Math.max(0,cp.score+prize);msg=prize>0?`🎡 La ruota premia: +${prize} punti!`:`🎡 La ruota gira… ${prize===0?'e non regala nulla.':'-10 punti! La fortuna ha preso una pausa.'}`; }
-        if(key==='trophy'){cp.score+=25;cp.trophies=(cp.trophies||0)+1;msg='🏆 Trofeo “Mente audace” conquistato: +25 punti!'; }
-        if(key==='move'){if(gameMode!=='board'){msg='🚀 Scatto pedina disponibile solo in modalità Tabellone.';announceResult(msg);return;}cp.boardPos=((cp.boardPos||0)+2)%BOARD_SIZE;renderBoardTokens();msg='🚀 Sophia ti fa avanzare di 2 caselle!';}
-        if(key==='timer'){timeLeft=Math.min(questionTime,timeLeft+10);const fill=document.getElementById('timerFill');if(fill)fill.style.transform=`scaleX(${Math.min(1,Math.max(0,timeLeft/questionTime))})`;msg='⏱️ +10 secondi di respiro. Anche i geni hanno bisogno di tempo!';}
-        if(key==='quip'){msg='😏 '+lines[Math.floor(Math.random()*lines.length)];try{announce(msg,{rate:1.08,pitch:1.18});}catch{}}
-        used.add(key);btn.disabled=true;renderPlayersStrip();saveGame();announceResult(msg);
-      }));
-      const launch=document.getElementById('launchGameBtn');launch?.addEventListener('click',()=>{used.clear();panel?.querySelectorAll('[data-si]').forEach(b=>b.disabled=false);if(status)status.textContent='Nuova partita: le 8 interazioni sono di nuovo disponibili.';});
-    })();
     registerSW();
     
     if (typeof renderHistory === 'function') renderHistory();
