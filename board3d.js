@@ -1,9 +1,10 @@
-/* Tabellone 3D "Sophia": caselle, frecce, arco centrale, pedine e dadi. */
+/* Tabellone 3D "Sophia": caselle in legno, corona dei giocatori, feltro, pedine e dadi. */
 window.Board3D = (() => {
-  let renderer, scene, camera, pivot, host, statics, failed = false, clock, rolling = null, die = [], wedges = [];
+  let renderer, scene, camera, pivot, host, statics, failed = false, clock, rolling = null, die = [];
+  let tray = null, seats = [], trayKey = '', trayTarget = 0;
   let spaces = [], last = null, heights = [];
   let idle = false, idleT = 0;
-  const pawns = [], R0 = 4, R1 = 5.6, TAU = Math.PI * 2;
+  const pawns = [], R0 = 3.98, R1 = 5.78, FELT_R = 2.38, CROWN_R = 3.9, TAU = Math.PI * 2;
   // Palette legno / feltro / ottone (asset pack + reference board)
   const GREEN = '#1E4D36', CREAM = '#E6D3B3', GOLD = '#B89748', TERRA = '#5C3A21';
   const WALNUT = '#5C3A21', MAPLE = '#E6D3B3', BRASS = '#B89748', FELT = '#1E4D36';
@@ -37,18 +38,44 @@ window.Board3D = (() => {
   }
   const ICON = { Geografia: '🌍', Storia: '🏛️', Scienza: '🔬', Arte: '🎨', Sport: '⚽', Intrattenimento: '🎬',
     rollagain: '🎲', trap: '⚠️', boost: '🚀', wild: '❓', split: '🔀' };
-  const badge = (icon, hq) => tex(128, 128, x => {
-    // disco avorio come nel reference board
-    x.fillStyle = hq ? '#F0E6D2' : '#F8F1E3';
-    x.beginPath(); x.arc(64, 64, 58, 0, TAU); x.fill();
-    x.lineWidth = hq ? 8 : 4;
-    x.strokeStyle = hq ? BRASS : WALNUT;
-    x.stroke();
-    x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.fillStyle = '#2B2118';
-    x.font = '64px sans-serif';
-    x.fillText(icon, 64, 70);
+  // smalti del tabellone: più vivi dei colori usati nell'interfaccia
+  const PAINT = { Geografia: '#2f9fd0', Storia: '#e9b824', Scienza: '#35a05a', Arte: '#8d52ab', Sport: '#ee7b22', Intrattenimento: '#e0447e' };
+  const ORDER = ['Storia', 'Scienza', 'Sport', 'Arte', 'Intrattenimento', 'Geografia']; // ordine dei castoni laurea
+  // venature del legno sopra un colore pieno (rumore con seme fisso: stesso disegno a ogni ridisegno)
+  function grain(x, w, h, base, strength = 1) {
+    let n = 7; const rnd = () => (n = (n * 16807) % 2147483647) / 2147483647;
+    x.fillStyle = base; x.fillRect(0, 0, w, h);
+    for (let i = 0; i < 110; i++) {
+      const y = rnd() * h, wob = (rnd() - .5) * 14;
+      x.strokeStyle = rnd() > .5 ? `rgba(40,18,4,${(.04 + rnd() * .12) * strength})` : `rgba(255,236,205,${(.02 + rnd() * .08) * strength})`;
+      x.lineWidth = .6 + rnd() * 2.6;
+      x.beginPath(); x.moveTo(0, y); x.bezierCurveTo(w * .33, y + wob, w * .66, y - wob, w, y + wob * .4); x.stroke();
+    }
+  }
+  const woods = {};
+  function wood(color, strength, rx = .22, ry = .22) {
+    const key = [color, strength, rx, ry].join();
+    if (!woods[key]) {
+      const t = tex(512, 512, x => grain(x, 512, 512, color, strength));
+      t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); woods[key] = t;
+    }
+    return new THREE.MeshStandardMaterial({ map: woods[key], roughness: .52, metalness: .04 });
+  }
+  const badge = icon => tex(160, 160, x => {
+    x.fillStyle = '#f7edd8'; x.beginPath(); x.arc(80, 80, 72, 0, TAU); x.fill();
+    x.lineWidth = 7; x.strokeStyle = '#6b4424'; x.stroke();
+    x.lineWidth = 2; x.strokeStyle = BRASS; x.beginPath(); x.arc(80, 80, 63, 0, TAU); x.stroke();
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#2B2118';
+    x.font = '82px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    x.fillText(icon, 80, 86);
   });
+  /** Casella: tassello a spicchio di legno dipinto */
+  function tile(ri, ro, a0, a1, y, h, material) {
+    const s = new THREE.Shape();
+    s.absarc(0, 0, ro, -a1, -a0, false); s.absarc(0, 0, ri, -a0, -a1, true);
+    const g = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: true, bevelSize: .018, bevelThickness: .022, bevelSegments: 2, curveSegments: 6 });
+    g.rotateX(-Math.PI / 2); return mesh(g, material, 0, y, 0);
+  }
 
   // dadi: cubo smussato, facce avorio con bordo oro
   const FACE = [3, 4, 1, 6, 2, 5];
@@ -63,10 +90,9 @@ window.Board3D = (() => {
     }
     g.computeVertexNormals();
     const mats = FACE.map(n => new THREE.MeshStandardMaterial({ roughness: .45, metalness: 0.02, map: tex(128, 128, x => {
-      x.fillStyle = MAPLE; x.fillRect(0, 0, 128, 128);
-      x.strokeStyle = BRASS; x.lineWidth = 5; x.strokeRect(17, 17, 94, 94);
-      x.fillStyle = n === 1 ? WALNUT : '#2a2a2a';
-      PIPS[n].forEach(([i, j]) => { x.beginPath(); x.arc(36 + i * 28, 36 + j * 28, n === 1 ? 17 : 11, 0, TAU); x.fill(); });
+      grain(x, 128, 128, '#efe2c4', .35);
+      x.fillStyle = '#3a2414';
+      PIPS[n].forEach(([i, j]) => { x.beginPath(); x.arc(36 + i * 28, 36 + j * 28, n === 1 ? 15 : 12, 0, TAU); x.fill(); });
     }) }));
     return mesh(g, mats, 0, 0, 0, pivot);
   }
@@ -76,49 +102,144 @@ window.Board3D = (() => {
       .multiply(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(...NORMAL[v]), up));
   }
 
+  /** Feltro centrale con stemma d'alloro e invito al lancio */
   function centerpiece() {
-    // disco noce sotto il feltro + feltro + anelli ottone
-    mesh(cyl(3.15, 3.15, .12, 96), walnut(), 0, .02);
-    mesh(cyl(2.45, 2.45, .16, 96), feltMat(FELT), 0, .08);
-    [2.45, 3.1].forEach(r => {
-      const t = mesh(new THREE.TorusGeometry(r, .05, 12, 96), goldShaderMat(), 0, .14);
-      t.rotation.x = Math.PI / 2;
+    const felt = tex(1024, 1024, x => {
+      const g = x.createRadialGradient(512, 450, 60, 512, 512, 520);
+      g.addColorStop(0, '#2a6b45'); g.addColorStop(1, '#123a24');
+      x.fillStyle = g; x.fillRect(0, 0, 1024, 1024);
+      for (let i = 0; i < 26000; i++) {
+        x.fillStyle = i % 2 ? 'rgba(255,255,255,.035)' : 'rgba(0,0,0,.07)';
+        x.fillRect((i * 7919) % 1024, (i * 104729 >> 3) % 1024, 3, 3);
+      }
+      const gold = 'rgba(214,182,98,.92)', cx = 512, cy = 225;
+      x.strokeStyle = x.fillStyle = gold;
+      [[128, 7], [112, 2]].forEach(([r, w]) => { x.lineWidth = w; x.beginPath(); x.arc(cx, cy, r, 0, TAU); x.stroke(); });
+      for (const side of [-1, 1]) for (let k = 0; k < 9; k++) {
+        const a = Math.PI / 2 + side * (.35 + k * .27);
+        for (const [r, tilt] of [[99, .6], [80, -.6]]) {
+          x.save(); x.translate(cx + Math.cos(a) * r, cy + Math.sin(a) * r); x.rotate(a + Math.PI / 2 + tilt * side);
+          x.beginPath(); x.ellipse(0, 0, 14, 5, 0, 0, TAU); x.fill(); x.restore();
+        }
+      }
+      x.fillStyle = '#165035'; x.fillRect(cx - 114, cy - 31, 228, 62);
+      x.lineWidth = 3; x.strokeRect(cx - 114, cy - 31, 228, 62);
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#ecd48e';
+      x.font = '700 48px Georgia, "Times New Roman", serif'; x.fillText('SOPHIA', cx, cy + 3);
+      x.fillStyle = 'rgba(248,240,218,.95)'; x.font = '700 68px system-ui, sans-serif'; x.fillText('Tocca i dadi', cx, 862);
     });
-    // Arco in legno di noce + keystone ottone (come reference)
-    const z = -1.55;
-    const postH = 1.55;
-    [-1.35, 1.35].forEach(x => {
-      mesh(new THREE.BoxGeometry(.55, .14, .55), walnut(), x, .18, z);
-      mesh(cyl(.15, .18, postH, 20), walnut(), x, .18 + postH / 2, z);
-      mesh(new THREE.BoxGeometry(.48, .14, .48), walnut(), x, .18 + postH, z);
+    const floor = mesh(new THREE.CircleGeometry(FELT_R, 96), new THREE.MeshStandardMaterial({ map: felt, roughness: .96 }), 0, .09, 0);
+    floor.rotation.x = -Math.PI / 2;
+  }
+
+  /* ── Corona dei giocatori: targhetta, 6 castoni laurea e luce di turno ── */
+  function plaqueTexture(text, arc, flip, active) {
+    // texture piana vista dall'alto: il testo segue la curva della targhetta
+    const S = 1024, k = S / 2 / CROWN_R, R = 2.91 * k;
+    return tex(S, S, x => {
+      const c = S / 2;
+      x.translate(c, c);
+      const band = (w, style, pad = 0) => {
+        x.strokeStyle = style; x.lineWidth = w; x.lineCap = 'butt';
+        x.beginPath(); x.arc(0, 0, R, Math.PI / 2 - arc / 2 - pad, Math.PI / 2 + arc / 2 + pad); x.stroke();
+      };
+      const g = x.createRadialGradient(0, 0, R - 34, 0, 0, R + 34);
+      g.addColorStop(0, '#7d5f26'); g.addColorStop(.5, active ? '#e8cc80' : '#c2a25a'); g.addColorStop(1, '#8a6a2c');
+      band(66, '#4a3414', .012); band(56, g);
+      let size = 40;
+      x.font = `700 ${size}px Georgia, serif`;
+      while (x.measureText(text).width > arc * R - 40 && size > 20) x.font = `700 ${--size}px Georgia, serif`;
+      const total = x.measureText(text).width;
+      let run = 0;
+      x.fillStyle = '#2a1a0a'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      for (const ch of text) {
+        const w = x.measureText(ch).width, off = (run + w / 2 - total / 2) / R;
+        const a = flip ? Math.PI / 2 + off : Math.PI / 2 - off;
+        x.save(); x.translate(Math.cos(a) * R, Math.sin(a) * R); x.rotate(a + (flip ? Math.PI / 2 : -Math.PI / 2));
+        x.fillText(ch, 0, 1); x.restore(); run += w;
+      }
     });
-    // arco
-    const arch = mesh(new THREE.TorusGeometry(1.35, .14, 12, 48, Math.PI), walnut(), 0, .18 + postH, z);
-    arch.rotation.x = 0;
-    // keystone ottone in cima
-    mesh(new THREE.BoxGeometry(.38, .38, .38), brass(), 0, .18 + postH + 1.35, z);
-    // pedina tornita legno + testa ottone sotto l'arco
-    mesh(cyl(.32, .38, .16, 24), walnut(), 0, .28, z);
-    mesh(cyl(.14, .26, .55, 24), walnut(), 0, .28 + .35, z);
-    mesh(new THREE.SphereGeometry(.18, 24, 18), brass(), 0, .28 + .72, z);
-    // targhetta SOPHIA
-    const plaque = tex(512, 128, x => {
-      x.fillStyle = WALNUT; x.fillRect(0, 0, 512, 128);
-      x.strokeStyle = BRASS; x.lineWidth = 10; x.strokeRect(10, 10, 492, 108);
-      x.fillStyle = CREAM; x.textAlign = 'center'; x.textBaseline = 'middle';
-      x.font = '700 88px Georgia, "Times New Roman", serif'; x.fillText('SOPHIA', 256, 68);
+  }
+  const polar = (o, a, r, y) => { o.position.set(Math.cos(a) * r, y, Math.sin(a) * r); return o; };
+  function buildTray(players) {
+    if (tray) { dispose(tray); statics.remove(tray); }
+    tray = new THREE.Group(); statics.add(tray); seats = [];
+    const n = Math.max(1, players.length), step = TAU / n;
+    const put = (g, m, a = 0, r = 0, y = 0) => polar(mesh(g, m, 0, 0, 0, tray), a, r, y);
+    // piano in noce a corona e cornici
+    const ring = new THREE.Shape(); ring.absarc(0, 0, CROWN_R, 0, TAU, false);
+    const hole = new THREE.Path(); hole.absarc(0, 0, FELT_R, 0, TAU, true); ring.holes.push(hole);
+    const g = new THREE.ExtrudeGeometry(ring, { depth: .26, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 3, curveSegments: 72 });
+    g.rotateX(-Math.PI / 2); put(g, wood('#59331b', 1.2), 0, 0, .06);
+    [[FELT_R + .02, .075, wood('#452611', 1)], [CROWN_R - .05, .06, wood('#6d3f20', 1)]].forEach(([r, t, m]) => {
+      put(new THREE.TorusGeometry(r, t, 12, 128), m, 0, 0, .35).rotation.x = Math.PI / 2;
     });
-    const plaqueMat = new THREE.MeshStandardMaterial({ map: plaque, roughness: 0.5, metalness: 0.2 });
-    mesh(new THREE.BoxGeometry(2.4, .55, .12), [walnut(), walnut(), walnut(), walnut(), plaqueMat, walnut()], 0, .55, z + .42);
-    // "Tocca i dadi" sul feltro
-    const hint = decal(2.2, .5, tex(512, 128, x => {
-      x.clearRect(0, 0, 512, 128);
-      x.fillStyle = 'rgba(245,235,210,0.92)';
-      x.textAlign = 'center'; x.textBaseline = 'middle';
-      x.font = '700 56px Georgia, serif';
-      x.fillText('Tocca i dadi', 256, 66);
-    }));
-    hint.rotation.x = -Math.PI / 2; hint.position.set(0, .17, 1.35);
+    const y = .36;
+    for (let i = 0; i < n; i++) {
+      const at = Math.PI / 2 + i * step, arc = Math.min(step * .7, 1.2);
+      // separatore radiale
+      if (n > 1) {
+        const a = at + step / 2;
+        const d = put(new THREE.BoxGeometry(CROWN_R - FELT_R - .26, .05, .09), gold(), a, (FELT_R + CROWN_R) / 2, y);
+        d.rotation.y = -a;
+        [FELT_R + .22, CROWN_R - .22].forEach(r => put(new THREE.SphereGeometry(.06, 14, 10), gold(), a, r, y + .02));
+      }
+      const face = new THREE.Mesh(new THREE.CircleGeometry(CROWN_R, 96),
+        new THREE.MeshStandardMaterial({ transparent: true, alphaTest: .4, roughness: .36, metalness: .3 }));
+      face.rotation.set(-Math.PI / 2, 0, Math.PI / 2 - at); face.position.y = y + .012 + i * .001; face.receiveShadow = true; tray.add(face);
+      // castoni lungo il bordo esterno
+      const gap = Math.min(.125, step * .8 / 6);
+      const coins = ORDER.map((key, d) => {
+        const a = at + (d - 2.5) * gap;
+        put(cyl(.17, .18, .06, 32), gold(), a, 3.52, y);
+        put(new THREE.TorusGeometry(.155, .022, 10, 32), gold(), a, 3.52, y + .05).rotation.x = Math.PI / 2;
+        put(cyl(.13, .13, .02, 32), mat('#2e1b0e', { roughness: .8 }), a, 3.52, y + .035);
+        const coin = put(cyl(.145, .145, .06, 32), mat(PAINT[key], { roughness: .3, metalness: .25 }), a, 3.52, y + .06);
+        const mark = decal(.2, .2, tex(64, 64, x => {
+          x.font = '46px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+          x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(ICON[key], 32, 36);
+        }), coin);
+        mark.rotation.x = -Math.PI / 2; mark.position.y = .034;
+        return { key, coin };
+      });
+      const glow = put(new THREE.TorusGeometry(FELT_R + .12, .035, 10, 48, Math.min(step * .82, 2.2)),
+        new THREE.MeshBasicMaterial({ color: 0xffc766, transparent: true, depthTest: false }), 0, 0, .46);
+      glow.rotation.x = Math.PI / 2; glow.rotation.z = at - Math.min(step * .82, 2.2) / 2; glow.visible = false;
+      seats.push({ at, arc, face, coins, glow, label: '' });
+    }
+    shine(tray, scene);
+  }
+  function updateTray(players, current) {
+    const key = String(players.length);
+    const fresh = !tray || trayKey !== key;
+    if (fresh) { buildTray(players); trayKey = key; }
+    const step = TAU / seats.length;
+    // la corona gira: lo spicchio di turno arriva davanti
+    const want = (current || 0) * step;
+    const turn = Math.atan2(Math.sin(want - trayTarget), Math.cos(want - trayTarget));
+    trayTarget += turn;
+    if (fresh) tray.rotation.y = trayTarget;
+    seats.forEach((s, i) => {
+      const p = players[i]; if (!p) return;
+      const name = String(p.name || `Giocatore ${i + 1}`).toUpperCase();
+      const text = `G${i + 1}: ${name.length > 14 ? name.slice(0, 13) + '…' : name} • ${p.score || 0} PT`;
+      const flip = Math.cos((i - (current || 0)) * step) < -.3, active = i === current;
+      const label = [text, flip, active].join();
+      if (label !== s.label) {
+        s.label = label;
+        const m = s.face.material; if (m.map) m.map.dispose();
+        m.map = plaqueTexture(text, s.arc, flip, active); m.needsUpdate = true;
+      }
+      s.glow.visible = active;
+      s.coins.forEach(c => { c.coin.visible = !!p.earned?.has?.(c.key); });
+    });
+  }
+  function dispose(group) {
+    const shared = new Set(Object.values(woods));
+    group.traverse(o => {
+      o.geometry?.dispose();
+      [].concat(o.material || []).forEach(m => { if (m.map && !shared.has(m.map)) m.map.dispose(); m.dispose(); });
+    });
   }
 
   function resolveHost(preferred) {
@@ -165,7 +286,7 @@ window.Board3D = (() => {
     sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -.0005;
     Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7 }); scene.add(sun);
     die = [dieMesh(), dieMesh()];
-    die.forEach((d, i) => { d.position.set(i ? .72 : -.72, .6, .65); d.quaternion.copy(restQuat(i + 1, 0)); });
+    die.forEach((d, i) => { d.position.set(i ? .78 : -.78, .57, .1); d.quaternion.copy(restQuat(i + 1, 0)); });
     let x0 = null, start = null, moved = false;
     const canvas = renderer.domElement;
     canvas.style.touchAction = 'none';
@@ -184,7 +305,7 @@ window.Board3D = (() => {
       const onDie = ray.intersectObjects(die, true).length > 0;
       const hit = new THREE.Vector3();
       const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-      const inCenter = ray.ray.intersectPlane(plane, hit) && Math.hypot(hit.x, hit.z) < 2.8;
+      const inCenter = ray.ray.intersectPlane(plane, hit) && Math.hypot(hit.x, hit.z) < FELT_R;
       return { onDie, inCenter };
     }
 
@@ -239,51 +360,35 @@ window.Board3D = (() => {
   function build(list, cats, preferredHost) {
     if (!init(preferredHost)) return false;
     if (preferredHost) attachTo(preferredHost);
-    spaces = list; heights = []; wedges = [];
+    spaces = list; heights = [];
     shaderUniforms.length = 0;
-    if (statics) pivot.remove(statics);
+    if (statics) { dispose(statics); pivot.remove(statics); }
     statics = new THREE.Group(); pivot.add(statics);
-    // base legno noce + felt bordo + anello ottone
-    mesh(cyl(R1 + .35, R1 + .5, .55, 96), walnut({ roughness: 0.7 }), 0, -.28);
-    mesh(cyl(R1 + .28, R1 + .32, .12, 96), feltMat(FELT), 0, -.02);
-    const outerGold = mesh(new THREE.TorusGeometry(R1 + .32, .07, 12, 128), goldShaderMat(), 0, .02);
-    outerGold.rotation.x = Math.PI / 2;
-    const step = TAU / list.length, half = step * .465;
-    const arrow = tex(128, 64, x => {
-      x.strokeStyle = x.fillStyle = GOLD; x.lineWidth = 9; x.beginPath(); x.moveTo(8, 32); x.lineTo(90, 32); x.stroke();
-      x.beginPath(); x.moveTo(120, 32); x.lineTo(84, 12); x.lineTo(84, 52); x.fill();
-    });
+    tray = null; trayKey = '';
+    // tagliere rotondo in noce con bordo tornito
+    const side = wood('#4f2d16', 1.2, 6, .2);
+    mesh(cyl(R1 + .3, R1 + .42, .55, 128), [side, wood('#4a2a15', 1, 2, 2), side], 0, -.3);
+    const rim = mesh(new THREE.TorusGeometry(R1 + .18, .13, 16, 160), wood('#7a4a27', 1, 8, 1), 0, -.02);
+    rim.rotation.x = Math.PI / 2;
+    const step = TAU / list.length, half = step * .476;
     list.forEach((sp, i) => {
-      const color = (cats.find(c => c.key === sp.catKey) || cats[0]).color;
-      const sign = { rollagain: '↻', trap: '!', boost: '+1', wild: '★', split: '1|2' }[sp.kind];
-      const h = heights[i] = sp.isHq ? .42 : .2;
-      sector(R0, R1, sp.angle - half, sp.angle + half, h, sign ? CREAM : color);
-      // le caselle speciali restano avorio con un filo di colore della categoria
-      if (sign) sector(R1 - .28, R1 - .04, sp.angle - half * .8, sp.angle + half * .8, h + .012, color);
-      // HQ: alone oro shader sul bordo superiore
-      if (sp.isHq) {
-        const rim = mesh(
-          new THREE.TorusGeometry((R0 + R1) / 2, .035, 8, 48, half * 2),
-          hqRimMat(color),
-          Math.cos(sp.angle) * ((R0 + R1) / 2),
-          h + .05,
-          Math.sin(sp.angle) * ((R0 + R1) / 2)
-        );
-        rim.rotation.x = Math.PI / 2;
-        rim.rotation.z = -sp.angle;
+      const color = PAINT[sp.catKey] || (cats.find(c => c.key === sp.catKey) || cats[0]).color;
+      const special = ['rollagain', 'trap', 'boost', 'wild', 'split'].includes(sp.kind);
+      // le sedi sporgono e restano in colore pieno, le speciali sono in acero con una fascetta
+      const h = sp.isHq ? .34 : .18, y = -.02;
+      heights[i] = h + y + .022;
+      tile(R0, sp.isHq ? R1 + .12 : R1, sp.angle - half, sp.angle + half, y, h, wood(special ? '#f1e6cc' : color, special ? .35 : .8));
+      if (special) {
+        const outer = i % 2 === 0;
+        tile(outer ? R1 - .46 : R0 + .07, outer ? R1 - .07 : R0 + .46, sp.angle - half * .82, sp.angle + half * .82,
+          heights[i] - .012, .012, wood(color, .7));
       }
-      const ic = decal(.66, .66, badge(ICON[sign ? sp.kind : sp.catKey] || '❓', sp.isHq));
-      flat(ic, sp.angle, (R0 + R1) / 2, h + .04 + (i % 2) * .004); ic.rotation.z = 0;
-      // corsia interna avorio con frecce nel verso di marcia
-      sector(3.2, 3.88, sp.angle - half, sp.angle + half, .08, CREAM);
-      if (i % 2 === 0) { const a = decal(.58, .29, arrow); flat(a, sp.angle, 3.55, .112); }
+      const ic = decal(.64, .64, badge(ICON[special ? sp.kind : sp.catKey] || '❓'));
+      flat(ic, sp.angle, (R0 + R1) / 2 + (special ? (i % 2 ? .18 : -.18) : .12), heights[i] + .012);
+      ic.rotation.z = 0;
     });
     centerpiece();
-    cats.forEach((c, i) => {
-      const a = i * TAU / cats.length - Math.PI / 2;
-      const w = sector(2.42, 2.98, a + .03, a + TAU / cats.length - .03, .09, c.color);
-      w.material.transparent = true; wedges.push({ key: c.key, m: w.material });
-    });
+    if (last) updateTray(last[0], last[1]);
     return true;
   }
 
@@ -706,7 +811,7 @@ window.Board3D = (() => {
   function update(players, current, earned) {
     last = [players, current, earned];
     if (!renderer || !spaces.length) return;
-    wedges.forEach(w => { w.m.opacity = earned && earned.has(w.key) ? 1 : .22; });
+    updateTray(players, current);
     while (pawns.length > players.length) pivot.remove(pawns.pop().group);
     const at = q => (q.boardPos || 0) % spaces.length;
     players.forEach((pl, i) => {
@@ -738,9 +843,9 @@ window.Board3D = (() => {
     if (!renderer) return Promise.resolve();
     const axis = () => new THREE.Vector3(Math.random() - .5, Math.random() - .5, Math.random() - .5).normalize();
     return new Promise(done => {
-      const me = rolling = { t: 0, done, d: [v1, v2].map((v, i) => ({ end: restQuat(v, (Math.random() - .5) * .5), axis: axis(), x: i ? .72 : -.72 })) };
+      const me = rolling = { t: 0, done, d: [v1, v2].map((v, i) => ({ end: restQuat(v, (Math.random() - .5) * .5), axis: axis(), x: i ? .78 : -.78 })) };
       // se la scheda non disegna, il gioco continua lo stesso
-      setTimeout(() => { if (rolling === me) { me.d.forEach((o, i) => die[i].quaternion.copy(o.end)); rolling = null; } done(); }, 1600);
+      setTimeout(() => { if (rolling === me) { me.d.forEach((o, i) => { die[i].quaternion.copy(o.end); die[i].position.set(o.x, .57, .1); }); rolling = null; } done(); }, 1600);
     });
   }
 
@@ -759,11 +864,11 @@ window.Board3D = (() => {
     const c = renderer.domElement;
     if (c.dataset.size !== w + 'x' + h) {
       c.dataset.size = w + 'x' + h; renderer.setSize(w, h); camera.aspect = w / h;
-      const tall = camera.aspect < .9, dir = new THREE.Vector3(0, tall ? .96 : .9, tall ? .28 : .44).normalize();
+      const dir = new THREE.Vector3(0, .87, .5).normalize();
       const pts = [];
       for (let i = 0; i < 48; i++) {
         const x = Math.cos(i * TAU / 48), z = Math.sin(i * TAU / 48);
-        pts.push(new THREE.Vector3(x * 5.95, 0, z * 5.95), new THREE.Vector3(x * 1.4, 3.5, z * 1.4));
+        pts.push(new THREE.Vector3(x * 6.1, 0, z * 6.1), new THREE.Vector3(x * 1.4, 1.0, z * 1.4));
       }
       let d = 22, mid = 0;
       for (let k = 0; k < 8; k++) {
@@ -776,12 +881,16 @@ window.Board3D = (() => {
       }
       camera.position.copy(dir).multiplyScalar(d); camera.position.z += mid; camera.lookAt(0, 0, mid); camera.updateProjectionMatrix();
     }
+    if (tray) {
+      tray.rotation.y += (trayTarget - tray.rotation.y) * Math.min(1, dt * 5);
+      seats.forEach(s => { s.glow.material.opacity = .75 + .25 * Math.sin(performance.now() / 280); });
+    }
     if (rolling) {
       rolling.t = Math.min(1, rolling.t + dt / 1.2);
       const left = 1 - rolling.t;
       rolling.d.forEach((o, i) => {
         die[i].quaternion.setFromAxisAngle(o.axis, left * left * 18).multiply(o.end);
-        die[i].position.set(o.x + left * (i ? 1 : -1), .6 + Math.abs(Math.sin(rolling.t * Math.PI * 3)) * left * 2.6, .65 + left * 1.4);
+        die[i].position.set(o.x + left * (i ? 1 : -1), .57 + Math.abs(Math.sin(rolling.t * Math.PI * 3)) * left * 2.6, .1 + left * 1.4);
       });
       if (rolling.t === 1) {
         die.forEach(d => wave(new THREE.Vector3(d.position.x, .02, d.position.z), 0xe8b450, 3));
@@ -793,7 +902,7 @@ window.Board3D = (() => {
       pivot.rotation.y += dt * 0.12;
       die.forEach((d, i) => {
         const phase = idleT * 1.4 + i * 1.7;
-        d.position.y = .6 + Math.sin(phase) * 0.04;
+        d.position.y = .57 + Math.sin(phase) * 0.04;
         d.rotation.z = Math.sin(phase * 0.7) * 0.06;
         d.rotation.x = Math.cos(phase * 0.55) * 0.05;
       });

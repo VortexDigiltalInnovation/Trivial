@@ -171,7 +171,7 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
       const box = document.getElementById('tpTokens');
       if (!box || !players.length) return;
       if (!boardPositions.length) buildBoardPositions();
-      window.Board3D?.update(players, currentPlayerIdx, players[currentPlayerIdx]?.earned);
+      window.Board3D?.update(players, currentPlayerIdx);
       box.innerHTML = buildTokensHtml(players, currentPlayerIdx, boardPositions, boardSpaceToPercent);
       const cp = players[currentPlayerIdx];
       const hub = document.getElementById('tpHubWedges');
@@ -1973,6 +1973,8 @@ async function botRollAndPlay() {
 
 
     function renderPlayersStrip() {
+      // punti, lauree e turno anche sulle targhette del tabellone 3D
+      if (gameMode === 'board' && players.length) window.Board3D?.update(players, currentPlayerIdx);
       const who = players[currentPlayerIdx];
       if (who) document.querySelectorAll('.turn-banner').forEach(b => {
         // stile pergamena/ottone: non sovrascrivere con il colore giocatore
@@ -3341,7 +3343,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_VERSION = '12.85.0';
+    const APP_VERSION = '12.86.0';
     const APP_BUILD = 'v' + APP_VERSION;
     function detectDevice() {
       return detectDeviceMod();
