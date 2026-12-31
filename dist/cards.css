@@ -47,3 +47,13 @@
 #tradingCard:not(.is-flipped) .tc-flipper { transition: none; }
 body.reduce-motion #tradingCard .tc-face { transition-delay: 0s; }
 body.reduce-motion #tradingCard .tc-flipper { transition: none; }
+
+/* bonus ben visibili: un colore pieno ciascuno */
+#cardScreen #powerRow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:520px;margin:8px auto}
+#cardScreen #powerRow .pwr-btn{--b:#facc15;min-height:58px;padding:8px 6px;border-radius:16px;border:2px solid #fff;background:var(--b)!important;color:#17122f!important;font-size:1.15rem;font-weight:900;opacity:1;box-shadow:0 4px 0 #0006,0 0 16px var(--b)}
+#cardScreen #powerRow #pwrTime{--b:#22d3ee}
+#cardScreen #powerRow #pwrSkip{--b:#f9a8d4}
+#cardScreen #powerRow .pwr-btn .cnt{display:inline-block;min-width:26px;background:#17122f;color:#fff;font-size:.95rem;padding:2px 8px}
+#cardScreen #powerRow .pwr-btn:disabled{background:#2d2866!important;color:#e9e6ff!important;border:2px dashed var(--b);box-shadow:none}
+#cardScreen #powerRow .pwr-btn:active:not(:disabled){transform:translateY(3px);box-shadow:none}
+.ol .cta[data-ol="power"]{flex:1;min-height:58px;background:#facc15;color:#17122f;border:2px solid #fff;font-size:1.05rem;font-weight:900}

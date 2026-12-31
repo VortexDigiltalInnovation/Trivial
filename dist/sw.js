@@ -1,5 +1,5 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v16-1-online';
+const SW_VERSION = 'sophia-v16-1-1-bonus';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
@@ -56,7 +56,7 @@ const ASSETS = [
   './img/laurel.svg',
   './img/board-wow.webp',
   './img/album-cover.webp',
-  './cards.css?v=2',
+  './cards.css?v=3',
   './sophia_theme.css?v=2',
   './img/cards/earth-africa-europe.svg',
   './img/cards/compass.svg',
