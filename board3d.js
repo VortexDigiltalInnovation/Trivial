@@ -550,6 +550,9 @@ window.Board3D = (() => {
   // misure in pixel sull'originale (raggio esterno 900 px) convertite in unità 3D
   const BOARD_R = 5.8, px = v => v * BOARD_R / 900, TOP = .09;
   let boardTex = null, ringMat = null, glow = null;
+  // anelli e luci animate sopra il disegno: solo in Fantasy, il Classico resta l'immagine dipinta
+  let overlays = [];
+  const syncOverlays = () => overlays.forEach(o => { o.visible = worldMode === 'fantasy'; });
   /* Luce disegnata sopra l'immagine: la somma segue i colori del tabellone, quindi ottone e smalti brillano */
   function boardGlow() {
     glow = new THREE.ShaderMaterial({
@@ -615,15 +618,17 @@ window.Board3D = (() => {
     // colori fedeli all'immagine (luci già dipinte), ombre su un velo separato
     flatDisc(new THREE.MeshBasicMaterial({ map: boardTex, transparent: true, alphaTest: .5, toneMapped: false }), TOP);
     flatDisc(new THREE.ShadowMaterial({ opacity: .28, depthWrite: false }), TOP + .002).receiveShadow = true;
-    flatDisc(boardGlow(), TOP + .004).renderOrder = 2;
+    const light = flatDisc(boardGlow(), TOP + .004); light.renderOrder = 2;
+    overlays = [light];
     ringMat = new THREE.MeshBasicMaterial({ color: 0xffd77a, toneMapped: false, transparent: true });
     list.forEach((sp, i) => {
       heights[i] = TOP;
       if (!sp.isHq) return;
       const r = px(711);
       const o = new THREE.Mesh(new THREE.TorusGeometry(px(50), .04, 10, 48), ringMat);
-      o.position.set(Math.cos(sp.angle) * r, TOP + .03, Math.sin(sp.angle) * r); o.rotation.x = Math.PI / 2; statics.add(o);
+      o.position.set(Math.cos(sp.angle) * r, TOP + .03, Math.sin(sp.angle) * r); o.rotation.x = Math.PI / 2; statics.add(o); overlays.push(o);
     });
+    syncOverlays();
     const hint = decal(1.7, .32, keep('hint', () => tex(512, 96, x => {
       x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '700 58px system-ui, sans-serif';
       x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 8; x.fillStyle = '#f4ecd6'; x.fillText('Tocca i dadi', 256, 48);
@@ -696,6 +701,7 @@ window.Board3D = (() => {
     const next = mode === 'fantasy' ? 'fantasy' : 'classic';
     if (next === worldMode) return;
     worldMode = next;
+    syncOverlays();
     if (!statics) return;
     if (fantasyWorld) { dispose(fantasyWorld); statics.remove(fantasyWorld); fantasyWorld = null; }
     if (worldMode === 'fantasy') buildFantasyWorld();
