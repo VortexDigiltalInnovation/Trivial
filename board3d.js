@@ -1162,10 +1162,10 @@ window.Board3D = (() => {
       idleT += dt;
       pivot.rotation.y += dt * 0.12;
       die.forEach((d, i) => {
+        // A riposo il dado resta fermo sulla faccia risultata: non ruotarlo
+        // continuamente, altrimenti il valore visibile cambia dopo il lancio.
         const phase = idleT * 1.4 + i * 1.7;
-        d.position.y = .58 + Math.sin(phase) * 0.04;
-        d.rotation.z = Math.sin(phase * 0.7) * 0.06;
-        d.rotation.x = Math.cos(phase * 0.55) * 0.05;
+        d.position.y = .58 + Math.sin(phase) * 0.012;
       });
     }
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1183,9 +1183,9 @@ window.Board3D = (() => {
     pawns.forEach((p, i) => {
       // movimento tra caselle
       if (p.t < 1) {
-        p.t = Math.min(1, p.t + dt / .24);
+        p.t = Math.min(1, p.t + dt / 1.15);
         p.group.position.lerpVectors(p.from, p.to, p.t);
-        p.group.position.y += Math.sin(p.t * Math.PI) * .7;
+        p.group.position.y += Math.sin(p.t * Math.PI) * .92;
         if (p.t === 1) wave(p.to, p.color, 2.4);
       }
       if (reduceMotion || !p.body) return;

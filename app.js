@@ -77,6 +77,8 @@ import {
   stopSpeaking,
   setVoiceEnabled,
   isVoiceEnabled,
+  setVoiceGender,
+  getVoiceGender,
   announce,
 } from './src/audio/voice.js';
 
@@ -1537,6 +1539,9 @@ async function botRollAndPlay() {
     document.getElementById('settingsSoundToggle')?.addEventListener('click', () => {
       try { setSoundOn(!soundOn); } catch (_) { document.getElementById('soundToggle')?.click(); }
     });
+    const voiceGenderSelect = document.getElementById('voiceGenderSelect');
+    if (voiceGenderSelect) { voiceGenderSelect.value = getVoiceGender(); voiceGenderSelect.addEventListener('change', () => setVoiceGender(voiceGenderSelect.value)); }
+    document.getElementById('voicePreviewBtn')?.addEventListener('click', () => { setVoiceGender(voiceGenderSelect?.value || 'auto'); setVoiceEnabled(true); speakQuestion({ domanda: 'Ciao! Sono la voce di Sophia. Preparati alla sfida, campione!' }); setTimeout(() => setVoiceEnabled(voiceOn), 2600); });
     document.getElementById('settingsVoiceToggle')?.addEventListener('click', () => {
       try { setVoiceOn(!voiceOn); } catch (_) {}
     });
@@ -2547,14 +2552,14 @@ async function botRollAndPlay() {
         if (tc) { tc.classList.remove('wow-glow', 'float-3d'); void tc.offsetWidth; tc.classList.add('wow-glow'); }
         setTimeout(() => flipCardToBack(q, true), 380);
         sfxCorrect(); haptic(15);
-        if (cp.streak < 3) { try { announce(['Perfetto! La cultura è dalla tua parte!', 'Risposta centrata! Sophia applaude!', 'Ecco una mente in forma smagliante!', 'Giusto! L’avversario comincia a sudare!'][Math.floor(Math.random() * 4)]); } catch (_) {} }
+        if (cp.streak < 3) { try { announce(['Perfetto! La cultura è dalla tua parte!', 'Risposta centrata! Sophia applaude!', 'Ecco una mente in forma smagliante!', 'Giusto! L’avversario comincia a sudare!', 'Boom! Questa risposta aveva il mantello da supereroe!', 'Punto elegante: l’avversario sta già cercando scuse!', 'La tua materia grigia oggi viaggia in prima classe!', 'Sophia conferma: cervello acceso, rivali in allarme!', 'Risposta così precisa che ci vorrebbe il laser!', 'Attenzione: qui si sta formando un campione!'][Math.floor(Math.random() * 4)]); } catch (_) {} }
         fb.style.color = 'var(--ok)';
         fb.textContent = isNew
           ? `${cp.name === 'Tu' ? 'Hai conquistato' : cp.name + ' conquista'} ${q.categoria}! (+${pts} pt)`
           : `Esatto! Carta in Album (+${pts} pt)`;
       } else {
         btn.classList.add('wrong'); cp.streak = 0;
-        try { announce(['Ops! La risposta è scappata più veloce dei dadi!', 'Questa era un tranello? No, era proprio la domanda!', 'Il cervello ha fatto una pausa caffè. Ritenta!', 'Punto all’avversario… ma niente festeggiamenti prematuri!'][Math.floor(Math.random() * 4)]); } catch (_) {}
+        try { announce(['Ops! La risposta è scappata più veloce dei dadi!', 'Questa era un tranello? No, era proprio la domanda!', 'Il cervello ha fatto una pausa caffè. Ritenta!', 'Punto all’avversario… ma niente festeggiamenti prematuri!', 'Risposta sbagliata! La sicurezza era tanta, la precisione un po’ meno!', 'Il tuo intuito oggi ha preso una strada panoramica!', 'Quasi! Ma il quasi non entra in classifica, purtroppo!', 'Sophia non giudica… però quella risposta farà storia!', 'L’avversario ringrazia. Non montarti la testa, però!', 'La risposta giusta era lì: si è nascosta molto bene, eh?'][Math.floor(Math.random() * 4)]); } catch (_) {}
         if (gameMode === 'board' && !inFinale) {
           const back = window._boardKind === 'trap' ? 2 : 1;
           cp.boardPos = ((cp.boardPos || 0) - back + BOARD_SIZE * 3) % BOARD_SIZE;
