@@ -65,3 +65,11 @@ body.vc-on .ol { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
 body.vc-on { padding-bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
 .vc-room { color: #fcd34d !important; letter-spacing: .1em; font-size: .8rem !important; }
 .ol .ol-row .cta { flex: 1 1 0; width: auto; min-width: 0; }
+
+.ol-toasts{position:fixed;left:12px;right:12px;top:calc(48px + env(safe-area-inset-top));z-index:31000;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.ol-toasts p{margin:0;background:#2d2866;color:#fff;border:1px solid #fcd34d;border-radius:99px;padding:8px 16px;font-weight:800;font-size:.9rem}
+.ol-net{position:fixed;left:0;right:0;top:0;z-index:31001;background:#b45309;color:#fff;text-align:center;font-weight:800;padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+.ol-net.hidden{display:none}
+body.ol-off .ol [data-ol]:not([data-ol="leave"]):not([data-ol="close"]){opacity:.45;pointer-events:none}
+.ol .ol-react{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}
+.ol .ol-react .cta{min-width:0;min-height:44px;margin:0;padding:0;font-size:1.3rem}

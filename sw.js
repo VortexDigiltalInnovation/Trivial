@@ -1,10 +1,12 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v16-0-foresta';
+const SW_VERSION = 'sophia-v16-1-online';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
-  './online.js?v=3',
-  './online.css?v=3',
+  './online.js?v=4',
+  './online.css?v=4',
+  './themes.css?v=3',
+  './src/ui/themes.js',
   './voice.js?v=2',
   './fantasy3d.js?v=1',
   './index.html',

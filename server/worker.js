@@ -118,6 +118,7 @@ export class Room extends DurableObject {
     if (msg.t === 'look' && data.length < 200) return this.setLook(me, msg.look);
     if (msg.t === 'voice' && data.length < 200) return this.setVoice(ws, me, msg.sid);
     if (msg.t === 'rtc' && data.length < 20000) return this.signal(me, msg);
+    if (msg.t === 'react' && data.length < 100) return this.react(ws, me, msg.i);
     const socks = this.live();
     if (msg.t === 'leave' && me.role === 'guest') {
       // libera posto, colore e pedina
@@ -204,6 +205,16 @@ export class Room extends DurableObject {
       console.error('TURN', res.status);
     } catch (e) { console.error('TURN', e); }
     return STUN;
+  }
+
+  // reazione rapida a tutti, al massimo una ogni secondo e mezzo a testa
+  async react(ws, me, i) {
+    if (!Number.isInteger(i) || i < 0 || i > 5 || Date.now() - (me.reacted || 0) < 1500) return;
+    const members = (await this.ctx.storage.get('members')) || {};
+    const from = me.role === 'host' ? 0 : members[me.pid]?.id;
+    if (from === undefined) return;
+    ws.serializeAttachment({ ...me, reacted: Date.now() });
+    for (const s of this.live()) this.send(s, { t: 'react', from, i });
   }
 
   async signal(me, msg) {
