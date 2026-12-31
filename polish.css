@@ -933,3 +933,13 @@ body.light.lobby-live .lobby-glass{background:#fbf7ee}
 #albumCover .album-cover-inner{padding:8px 0 0}
 #albumCover .album-cover-progress{margin:0}
 body.light #albumCover :is(.album-cover-progress,.album-cover-hint){color:#1d2440}
+
+/* v13.1: tabellone visibile ma discreto, niente velo sopra i testi */
+body.lobby-live .shell{position:relative;z-index:10}
+body.lobby-live .ambient-veil{display:none}
+body.lobby-live .ambient-board{opacity:.7}
+body.lobby-live:not(.light) .lobby-glass{background:rgba(18,26,48,.74)}
+body .board-layout:has(.is-3d) #rollDiceBtn{display:none!important}
+.photo-sheet{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+.photo-sheet>div{display:grid;gap:8px;width:min(100%,420px);padding:12px;border-radius:18px;background:#121a30}
+.photo-sheet .cta{min-height:48px;width:100%;color:#fff}

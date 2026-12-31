@@ -1439,7 +1439,6 @@ async function botRollAndPlay() {
             <option value="mista">Misto</option>
           </select>
           <input class="p-input p-team" id="pteam_${i}" placeholder="Squadra: Anna, Luca* (* bambino, + ragazzo)" aria-label="Componenti della squadra ${i+1}" maxlength="60" />
-          <div class="photo-row"><button type="button" class="cta photo-cam">📷 Scatta foto</button><button type="button" class="cta photo-btn">🖼️ Galleria</button></div>
           <div class="look-box" data-player="${i}"></div>`;
         form.appendChild(row);
 
@@ -1453,17 +1452,27 @@ async function botRollAndPlay() {
           fileInput.value = '';
           fileInput.click();
         };
-        row.querySelector('.photo-btn').addEventListener('click', () => openPicker());
-        row.querySelector('.photo-cam').addEventListener('click', () => openPicker(true));
+        const chooseSource = () => {
+          const sheet = document.createElement('div');
+          sheet.className = 'photo-sheet';
+          sheet.innerHTML = '<div role="dialog" aria-label="Foto avatar"><button type="button" class="cta" data-src="cam">📷 Scatta foto</button><button type="button" class="cta" data-src="lib">🖼️ Galleria</button><button type="button" class="cta" data-src="">Annulla</button></div>';
+          sheet.addEventListener('click', e => {
+            const btn = e.target.closest('button');
+            if (!btn && e.target !== sheet) return;
+            sheet.remove();
+            if (btn?.dataset.src) openPicker(btn.dataset.src === 'cam');
+          });
+          document.body.appendChild(sheet);
+        };
         // la × toglie la foto, il resto del cerchio ne sceglie una
         dot.addEventListener('click', e => {
-          if (!e.target.closest('.avatar-del')) return openPicker();
+          if (!e.target.closest('.avatar-del')) return chooseSource();
           looks[i].photo = null;
           try { localStorage.setItem('orbita_looks', JSON.stringify(looks)); } catch {}
           applyAvatarPhoto(dot, null, looks[i].color, `G${i + 1}`);
           if (document.body.classList.contains('lobby-live')) setLobbyAmbient(true);
         });
-        dot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPicker(); } });
+        dot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chooseSource(); } });
 
         fileInput.addEventListener('change', async () => {
           const file = fileInput.files && fileInput.files[0];
@@ -3366,7 +3375,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_VERSION = '13.0.0';
+    const APP_VERSION = '13.1.0';
     const APP_BUILD = 'v' + APP_VERSION;
     function detectDevice() {
       return detectDeviceMod();
