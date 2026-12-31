@@ -1,0 +1,37 @@
+.ol { position: fixed; inset: 0; z-index: 30000; overflow-y: auto; background: #12102b; color: #f4f1ff; padding: calc(16px + env(safe-area-inset-top)) 16px 32px; }
+.ol.hidden, .ol-chip.hidden { display: none; }
+.ol-box { max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; text-align: center; }
+.ol h2, .ol h3, .ol p { margin: 0; }
+.ol .cta { width: 100%; margin: 0; flex: none; }
+.ol .cta:disabled { opacity: .55; }
+.ol .cta.ok { opacity: 1; background: #15803d; color: #fff; }
+.ol .cta.ko { opacity: 1; background: #b91c1c; color: #fff; }
+.ol .p-input { width: 100%; box-sizing: border-box; text-align: center; }
+.ol-code-in { text-transform: uppercase; letter-spacing: .3em; }
+.ol-code { letter-spacing: .2em; color: #fcd34d; }
+.ol-sub, .ol-or { opacity: .8; font-size: .9rem; white-space: pre-line; }
+.ol-error { color: #fca5a5; font-weight: 700; }
+.ol-list, .ol-scores { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ol-list li, .ol-scores li { display: flex; gap: 8px; justify-content: space-between; align-items: center; background: #ffffff12; border-radius: 10px; padding: 9px 12px; }
+.ol-list span { opacity: .65; font-size: .8rem; }
+.ol-scores li { border-left: 5px solid var(--c); }
+.ol-scores li.now { background: #ffffff26; }
+.ol-scores b { flex: 1; text-align: left; }
+.ol-gems { display: flex; gap: 3px; }
+.ol-gems i { width: 11px; height: 11px; border-radius: 50%; }
+.ol-head { display: flex; justify-content: space-between; align-items: center; }
+.ol-head .cta { width: auto; padding: 6px 12px; }
+.ol-turn { font-size: 1.35rem; font-weight: 900; }
+.ol-cat { color: #fcd34d; font-weight: 800; }
+.ol-opts { display: grid; gap: 8px; }
+.ol-row { display: flex; gap: 8px; }
+.ol-feedback { white-space: pre-line; font-weight: 700; }
+.ol-dice { font-size: 1.6rem; font-weight: 900; }
+.ol-panel { display: flex; flex-direction: column; gap: 8px; border: 1px solid #ffffff33; border-radius: 14px; padding: 12px; }
+.ol-panel p { white-space: pre-line; }
+.ol-big { min-height: 72px; font-size: 1.2rem; }
+.ol-ring { width: min(100%, 260px); margin: 0 auto; }
+.ol-chip { position: fixed; left: 8px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 29000; border: 1px solid #fcd34d; background: #12102b; color: #fcd34d; border-radius: 99px; padding: 5px 11px; font-weight: 800; font-size: .75rem; }
+.ol-entry { width: 100%; margin-top: 8px; display: flex; flex-direction: column; align-items: center; }
+.ol-entry small { font-weight: 600; opacity: .75; }
+body.ol-remote-turn :is(#boardStage, #tcOptions, #tradingCard, #feedbackBar, #pickGrid, #finaleOverlay, #hqOverlay, #diceCamBtn, #cardScreen [id^="pwr"]) { pointer-events: none; }

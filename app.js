@@ -2696,6 +2696,19 @@ async function botRollAndPlay() {
       e.preventDefault();
       continueAfterCard();
     });
+    // Vista in sola lettura per il gioco online (online.js)
+    window.SophiaGame = {
+      timeLeft: () => Math.max(0, timeLeft),
+      state: () => ({
+        inMatch, turn: currentPlayerIdx,
+        ring: boardPositions.map(s => CAT_MAP[s.catKey]?.color || '#888'),
+        players: players.map(p => ({
+          name: p.name, color: p.color, score: p.score || 0, pos: p.boardPos || 0,
+          earned: [...(p.earned || [])].map(k => CAT_MAP[k]?.color || '#888'),
+        })),
+      }),
+    };
+
     // Anche feedback bar sotto la carta
     document.getElementById('feedbackBar')?.addEventListener('click', () => {
       if (answered) continueAfterCard();

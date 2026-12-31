@@ -1,8 +1,10 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v15-6-1-dadi';
+const SW_VERSION = 'sophia-v15-7-online';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
+  './online.js?v=1',
+  './online.css?v=1',
   './index.html',
   './manifest.json',
   './icon-192.png',
@@ -10,7 +12,7 @@ const ASSETS = [
   './icon-maskable.png',
   './quiz.json',
   './app.css?v=190',
-  './app.js?v=154',
+  './app.js?v=155',
   './src/constants.js',
   './src/audio/sfx.js',
   './src/game/dice-model/weights.json',
