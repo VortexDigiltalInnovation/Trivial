@@ -2181,16 +2181,6 @@ async function botRollAndPlay() {
 
     function openTradingCard(catKey, saved = null, lifted = false) {
       const cp = players[currentPlayerIdx];
-      if (!saved && !lifted && gameMode === 'board' && window.Board3D?.lift) {
-        window._pendingBet = catKey; saveGame();
-        const token = turnToken;
-        window.Board3D.lift(currentPlayerIdx, catKey, (CAT_MAP[catKey] || CATS[0]).color).then(() => {
-          if (token !== turnToken) return;
-          window._pendingBet = null;
-          openTradingCard(catKey, null, true);
-        });
-        return;
-      }
       let baseDiff = cp.diff;
       if (gameMode === 'board' && window._boardFinal && cp.diff !== 'bambini' && cp.diff !== 'ragazzi' && cp.diff !== 'esperto') {
         baseDiff = cp.finale?.marks.filter(Boolean).length === 3 ? 'esperto' : 'adulti';
