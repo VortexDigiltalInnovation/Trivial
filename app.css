@@ -2252,3 +2252,7 @@ button.linkish {
   .tabbar .tab-ico { width: 22px; height: 22px; }
 }
 
+
+/* v12.87: tavolo blu notte con filetto d'ottone dietro il tabellone 3D */
+body .tp-board.is-3d { background: radial-gradient(ellipse at 50% 48%, #423c74 0%, #2c2755 52%, #191636 100%) !important;
+  border: 2px solid #c9ad72 !important; box-shadow: inset 0 0 0 1px #5d4c2c, inset 0 0 46px rgba(0,0,0,.55), 0 8px 24px rgba(0,0,0,.35) !important; }
