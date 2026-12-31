@@ -1414,7 +1414,8 @@ window.Board3D = (() => {
     }
     for (const o of d) {
       const q = o.q = [];
-      q[STEPS] = restQuat(o.v, (Math.random() - .5) * .5);
+      // quarto di giro a caso: cambia la faccia davanti, il risultato in alto resta
+      q[STEPS] = restQuat(o.v, Math.floor(Math.random() * 4) * TAU / 4 + (Math.random() - .5) * .5);
       for (let k = STEPS - 1; k >= 0; k--) {
         const w = o.w[k], n = w.length();
         q[k] = n > .001 ? new THREE.Quaternion().setFromAxisAngle(w.clone().divideScalar(n), -n * dt).multiply(q[k + 1]) : q[k + 1].clone();
