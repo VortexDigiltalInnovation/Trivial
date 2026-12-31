@@ -1090,6 +1090,8 @@ async function botRollAndPlay() {
     document.getElementById('themeToggle').addEventListener('click', () => {
       document.body.classList.toggle('light');
       localStorage.setItem('orbita_theme', document.body.classList.contains('light') ? 'light' : 'dark');
+      const bar = getComputedStyle(document.body).getPropertyValue('--bg').trim();
+      if (bar) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bar);
     });
     function syncSoundBtn() {
       const b = document.getElementById('soundToggle');
@@ -1271,22 +1273,19 @@ async function botRollAndPlay() {
     
     // —— Themes ——
     function applyTheme(name) {
-      document.body.classList.remove('theme-aurora', 'theme-sunset', 'theme-neon', 'light');
+      const THEME_CLASSES = ['theme-aurora', 'theme-sunset', 'theme-neon', 'theme-laguna', 'theme-vesuvio', 'theme-costellazione'];
+      document.body.classList.remove(...THEME_CLASSES);
       const pref = name || 'default';
       localStorage.setItem('orbita_gfx_theme', pref);
-      let effective = pref;
+      let wantLight = localStorage.getItem('orbita_theme') === 'light';
       if (pref === 'system') {
         const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        effective = dark ? 'default' : 'light-system';
-      }
-      if (effective === 'light-system') {
-        document.body.classList.add('light');
-      } else if (effective !== 'default') {
-        document.body.classList.add('theme-' + effective);
-      }
-      // keep light/dark toggle storage in sync when not system
-      if (pref !== 'system') {
-        localStorage.setItem('orbita_theme', document.body.classList.contains('light') ? 'light' : 'dark');
+        wantLight = !dark;
+        document.body.classList.toggle('light', wantLight);
+      } else {
+        // temi grafici + modalità chiaro/scuro ortogonali
+        if (pref !== 'default') document.body.classList.add('theme-' + pref);
+        document.body.classList.toggle('light', wantLight);
       }
       const bar = getComputedStyle(document.body).getPropertyValue('--bg').trim();
       if (bar) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bar);

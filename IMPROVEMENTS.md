@@ -111,3 +111,17 @@ Collegare `app.js` ai moduli (Fase 1.2) mantenendo 100% di compatibilità funzio
 
 ### Pack tematici ufficiali
 - Anni 80 e 90 · Cartoni & Anime · Sport · Italia
+
+## v12.72 — Temi grafici originali
+
+- Palette riviste (Aurora, Tramonto, Neon) con variabili complete: glass, board, card, on-accent
+- Due temi nuovi: **Laguna** (acque veneziane + oro) e **Vesuvio** (lava / ossidiana)
+- Sfondi a strati radiali per atmosfera, glow sullo stage, board 3D tinta per tema
+- Titoli con gradienti distintivi per ciascun tema
+- Griglia temi adattiva (4 / 3 / 2 colonne)
+
+## v12.73 — Light per tema + Costellazione
+
+- Varianti **light** dedicate per Aurora, Tramonto, Neon, Laguna, Vesuvio, Costellazione
+- Tema chiaro/scuro ortogonale al tema grafico (toggle Tema + griglia)
+- Nuovo tema **Costellazione**: indaco notturno, viola e stelle d'oro
