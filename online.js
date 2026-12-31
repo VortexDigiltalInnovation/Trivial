@@ -15,6 +15,13 @@
   let roster = [], hostOnline = false, connected = false, view = null, lastSent = '';
   let seats = []; // indice giocatore -> pid (l'host è il posto 0, senza pid)
   let lobbyOpen = false, wake = null;
+  let hostInfo = null; // null = server vecchio: niente voce né personaggi
+  let voice = null, wasMine = false;
+  const COLORS = ['#06b6d4', '#ec4899', '#f59e0b', '#10b981', '#8b5cf6', '#f97316', '#ef4444', '#a16207'];
+  const COLOR_NAMES = ['azzurro', 'rosa', 'giallo', 'verde', 'viola', 'arancione', 'rosso', 'marrone'];
+  const TOKENS = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere'];
+  const AVATARS = 16;
+  const avatar = (i) => `img/avatars/a${i + 1}.svg`;
 
   const root = document.createElement('div');
   root.id = 'online';
@@ -33,6 +40,7 @@
     sock.onopen = () => {
       if (sock !== ws) return;
       connected = true; lastSent = '';
+      voice?.announce();
       clearInterval(ping);
       ping = setInterval(() => { if (sock.readyState === 1) sock.send('ping'); }, 25000);
       render();
@@ -42,7 +50,9 @@
       let m;
       try { m = JSON.parse(e.data); } catch (_) { return; }
       if (m.t === 'error') { const msg = m.error; leave(false); lobbyOpen = true; render(msg); return; }
-      if (m.t === 'roster') { roster = m.players; hostOnline = m.hostOnline; lastSent = ''; render(); }
+      if (m.t === 'roster') { roster = m.players; hostOnline = m.hostOnline; hostInfo = m.host || null; lastSent = ''; voice?.sync(everyone()); render(); }
+      if (m.t === 'ice') voice?.setServers(m.iceServers);
+      if (m.t === 'rtc') voice?.signal(m.from, m.data);
       if (m.t === 'view' && role === 'guest') { view = m.view; render(); }
       if (m.t === 'act' && role === 'host') act(m.pid, m.act || {});
     };
@@ -64,8 +74,19 @@
     if (!ws || ws.readyState > 1) connect();
   });
 
+  // tutti i presenti, host compreso, con il proprio segnato
+  function everyone() {
+    if (!hostInfo) return [];
+    return [{ ...hostInfo, me: role === 'host' }, ...roster.map((r) => ({ ...r, me: role === 'guest' && r.me }))];
+  }
+
   function start(newRole, newCode) {
-    role = newRole; code = newCode; view = null; roster = []; lobbyOpen = true;
+    role = newRole; code = newCode; view = null; roster = []; lobbyOpen = true; hostInfo = null;
+    voice = window.SophiaVoice?.create({
+      send, people: everyone,
+      room: () => (role === 'host' && !lobbyOpen ? code : ''),
+      openRoom: () => { lobbyOpen = true; render(); },
+    }) || null;
     if (role === 'host') {
       const prev = load('sophia_online_host');
       seats = prev && prev.code === code ? prev.seats || [] : [];
@@ -78,6 +99,9 @@
 
   function leave(closeRoom = true) {
     if (closeRoom && role === 'host') send({ t: 'close' });
+    if (closeRoom && role === 'guest') send({ t: 'leave' });
+    voice?.destroy(); voice = null; hostInfo = null; wasMine = false;
+    if (role === 'host') window.SophiaGame?.setLooks(null);
     role = null; connected = false; view = null; roster = []; seats = []; lobbyOpen = false;
     clearTimeout(retry); clearInterval(ping); clearInterval(loop);
     ws?.close(); ws = null;
@@ -186,6 +210,14 @@
     seats = [null, ...guests.map((g) => g.pid)];
     save('sophia_online_host', { code, seats });
     lobbyOpen = false;
+    if (hostInfo) {
+      const toLook = (l) => l && { color: COLORS[l.c], token: l.k, photo: avatar(l.a) };
+      const mine = toLook(hostInfo.look);
+      // la foto vera dell'host resta, a meno che non abbia scelto un avatar qui
+      const real = window.SophiaGame.myPhoto()?.startsWith('data:');
+      if (mine && real && !load('sophia_online_avatar_picked')) delete mine.photo;
+      window.SophiaGame.setLooks([mine, ...guests.map((g) => toLook(g.look))]);
+    }
     $('tabPlay').click();
     document.querySelector(`.count-btn[data-count="${seats.length}"]`).click();
     $('toStep2Btn').click();
@@ -195,6 +227,20 @@
 
   /* ---------- interfaccia ---------- */
   const button = (action, label, extra = '', cls = '') => `<button type="button" class="cta ${cls}" data-ol="${action}" ${extra}>${label}</button>`;
+
+  const face = (p) => p.look ? `<img class="ol-face" style="--c:${COLORS[p.look.c]}" src="${avatar(p.look.a)}" alt="">` : '';
+
+  function pickerHtml() {
+    const all = everyone(), me = all.find((p) => p.me);
+    if (!me?.look) return '';
+    const taken = (key, v) => all.some((p) => !p.me && p.look?.[key] === v);
+    const item = (key, v, label, inner, cls, style = '') => `<button type="button" class="${cls} ${me.look[key] === v ? 'on' : ''}" data-ol="look" data-key="${key}" data-v="${v}" aria-label="${label}" aria-pressed="${me.look[key] === v}" ${taken(key, v) ? 'disabled' : ''} style="${style}">${inner}</button>`;
+    const thumb = (i) => { let src = ''; try { src = window.Board3D?.thumb(i, COLORS[me.look.c]) || ''; } catch (_) {} return (src ? `<img src="${src}" alt="">` : '') + `<small>${TOKENS[i]}</small>`; };
+    return `<div class="ol-picker"><h3>Il tuo personaggio</h3>
+      <div class="ol-grid">${[...Array(AVATARS).keys()].map((i) => item('a', i, 'Avatar ' + (i + 1), `<img src="${avatar(i)}" alt="">`, 'ol-av')).join('')}</div>
+      <div class="ol-grid">${COLORS.map((c, i) => item('c', i, 'Colore ' + COLOR_NAMES[i], '', 'ol-color', 'background:' + c)).join('')}</div>
+      <div class="ol-grid ol-tokens">${TOKENS.map((n, i) => item('k', i, 'Pedina ' + n, thumb(i), 'ol-token')).join('')}</div></div>`;
+  }
 
   function lobbyHtml(error) {
     if (!role) {
@@ -208,20 +254,22 @@
         ${button('join', 'Entra')}
         ${button('close', 'Indietro')}`;
     }
-    const list = roster.map((r) => `<li>${esc(r.name)}${r.me ? ' (tu)' : ''}<span>${r.online ? 'collegato' : 'assente'}</span></li>`).join('');
+    const list = roster.map((r) => `<li>${face(r)}<b>${esc(r.name)}${r.me ? ' (tu)' : ''}</b><span>${r.online ? 'collegato' : 'assente'}</span></li>`).join('');
     const status = !connected ? '<p class="ol-error">Connessione al server in corso. Se non parte, controlla la rete.</p>' : '';
     if (role === 'host') {
       return `<h2>Stanza <b class="ol-code">${code}</b></h2>${status}
         <p class="ol-sub">Condividi il codice. Tieni questa app aperta: la partita gira sul tuo telefono.</p>
         ${button('share', 'Invia il link')}
         <ul class="ol-list">${list || '<li>Nessuno è ancora entrato</li>'}</ul>
+        ${window.SophiaGame?.state().inMatch ? '' : pickerHtml()}
         ${window.SophiaGame?.state().inMatch ? '' : button('prepare', 'Prepara la partita', roster.some((r) => r.online) ? '' : 'disabled', 'primary')}
         ${button('close', 'Torna al gioco')}
         ${button('leave', 'Chiudi la stanza')}`;
     }
     return `<h2>Stanza <b class="ol-code">${code}</b></h2>${status}
       <p class="ol-sub">Sei dentro. Aspetta che chi ha creato la stanza avvii la partita.</p>
-      <ul class="ol-list">${list}</ul>${button('leave', 'Esci dalla stanza')}`;
+      <ul class="ol-list">${hostInfo ? `<li>${face(hostInfo)}<b>${esc(hostInfo.name)}</b><span>ospita</span></li>` : ''}${list}</ul>
+      ${pickerHtml()}${button('leave', 'Esci dalla stanza')}`;
   }
 
   function guestHtml() {
@@ -230,7 +278,7 @@
     const mine = my >= 0 && my === v.turn;
     const turnName = v.players[v.turn]?.name || '';
     const scores = v.players.map((p, i) => `<li class="${i === v.turn ? 'now' : ''}" style="--c:${esc(p.color)}">
-      <b>${esc(p.name)}${i === my ? ' (tu)' : ''}</b><span class="ol-gems">${p.earned.map((c) => `<i style="background:${esc(c)}"></i>`).join('')}</span>
+      ${p.av ? `<img class="ol-face" style="--c:${esc(p.color)}" src="${avatar(p.av - 1)}" alt="">` : ''}<b>${esc(p.name)}${i === my ? ' (tu)' : ''}</b><span class="ol-gems">${p.earned.map((c) => `<i style="background:${esc(c)}"></i>`).join('')}</span>
       <span>${p.score} pt</span></li>`).join('');
     let body = '';
     if (v.screen === 'end') body = `<h2>${esc(v.title)}</h2>`;
@@ -284,8 +332,12 @@
     const playing = role === 'guest' && view && view.screen !== 'lobby';
     const open = playing || (role === 'guest') || lobbyOpen;
     root.classList.toggle('hidden', !open);
-    chip.classList.toggle('hidden', !(role === 'host' && !open));
-    chip.textContent = `Stanza ${code} · ${roster.filter((r) => r.online).length} ospiti`;
+    voice?.paint(connected && !!hostInfo);
+    const mineNow = playing && view.inMatch && mySeat(view) === view.turn;
+    if (mineNow && !wasMine) navigator.vibrate?.(180);
+    wasMine = !!mineNow;
+    chip.classList.toggle('hidden', !(role === 'host' && !open && !hostInfo)); // altrimenti sta nella barra voce
+    chip.textContent = `Stanza ${code} · ${roster.filter((r) => r.online).length} ospiti`.replace('· 1 ospiti', '· 1 ospite');
     if (!open) { lastHtml = ''; return; }
     const html = playing ? guestHtml() : lobbyHtml(error);
     if (html === lastHtml) return;
@@ -313,6 +365,9 @@
       const url = `${location.origin}${location.pathname}?stanza=${code}`;
       if (navigator.share) navigator.share({ title: 'Sophia Quiz', text: `Entra nella stanza ${code}`, url }).catch(() => {});
       else navigator.clipboard?.writeText(url).then(() => { b.textContent = 'Link copiato'; });
+    } else if (a === 'look') {
+      if (b.dataset.key === 'a' && role === 'host') save('sophia_online_avatar_picked', true);
+      send({ t: 'look', look: { [b.dataset.key]: Number(b.dataset.v) } });
     } else {
       send({ t: 'act', act: { kind: a, i: Number(b.dataset.i), id: b.dataset.id, cat: b.dataset.cat, choice: b.dataset.choice, question: view?.card?.question } });
     }

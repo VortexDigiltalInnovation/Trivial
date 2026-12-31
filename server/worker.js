@@ -4,6 +4,22 @@ import { DurableObject } from 'cloudflare:workers';
 
 const MAX_GUESTS = 5;
 const TTL = 8 * 3600 * 1000;
+// quante scelte ci sono: avatar, colori, pedine (vedi online.js)
+const LOOKS = { a: 16, c: 8, k: 11 };
+const STUN = [{ urls: 'stun:stun.cloudflare.com:3478' }];
+
+// primo valore libero per ogni scelta, rispettando quelle degli altri
+function pickLook(wanted, old, others) {
+  const out = {};
+  for (const [key, n] of Object.entries(LOOKS)) {
+    const taken = new Set(others.filter(Boolean).map((l) => l[key]));
+    const w = wanted?.[key];
+    if (Number.isInteger(w) && w >= 0 && w < n && !taken.has(w)) out[key] = w;
+    else if (old) out[key] = old[key];
+    else out[key] = [...Array(n).keys()].find((v) => !taken.has(v)) ?? 0;
+  }
+  return out;
+}
 const clean = (s) => String(s || '').replace(/[<>&"'\x60*+\u0000-\u001f]/g, '').trim().slice(0, 18);
 
 export class Room extends DurableObject {
@@ -31,6 +47,9 @@ export class Room extends DurableObject {
     if (role === 'host') {
       if (host && host !== pid) return refuse('Codice già in uso');
       await this.ctx.storage.put('host', pid);
+      const others = Object.values(members).map((m) => m.look);
+      const look = pickLook(null, await this.ctx.storage.get('hostLook'), others);
+      await this.ctx.storage.put({ hostLook: look, hostName: clean(q.get('name')) || 'Ospite' });
     } else {
       if (!host) return refuse('Stanza inesistente');
       if (!members[pid]) {
@@ -41,7 +60,8 @@ export class Room extends DurableObject {
         while (all.some((m) => m.id === id)) id++;
         let name = clean(q.get('name')) || 'Ospite';
         if (all.some((m) => m.name === name)) name = name.slice(0, 16) + ' ' + (id + 1);
-        members[pid] = { id, name };
+        const look = pickLook(null, null, [await this.ctx.storage.get('hostLook'), ...all.map((m) => m.look)]);
+        members[pid] = { id, name, look };
         await this.ctx.storage.put('members', members);
       }
     }
@@ -70,22 +90,40 @@ export class Room extends DurableObject {
     const socks = this.live(skip);
     const online = new Set(socks.map((ws) => ws.deserializeAttachment().pid));
     const hostOnline = socks.some((ws) => ws.deserializeAttachment().role === 'host');
+    const voice = new Map(socks.map((ws) => { const a = ws.deserializeAttachment(); return [a.pid, a.voice || '']; }));
+    const hostPid = await this.ctx.storage.get('host');
+    const host = {
+      id: 0, name: (await this.ctx.storage.get('hostName')) || 'Ospite', online: hostOnline,
+      look: await this.ctx.storage.get('hostLook'), voice: voice.get(hostPid) || '',
+    };
     for (const ws of socks) {
       const me = ws.deserializeAttachment();
       // i pid sono le "chiavi" dei posti: li vede solo l'host
-      const players = Object.entries(members).map(([pid, { id, name }]) => ({
-        id, name, online: online.has(pid), ...(me.role === 'host' ? { pid } : { me: pid === me.pid }),
+      const players = Object.entries(members).map(([pid, { id, name, look }]) => ({
+        id, name, look, voice: voice.get(pid) || '', online: online.has(pid), ...(me.role === 'host' ? { pid } : { me: pid === me.pid }),
       }));
-      this.send(ws, { t: 'roster', players, hostOnline });
+      this.send(ws, { t: 'roster', players, hostOnline, host });
     }
   }
 
   async webSocketMessage(ws, data) {
     const me = ws.deserializeAttachment();
-    if (!me || me.gone || typeof data !== 'string' || data.length > 40000) return;
+    if (!me || me.gone || typeof data !== 'string' || data.length > 40000) return; // 40k: la vista dell'host; il resto è più piccolo
     let msg;
     try { msg = JSON.parse(data); } catch (_) { return; }
+    if (msg.t === 'look' && data.length < 200) return this.setLook(me, msg.look);
+    if (msg.t === 'voice' && data.length < 200) return this.setVoice(ws, me, msg.sid);
+    if (msg.t === 'rtc' && data.length < 20000) return this.signal(me, msg);
     const socks = this.live();
+    if (msg.t === 'leave' && me.role === 'guest') {
+      // libera posto, colore e pedina
+      const members = (await this.ctx.storage.get('members')) || {};
+      delete members[me.pid];
+      await this.ctx.storage.put('members', members);
+      ws.serializeAttachment({ gone: true });
+      ws.close(1000, 'uscito');
+      return this.roster(ws);
+    }
     if (me.role === 'host') {
       if (msg.t === 'view') {
         for (const s of socks) if (s !== ws) this.send(s, { t: 'view', view: msg.view });
@@ -100,6 +138,52 @@ export class Room extends DurableObject {
         if (s.deserializeAttachment().role === 'host') this.send(s, { t: 'act', pid: me.pid, act: msg.act });
       }
     }
+  }
+
+  async setLook(me, wanted) {
+    const members = (await this.ctx.storage.get('members')) || {};
+    const hostLook = await this.ctx.storage.get('hostLook');
+    const others = Object.entries(members).filter(([pid]) => pid !== me.pid).map(([, m]) => m.look);
+    if (me.role === 'host') {
+      await this.ctx.storage.put('hostLook', pickLook(wanted, hostLook, others));
+    } else if (members[me.pid]) {
+      members[me.pid].look = pickLook(wanted, members[me.pid].look, [hostLook, ...others]);
+      await this.ctx.storage.put('members', members);
+    }
+    await this.roster();
+  }
+
+  // sid vuoto = fuori dalla voce. L'audio non passa da qui: va da telefono a telefono.
+  async setVoice(ws, me, sid) {
+    const voice = /^[a-z0-9]{8,16}$/.test(sid) ? sid : '';
+    ws.serializeAttachment({ ...me, voice });
+    if (voice) this.send(ws, { t: 'ice', iceServers: await this.iceServers() });
+    await this.roster();
+  }
+
+  // TURN facoltativo: senza i due segreti resta solo STUN
+  async iceServers() {
+    const { TURN_KEY_ID: id, TURN_KEY_API_TOKEN: token } = this.env;
+    if (!id || !token) return STUN;
+    try {
+      const res = await fetch(`https://rtc.live.cloudflare.com/v1/turn/keys/${id}/credentials/generate-ice-servers`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ttl: TTL / 1000 }),
+      });
+      if (res.ok) return (await res.json()).iceServers;
+      console.error('TURN', res.status);
+    } catch (e) { console.error('TURN', e); }
+    return STUN;
+  }
+
+  async signal(me, msg) {
+    const members = (await this.ctx.storage.get('members')) || {};
+    const idOf = (a) => (a.role === 'host' ? 0 : members[a.pid]?.id);
+    const from = idOf(me);
+    if (from === undefined) return;
+    const to = this.live().find((s) => idOf(s.deserializeAttachment()) === msg.to);
+    if (to) this.send(to, { t: 'rtc', from, data: msg.data });
   }
 
   async webSocketClose(ws) {

@@ -693,6 +693,7 @@ async function botRollAndPlay() {
 
     const PLAYER_COLORS = ['#06b6d4', '#ec4899', '#f59e0b', '#10b981', '#8b5cf6', '#f97316'];
     const PICK_COLORS = [...PLAYER_COLORS, '#ef4444', '#a16207'];
+    const CAM_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
     const COLOR_NAMES = ['azzurro', 'rosa', 'giallo', 'verde', 'viola', 'arancione', 'rosso', 'marrone'];
     const TOKEN_NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere'];
     let pawnStyle = localStorage.getItem('sophia_pawn_style') === 'fantasy' ? 'fantasy' : 'classic';
@@ -742,7 +743,7 @@ async function botRollAndPlay() {
         dot.textContent = '';
         if (!dot.querySelector('.avatar-cam')) {
           const cam = document.createElement('span');
-          cam.className = 'avatar-cam'; cam.textContent = '📷';
+          cam.className = 'avatar-cam'; cam.innerHTML = CAM_SVG;
           dot.appendChild(cam);
         }
         const del = document.createElement('span');
@@ -758,7 +759,7 @@ async function botRollAndPlay() {
         if (cam) dot.appendChild(cam);
         else {
           const c = document.createElement('span');
-          c.className = 'avatar-cam'; c.textContent = '📷';
+          c.className = 'avatar-cam'; c.innerHTML = CAM_SVG;
           dot.appendChild(c);
         }
       }
@@ -776,13 +777,16 @@ async function botRollAndPlay() {
       document.querySelectorAll('.look-box').forEach(box => {
         const i = Number(box.dataset.player), look = looks[i];
         box.innerHTML = `
-          <div class="pawn-style-switch" role="group" aria-label="Stile pedine"><button type="button" class="pawn-style-btn ${pawnStyle === 'classic' ? 'active' : ''}" data-style="classic">🎲 Classica</button><button type="button" class="pawn-style-btn ${pawnStyle === 'fantasy' ? 'active' : ''}" data-style="fantasy">✨ Fantasy 3D</button></div>
+          <div class="pawn-style-switch" role="group" aria-label="Stile pedine"><button type="button" class="pawn-style-btn ${pawnStyle === 'classic' ? 'active' : ''}" data-style="classic">Classica</button><button type="button" class="pawn-style-btn ${pawnStyle === 'fantasy' ? 'active' : ''}" data-style="fantasy">Fantasy 3D</button></div>
           <div class="look-row">${(pawnStyle === 'classic' ? CLASSIC_TOKENS : FANTASY_TOKENS).map((name, n) => {
             const t = pawnStyle === 'classic' ? n : n + 6;
             let img = '';
             try { img = window.Board3D?.thumb(t, look.color); } catch (e) { console.warn('[sophia] anteprima pedina', e); }
             return `<button type="button" class="look-token ${t === look.token ? 'on' : ''}" data-token="${t}" aria-label="Pedina ${name}" aria-pressed="${t === look.token}">${img ? `<img src="${img}" alt="">` : ''}<small>${name}</small></button>`;
           }).join('')}</div>
+          <div class="look-row">${Array.from({ length: 16 }, (_, n) => `img/avatars/a${n + 1}.svg`).map((src, n) =>
+            `<button type="button" class="look-avatar ${src === look.photo ? 'on' : ''}" data-avatar="${src}" aria-label="Avatar ${n + 1}" aria-pressed="${src === look.photo}"><img src="${src}" alt="" loading="lazy"></button>`
+          ).join('')}</div>
           <div class="look-row">${PICK_COLORS.map((c, n) =>
             `<button type="button" class="look-color ${c === look.color ? 'on' : ''}" data-color="${c}" style="background:${c}" aria-label="Colore ${COLOR_NAMES[n]}" aria-pressed="${c === look.color}"></button>`
           ).join('')}</div>`;
@@ -795,6 +799,7 @@ async function botRollAndPlay() {
           renderLooks();
         });
         box.querySelectorAll('.look-color').forEach(b => b.onclick = () => setLook(i, 'color', b.dataset.color));
+        box.querySelectorAll('.look-avatar').forEach(b => b.onclick = () => setLook(i, 'photo', b.dataset.avatar));
         const dot = box.parentElement.querySelector('.avatar-dot');
         applyAvatarPhoto(dot, look.photo, look.color, `G${i + 1}`);
       });
@@ -1444,7 +1449,7 @@ async function botRollAndPlay() {
         const look = looks[i] || { color: PLAYER_COLORS[i], photo: null };
         row.innerHTML = `
           <div class="avatar-dot" id="avatar_${i}" role="button" tabindex="0" title="Tocca per aggiungere foto" aria-label="Foto giocatore ${i+1}">
-            <span class="avatar-cam">📷</span>
+            <span class="avatar-cam">${CAM_SVG}</span>
           </div>
           <input type="file" class="avatar-file" id="pphoto_${i}" accept="image/*" />
           <input class="p-input" id="pname_${i}" value="Giocatore ${i+1}" maxlength="18" />
@@ -1472,7 +1477,7 @@ async function botRollAndPlay() {
         const chooseSource = () => {
           const sheet = document.createElement('div');
           sheet.className = 'photo-sheet';
-          sheet.innerHTML = '<div role="dialog" aria-label="Foto avatar"><button type="button" class="cta" data-src="cam">📷 Scatta foto</button><button type="button" class="cta" data-src="lib">🖼️ Galleria</button><button type="button" class="cta" data-src="">Annulla</button></div>';
+          sheet.innerHTML = '<div role="dialog" aria-label="Foto avatar"><button type="button" class="cta" data-src="cam">Scatta foto</button><button type="button" class="cta" data-src="lib">Galleria</button><button type="button" class="cta" data-src="">Annulla</button></div>';
           sheet.addEventListener('click', e => {
             const btn = e.target.closest('button');
             if (!btn && e.target !== sheet) return;
@@ -2698,12 +2703,23 @@ async function botRollAndPlay() {
     });
     // Vista in sola lettura per il gioco online (online.js)
     window.SophiaGame = {
+      // scelte arrivate dalla stanza online; null = torna a quelle salvate
+      setLooks: (list) => {
+        if (!list) {
+          try { const s = JSON.parse(localStorage.getItem('orbita_looks')); if (s?.length === looks.length) looks = s; } catch {}
+          return;
+        }
+        list.slice(0, looks.length).forEach((l, i) => { if (l) looks[i] = { ...looks[i], ...l }; });
+      },
+      myPhoto: () => looks[0]?.photo || null,
       timeLeft: () => Math.max(0, timeLeft),
       state: () => ({
         inMatch, turn: currentPlayerIdx,
         ring: boardPositions.map(s => CAT_MAP[s.catKey]?.color || '#888'),
         players: players.map(p => ({
           name: p.name, color: p.color, score: p.score || 0, pos: p.boardPos || 0,
+          // solo il numero dell'avatar: una foto vera sforerebbe il limite dei messaggi
+          av: Number(/^img\/avatars\/a(\d+)\.svg$/.exec(p.photo || '')?.[1] || 0),
           earned: [...(p.earned || [])].map(k => CAT_MAP[k]?.color || '#888'),
         })),
       }),

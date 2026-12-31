@@ -1,8 +1,27 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v15-6-1-dadi';
+const SW_VERSION = 'sophia-v15-8-voce';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
+  './online.js?v=2',
+  './online.css?v=2',
+  './voice.js?v=1',
+  './img/avatars/a1.svg',
+  './img/avatars/a2.svg',
+  './img/avatars/a3.svg',
+  './img/avatars/a4.svg',
+  './img/avatars/a5.svg',
+  './img/avatars/a6.svg',
+  './img/avatars/a7.svg',
+  './img/avatars/a8.svg',
+  './img/avatars/a9.svg',
+  './img/avatars/a10.svg',
+  './img/avatars/a11.svg',
+  './img/avatars/a12.svg',
+  './img/avatars/a13.svg',
+  './img/avatars/a14.svg',
+  './img/avatars/a15.svg',
+  './img/avatars/a16.svg',
   './index.html',
   './manifest.json',
   './icon-192.png',
@@ -10,7 +29,7 @@ const ASSETS = [
   './icon-maskable.png',
   './quiz.json',
   './app.css?v=190',
-  './app.js?v=154',
+  './app.js?v=156',
   './src/constants.js',
   './src/audio/sfx.js',
   './src/game/dice-model/weights.json',
