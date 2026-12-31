@@ -1002,7 +1002,7 @@ window.Board3D = (() => {
       group, body, ring, portrait, color, photo,
       token: 'avatar', isAvatar: true,
       from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, placed: false,
-      phase: Math.random() * Math.PI * 2
+      fromYaw: 0, toYaw: 0, moveSpin: 0, phase: Math.random() * Math.PI * 2
     };
   }
 
@@ -1018,7 +1018,7 @@ window.Board3D = (() => {
     return {
       group, body, ring, color, photo: null, token: i, isAvatar: false,
       from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, placed: false,
-      phase: Math.random() * Math.PI * 2
+      fromYaw: 0, toYaw: 0, moveSpin: 0, phase: Math.random() * Math.PI * 2
     };
   }
 
@@ -1047,9 +1047,12 @@ window.Board3D = (() => {
       p.group.scale.setScalar(crowd ? .46 : mates.length > 1 ? .55 : .66);
       const to = new THREE.Vector3(Math.cos(a) * r - Math.sin(a) * side, heights[idx] + .03, Math.sin(a) * r + Math.cos(a) * side);
       p.ring.visible = i === current;
-      p.group.rotation.y = -a - Math.PI / 2; // rivolto nel verso di marcia
-      if (!p.placed) { p.group.position.copy(to); p.to.copy(to); p.placed = true; }
-      else if (!to.equals(p.to)) { p.from.copy(p.group.position); p.to.copy(to); p.t = 0; }
+      const yaw = -a - Math.PI / 2; // orientamento nel verso di marcia
+      if (!p.placed) { p.group.position.copy(to); p.to.copy(to); p.group.rotation.y = yaw; p.toYaw = yaw; p.placed = true; }
+      else if (!to.equals(p.to) || Math.abs(yaw - p.toYaw) > .001) {
+        p.from.copy(p.group.position); p.to.copy(to); p.fromYaw = p.group.rotation.y; p.toYaw = yaw; p.t = 0;
+        p.moveSpin = (Math.random() > .5 ? 1 : -1) * (Math.PI * 2 + Math.PI * .35);
+      }
     });
   }
 
@@ -1183,10 +1186,16 @@ window.Board3D = (() => {
     pawns.forEach((p, i) => {
       // movimento tra caselle
       if (p.t < 1) {
-        p.t = Math.min(1, p.t + dt / 1.15);
-        p.group.position.lerpVectors(p.from, p.to, p.t);
-        p.group.position.y += Math.sin(p.t * Math.PI) * .92;
-        if (p.t === 1) wave(p.to, p.color, 2.4);
+        p.t = Math.min(1, p.t + dt / 1.22);
+        // easing morbido + salto ad arco; una rotazione durante il tragitto rende
+        // il trasferimento più leggibile senza cambiare la posizione finale.
+        const e = p.t * p.t * (3 - 2 * p.t);
+        p.group.position.lerpVectors(p.from, p.to, e);
+        p.group.position.y += Math.sin(p.t * Math.PI) * .78 + Math.sin(p.t * Math.PI * 3) * .075 * (1 - p.t);
+        p.group.rotation.y = p.fromYaw + (p.toYaw - p.fromYaw) * e + Math.sin(p.t * Math.PI) * p.moveSpin;
+        const squash = 1 + Math.sin(p.t * Math.PI) * .11;
+        p.body.scale.setScalar((p.isAvatar ? 1 : .85) * squash);
+        if (p.t === 1) { p.group.rotation.y = p.toYaw; p.body.scale.setScalar(p.isAvatar ? 1 : .85); wave(p.to, p.color, 2.8); }
       }
       if (reduceMotion || !p.body) return;
       const ph = (p.phase || 0) + now * (p.ring?.visible ? 2.6 : 1.8) + i * 0.9;

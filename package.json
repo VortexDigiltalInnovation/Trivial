@@ -1,9 +1,9 @@
 {
   "name": "sophia-quiz",
-  "version": "14.1.0",
+  "version": "14.3.0",
   "private": true,
   "type": "module",
-  "description": "Sophia Quiz — Trivial Pursuit Bet You Know It PWA",
+  "description": "Sophia Quiz \u2014 Trivial Pursuit Bet You Know It PWA",
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/build.mjs",
