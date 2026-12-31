@@ -10,7 +10,7 @@
   const svg = (n) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${ICON[n]}</svg>`;
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  function create({ send, people, room, openRoom }) {
+  function create({ send, people, picture, room, openRoom }) {
     let stream = null, sid = '', servers = null, muted = false, message = '', visible = false, busy = false, dead = false;
     const peers = new Map(); // numero di posto -> collegamento
     const silenced = new Set();
@@ -135,7 +135,7 @@
         const bad = stream && state !== 'connected';
         const label = `${p.name}: ${silenced.has(p.id) ? 'silenziato' : bad ? (state === 'failed' ? 'non raggiungibile' : 'in collegamento') : 'tocca per silenziare'}`;
         return `<button type="button" class="vc-who ${silenced.has(p.id) ? 'silenced' : ''} ${bad ? 'bad' : ''}" data-vc="who" data-id="${p.id}" title="${esc(label)}" aria-label="${esc(label)}">
-          <img src="img/avatars/a${(p.look?.a ?? 0) + 1}.svg" alt=""><small>${state === 'failed' ? 'errore' : esc(p.name)}</small></button>`;
+          <img src="${picture(p)}" alt=""><small>${state === 'failed' ? 'errore' : esc(p.name)}</small></button>`;
       }).join('');
       const code = room?.() || '';
       const html = `${code ? `<button type="button" class="vc-btn vc-room" data-vc="room" aria-label="Apri la stanza">${esc(code)}</button>` : ''}${message ? `<button type="button" class="vc-msg" data-vc="play">${esc(message)}</button>` : ''}

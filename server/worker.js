@@ -4,8 +4,10 @@ import { DurableObject } from 'cloudflare:workers';
 
 const MAX_GUESTS = 5;
 const TTL = 8 * 3600 * 1000;
-// quante scelte ci sono: avatar, colori, pedine (vedi online.js)
-const LOOKS = { a: 16, c: 8, k: 11 };
+// quante scelte ci sono: colori, pedine (vedi online.js)
+const LOOKS = { c: 8, k: 11 };
+// foto: solo un JPEG piccolo, già ridotto dal telefono
+const PHOTO = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]{100,16000}$/;
 const STUN = [{ urls: 'stun:stun.cloudflare.com:3478' }];
 
 // primo valore libero per ogni scelta, rispettando quelle degli altri
@@ -74,6 +76,7 @@ export class Room extends DurableObject {
     server.serializeAttachment({ role, pid });
     await this.ctx.storage.setAlarm(Date.now() + TTL);
     await this.roster();
+    this.send(server, { t: 'photos', photos: await this.photos() });
     return reply();
   }
 
@@ -111,6 +114,7 @@ export class Room extends DurableObject {
     if (!me || me.gone || typeof data !== 'string' || data.length > 40000) return; // 40k: la vista dell'host; il resto è più piccolo
     let msg;
     try { msg = JSON.parse(data); } catch (_) { return; }
+    if (msg.t === 'photo') return this.setPhoto(me, msg.data);
     if (msg.t === 'look' && data.length < 200) return this.setLook(me, msg.look);
     if (msg.t === 'voice' && data.length < 200) return this.setVoice(ws, me, msg.sid);
     if (msg.t === 'rtc' && data.length < 20000) return this.signal(me, msg);
@@ -118,10 +122,12 @@ export class Room extends DurableObject {
     if (msg.t === 'leave' && me.role === 'guest') {
       // libera posto, colore e pedina
       const members = (await this.ctx.storage.get('members')) || {};
+      if (members[me.pid]) await this.ctx.storage.delete('photo:' + members[me.pid].id);
       delete members[me.pid];
       await this.ctx.storage.put('members', members);
       ws.serializeAttachment({ gone: true });
       ws.close(1000, 'uscito');
+      await this.sendPhotos();
       return this.roster(ws);
     }
     if (me.role === 'host') {
@@ -138,6 +144,29 @@ export class Room extends DurableObject {
         if (s.deserializeAttachment().role === 'host') this.send(s, { t: 'act', pid: me.pid, act: msg.act });
       }
     }
+  }
+
+  // foto per numero di posto, a parte: la lista dei presenti viaggia spesso e resta leggera
+  async photos() {
+    const all = await this.ctx.storage.list({ prefix: 'photo:' });
+    return Object.fromEntries([...all].map(([k, v]) => [k.slice(6), v]));
+  }
+
+  async sendPhotos() {
+    const photos = await this.photos();
+    for (const s of this.live()) this.send(s, { t: 'photos', photos });
+  }
+
+  async setPhoto(me, data) {
+    const members = (await this.ctx.storage.get('members')) || {};
+    const id = me.role === 'host' ? 0 : members[me.pid]?.id;
+    if (id === undefined) return;
+    const key = 'photo:' + id;
+    if (PHOTO.test(data)) {
+      if ((await this.ctx.storage.get(key)) === data) return;
+      await this.ctx.storage.put(key, data);
+    } else if (data !== '' || !(await this.ctx.storage.delete(key))) return;
+    await this.sendPhotos();
   }
 
   async setLook(me, wanted) {

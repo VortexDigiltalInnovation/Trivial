@@ -20,8 +20,11 @@
   const COLORS = ['#06b6d4', '#ec4899', '#f59e0b', '#10b981', '#8b5cf6', '#f97316', '#ef4444', '#a16207'];
   const COLOR_NAMES = ['azzurro', 'rosa', 'giallo', 'verde', 'viola', 'arancione', 'rosso', 'marrone'];
   const TOKENS = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere'];
-  const AVATARS = 16;
-  const avatar = (i) => `img/avatars/a${i + 1}.svg`;
+  let photos = {}; // numero di posto -> foto
+  const isPhoto = (s) => typeof s === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s);
+  const thumbOf = (l) => { try { return window.Board3D?.thumb(l.k, COLORS[l.c]) || ''; } catch (_) { return ''; } };
+  // la foto se c'è, altrimenti la pedina 3D
+  const picture = (p) => (p && (isPhoto(photos[p.id]) ? photos[p.id] : p.look && thumbOf(p.look))) || '';
 
   const root = document.createElement('div');
   root.id = 'online';
@@ -41,6 +44,7 @@
       if (sock !== ws) return;
       connected = true; lastSent = '';
       voice?.announce();
+      send({ t: 'photo', data: load('sophia_online_photo', '') });
       clearInterval(ping);
       ping = setInterval(() => { if (sock.readyState === 1) sock.send('ping'); }, 25000);
       render();
@@ -51,6 +55,7 @@
       try { m = JSON.parse(e.data); } catch (_) { return; }
       if (m.t === 'error') { const msg = m.error; leave(false); lobbyOpen = true; render(msg); return; }
       if (m.t === 'roster') { roster = m.players; hostOnline = m.hostOnline; hostInfo = m.host || null; lastSent = ''; voice?.sync(everyone()); render(); }
+      if (m.t === 'photos') { photos = m.photos || {}; voice?.paint(); render(); }
       if (m.t === 'ice') voice?.setServers(m.iceServers);
       if (m.t === 'rtc') voice?.signal(m.from, m.data);
       if (m.t === 'view' && role === 'guest') { view = m.view; render(); }
@@ -81,9 +86,9 @@
   }
 
   function start(newRole, newCode) {
-    role = newRole; code = newCode; view = null; roster = []; lobbyOpen = true; hostInfo = null;
+    role = newRole; code = newCode; view = null; roster = []; lobbyOpen = true; hostInfo = null; photos = {};
     voice = window.SophiaVoice?.create({
-      send, people: everyone,
+      send, people: everyone, picture,
       room: () => (role === 'host' && !lobbyOpen ? code : ''),
       openRoom: () => { lobbyOpen = true; render(); },
     }) || null;
@@ -211,12 +216,11 @@
     save('sophia_online_host', { code, seats });
     lobbyOpen = false;
     if (hostInfo) {
-      const toLook = (l) => l && { color: COLORS[l.c], token: l.k, photo: avatar(l.a) };
-      const mine = toLook(hostInfo.look);
-      // la foto vera dell'host resta, a meno che non abbia scelto un avatar qui
-      const real = window.SophiaGame.myPhoto()?.startsWith('data:');
-      if (mine && real && !load('sophia_online_avatar_picked')) delete mine.photo;
-      window.SophiaGame.setLooks([mine, ...guests.map((g) => toLook(g.look))]);
+      const toLook = (p) => p.look && { color: COLORS[p.look.c], token: p.look.k, photo: isPhoto(photos[p.id]) ? photos[p.id] : null };
+      const mine = toLook(hostInfo);
+      // senza una foto scelta qui, l'host tiene quella che aveva già
+      if (mine && !mine.photo) delete mine.photo;
+      window.SophiaGame.setLooks([mine, ...guests.map(toLook)]);
     }
     $('tabPlay').click();
     document.querySelector(`.count-btn[data-count="${seats.length}"]`).click();
@@ -228,18 +232,21 @@
   /* ---------- interfaccia ---------- */
   const button = (action, label, extra = '', cls = '') => `<button type="button" class="cta ${cls}" data-ol="${action}" ${extra}>${label}</button>`;
 
-  const face = (p) => p.look ? `<img class="ol-face" style="--c:${COLORS[p.look.c]}" src="${avatar(p.look.a)}" alt="">` : '';
+  const face = (p) => { const src = picture(p); return src ? `<img class="ol-face" style="--c:${COLORS[p.look?.c] || '#888'}" src="${src}" alt="">` : ''; };
 
   function pickerHtml() {
     const all = everyone(), me = all.find((p) => p.me);
     if (!me?.look) return '';
     const taken = (key, v) => all.some((p) => !p.me && p.look?.[key] === v);
     const item = (key, v, label, inner, cls, style = '') => `<button type="button" class="${cls} ${me.look[key] === v ? 'on' : ''}" data-ol="look" data-key="${key}" data-v="${v}" aria-label="${label}" aria-pressed="${me.look[key] === v}" ${taken(key, v) ? 'disabled' : ''} style="${style}">${inner}</button>`;
-    const thumb = (i) => { let src = ''; try { src = window.Board3D?.thumb(i, COLORS[me.look.c]) || ''; } catch (_) {} return (src ? `<img src="${src}" alt="">` : '') + `<small>${TOKENS[i]}</small>`; };
+    const thumb = (i) => { const src = thumbOf({ k: i, c: me.look.c }); return (src ? `<img src="${src}" alt="">` : '') + `<small>${TOKENS[i]}</small>`; };
+    const small = (action, label) => `<button type="button" class="cta" data-ol="${action}">${label}</button>`;
+    const mine = isPhoto(photos[me.id]);
     return `<div class="ol-picker"><h3>Il tuo personaggio</h3>
-      <div class="ol-grid">${[...Array(AVATARS).keys()].map((i) => item('a', i, 'Avatar ' + (i + 1), `<img src="${avatar(i)}" alt="">`, 'ol-av')).join('')}</div>
-      <div class="ol-grid">${COLORS.map((c, i) => item('c', i, 'Colore ' + COLOR_NAMES[i], '', 'ol-color', 'background:' + c)).join('')}</div>
-      <div class="ol-grid ol-tokens">${TOKENS.map((n, i) => item('k', i, 'Pedina ' + n, thumb(i), 'ol-token')).join('')}</div></div>`;
+      ${face(me).replace('ol-face', 'ol-face ol-me')}
+      <div class="ol-row">${small('camera', 'Fotocamera')}${small('gallery', 'Galleria')}${mine ? small('nophoto', 'Togli foto') : ''}</div>
+      <div class="ol-grid ol-tokens">${TOKENS.map((n, i) => item('k', i, 'Pedina ' + n, thumb(i), 'ol-token')).join('')}</div>
+      <div class="ol-grid">${COLORS.map((c, i) => item('c', i, 'Colore ' + COLOR_NAMES[i], '', 'ol-color', 'background:' + c)).join('')}</div></div>`;
   }
 
   function lobbyHtml(error) {
@@ -267,6 +274,7 @@
         ${button('leave', 'Chiudi la stanza')}`;
     }
     return `<h2>Stanza <b class="ol-code">${code}</b></h2>${status}
+      ${error ? `<p class="ol-error">${esc(error)}</p>` : ''}
       <p class="ol-sub">Sei dentro. Aspetta che chi ha creato la stanza avvii la partita.</p>
       <ul class="ol-list">${hostInfo ? `<li>${face(hostInfo)}<b>${esc(hostInfo.name)}</b><span>ospita</span></li>` : ''}${list}</ul>
       ${pickerHtml()}${button('leave', 'Esci dalla stanza')}`;
@@ -278,7 +286,7 @@
     const mine = my >= 0 && my === v.turn;
     const turnName = v.players[v.turn]?.name || '';
     const scores = v.players.map((p, i) => `<li class="${i === v.turn ? 'now' : ''}" style="--c:${esc(p.color)}">
-      ${p.av ? `<img class="ol-face" style="--c:${esc(p.color)}" src="${avatar(p.av - 1)}" alt="">` : ''}<b>${esc(p.name)}${i === my ? ' (tu)' : ''}</b><span class="ol-gems">${p.earned.map((c) => `<i style="background:${esc(c)}"></i>`).join('')}</span>
+      ${face(everyone().find((q) => q.id === v.seats?.[i] && (i === 0) === (q.id === 0)))}<b>${esc(p.name)}${i === my ? ' (tu)' : ''}</b><span class="ol-gems">${p.earned.map((c) => `<i style="background:${esc(c)}"></i>`).join('')}</span>
       <span>${p.score} pt</span></li>`).join('');
     let body = '';
     if (v.screen === 'end') body = `<h2>${esc(v.title)}</h2>`;
@@ -365,18 +373,40 @@
       const url = `${location.origin}${location.pathname}?stanza=${code}`;
       if (navigator.share) navigator.share({ title: 'Sophia Quiz', text: `Entra nella stanza ${code}`, url }).catch(() => {});
       else navigator.clipboard?.writeText(url).then(() => { b.textContent = 'Link copiato'; });
-    } else if (a === 'look') {
-      if (b.dataset.key === 'a' && role === 'host') save('sophia_online_avatar_picked', true);
+    } else if (a === 'camera') pickers.camera.click();
+    else if (a === 'gallery') pickers.gallery.click();
+    else if (a === 'nophoto') setPhoto('');
+    else if (a === 'look') {
       send({ t: 'look', look: { [b.dataset.key]: Number(b.dataset.v) } });
     } else {
       send({ t: 'act', act: { kind: a, i: Number(b.dataset.i), id: b.dataset.id, cat: b.dataset.cat, choice: b.dataset.choice, question: view?.card?.question } });
     }
   });
 
+  function setPhoto(data) {
+    save('sophia_online_photo', data);
+    send({ t: 'photo', data });
+  }
+  const pickers = Object.fromEntries(['camera', 'gallery'].map((kind) => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.hidden = true;
+    input.id = 'olPhoto_' + kind;
+    if (kind === 'camera') input.setAttribute('capture', 'user');
+    input.addEventListener('change', async () => {
+      const file = input.files?.[0];
+      input.value = '';
+      if (!file) return;
+      try { setPhoto(await window.SophiaGame.resizePhoto(file)); } catch (_) { render('Impossibile caricare la foto'); }
+    });
+    return [kind, input];
+  }));
+
   const invite = (new URLSearchParams(location.search).get('stanza') || '').toUpperCase().slice(0, 5);
 
   function init() {
-    document.body.append(root, chip);
+    document.body.append(root, chip, ...Object.values(pickers));
     const entry = document.createElement('button');
     entry.type = 'button';
     entry.id = 'onlineBtn';

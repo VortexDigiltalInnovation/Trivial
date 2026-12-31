@@ -3,7 +3,7 @@ window.Board3D = (() => {
   let renderer, scene, camera, pivot, host, statics, failed = false, clock, rolling = null, die = [];
   let tray = null, seats = [], trayKey = '', trayTarget = 0;
   let spaces = [], last = null, heights = [];
-  let worldMode = 'classic', fantasyWorld = null;
+  let worldMode = 'classic', fantasyWorld = null, fantasy = null;
   let idle = false, idleT = 0;
   const pawns = [], R0 = 3.98, R1 = 5.78, FELT_R = 2.38, CROWN_R = 3.9, TAU = Math.PI * 2;
   // Palette legno / feltro / ottone (asset pack + reference board)
@@ -537,7 +537,7 @@ window.Board3D = (() => {
     if (preferredHost) attachTo(preferredHost);
     spaces = list; heights = [];
     shaderUniforms.length = 0;
-    if (statics) { dispose(statics); pivot.remove(statics); fantasyWorld = null; }
+    if (statics) { dispose(statics); pivot.remove(statics); fantasyWorld = null; fantasy = null; }
     statics = new THREE.Group(); pivot.add(statics);
     tray = null; trayKey = '';
     buildPaintedBoard(list);
@@ -637,121 +637,23 @@ window.Board3D = (() => {
 
   /* ── Mondo Fantasy: scenografia 3D procedurale, attivabile senza toccare la modalità Classica ── */
   function buildFantasyWorld() {
-    if (fantasyWorld) { dispose(fantasyWorld); statics.remove(fantasyWorld); }
-    const W = fantasyWorld = new THREE.Group(); statics.add(W);
-    const add = (g, m, x = 0, y = 0, z = 0, p = W) => mesh(g, m, x, y, z, p);
-    const glowM = (c, i = .8) => mat(c, { emissive: col(c), emissiveIntensity: i, roughness: .3 });
-    const ball = (r, m, x, y, z, p, sy = 1) => { const o = add(new THREE.SphereGeometry(r, 16, 12), m, x, y, z, p); o.scale.y = sy; return o; };
-    const cone = (r, h, m, x, y, z, n = 10, p) => add(new THREE.ConeGeometry(r, h, n), m, x, y, z, p);
-    const rod = (a, b, h, m, x, y, z, n = 10, p) => add(cyl(a, b, h, n), m, x, y, z, p);
-    const box = (w, h, d, m, x, y, z, p) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z, p);
-    const flatRing = (ri, ro, m, y) => { const o = add(new THREE.RingGeometry(ri, ro, 96), m, 0, y, 0); o.rotation.x = -Math.PI / 2; o.castShadow = false; return o; };
-    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-
-    const grass = mat('#4f7f35', { roughness: .95 }), moss = mat('#2f5c31', { roughness: .95 }), earth = mat('#4a3527', { roughness: 1 });
-    const stone = mat('#8b877c', { roughness: .9 }), dark = mat('#3c4049', { roughness: .85 }), bark = mat('#5b3a26', { roughness: .9 });
-    const sand = mat('#c8ab74', { roughness: .95 }), roof = mat('#7a2f3a'), water = mat('#1f9fb0', { roughness: .12, metalness: .4, emissive: col('#0b5560'), emissiveIntensity: .5 });
-    const cyan = glowM('#6ef2ff'), pink = glowM('#e58bff'), lamp = glowM('#ffd36a');
-    const leaves = ['#2f6b3a', '#4c8a3c', '#a63d35', '#c9772c', '#2b8577'].map(c => mat(c, { roughness: .85 }));
-
-    // isola fluttuante con zolle, roccia e cascate
-    box(15, .5, 15, grass, 0, TOP - .26, 0);
-    box(14.6, .8, 14.6, earth, 0, TOP - .9, 0);
-    cone(9.6, 3.2, dark, 0, TOP - 2.9, 0, 4).rotation.set(Math.PI, Math.PI / 4, 0);
-    for (let k = 0; k < 70; k++) ball(.15 + rnd() * .3, rnd() > .5 ? moss : grass, -7 + rnd() * 14, TOP - .06, -7 + rnd() * 14, W, .3).visible = true;
-    W.children.slice(-70).forEach(o => { if (Math.hypot(o.position.x, o.position.z) < 5.4) W.remove(o); });
-    [[-7.55, 2.5, 0], [7.55, -1.5, 0], [-2.5, 7.55, 1], [3.8, 7.55, 1]].forEach(([x, z, front]) =>
-      box(front ? .9 : .12, 2.6, front ? .12 : .9, water, x, TOP - 1.35, z));
-
-    // radura, sentiero di terra e laghetto centrale
-    flatRing(3.9, 5.25, sand, TOP + .006);
-    flatRing(2.85, 3.1, stone, TOP + .008);
-    flatRing(0, 2.85, mat('#235f5a', { roughness: .25, metalness: .3 }), TOP + .007);
-    [1.1, 1.9, 2.5].forEach(r => flatRing(r, r + .025, cyan, TOP + .01));
-    for (let k = 0; k < 14; k++) {
-      const a = k / 14 * TAU, x = Math.cos(a) * 2.55, z = Math.sin(a) * 2.55;
-      rod(.17, .17, .02, leaves[1], x, TOP + .02, z); if (k % 3 === 0) ball(.07, pink, x, TOP + .07, z);
-    }
-
-    // percorso: una lastra di pietra per casella, con colore e simbolo
-    const sign = { wild: '?', trap: '!', boost: '»', rollagain: '⚄', split: '⇄' };
-    spaces.forEach(sp => {
-      const a = sp.angle, half = Math.PI / spaces.length * .86, s = new THREE.Shape();
-      s.absarc(0, 0, 5.08, -a - half, -a + half, false);
-      s.absarc(0, 0, 4.08, -a + half, -a - half, true);
-      const geo = new THREE.ExtrudeGeometry(s, { depth: .13, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 2 });
-      geo.rotateX(-Math.PI / 2);
-      const top = mat(sp.isHq ? '#e0b64c' : (sign[sp.kind] ? '#d9ccaa' : PAINT[sp.catKey] || '#b69b6b'), { roughness: .55 });
-      add(geo, [top, dark], 0, TOP + .01, 0);
-      const label = sign[sp.kind] || String(sp.catKey || '').charAt(0).toUpperCase();
-      const icon = decal(.44, .44, keep('fw' + label, () => tex(128, 128, x => {
-        x.fillStyle = '#f7edd2'; x.beginPath(); x.arc(64, 64, 58, 0, TAU); x.fill();
-        x.fillStyle = '#3a2a18'; x.font = '700 78px Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(label, 64, 68);
-      })), W);
-      icon.rotation.set(-Math.PI / 2, 0, Math.PI / 2 - a);
-      icon.position.set(Math.cos(a) * 4.58, TOP + .176, Math.sin(a) * 4.58);
-      if (sp.isHq) { const x = Math.cos(a) * 5.45, z = Math.sin(a) * 5.45; box(.26, .7, .26, stone, x, TOP + .35, z); add(new THREE.OctahedronGeometry(.19), lamp, x, TOP + .95, z); }
-    });
-
-    // castello sullo sfondo
-    const turret = (x, z, h, r) => { rod(r, r * 1.15, h, stone, x, TOP + h / 2, z, 12); cone(r * 1.35, h * .55, roof, x, TOP + h * 1.27, z, 12); box(r * .5, r, .05, lamp, x, TOP + h * .7, z + r * 1.05); };
-    cone(2.4, .8, dark, 0, TOP + .4, -6.9, 9).scale.z = .5;
-    box(2.2, 1.5, .8, stone, 0, TOP + 1.2, -6.9);
-    turret(0, -7.1, 3.6, .42); turret(-1.25, -6.8, 2.5, .34); turret(1.25, -6.8, 2.5, .34); turret(-.55, -6.5, 2, .2); turret(.55, -6.5, 2, .2);
-    box(.55, .7, .06, bark, 0, TOP + .8, -6.47);
-
-    // fiume con barca e ponte ad arco
-    const river = new THREE.CatmullRomCurve3([[-7.4, -3.4], [-6.3, -1.6], [-6.7, .4], [-5.8, 2.6], [-6.4, 4.6], [-5.2, 7.4]].map(q => new THREE.Vector3(q[0], TOP - .03, q[1])));
-    add(new THREE.TubeGeometry(river, 80, .42, 10), water).castShadow = false;
-    for (let k = -4; k <= 4; k++) box(.17, .08, .7, bark, -6.55 + k * .18, TOP + .62 - k * k * .03, .4);
-    box(.7, .18, .34, bark, -6.1, TOP + .46, 3.4).rotation.y = 1.1;
-
-    // alberi con occhi luminosi
-    const tree = (x, z, s, leaf, eyes) => {
-      const g = new THREE.Group(); g.position.set(x, TOP, z); g.scale.setScalar(s); W.add(g);
-      rod(.14, .27, 1.1, bark, 0, .55, 0, 8, g);
-      [0, 1, 2, 3].forEach(k => cone(.1, .5, bark, Math.cos(k * 1.57) * .25, .12, Math.sin(k * 1.57) * .25, 6, g).rotation.set(Math.sin(k * 1.57) * 1.2, 0, -Math.cos(k * 1.57) * 1.2));
-      [[0, 1.55, 0, .55], [-.4, 1.3, .1, .36], [.42, 1.35, -.05, .38], [.05, 1.95, 0, .34]].forEach(q => ball(q[3], leaves[leaf], q[0], q[1], q[2], g));
-      if (eyes) { [-.08, .08].forEach(e => ball(.045, glowM('#b9ff74'), e, .72, .2, g)); }
-    };
-    [[-6.3, -5.9, 1.25, 2, 1], [-4.4, -6.7, 1, 4, 1], [-2.8, -7, .85, 0, 0], [3, -6.9, 1.05, 3, 1], [4.8, -6.3, .9, 1, 0], [6.6, -5.4, 1.3, 3, 1],
-     [-7, -1.9, .8, 0, 1], [6.9, -2.4, .9, 4, 0], [7, 2.2, 1, 1, 1], [-6.9, 5.9, .9, 1, 1], [5.9, 5.9, 1, 0, 1]].forEach(q => tree(...q));
-    // pineta lontana
-    for (let k = 0; k < 16; k++) { const x = -7.2 + k * .96, h = .7 + rnd() * .9; if (Math.abs(x) > 2) cone(.3, h, leaves[0], x, TOP + h / 2, -7.3, 7); }
-
-    // funghi, cristalli, colonne runiche e portale
-    const shroom = (x, z, s) => {
-      rod(.13 * s, .18 * s, .55 * s, mat('#f3e6cf'), x, TOP + .27 * s, z);
-      add(new THREE.SphereGeometry(.45 * s, 20, 12, 0, TAU, 0, Math.PI / 2), mat('#d0362f'), x, TOP + .5 * s, z);
-      [[0, .93, 0], [.25, .84, .18], [-.27, .8, .15], [.05, .78, -.33], [-.08, .72, .4]].forEach(q => ball(.065 * s, mat('#fff3dc'), x + q[0] * s, TOP + q[1] * s, z + q[2] * s));
-    };
-    [[5.6, 3.6, 1.1], [6.25, 4.1, .7], [-4.2, 6.4, .9], [-5.6, -3.9, .7]].forEach(q => shroom(...q));
-    [[-5.4, -4.9, cyan], [5.5, -4.4, pink], [6.8, .3, cyan], [1.2, 6.6, pink], [-6.9, 4.1, cyan]].forEach(([x, z, m]) =>
-      [-1, 0, 1].forEach(k => { const o = add(new THREE.OctahedronGeometry(k ? .16 : .26), m, x + k * .26, TOP + (k ? .25 : .45), z); o.scale.y = 1.8; o.rotation.z = -k * .3; }));
-    [[-5.9, -2.9], [5.9, -2.9], [-3.2, 6.2], [3.2, 6.2]].forEach(([x, z], i) => {
-      const h = z > 0 ? .8 : 1.7;
-      box(.42, h, .42, stone, x, TOP + h / 2, z); box(.56, .16, .56, dark, x, TOP + h, z);
-      add(new THREE.OctahedronGeometry(.15), i % 2 ? pink : cyan, x, TOP + h + .45, z);
-    });
-    add(new THREE.TorusGeometry(.62, .13, 10, 32), stone, 6.3, TOP + .85, -.9).rotation.y = -.8;
-    add(new THREE.CircleGeometry(.5, 32), cyan, 6.3, TOP + .85, -.9).rotation.y = -.8;
-
-    // farfalle, fiori e lucciole
-    [[-5.5, 1.4, 1.4], [5.3, 1.8, 1.7], [2.9, -5.9, 2.2]].forEach(([x, z, y]) => {
-      [-1, 1].forEach(k => { const w = ball(.22, cyan, x + k * .2, y, z, W, .12); w.rotation.z = k * .55; });
-      rod(.03, .03, .3, dark, x, y, z, 6).rotation.x = Math.PI / 2;
-    });
-    for (let k = 0; k < 90; k++) {
-      const a = rnd() * TAU, r = 5.6 + rnd() * 1.8;
-      ball(k % 4 ? .05 : .025, [pink, lamp, mat('#ffffff'), mat('#8f7bea')][k % 4], Math.cos(a) * r, TOP + (k % 4 ? .04 : .6 + rnd()), Math.sin(a) * r);
-    }
+    removeFantasy();
+    if (!window.FantasyWorld) return;
+    fantasy = window.FantasyWorld.build({ THREE, spaces, TOP, PAINT, mat, col });
+    fantasyWorld = fantasy.group; statics.add(fantasyWorld);
+  }
+  function removeFantasy() {
+    if (fantasyWorld) { dispose(fantasyWorld); fantasyWorld.parent?.remove(fantasyWorld); }
+    fantasyWorld = null; fantasy = null;
   }
 
   // nel mondo Fantasy il disco dipinto sparisce e le pedine salgono sulle lastre
   function syncWorld() {
-    const fantasy = worldMode === 'fantasy';
-    painted.forEach(o => { o.visible = !fantasy; });
-    spaces.forEach((_, i) => { heights[i] = fantasy ? TOP + .17 : TOP; });
+    const on = worldMode === 'fantasy';
+    painted.forEach(o => { o.visible = !on; });
+    spaces.forEach((_, i) => { heights[i] = on ? TOP + .17 : TOP; });
+    scene.background = on && fantasy ? fantasy.background : null;
+    renderer.domElement.dataset.size = ''; // l'inquadratura cambia con il mondo
   }
 
   function setWorldMode(mode) {
@@ -759,7 +661,7 @@ window.Board3D = (() => {
     if (next === worldMode) return;
     worldMode = next;
     if (!statics) return;
-    if (fantasyWorld) { dispose(fantasyWorld); statics.remove(fantasyWorld); fantasyWorld = null; }
+    removeFantasy();
     if (worldMode === 'fantasy') buildFantasyWorld();
     syncWorld();
     pawns.forEach(p => { p.placed = false; });
@@ -1347,7 +1249,7 @@ window.Board3D = (() => {
       const k = mates.indexOf(i), crowd = mates.length > 2, rows = Math.ceil(mates.length / 2);
       const r = px(711) + (crowd ? (Math.floor(k / 2) - (rows - 1) / 2) * .34 : (k - (mates.length - 1) / 2) * .5);
       const side = crowd ? (k % 2 ? .13 : -.13) : 0;
-      p.group.scale.setScalar(crowd ? .46 : mates.length > 1 ? .55 : .66);
+      p.group.scale.setScalar((crowd ? .46 : mates.length > 1 ? .55 : .66) * (worldMode === 'fantasy' ? 1.7 : 1));
       const to = new THREE.Vector3(Math.cos(a) * r - Math.sin(a) * side, heights[idx] + .03, Math.sin(a) * r + Math.cos(a) * side);
       p.ring.visible = i === current;
       p.group.rotation.y = -a - Math.PI / 2; // rivolto nel verso di marcia
@@ -1449,11 +1351,12 @@ window.Board3D = (() => {
     const c = renderer.domElement;
     if (c.dataset.size !== w + 'x' + h) {
       c.dataset.size = w + 'x' + h; renderer.setSize(w, h); camera.aspect = w / h;
-      const dir = new THREE.Vector3(0, .855, .52).normalize();
+      const wide = worldMode === 'fantasy';
+      const dir = new THREE.Vector3(0, wide ? .7 : .855, wide ? .71 : .52).normalize();
       const pts = [];
       for (let i = 0; i < 48; i++) {
         const x = Math.cos(i * TAU / 48), z = Math.sin(i * TAU / 48);
-        const fitRadius = worldMode === 'fantasy' ? 8.1 : 6;
+        const fitRadius = wide ? 6.55 : 6;
         pts.push(new THREE.Vector3(x * fitRadius, 0, z * fitRadius), new THREE.Vector3(x * 1.4, .8, z * 1.4));
       }
       let d = 28, mid = 0;
@@ -1553,6 +1456,7 @@ window.Board3D = (() => {
       if (v.t >= 1) { pivot.remove(v.m); v.m.geometry.dispose(); v.m.material.dispose(); waves.splice(i, 1); }
     }
     animateGlow(dt, now, reduceMotion);
+    if (fantasy && !reduceMotion) fantasy.tick(now);
     runFlights(dt);
     runCine();
     renderer.render(scene, camera);

@@ -27,6 +27,8 @@ const FILES = [
   'app.css',
   'themes.css',
   'polish.css',
+  'anim3d.css',
+  'cards.css',
   'wow.css',
   'wow.js',
   'board3d.js',
@@ -45,6 +47,7 @@ const FILES = [
   'cards.css',
   'online.js',
   'voice.js',
+  'fantasy3d.js',
   'online.css',
   'sophia_theme.css',
 ];
@@ -84,7 +87,7 @@ for (const dir of DIRS) {
 const swPath = join(dist, 'sw.js');
 if (existsSync(swPath)) {
   let sw = readFileSync(swPath, 'utf8');
-  sw = sw.replace(/sophia-v[\w-]+/, 'sophia-v15-8-voce');
+  sw = sw.replace(/sophia-v[\w-]+/, 'sophia-v16-0-foresta');
   // ensure packs in ASSETS
   if (!sw.includes('./packs/')) {
     sw = sw.replace(
@@ -93,7 +96,7 @@ if (existsSync(swPath)) {
     );
   }
   writeFileSync(swPath, sw);
-  console.log('  ~ sw.js cache → sophia-v15-8-voce');
+  console.log('  ~ sw.js cache → sophia-v16-0-foresta');
 }
 
 // version

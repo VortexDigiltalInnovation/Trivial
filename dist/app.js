@@ -707,7 +707,7 @@ async function botRollAndPlay() {
         looks = saved.map((l, i) => ({
           color: l.color || PLAYER_COLORS[i],
           token: typeof l.token === 'number' ? l.token : i,
-          photo: typeof l.photo === 'string' ? l.photo : null
+          photo: typeof l.photo === 'string' && l.photo.startsWith('data:') ? l.photo : null
         }));
       }
     } catch {}
@@ -784,9 +784,6 @@ async function botRollAndPlay() {
             try { img = window.Board3D?.thumb(t, look.color); } catch (e) { console.warn('[sophia] anteprima pedina', e); }
             return `<button type="button" class="look-token ${t === look.token ? 'on' : ''}" data-token="${t}" aria-label="Pedina ${name}" aria-pressed="${t === look.token}">${img ? `<img src="${img}" alt="">` : ''}<small>${name}</small></button>`;
           }).join('')}</div>
-          <div class="look-row">${Array.from({ length: 16 }, (_, n) => `img/avatars/a${n + 1}.svg`).map((src, n) =>
-            `<button type="button" class="look-avatar ${src === look.photo ? 'on' : ''}" data-avatar="${src}" aria-label="Avatar ${n + 1}" aria-pressed="${src === look.photo}"><img src="${src}" alt="" loading="lazy"></button>`
-          ).join('')}</div>
           <div class="look-row">${PICK_COLORS.map((c, n) =>
             `<button type="button" class="look-color ${c === look.color ? 'on' : ''}" data-color="${c}" style="background:${c}" aria-label="Colore ${COLOR_NAMES[n]}" aria-pressed="${c === look.color}"></button>`
           ).join('')}</div>`;
@@ -799,7 +796,6 @@ async function botRollAndPlay() {
           renderLooks();
         });
         box.querySelectorAll('.look-color').forEach(b => b.onclick = () => setLook(i, 'color', b.dataset.color));
-        box.querySelectorAll('.look-avatar').forEach(b => b.onclick = () => setLook(i, 'photo', b.dataset.avatar));
         const dot = box.parentElement.querySelector('.avatar-dot');
         applyAvatarPhoto(dot, look.photo, look.color, `G${i + 1}`);
       });
@@ -2711,15 +2707,13 @@ async function botRollAndPlay() {
         }
         list.slice(0, looks.length).forEach((l, i) => { if (l) looks[i] = { ...looks[i], ...l }; });
       },
-      myPhoto: () => looks[0]?.photo || null,
+      resizePhoto: (file) => resizePhotoToDataURL(file, 96),
       timeLeft: () => Math.max(0, timeLeft),
       state: () => ({
         inMatch, turn: currentPlayerIdx,
         ring: boardPositions.map(s => CAT_MAP[s.catKey]?.color || '#888'),
         players: players.map(p => ({
           name: p.name, color: p.color, score: p.score || 0, pos: p.boardPos || 0,
-          // solo il numero dell'avatar: una foto vera sforerebbe il limite dei messaggi
-          av: Number(/^img\/avatars\/a(\d+)\.svg$/.exec(p.photo || '')?.[1] || 0),
           earned: [...(p.earned || [])].map(k => CAT_MAP[k]?.color || '#888'),
         })),
       }),
