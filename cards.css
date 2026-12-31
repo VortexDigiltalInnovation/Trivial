@@ -18,3 +18,36 @@
 .tc-zoom .tc-name,.tc-zoom .tc-foot{font-size:15px}
 .tc-zoom button:not(.tcard){min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #8b84c9;background:#2d2866;color:#fff;font-weight:800}
 @media (prefers-reduced-motion:reduce){.tcard{transform:none;transition:none}}
+
+
+/* FIX v13.4: retro carta leggibile su WebView/Android durante il flip */
+#tradingCard .tc-flipper {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  isolation: isolate;
+}
+#tradingCard .tc-face {
+  position: relative;
+  width: 100%;
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+#tradingCard .tc-front {
+  transform: rotateY(0deg) translateZ(0.1px);
+  z-index: 2;
+}
+#tradingCard .tc-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg) translateZ(0.1px);
+  -webkit-transform: rotateY(180deg) translateZ(0.1px);
+  z-index: 1;
+}
+#tradingCard.is-flipped .tc-flipper {
+  transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
+}
