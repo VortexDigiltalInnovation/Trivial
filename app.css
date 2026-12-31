@@ -338,14 +338,61 @@
       background: linear-gradient(160deg, rgba(253,224,71,0.08), rgba(255,255,255,0.04));
     }
     .mini-card.unlocked:hover {
-      transform: translateY(-3px) rotate(-0.5deg);
-      box-shadow: 0 8px 22px rgba(253,224,71,0.3);
+      box-shadow: 0 12px 28px rgba(253,224,71,0.35);
     }
+    .mini-card-body { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .mini-card-top { display: flex; justify-content: space-between; font-weight: 900; font-size: 0.68rem; }
     .mini-card-actions { display: flex; gap: 6px; margin-top: 4px; }
     .mini-card-actions button {
       flex: 1; font-size: 0.66rem; font-weight: 800; padding: 4px 6px; border-radius: 8px;
       border: 1px solid var(--border); background: rgba(255,255,255,0.08); color: var(--text); cursor: pointer;
+    }
+
+    /* ── Figurine olografiche interattive ── */
+    .holo-card {
+      --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; --cat: #a855f7;
+      transform-style: preserve-3d;
+      transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform .12s ease-out, box-shadow .2s;
+      overflow: hidden;
+      will-change: transform;
+    }
+    .holo-card.holo-active {
+      transition: transform .05s linear;
+      z-index: 5;
+    }
+    .holo-layer, .holo-glare {
+      position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+    }
+    .holo-layer {
+      background:
+        linear-gradient(115deg,
+          transparent 20%,
+          color-mix(in srgb, var(--cat) 35%, transparent) 35%,
+          rgba(255,255,255,0.25) 42%,
+          color-mix(in srgb, var(--cat) 40%, #67e8f9) 50%,
+          rgba(253,224,71,0.35) 58%,
+          transparent 75%);
+      background-size: 220% 220%;
+      background-position: var(--mx) var(--my);
+      mix-blend-mode: color-dodge;
+      opacity: 0.55;
+    }
+    .holo-card.holo-active .holo-layer { opacity: 0.85; }
+    .holo-glare {
+      background: radial-gradient(
+        circle at var(--mx) var(--my),
+        rgba(255,255,255,0.55) 0%,
+        rgba(255,255,255,0.12) 28%,
+        transparent 55%
+      );
+      mix-blend-mode: soft-light;
+      opacity: 0.35;
+    }
+    .holo-card.holo-active .holo-glare { opacity: 0.7; }
+    @media (prefers-reduced-motion: reduce) {
+      .holo-card { transform: none !important; }
+      .holo-layer, .holo-glare { display: none; }
     }
 
     .ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
@@ -1898,9 +1945,22 @@ body:has(section:not(.hidden) > #boardStage:not(.hidden)) .shell { padding:4px !
 body:not(.show-bars) .tp-board.is-3d, .tp-board.is-3d { height:min(calc(100dvh - 190px), 108vw) !important; min-height:320px; }
 
 /* v11: turno ben visibile, domanda in piena vista */
-.turn-banner { display:flex; align-items:center; gap:8px; border-radius:14px; padding:4px 4px 4px 12px; margin-bottom:6px; min-height:56px; box-shadow:0 0 0 3px #f8f1de inset; }
-.turn-banner span { flex:1; text-align:center; font:700 24px Georgia,serif; color:#0c1a12; overflow-wrap:anywhere; }
-.turn-banner .bars-btn { width:44px; height:44px; border:0; border-radius:10px; background:#163b2a; color:#f8f1de; font-size:20px; }
+.turn-banner {
+  display:flex; align-items:center; gap:8px; border-radius:14px;
+  padding:8px 8px 8px 16px; margin-bottom:8px; min-height:52px;
+  background: linear-gradient(180deg, #F5EEDF 0%, #E5D7BC 100%) !important;
+  border: 2px solid #B89748;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.55);
+}
+.turn-banner span {
+  flex:1; text-align:center; font:700 22px Georgia,serif;
+  color:#2B2118; overflow-wrap:anywhere;
+}
+.turn-banner .bars-btn {
+  width:44px; height:44px; border:1.5px solid #B89748; border-radius:10px;
+  background: linear-gradient(180deg, #7A4E2D 0%, #4E3019 100%);
+  color:#F0E6D2; font-size:20px;
+}
 :has(> #boardStage:not(.hidden)) > #wheelPlayersStrip { margin-bottom:4px; }
 #boardStage > .turn-banner { display:flex; }
 body:has(#cardScreen:not(.hidden)):not(.show-bars) :is(.hud, .tabbar, #cardPlayersStrip, #cardCombo, #cardTabellone) { display:none !important; }

@@ -1975,7 +1975,8 @@ async function botRollAndPlay() {
     function renderPlayersStrip() {
       const who = players[currentPlayerIdx];
       if (who) document.querySelectorAll('.turn-banner').forEach(b => {
-        b.style.background = who.color;
+        // stile pergamena/ottone: non sovrascrivere con il colore giocatore
+        b.style.background = '';
         b.querySelector('span').textContent = who.name === 'Tu' ? 'Tocca a te' : `Tocca a ${who.name}`;
       });
       ['wheelPlayersStrip', 'cardPlayersStrip'].forEach(id => {
@@ -2903,16 +2904,54 @@ async function botRollAndPlay() {
         const isUnl = unlockedAlbum.has(q.id);
         const ci = CAT_MAP[q.categoria] || CATS[0];
         const card = document.createElement('div');
-        card.className = `mini-card ${isUnl ? 'unlocked' : 'locked'}`;
+        card.className = `mini-card ${isUnl ? 'unlocked holo-card' : 'locked'}`;
+        card.style.setProperty('--cat', ci.color || '#a855f7');
         card.innerHTML = `
-          <div class="mini-card-top"><span style="color:${ci.color}">${ci.short}</span><span>${isUnl ? '★' : '🔒'}</span></div>
-          <div style="font-weight:800; line-height:1.25;">${isUnl ? esc(q.domanda) : 'Carta bloccata'}</div>
-          <div style="font-size:0.66rem; color:var(--muted);">${esc(q.id.toUpperCase())}</div>
-          ${isUnl ? '<div class="mini-card-actions"><button type="button" data-dl="1">⬇ PNG</button></div>' : ''}
+          <div class="holo-layer" aria-hidden="true"></div>
+          <div class="holo-glare" aria-hidden="true"></div>
+          <div class="mini-card-body">
+            <div class="mini-card-top"><span style="color:${ci.color}">${ci.short}</span><span>${isUnl ? '★' : '🔒'}</span></div>
+            <div style="font-weight:800; line-height:1.25;">${isUnl ? esc(q.domanda) : 'Carta bloccata'}</div>
+            <div style="font-size:0.66rem; color:var(--muted);">${esc(q.id.toUpperCase())}</div>
+            ${isUnl ? '<div class="mini-card-actions"><button type="button" data-dl="1">⬇ PNG</button></div>' : ''}
+          </div>
         `;
-        if (isUnl) card.querySelector('[data-dl]')?.addEventListener('click', (e) => { e.stopPropagation(); downloadCardPng(q); });
+        if (isUnl) {
+          card.querySelector('[data-dl]')?.addEventListener('click', (e) => { e.stopPropagation(); downloadCardPng(q); });
+          wireHoloCard(card);
+        }
         grid.appendChild(card);
       });
+    }
+
+    /** Tilt + glare olografico interattivo sulle figurine sbloccate */
+    function wireHoloCard(card) {
+      if (!card || card._holoWired) return;
+      card._holoWired = true;
+      const set = (x, y) => {
+        const r = card.getBoundingClientRect();
+        const px = (x - r.left) / r.width;
+        const py = (y - r.top) / r.height;
+        const rx = (0.5 - py) * 18;
+        const ry = (px - 0.5) * 22;
+        card.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+        card.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+        card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+        card.classList.add('holo-active');
+      };
+      const reset = () => {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+        card.classList.remove('holo-active');
+      };
+      card.addEventListener('pointermove', (e) => set(e.clientX, e.clientY));
+      card.addEventListener('pointerleave', reset);
+      card.addEventListener('pointerdown', (e) => {
+        try { card.setPointerCapture(e.pointerId); } catch (_) {}
+        set(e.clientX, e.clientY);
+      });
+      card.addEventListener('pointerup', reset);
     }
 
     function openAlbumPages() {
@@ -3302,7 +3341,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_VERSION = '12.81.0';
+    const APP_VERSION = '12.85.0';
     const APP_BUILD = 'v' + APP_VERSION;
     function detectDevice() {
       return detectDeviceMod();

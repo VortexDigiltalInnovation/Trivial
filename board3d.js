@@ -4,10 +4,15 @@ window.Board3D = (() => {
   let spaces = [], last = null, heights = [];
   let idle = false, idleT = 0;
   const pawns = [], R0 = 4, R1 = 5.6, TAU = Math.PI * 2;
-  const GREEN = '#163b2a', CREAM = '#f8f1de', GOLD = '#d9982b', TERRA = '#b44a20';
+  // Palette legno / feltro / ottone (asset pack + reference board)
+  const GREEN = '#1E4D36', CREAM = '#E6D3B3', GOLD = '#B89748', TERRA = '#5C3A21';
+  const WALNUT = '#5C3A21', MAPLE = '#E6D3B3', BRASS = '#B89748', FELT = '#1E4D36';
   const col = c => new THREE.Color(c).convertSRGBToLinear();
-  const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: col(c), roughness: .55, ...o });
-  const gold = () => mat(GOLD, { metalness: .55, roughness: .32 });
+  const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: col(c), roughness: .55, metalness: 0.02, ...o });
+  const walnut = (o = {}) => mat(WALNUT, { roughness: 0.65, metalness: 0.05, ...o });
+  const maple = (o = {}) => mat(MAPLE, { roughness: 0.55, metalness: 0.02, ...o });
+  const brass = (o = {}) => mat(BRASS, { roughness: 0.35, metalness: 0.85, ...o });
+  const gold = () => brass();
   function mesh(g, m, x = 0, y = 0, z = 0, parent = statics) {
     const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; parent.add(o); return o;
   }
@@ -33,9 +38,16 @@ window.Board3D = (() => {
   const ICON = { Geografia: '🌍', Storia: '🏛️', Scienza: '🔬', Arte: '🎨', Sport: '⚽', Intrattenimento: '🎬',
     rollagain: '🎲', trap: '⚠️', boost: '🚀', wild: '❓', split: '🔀' };
   const badge = (icon, hq) => tex(128, 128, x => {
-    x.fillStyle = hq ? '#ffd45a' : '#fffdf5'; x.beginPath(); x.arc(64, 64, 60, 0, TAU); x.fill();
-    x.lineWidth = hq ? 10 : 5; x.strokeStyle = GREEN; x.stroke();
-    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = GREEN; x.font = '72px sans-serif'; x.fillText(icon, 64, 70);
+    // disco avorio come nel reference board
+    x.fillStyle = hq ? '#F0E6D2' : '#F8F1E3';
+    x.beginPath(); x.arc(64, 64, 58, 0, TAU); x.fill();
+    x.lineWidth = hq ? 8 : 4;
+    x.strokeStyle = hq ? BRASS : WALNUT;
+    x.stroke();
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillStyle = '#2B2118';
+    x.font = '64px sans-serif';
+    x.fillText(icon, 64, 70);
   });
 
   // dadi: cubo smussato, facce avorio con bordo oro
@@ -50,10 +62,10 @@ window.Board3D = (() => {
       v.fromBufferAttribute(p, i); c.copy(v).clampScalar(-k, k); v.sub(c).setLength(.16).add(c); p.setXYZ(i, v.x, v.y, v.z);
     }
     g.computeVertexNormals();
-    const mats = FACE.map(n => new THREE.MeshStandardMaterial({ roughness: .3, map: tex(128, 128, x => {
-      x.fillStyle = CREAM; x.fillRect(0, 0, 128, 128);
-      x.strokeStyle = GOLD; x.lineWidth = 5; x.strokeRect(17, 17, 94, 94);
-      x.fillStyle = n === 1 ? TERRA : GREEN;
+    const mats = FACE.map(n => new THREE.MeshStandardMaterial({ roughness: .45, metalness: 0.02, map: tex(128, 128, x => {
+      x.fillStyle = MAPLE; x.fillRect(0, 0, 128, 128);
+      x.strokeStyle = BRASS; x.lineWidth = 5; x.strokeRect(17, 17, 94, 94);
+      x.fillStyle = n === 1 ? WALNUT : '#2a2a2a';
       PIPS[n].forEach(([i, j]) => { x.beginPath(); x.arc(36 + i * 28, 36 + j * 28, n === 1 ? 17 : 11, 0, TAU); x.fill(); });
     }) }));
     return mesh(g, mats, 0, 0, 0, pivot);
@@ -65,32 +77,48 @@ window.Board3D = (() => {
   }
 
   function centerpiece() {
-    mesh(cyl(3.05, 3.05, .1), mat(TERRA), 0, .02);
-    mesh(cyl(2.35, 2.35, .14), mat(GREEN, { roughness: .9 }), 0, .04);
-    [2.35, 3.05].forEach(r => { mesh(new THREE.TorusGeometry(r, .045, 8, 96), gold(), 0, .11).rotation.x = Math.PI / 2; });
-    // arco con due colonne, sul fondo del tavolo
-    const z = -1.35, cream = mat(CREAM);
-    [-1.45, 1.45].forEach(x => {
-      mesh(new THREE.BoxGeometry(.6, .18, .6), cream, x, .2, z);
-      mesh(cyl(.17, .2, 1.5, 20), cream, x, 1.02, z);
-      mesh(new THREE.BoxGeometry(.52, .16, .52), cream, x, 1.82, z);
+    // disco noce sotto il feltro + feltro + anelli ottone
+    mesh(cyl(3.15, 3.15, .12, 96), walnut(), 0, .02);
+    mesh(cyl(2.45, 2.45, .16, 96), feltMat(FELT), 0, .08);
+    [2.45, 3.1].forEach(r => {
+      const t = mesh(new THREE.TorusGeometry(r, .05, 12, 96), goldShaderMat(), 0, .14);
+      t.rotation.x = Math.PI / 2;
     });
-    mesh(new THREE.TorusGeometry(1.45, .16, 12, 48, Math.PI), cream, 0, 1.88, z);
-    mesh(new THREE.BoxGeometry(.34, .46, .42), cream, 0, 3.32, z);
-    pawnShape(gold(), statics).position.set(0, 1.5, z);
-    mesh(cyl(.3, .42, 1.4, 24), mat(GREEN), 0, .8, z);
+    // Arco in legno di noce + keystone ottone (come reference)
+    const z = -1.55;
+    const postH = 1.55;
+    [-1.35, 1.35].forEach(x => {
+      mesh(new THREE.BoxGeometry(.55, .14, .55), walnut(), x, .18, z);
+      mesh(cyl(.15, .18, postH, 20), walnut(), x, .18 + postH / 2, z);
+      mesh(new THREE.BoxGeometry(.48, .14, .48), walnut(), x, .18 + postH, z);
+    });
+    // arco
+    const arch = mesh(new THREE.TorusGeometry(1.35, .14, 12, 48, Math.PI), walnut(), 0, .18 + postH, z);
+    arch.rotation.x = 0;
+    // keystone ottone in cima
+    mesh(new THREE.BoxGeometry(.38, .38, .38), brass(), 0, .18 + postH + 1.35, z);
+    // pedina tornita legno + testa ottone sotto l'arco
+    mesh(cyl(.32, .38, .16, 24), walnut(), 0, .28, z);
+    mesh(cyl(.14, .26, .55, 24), walnut(), 0, .28 + .35, z);
+    mesh(new THREE.SphereGeometry(.18, 24, 18), brass(), 0, .28 + .72, z);
+    // targhetta SOPHIA
     const plaque = tex(512, 128, x => {
-      x.fillStyle = GREEN; x.fillRect(0, 0, 512, 128);
-      x.strokeStyle = GOLD; x.lineWidth = 8; x.strokeRect(8, 8, 496, 112);
+      x.fillStyle = WALNUT; x.fillRect(0, 0, 512, 128);
+      x.strokeStyle = BRASS; x.lineWidth = 10; x.strokeRect(10, 10, 492, 108);
       x.fillStyle = CREAM; x.textAlign = 'center'; x.textBaseline = 'middle';
       x.font = '700 88px Georgia, "Times New Roman", serif'; x.fillText('SOPHIA', 256, 68);
     });
-    const edge = mat(GREEN);
-    mesh(new THREE.BoxGeometry(2.9, .72, .14), [edge, edge, edge, edge, new THREE.MeshBasicMaterial({ map: plaque }), edge], 0, .66, z + .5);
-    const hint = decal(2.3, .58, tex(512, 128, x => {
-      x.fillStyle = CREAM; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '700 66px sans-serif'; x.fillText('Tocca i dadi', 256, 66);
+    const plaqueMat = new THREE.MeshStandardMaterial({ map: plaque, roughness: 0.5, metalness: 0.2 });
+    mesh(new THREE.BoxGeometry(2.4, .55, .12), [walnut(), walnut(), walnut(), walnut(), plaqueMat, walnut()], 0, .55, z + .42);
+    // "Tocca i dadi" sul feltro
+    const hint = decal(2.2, .5, tex(512, 128, x => {
+      x.clearRect(0, 0, 512, 128);
+      x.fillStyle = 'rgba(245,235,210,0.92)';
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.font = '700 56px Georgia, serif';
+      x.fillText('Tocca i dadi', 256, 66);
     }));
-    hint.rotation.x = -Math.PI / 2; hint.position.set(0, .125, 1.75);
+    hint.rotation.x = -Math.PI / 2; hint.position.set(0, .17, 1.35);
   }
 
   function resolveHost(preferred) {
@@ -212,10 +240,14 @@ window.Board3D = (() => {
     if (!init(preferredHost)) return false;
     if (preferredHost) attachTo(preferredHost);
     spaces = list; heights = []; wedges = [];
+    shaderUniforms.length = 0;
     if (statics) pivot.remove(statics);
     statics = new THREE.Group(); pivot.add(statics);
-    mesh(cyl(R1 + .3, R1 + .42, .55, 96), mat(GREEN), 0, -.3);
-    mesh(new THREE.TorusGeometry(R1 + .3, .06, 8, 128), gold(), 0, -.03).rotation.x = Math.PI / 2;
+    // base legno noce + felt bordo + anello ottone
+    mesh(cyl(R1 + .35, R1 + .5, .55, 96), walnut({ roughness: 0.7 }), 0, -.28);
+    mesh(cyl(R1 + .28, R1 + .32, .12, 96), feltMat(FELT), 0, -.02);
+    const outerGold = mesh(new THREE.TorusGeometry(R1 + .32, .07, 12, 128), goldShaderMat(), 0, .02);
+    outerGold.rotation.x = Math.PI / 2;
     const step = TAU / list.length, half = step * .465;
     const arrow = tex(128, 64, x => {
       x.strokeStyle = x.fillStyle = GOLD; x.lineWidth = 9; x.beginPath(); x.moveTo(8, 32); x.lineTo(90, 32); x.stroke();
@@ -228,6 +260,18 @@ window.Board3D = (() => {
       sector(R0, R1, sp.angle - half, sp.angle + half, h, sign ? CREAM : color);
       // le caselle speciali restano avorio con un filo di colore della categoria
       if (sign) sector(R1 - .28, R1 - .04, sp.angle - half * .8, sp.angle + half * .8, h + .012, color);
+      // HQ: alone oro shader sul bordo superiore
+      if (sp.isHq) {
+        const rim = mesh(
+          new THREE.TorusGeometry((R0 + R1) / 2, .035, 8, 48, half * 2),
+          hqRimMat(color),
+          Math.cos(sp.angle) * ((R0 + R1) / 2),
+          h + .05,
+          Math.sin(sp.angle) * ((R0 + R1) / 2)
+        );
+        rim.rotation.x = Math.PI / 2;
+        rim.rotation.z = -sp.angle;
+      }
       const ic = decal(.66, .66, badge(ICON[sign ? sp.kind : sp.catKey] || '❓', sp.isHq));
       flat(ic, sp.angle, (R0 + R1) / 2, h + .04 + (i % 2) * .004); ic.rotation.z = 0;
       // corsia interna avorio con frecce nel verso di marcia
@@ -259,6 +303,219 @@ window.Board3D = (() => {
     clearcoat: 1, clearcoatRoughness: .08, envMap: sc.userData.env, envMapIntensity: .8 });
   // oro, argento e vetri delle pedine prendono gli stessi riflessi
   const shine = (g, sc) => g.traverse(o => { if (o.material && o.material.isMeshStandardMaterial) { o.material.envMap = sc.userData.env; o.material.envMapIntensity = .8; } });
+
+  /* ── Shader personalizzati ── */
+  const shaderUniforms = []; // aggiornati ogni frame (uTime)
+
+  /** Alone energetico (Fresnel) per anello giocatore attivo */
+  function fresnelRingMat(hex = GOLD) {
+    const base = col(hex);
+    const m = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: {
+        uTime: { value: 0 },
+        uColor: { value: new THREE.Vector3(base.r, base.g, base.b) },
+        uIntensity: { value: 1.15 }
+      },
+      vertexShader: `
+        varying vec3 vNormal;
+        varying vec3 vView;
+        void main() {
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          vNormal = normalize(normalMatrix * normal);
+          vView = normalize(-mv.xyz);
+          gl_Position = projectionMatrix * mv;
+        }`,
+      fragmentShader: `
+        uniform float uTime;
+        uniform vec3 uColor;
+        uniform float uIntensity;
+        varying vec3 vNormal;
+        varying vec3 vView;
+        void main() {
+          float fres = pow(1.0 - max(dot(vNormal, vView), 0.0), 2.4);
+          float pulse = 0.75 + 0.25 * sin(uTime * 3.5);
+          float a = fres * uIntensity * pulse;
+          gl_FragColor = vec4(uColor * (0.6 + fres), a);
+        }`
+    });
+    shaderUniforms.push(m.uniforms);
+    return m;
+  }
+
+  /** Iridescenza / holo per cornice avatar e dettagli */
+  function holoMat(hex = '#88ccff') {
+    const base = col(hex);
+    const m = new THREE.ShaderMaterial({
+      transparent: true,
+      side: THREE.DoubleSide,
+      uniforms: {
+        uTime: { value: 0 },
+        uBase: { value: new THREE.Vector3(base.r, base.g, base.b) }
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        varying vec3 vNormal;
+        varying vec3 vView;
+        void main() {
+          vUv = uv;
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          vNormal = normalize(normalMatrix * normal);
+          vView = normalize(-mv.xyz);
+          gl_Position = projectionMatrix * mv;
+        }`,
+      fragmentShader: `
+        uniform float uTime;
+        uniform vec3 uBase;
+        varying vec2 vUv;
+        varying vec3 vNormal;
+        varying vec3 vView;
+        // pseudo rainbow da angolo di vista
+        vec3 irid(float t) {
+          return 0.5 + 0.5 * cos(6.28318 * (t + vec3(0.0, 0.33, 0.67)));
+        }
+        void main() {
+          float fres = pow(1.0 - max(dot(normalize(vNormal), normalize(vView)), 0.0), 1.6);
+          float band = sin(vUv.x * 12.0 + vUv.y * 8.0 + uTime * 1.6) * 0.5 + 0.5;
+          vec3 rainbow = irid(band * 0.35 + fres * 0.5 + uTime * 0.08);
+          vec3 col = mix(uBase, rainbow, 0.55 + fres * 0.35);
+          float a = 0.55 + fres * 0.4;
+          gl_FragColor = vec4(col, a);
+        }`
+    });
+    shaderUniforms.push(m.uniforms);
+    return m;
+  }
+
+  /** Oro animato con highlight che scorre */
+  function goldShaderMat() {
+    const m = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uColor: { value: new THREE.Vector3(col(GOLD).r, col(GOLD).g, col(GOLD).b) }
+      },
+      vertexShader: `
+        varying vec3 vNormal;
+        varying vec3 vView;
+        varying vec3 vPos;
+        void main() {
+          vPos = position;
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          vNormal = normalize(normalMatrix * normal);
+          vView = normalize(-mv.xyz);
+          gl_Position = projectionMatrix * mv;
+        }`,
+      fragmentShader: `
+        uniform float uTime;
+        uniform vec3 uColor;
+        varying vec3 vNormal;
+        varying vec3 vView;
+        varying vec3 vPos;
+        void main() {
+          float ndv = max(dot(normalize(vNormal), normalize(vView)), 0.0);
+          float fres = pow(1.0 - ndv, 2.0);
+          // highlight che scorre lungo Y
+          float sweep = smoothstep(0.15, 0.0, abs(fract(vPos.y * 1.2 + uTime * 0.35) - 0.5) - 0.12);
+          vec3 c = uColor * (0.55 + ndv * 0.45) + vec3(1.0, 0.95, 0.7) * (sweep * 0.55 + fres * 0.35);
+          gl_FragColor = vec4(c, 1.0);
+        }`
+    });
+    shaderUniforms.push(m.uniforms);
+    return m;
+  }
+
+  /** Felt / panno verde con rumore leggero (tavolo da gioco) */
+  function feltMat(hex = GREEN) {
+    const base = col(hex);
+    const m = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uColor: { value: new THREE.Vector3(base.r, base.g, base.b) }
+      },
+      vertexShader: `
+        varying vec3 vPos;
+        varying vec3 vNormal;
+        varying vec3 vView;
+        void main() {
+          vPos = position;
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          vNormal = normalize(normalMatrix * normal);
+          vView = normalize(-mv.xyz);
+          gl_Position = projectionMatrix * mv;
+        }`,
+      fragmentShader: `
+        uniform float uTime;
+        uniform vec3 uColor;
+        varying vec3 vPos;
+        varying vec3 vNormal;
+        varying vec3 vView;
+        float hash(vec3 p) {
+          return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453);
+        }
+        float noise(vec3 p) {
+          vec3 i = floor(p);
+          vec3 f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+          float n =
+            mix(mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x),
+                    mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
+                mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x),
+                    mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z);
+          return n;
+        }
+        void main() {
+          float n = noise(vPos * 6.5) * 0.55 + noise(vPos * 18.0) * 0.25 + noise(vPos * 42.0) * 0.12;
+          float ndv = max(dot(normalize(vNormal), normalize(vView)), 0.0);
+          // fibre del felt: leggera anisotropia
+          float fiber = noise(vec3(vPos.x * 40.0, vPos.z * 40.0, 0.0)) * 0.08;
+          vec3 c = uColor * (0.72 + n * 0.28 + fiber) * (0.55 + ndv * 0.5);
+          // riflesso soffuso tipo panno illuminato
+          c += vec3(0.04, 0.07, 0.05) * pow(ndv, 3.0);
+          gl_FragColor = vec4(c, 1.0);
+        }`
+    });
+    shaderUniforms.push(m.uniforms);
+    return m;
+  }
+
+  /** Bordo HQ con alone oro leggero */
+  function hqRimMat(hex) {
+    const base = col(hex);
+    const m = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: {
+        uTime: { value: 0 },
+        uColor: { value: new THREE.Vector3(base.r, base.g, base.b) }
+      },
+      vertexShader: `
+        varying vec3 vNormal;
+        varying vec3 vView;
+        void main() {
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          vNormal = normalize(normalMatrix * normal);
+          vView = normalize(-mv.xyz);
+          gl_Position = projectionMatrix * mv;
+        }`,
+      fragmentShader: `
+        uniform float uTime;
+        uniform vec3 uColor;
+        varying vec3 vNormal;
+        varying vec3 vView;
+        void main() {
+          float fres = pow(1.0 - max(dot(normalize(vNormal), normalize(vView)), 0.0), 2.2);
+          float pulse = 0.7 + 0.3 * sin(uTime * 2.2);
+          vec3 gold = vec3(0.85, 0.65, 0.2);
+          vec3 c = mix(uColor, gold, 0.45) * (0.5 + fres);
+          gl_FragColor = vec4(c, fres * 0.85 * pulse);
+        }`
+    });
+    shaderUniforms.push(m.uniforms);
+    return m;
+  }
 
   // pedina da scacchi tornita, come nel logo
   function pawnShape(m, parent) {
@@ -378,7 +635,7 @@ window.Board3D = (() => {
     } catch (_) { return null; }
   }
 
-  /** Pedina avatar: disco foto + anello colore + base */
+  /** Pedina avatar: disco foto + anello colore + base animabile */
   function makeAvatarPawn(color, photo) {
     const group = new THREE.Group(); pivot.add(group);
     const body = new THREE.Group(); group.add(body);
@@ -396,23 +653,39 @@ window.Board3D = (() => {
     face.rotation.x = -Math.PI / 2;
     // leggero stand
     mesh(cyl(.12, .16, .18, 16), mat('#1a1a1a', { roughness: .7 }), 0, .2, 0, body);
-    // seconda faccia foto verticale (stile meeple/foto)
+    let upright = null;
+    let portrait = null;
+    // foto verticale (billboard verso camera)
     if (tex) {
-      const upright = new THREE.Mesh(
+      portrait = new THREE.Group();
+      body.add(portrait);
+      portrait.position.set(0, .48, 0);
+      upright = new THREE.Mesh(
         new THREE.PlaneGeometry(.55, .55),
         new THREE.MeshStandardMaterial({ map: tex, roughness: 0.4, metalness: 0.05, side: THREE.DoubleSide })
       );
-      upright.position.set(0, .48, 0);
       upright.castShadow = true;
-      body.add(upright);
-      // cornice colore
-      const frame = mesh(new THREE.PlaneGeometry(.62, .62), enamel(color, scene), 0, .48, -0.01, body);
-      frame.material.side = THREE.DoubleSide;
+      portrait.add(upright);
+      // cornice olografica (shader iridescente)
+      const frame = new THREE.Mesh(new THREE.PlaneGeometry(.64, .64), holoMat(color));
+      frame.position.z = -0.012;
+      portrait.add(frame);
+      // alone soft dietro la foto
+      const halo = new THREE.Mesh(new THREE.CircleGeometry(.4, 32), fresnelRingMat(color));
+      halo.position.z = -0.02;
+      portrait.add(halo);
     }
     body.scale.setScalar(.9);
-    const ring = mesh(new THREE.TorusGeometry(.43, .045, 8, 48), new THREE.MeshBasicMaterial({ color: col(GOLD) }), 0, .04, 0, group);
+    // anello attivo con shader Fresnel
+    const ring = mesh(new THREE.TorusGeometry(.43, .05, 12, 64), fresnelRingMat(GOLD), 0, .04, 0, group);
     ring.rotation.x = Math.PI / 2;
-    return { group, ring, color, photo, token: 'avatar', from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, placed: false };
+    ring.visible = false;
+    return {
+      group, body, ring, portrait, upright, color, photo,
+      token: 'avatar', isAvatar: true,
+      from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, placed: false,
+      phase: Math.random() * Math.PI * 2
+    };
   }
 
   function makePawn(color, i, photo) {
@@ -420,9 +693,14 @@ window.Board3D = (() => {
     const group = new THREE.Group(); pivot.add(group);
     const body = new THREE.Group(); group.add(body); body.scale.setScalar(.85);
     TOKENS[i % TOKENS.length](body, enamel(color, scene)); shine(body, scene);
-    const ring = mesh(new THREE.TorusGeometry(.43, .045, 8, 48), new THREE.MeshBasicMaterial({ color: col(GOLD) }), 0, .04, 0, group);
+    const ring = mesh(new THREE.TorusGeometry(.43, .05, 12, 64), fresnelRingMat(GOLD), 0, .04, 0, group);
     ring.rotation.x = Math.PI / 2;
-    return { group, ring, color, photo: null, token: i, from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, placed: false };
+    ring.visible = false;
+    return {
+      group, body, ring, color, photo: null, token: i, isAvatar: false,
+      from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, placed: false,
+      phase: Math.random() * Math.PI * 2
+    };
   }
 
   function update(players, current, earned) {
@@ -520,12 +798,53 @@ window.Board3D = (() => {
         d.rotation.x = Math.cos(phase * 0.55) * 0.05;
       });
     }
-    pawns.forEach(p => {
-      if (p.t >= 1) return;
-      p.t = Math.min(1, p.t + dt / .24);
-      p.group.position.lerpVectors(p.from, p.to, p.t);
-      p.group.position.y += Math.sin(p.t * Math.PI) * .7;
-      if (p.t === 1) wave(p.to, p.color, 2.4);
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const now = performance.now() / 1000;
+    // aggiorna uniformi shader (Fresnel / holo / gold)
+    for (let s = 0; s < shaderUniforms.length; s++) {
+      if (shaderUniforms[s].uTime) shaderUniforms[s].uTime.value = now;
+    }
+    pawns.forEach((p, i) => {
+      // movimento tra caselle
+      if (p.t < 1) {
+        p.t = Math.min(1, p.t + dt / .24);
+        p.group.position.lerpVectors(p.from, p.to, p.t);
+        p.group.position.y += Math.sin(p.t * Math.PI) * .7;
+        if (p.t === 1) wave(p.to, p.color, 2.4);
+      }
+      if (reduceMotion || !p.body) return;
+      const ph = (p.phase || 0) + now * (p.ring?.visible ? 2.6 : 1.8) + i * 0.9;
+      // bob verticale + leggero sway
+      const bobAmp = p.isAvatar ? 0.045 : 0.028;
+      const swayAmp = p.isAvatar ? 0.1 : 0.05;
+      p.body.position.y = Math.sin(ph) * bobAmp;
+      p.body.rotation.z = Math.sin(ph * 0.7) * swayAmp * 0.35;
+      p.body.rotation.x = Math.cos(ph * 0.55) * swayAmp * 0.2;
+      // avatar: ritratto guarda verso la camera (billboard Y)
+      if (p.portrait && camera) {
+        const wx = p.group.position.x;
+        const wz = p.group.position.z;
+        // direzione camera nello spazio mondo → locale (pivot può ruotare)
+        const camDir = new THREE.Vector3().subVectors(camera.position, p.group.getWorldPosition(new THREE.Vector3()));
+        // inverti rotazione pivot per spazio locale
+        const inv = new THREE.Matrix4().copy(pivot.matrixWorld).invert();
+        camDir.applyMatrix4(inv);
+        const ang = Math.atan2(camDir.x, camDir.z);
+        p.portrait.rotation.y = ang - p.group.rotation.y;
+        // leggero “respiro” della foto
+        const s = 1 + Math.sin(ph * 1.2) * 0.03;
+        p.portrait.scale.set(s, s, 1);
+      }
+      // anello attivo: pulsa e gira
+      if (p.ring) {
+        if (p.ring.visible) {
+          p.ring.rotation.z = now * 1.8;
+          const rs = 1 + Math.sin(now * 4.2 + i) * 0.12;
+          p.ring.scale.set(rs, rs, rs);
+        } else {
+          p.ring.scale.set(1, 1, 1);
+        }
+      }
     });
     for (let i = waves.length - 1; i >= 0; i--) {
       const v = waves[i];

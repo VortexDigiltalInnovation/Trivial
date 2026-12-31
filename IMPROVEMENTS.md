@@ -201,3 +201,45 @@ Collegare `app.js` ai moduli (Fase 1.2) mantenendo 100% di compatibilità funzio
 ### Voice presentatore
 - `announce()` in voice.js: Scommessa massima, Colpo di scena, Sorpasso, Esatto, Combo, Spicchio…
 - Hook su fase scommesse, risposta corretta/sbagliata, sorpasso in classifica
+
+## v12.82 — Animazioni avatar 3D
+
+- Bob verticale + sway leggero su tutte le pedine
+- Avatar-foto: ritratto billboard verso la camera + “respiro” di scala
+- Anello del giocatore corrente: rotazione continua + pulse
+- Rispetta `prefers-reduced-motion`
+
+## v12.83 — Shader personalizzati 3D
+
+Tre ShaderMaterial in `board3d.js`:
+
+1. **fresnelRingMat** — alone energetico (additive Fresnel + pulse) sull’anello del giocatore attivo e alone dietro l’avatar
+2. **holoMat** — cornice iridescente sulla foto-avatar (rainbow da angolo di vista + bande UV animate)
+3. **goldShaderMat** — oro con highlight che scorre (disponibile per dettagli futuri)
+
+Uniform `uTime` aggiornato ogni frame. Rebuild tabellone resetta la lista uniformi.
+
+## v12.84 — Premium: felt + oro + album olografico
+
+### Tabellone 3D
+- **feltMat**: panno verde con rumore multi-ottava e fibre (base + centro)
+- **goldShaderMat**: anelli oro esterni e centrali con highlight che scorre
+- **hqRimMat**: alone additivo sulle caselle HQ
+
+### Album figurine
+- Carte sbloccate = **holo-card** interattive
+- Pointer: tilt 3D (perspective) + glare e bande iridescenti che seguono il dito
+- Colore categoria nella banda olografica
+- Rispetta prefers-reduced-motion
+
+## v12.85 — Tabellone legno / feltro / ottone (reference board)
+
+Allineato al design dell’immagine e al pack `sophia_board_assets_3d`:
+
+- Palette: noce `#5C3A21`, acero `#E6D3B3`, feltro `#1E4D36`, ottone `#B89748`
+- Base in legno noce + anello ottone shader
+- Centro felt + arco in noce + keystone ottone + pedina tornita
+- Targhetta SOPHIA + testo «Tocca i dadi»
+- Dadi in legno acero
+- Categorie con colori `painted_tiles`
+- Barra turno stile pergamena/ottone
