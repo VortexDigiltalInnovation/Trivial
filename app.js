@@ -1439,6 +1439,7 @@ async function botRollAndPlay() {
             <option value="mista">Misto</option>
           </select>
           <input class="p-input p-team" id="pteam_${i}" placeholder="Squadra: Anna, Luca* (* bambino, + ragazzo)" aria-label="Componenti della squadra ${i+1}" maxlength="60" />
+          <button type="button" class="cta photo-btn">📷 Foto avatar</button>
           <div class="look-box" data-player="${i}"></div>`;
         form.appendChild(row);
 
@@ -1447,6 +1448,7 @@ async function botRollAndPlay() {
         applyAvatarPhoto(dot, look.photo, look.color, `G${i + 1}`);
 
         const openPicker = () => fileInput.click();
+        row.querySelector('.photo-btn').addEventListener('click', openPicker);
         // la × toglie la foto, il resto del cerchio ne sceglie una
         dot.addEventListener('click', e => {
           if (!e.target.closest('.avatar-del')) return openPicker();
