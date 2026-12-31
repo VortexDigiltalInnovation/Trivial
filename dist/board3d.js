@@ -944,9 +944,76 @@ window.Board3D = (() => {
       }
       mesh(new THREE.TorusGeometry(.07, .018, 12, 32), gold(), 0, .52, .208, g);
       mesh(new THREE.SphereGeometry(.062, 20, 14), dark(), 0, .52, .19, g);
+    },
+
+    // Personaggi cartoon originali costruiti con geometrie Three.js: modelli 3D veri, non immagini piatte.
+    function (g, m) {
+      base(g,m);
+      const purple=mat('#5524a5'), skin=mat('#f3b88a'), white=mat('#f4ead8'), beard=mat('#e8e2d6');
+      mesh(new THREE.SphereGeometry(.22,24,18),skin,0,.68,0,g);
+      mesh(new THREE.ConeGeometry(.34,.48,32),purple,0,.48,0,g).scale.set(1,.72,1);
+      mesh(new THREE.ConeGeometry(.24,.62,32),purple,0,1.02,0,g);
+      mesh(new THREE.TorusGeometry(.24,.045,12,32),gold(),0,.78,0,g);
+      mesh(new THREE.SphereGeometry(.19,24,18),beard,0,.52,.12,g).scale.set(.85,1.2,.7);
+      [-.085,.085].forEach(x=>mesh(new THREE.SphereGeometry(.035,16,12),dark(),x,.7,.19,g));
+      mesh(cyl(.035,.045,.65,16),walnutMat(1),.38,.42,0,g);
+      mesh(new THREE.SphereGeometry(.09,20,16),gold(),.38,.78,0,g);
+    },
+    function (g,m) {
+      base(g,m);
+      const khaki=mat('#9a6933'), skin=mat('#f0b68a'), brown=mat('#4b2d19');
+      mesh(new THREE.SphereGeometry(.22,24,18),skin,0,.72,0,g);
+      mesh(new THREE.CylinderGeometry(.22,.27,.34,24),khaki,0,.42,0,g);
+      mesh(new THREE.CylinderGeometry(.28,.28,.07,32),brown,0,.91,0,g);
+      mesh(new THREE.ConeGeometry(.22,.2,32),khaki,0,1.03,0,g);
+      mesh(new THREE.SphereGeometry(.08,16,12),brown,0,.83,.2,g);
+      [-.08,.08].forEach(x=>mesh(new THREE.SphereGeometry(.03,12,10),dark(),x,.74,.19,g));
+      mesh(new THREE.BoxGeometry(.09,.42,.09),brown,.27,.48,0,g);
+      mesh(new THREE.SphereGeometry(.12,18,14),khaki,.27,.73,0,g);
+    },
+    function (g,m) {
+      base(g,m);
+      const ivory=mat('#e7f2f6',{metalness:.5,roughness:.25}), blue=mat('#12b9ef',{metalness:.3}), black=mat('#10233a');
+      mesh(new THREE.SphereGeometry(.22,24,18),ivory,0,.65,0,g);
+      mesh(new THREE.SphereGeometry(.19,24,18),black,0,.68,.12,g);
+      [-.075,.075].forEach(x=>mesh(new THREE.SphereGeometry(.045,16,12),blue,x,.7,.27,g));
+      mesh(new THREE.CylinderGeometry(.18,.22,.3,24),ivory,0,.38,0,g);
+      [-.27,.27].forEach(x=>{mesh(new THREE.SphereGeometry(.07,16,12),blue,x,.48,0,g);mesh(new THREE.CylinderGeometry(.045,.045,.24,16),ivory,x,.31,0,g);});
+      mesh(new THREE.CylinderGeometry(.045,.045,.24,16),ivory,0,.16,0,g);
+      mesh(new THREE.SphereGeometry(.09,16,12),blue,0,.08,0,g);
+      mesh(new THREE.CylinderGeometry(.018,.018,.2,12),ivory,0,.94,0,g);
+      mesh(new THREE.SphereGeometry(.05,16,12),blue,0,1.06,0,g);
+    },
+    function (g,m) {
+      base(g,m);
+      const orange=mat('#e66a20'), cream=mat('#fff0d6'), darkbrown=mat('#47251a');
+      mesh(new THREE.SphereGeometry(.24,24,18),orange,0,.65,0,g).scale.set(1,.95,.8);
+      mesh(new THREE.SphereGeometry(.16,20,16),cream,0,.57,.15,g);
+      mesh(new THREE.ConeGeometry(.12,.28,24),orange,-.14,.91,0,g);
+      mesh(new THREE.ConeGeometry(.12,.28,24),orange,.14,.91,0,g);
+      mesh(new THREE.SphereGeometry(.12,20,16),cream,0,.65,.19,g);
+      [-.075,.075].forEach(x=>mesh(new THREE.SphereGeometry(.028,12,10),darkbrown,x,.71,.26,g));
+      mesh(new THREE.SphereGeometry(.035,12,10),darkbrown,0,.61,.29,g);
+      const tail=mesh(new THREE.ConeGeometry(.15,.55,24),orange,.27,.35,-.18,g); tail.rotation.z=-1.05;
+      mesh(new THREE.SphereGeometry(.09,16,12),cream,.48,.12,-.32,g);
+    },
+    function (g,m) {
+      base(g,m);
+      const steel=mat('#aebdca',{metalness:.82,roughness:.22}), red=mat('#b92338'), goldm=gold();
+      mesh(new THREE.SphereGeometry(.22,24,18),steel,0,.7,0,g);
+      mesh(new THREE.BoxGeometry(.3,.18,.28),steel,0,.73,0,g);
+      mesh(new THREE.ConeGeometry(.1,.18,24),steel,0,.91,0,g);
+      mesh(new THREE.CylinderGeometry(.2,.25,.34,24),steel,0,.43,0,g);
+      mesh(new THREE.BoxGeometry(.28,.25,.04),red,0,.44,.17,g);
+      mesh(new THREE.SphereGeometry(.045,16,12),goldm,0,.45,.2,g);
+      [-.25,.25].forEach(x=>mesh(new THREE.CylinderGeometry(.055,.055,.28,16),steel,x,.42,0,g));
+      mesh(new THREE.CylinderGeometry(.045,.045,.24,16),steel,0,.17,0,g);
+      mesh(new THREE.BoxGeometry(.08,.3,.06),goldm,.35,.57,0,g);
+      mesh(new THREE.ConeGeometry(.07,.22,16),steel,.35,.83,0,g);
+      mesh(new THREE.BoxGeometry(.22,.06,.06),goldm,.35,.63,0,g);
     }
   ];
-  const NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo'];
+  const NAMES = ['Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere', 'Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo'];
   // anteprima della pedina per la scelta a inizio partita
   let shot; const thumbs = {};
   function thumb(i, color) {
@@ -1047,12 +1114,9 @@ window.Board3D = (() => {
       p.group.scale.setScalar(crowd ? .46 : mates.length > 1 ? .55 : .66);
       const to = new THREE.Vector3(Math.cos(a) * r - Math.sin(a) * side, heights[idx] + .03, Math.sin(a) * r + Math.cos(a) * side);
       p.ring.visible = i === current;
-      const yaw = -a - Math.PI / 2; // orientamento nel verso di marcia
-      if (!p.placed) { p.group.position.copy(to); p.to.copy(to); p.group.rotation.y = yaw; p.toYaw = yaw; p.placed = true; }
-      else if (!to.equals(p.to) || Math.abs(yaw - p.toYaw) > .001) {
-        p.from.copy(p.group.position); p.to.copy(to); p.fromYaw = p.group.rotation.y; p.toYaw = yaw; p.t = 0;
-        p.moveSpin = (Math.random() > .5 ? 1 : -1) * (Math.PI * 2 + Math.PI * .35);
-      }
+      p.group.rotation.y = -a - Math.PI / 2; // rivolto nel verso di marcia
+      if (!p.placed) { p.group.position.copy(to); p.to.copy(to); p.placed = true; }
+      else if (!to.equals(p.to)) { p.from.copy(p.group.position); p.to.copy(to); p.t = 0; }
     });
   }
 
@@ -1186,16 +1250,10 @@ window.Board3D = (() => {
     pawns.forEach((p, i) => {
       // movimento tra caselle
       if (p.t < 1) {
-        p.t = Math.min(1, p.t + dt / 1.22);
-        // easing morbido + salto ad arco; una rotazione durante il tragitto rende
-        // il trasferimento più leggibile senza cambiare la posizione finale.
-        const e = p.t * p.t * (3 - 2 * p.t);
-        p.group.position.lerpVectors(p.from, p.to, e);
-        p.group.position.y += Math.sin(p.t * Math.PI) * .78 + Math.sin(p.t * Math.PI * 3) * .075 * (1 - p.t);
-        p.group.rotation.y = p.fromYaw + (p.toYaw - p.fromYaw) * e + Math.sin(p.t * Math.PI) * p.moveSpin;
-        const squash = 1 + Math.sin(p.t * Math.PI) * .11;
-        p.body.scale.setScalar((p.isAvatar ? 1 : .85) * squash);
-        if (p.t === 1) { p.group.rotation.y = p.toYaw; p.body.scale.setScalar(p.isAvatar ? 1 : .85); wave(p.to, p.color, 2.8); }
+        p.t = Math.min(1, p.t + dt / .24);
+        p.group.position.lerpVectors(p.from, p.to, p.t);
+        p.group.position.y += Math.sin(p.t * Math.PI) * .7;
+        if (p.t === 1) wave(p.to, p.color, 2.4);
       }
       if (reduceMotion || !p.body) return;
       const ph = (p.phase || 0) + now * (p.ring?.visible ? 2.6 : 1.8) + i * 0.9;
