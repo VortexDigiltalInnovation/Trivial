@@ -1053,16 +1053,18 @@ window.Board3D = (() => {
     try {
       if (!shot) {
         const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
-        r.setSize(192, 192); r.outputEncoding = THREE.sRGBEncoding;
+        r.setSize(384, 384); r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); r.outputEncoding = THREE.sRGBEncoding;
         const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 20);
         cam.position.set(1.0, 1.55, 2.55); cam.lookAt(0, .45, 0);
-        const sun = new THREE.DirectionalLight(0xfff1d6, .9); sun.position.set(3, 6, 4);
-        sc.add(new THREE.HemisphereLight(0xfff6e0, 0x2a3d30, .9), sun);
+        const sun = new THREE.DirectionalLight(0xfff1d6, 1.25); sun.position.set(3, 6, 4);
+        const fill = new THREE.DirectionalLight(0x9bcfff, .48); fill.position.set(-4, 2, 2);
+        const rim = new THREE.DirectionalLight(0xffc879, .72); rim.position.set(1, 3, -4);
+        sc.add(new THREE.HemisphereLight(0xfff6e0, 0x2a3d30, 1.0), sun, fill, rim);
         studio(r, sc); shot = { r, sc, cam };
       }
     } catch (e) { shot = null; return ''; }
     const g = new THREE.Group(); shot.sc.add(g);
-    TOKENS[i](g, enamel(color, shot.sc)); shine(g, shot.sc);
+    TOKENS[i](g, enamel(color, shot.sc)); if (i >= 6) fantasyFinish(g, i); shine(g, shot.sc);
     g.rotation.y = -.35;
     shot.r.render(shot.sc, shot.cam); shot.sc.remove(g);
     return thumbs[key] = shot.r.domElement.toDataURL();
@@ -1098,7 +1100,7 @@ window.Board3D = (() => {
     return {
       group, body, ring, portrait, color, photo,
       token: 'avatar', isAvatar: true,
-      from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, placed: false,
+      from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, placed: false, route: [], boardIndex: null,
       fromYaw: 0, toYaw: 0, moveSpin: 0, phase: Math.random() * Math.PI * 2
     };
   }
@@ -1114,31 +1116,51 @@ window.Board3D = (() => {
     const red = mat('#a92d43', { roughness: .34 });
     const bead = (x,y,z,r,m) => mesh(new THREE.SphereGeometry(r,20,16),m,x,y,z,g);
     const torus = (x,y,z,r,t,m) => mesh(new THREE.TorusGeometry(r,t,10,32),m,x,y,z,g);
-    // miniature embellishments deliberately use low polygon counts for mobile GPU.
+    const eye = (x,y,z,r=.035) => {
+      bead(x,y,z,r,ivory); bead(x,y,z + .025,r * .56,dark);
+      bead(x - .008,y + .012,z + .043,r * .19,cyan);
+    };
+    const seam = (x,y,z,w,h,m=gold) => mesh(new THREE.BoxGeometry(w,h,.018),m,x,y,z,g);
+    // Rifinitura dei cinque eroi: dettagli leggibili anche alla scala delle pedine.
+    // Le geometrie restano leggere e non richiedono download di modelli esterni.
     if (index === 6) { // Wizard: embroidered robe, bright eyes, layered beard and staff halo
-      [-.1,.1].forEach(x=>bead(x,.72,.185,.025,ivory));
+      eye(-.075,.79,.19,.031); eye(.075,.79,.19,.031);
+      // baffi, sopracciglia, bottoni e ricamo della veste
+      [-.1,.1].forEach(x=>{bead(x,.68,.2,.045,ivory); seam(x,.51,.19,.035,.09,red);});
       torus(0,.39,.02,.17,.012,gold);
+      torus(0,.29,0,.29,.012,gold);
       [-.14,.14].forEach(x=>bead(x,.48,.19,.018,gold));
       torus(.42,.94,0,.115,.012,cyan);
       bead(0,.57,.19,.025,ivory);
     } else if (index === 7) { // Explorer: belt buckles, cheek highlights, backpack straps and compass
-      [-.075,.075].forEach(x=>bead(x,.74,.19,.022,dark));
+      eye(-.075,.75,.19,.028); eye(.075,.75,.19,.028);
+      // cuciture, tasche, fibbie e placche dello zaino
+      seam(-.105,.48,.2,.026,.23,gold); seam(.105,.48,.2,.026,.23,gold);
+      seam(0,.4,.205,.12,.045,gold);
       torus(0,.34,.19,.055,.012,gold);
       bead(-.18,.36,.23,.025,gold);
       [-.12,.12].forEach(x=>mesh(new THREE.BoxGeometry(.025,.2,.018),gold,x,.52,.185,g));
       bead(0,.58,-.26,.035,red);
     } else if (index === 8) { // Robot: joint rings, chest LEDs, articulated-looking knees
       [-.25,.25].forEach(x=>{torus(x,.63,0,.07,.012,gold);bead(x,.24,.055,.03,cyan);});
-      [-.065,.065].forEach(x=>bead(x,.75,.245,.012,ivory));
+      eye(-.075,.75,.245,.035); eye(.075,.75,.245,.035);
+      [-.13,.13].forEach(x=>{torus(x,.43,.205,.045,.009,blue);bead(x,.43,.225,.012,ivory);});
+      // pannelli e viti sul torso
+      seam(-.105,.48,.205,.025,.12,gold); seam(.105,.48,.205,.025,.12,gold);
       mesh(new THREE.BoxGeometry(.12,.025,.02),gold,0,.52,.2,g);
       bead(0,.52,.22,.022,cyan);
     } else if (index === 9) { // Fox: cheeks, fur tufts, glossy eyes and collar medallion
-      [-.09,.09].forEach(x=>{bead(x,.76,.25,.03,ivory);bead(x,.77,.277,.012,dark);});
+      eye(-.09,.76,.25,.04); eye(.09,.76,.25,.04);
+      // interno delle orecchie e ciuffi scolpiti
+      [-.1,.1].forEach(x=>bead(x,.91,.11,.035,red));
       mesh(new THREE.ConeGeometry(.055,.13,12),ivory,-.1,.59,.22,g).rotation.z=.4;
       mesh(new THREE.ConeGeometry(.055,.13,12),ivory,.1,.59,.22,g).rotation.z=-.4;
       bead(0,.62,.27,.025,dark); torus(0,.63,.035,.16,.018,gold);
     } else if (index === 10) { // Knight: heraldic shoulder plates, crest and embossed shield
       [-.22,.22].forEach(x=>{mesh(new THREE.SphereGeometry(.09,20,16),gold,x,.59,0,g);bead(x,.59,.075,.025,ivory);});
+      // giunture, placche sovrapposte e rivetti dell'armatura
+      [-.12,.12].forEach(x=>{torus(x,.25,.06,.065,.012,gold);bead(x,.25,.12,.018,ivory);});
+      seam(0,.52,.205,.22,.025,ivory);
       mesh(new THREE.BoxGeometry(.06,.16,.03),ivory,-.3,.44,.145,g);
       mesh(new THREE.BoxGeometry(.13,.04,.03),ivory,-.3,.44,.145,g);
       torus(0,.84,0,.2,.014,gold);
@@ -1158,7 +1180,7 @@ window.Board3D = (() => {
     ring.visible = false;
     return {
       group, body, ring, color, photo: null, token: i, isAvatar: false,
-      from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, placed: false,
+      from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, placed: false, route: [], boardIndex: null,
       fromYaw: 0, toYaw: 0, moveSpin: 0, phase: Math.random() * Math.PI * 2
     };
   }
@@ -1189,8 +1211,33 @@ window.Board3D = (() => {
       const to = new THREE.Vector3(Math.cos(a) * r - Math.sin(a) * side, heights[idx] + .03, Math.sin(a) * r + Math.cos(a) * side);
       p.ring.visible = i === current;
       p.group.rotation.y = -a - Math.PI / 2; // rivolto nel verso di marcia
-      if (!p.placed) { p.group.position.copy(to); p.to.copy(to); p.placed = true; }
-      else if (!to.equals(p.to)) { p.from.copy(p.group.position); p.to.copy(to); p.t = 0; }
+      if (!p.placed) {
+        p.group.position.copy(to); p.to.copy(to); p.placed = true; p.boardIndex = idx; p.route = [];
+      } else if (p.boardIndex !== idx) {
+        // La pedina segue ogni casella del percorso, senza saltare in diagonale
+        // direttamente dalla posizione iniziale a quella finale.
+        const count = spaces.length;
+        let step = (idx - p.boardIndex + count) % count;
+        if (step > count / 2) step = -(count - step);
+        const dir = step < 0 ? -1 : 1;
+        for (let n = 1; n <= Math.abs(step); n++) {
+          const kx = (p.boardIndex + dir * n + count) % count;
+          const sp = spaces[kx];
+          const rr = px(711);
+          p.route.push(new THREE.Vector3(Math.cos(sp.angle) * rr, (heights[kx] ?? TOP) + .05, Math.sin(sp.angle) * rr));
+        }
+        p.boardIndex = idx;
+        if (p.route.length) {
+          p.route[p.route.length - 1].copy(to);
+          if (p.t >= 1) {
+            p.from.copy(p.group.position); p.to.copy(p.route.shift()); p.t = 0;
+          }
+        }
+      } else if (p.route?.length && p.t >= 1) {
+        p.from.copy(p.group.position); p.to.copy(p.route.shift()); p.t = 0;
+      } else if (!p.route?.length && !to.equals(p.to) && p.t >= 1) {
+        p.from.copy(p.group.position); p.to.copy(to); p.t = 0;
+      }
     });
   }
 
@@ -1324,10 +1371,16 @@ window.Board3D = (() => {
     pawns.forEach((p, i) => {
       // movimento tra caselle
       if (p.t < 1) {
-        p.t = Math.min(1, p.t + dt / .24);
-        p.group.position.lerpVectors(p.from, p.to, p.t);
-        p.group.position.y += Math.sin(p.t * Math.PI) * .7;
-        if (p.t === 1) wave(p.to, p.color, 2.4);
+        p.t = Math.min(1, p.t + dt / .22);
+        const e = p.t * p.t * (3 - 2 * p.t);
+        p.group.position.lerpVectors(p.from, p.to, e);
+        p.group.position.y += Math.sin(p.t * Math.PI) * .42;
+        if (p.t === 1) {
+          wave(p.to, p.color, 2.4);
+          if (p.route?.length) {
+            p.from.copy(p.group.position); p.to.copy(p.route.shift()); p.t = 0;
+          }
+        }
       }
       if (reduceMotion || !p.body) return;
       const ph = (p.phase || 0) + now * (p.ring?.visible ? 2.6 : 1.8) + i * 0.9;

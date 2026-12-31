@@ -1,5 +1,5 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v15-02-fantasyart';
+const SW_VERSION = 'sophia-v15-04-fantasy-hq-preview';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
@@ -9,8 +9,8 @@ const ASSETS = [
   './icon-512.png',
   './icon-maskable.png',
   './quiz.json',
-  './app.css?v=189',
-  './app.js?v=152',
+  './app.css?v=190',
+  './app.js?v=153',
   './src/constants.js',
   './src/audio/sfx.js',
   './src/game/dice-model/weights.json',
@@ -40,7 +40,7 @@ const ASSETS = [
   './polish.css?v=12',
   './anim3d.css?v=3',
   './gestures.js?v=1',
-  './board3d.js?v=207',
+  './board3d.js?v=208',
   './vendor/three.min.js',
   './wow.js?v=116',
   './wow.css?v=117',
@@ -50,6 +50,7 @@ const ASSETS = [
   './img/board-wow.webp',
   './img/album-cover.webp',
   './cards.css?v=2',
+  './sophia_theme.css?v=2',
   './img/cards/earth-africa-europe.svg',
   './img/cards/compass.svg',
   './img/cards/mountains.svg',

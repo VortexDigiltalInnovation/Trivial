@@ -42,6 +42,7 @@ const FILES = [
   'icon.svg',
   'README.md',
   'cards.css',
+  'sophia_theme.css',
 ];
 
 const DIRS = ['src', 'img', 'vendor', 'packs'];
@@ -79,7 +80,7 @@ for (const dir of DIRS) {
 const swPath = join(dist, 'sw.js');
 if (existsSync(swPath)) {
   let sw = readFileSync(swPath, 'utf8');
-  sw = sw.replace(/sophia-v12-[\w-]+/, 'sophia-v12-23');
+  sw = sw.replace(/sophia-v[\w-]+/, 'sophia-v15-03-fantasy-heroes');
   // ensure packs in ASSETS
   if (!sw.includes('./packs/')) {
     sw = sw.replace(
@@ -88,13 +89,13 @@ if (existsSync(swPath)) {
     );
   }
   writeFileSync(swPath, sw);
-  console.log('  ~ sw.js cache → sophia-v12-23');
+  console.log('  ~ sw.js cache → sophia-v15-03-fantasy-heroes');
 }
 
 // version
 writeFileSync(
   join(dist, 'version.json'),
-  JSON.stringify({ name: 'sophia-quiz', version: '15.2.0' }, null, 2) + '\n'
+  JSON.stringify({ name: 'sophia-quiz', version: JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version }, null, 2) + '\n'
 );
 
 console.log('Done. Serve with: npx serve dist');

@@ -243,3 +243,17 @@ Allineato al design dell’immagine e al pack `sophia_board_assets_3d`:
 - Dadi in legno acero
 - Categorie con colori `painted_tiles`
 - Barra turno stile pergamena/ottone
+
+
+## v15.4.0 — Eroi Fantasy 3D e movimento sul percorso
+
+- Rifinitura delle cinque pedine fantasy (Mago, Esploratrice, Robot, Volpe, Cavaliere): occhi e riflessi, cuciture, placche, fibbie, dettagli metallici e accessori.
+- Movimento delle pedine lungo le caselle intermedie, con animazione morbida e impulso luminoso all'arrivo su ogni casella.
+- Modalità Classica e Fantasy conservate; nessuna dipendenza da modelli esterni.
+- Aggiornati cache PWA e numero versione a 15.4.0.
+
+## v15.4.0 — Fantasy HQ preview + studio lighting
+- Anteprime dei personaggi renderizzate a 384×384 con pixel ratio adattivo fino a 2.
+- La selezione personaggi include ora anche il pass di dettagli Fantasy, coerente con le pedine 3D in partita.
+- Illuminazione studio a tre contributi (key, fill e rim) per migliorare leggibilità di metalli, tessuti e volumi.
+- Cache PWA aggiornata per forzare il caricamento della nuova versione.

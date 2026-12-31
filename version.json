@@ -1,7 +1,7 @@
 {
   "name": "sophia-quiz",
-  "version": "15.2.0",
+  "version": "15.4.0",
   "edition": "dual-classic-fantasy",
-  "update": "fantasy-model-detail-pass",
-  "notes": "Rifinitura dettagli pedine fantasy e build aggiornata"
+  "update": "fantasy-character-hq-preview-pass",
+  "notes": "Anteprime personaggi fantasy ad alta risoluzione, dettagli completi e illuminazione studio migliorata"
 }
