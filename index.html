@@ -108,10 +108,15 @@
   </div>
 
   <div class="shell">
+    <!-- Scena 3D ambient: tabellone vivo dietro i menu (morte del foglio di plastica) -->
+    <div id="ambientBoard" class="ambient-board" aria-hidden="true"></div>
+    <div class="ambient-veil" id="ambientVeil" aria-hidden="true"></div>
+
     <header class="hud">
       <div class="brand">
         <img src="icon-192.png" alt="Logo" />
         <span class="wordmark">SOPHIA</span>
+        <span class="app-version" id="appVersion">v12.79.0</span>
         <span class="offline-pill" id="offlinePill">OFFLINE</span>
       </div>
       <div class="hud-actions">
@@ -133,20 +138,18 @@
         <svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.6 14.4 8l5.9.5-4.5 3.9 1.4 5.7L12 15.5 6.8 18.1l1.4-5.7L3.7 8.5 9.6 8 12 2.6Zm0 3.3-1.3 3-3.3.3 2.5 2.2-.8 3.2L12 13.2l2.9 1.4-.8-3.2 2.5-2.2-3.3-.3-1.3-3ZM6.2 20.2h11.6c.5 0 .9.4.9.9s-.4.9-.9.9H6.2c-.5 0-.9-.4-.9-.9s.4-.9.9-.9Z"/></svg>
         <span class="tab-label">Trofei</span>
       </button>
-      <button type="button" class="tab-btn" id="tabEditor">
-        <svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.4 3.4a1.8 1.8 0 0 1 2.5 0l2.7 2.7c.7.7.7 1.8 0 2.5l-9.4 9.4c-.3.3-.6.5-1 .6l-4.1 1.1a.9.9 0 0 1-1.1-1.1l1.1-4.1c.1-.4.3-.7.6-1l9.4-9.4Zm1.3 1.3-9.3 9.3-.6 2.2 2.2-.6 9.3-9.3-1.6-1.6ZM4.5 19.2h15a.9.9 0 0 1 0 1.8h-15a.9.9 0 0 1 0-1.8Z"/></svg>
-        <span class="tab-label">Editor</span>
-      </button>
       <button type="button" class="tab-btn" id="tabSettings">
         <svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Zm0 1.6a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM12 2.4c.5 0 .9.3 1 .8l.3 1.4a7.4 7.4 0 0 1 1.6.9l1.3-.6c.4-.2.9 0 1.1.4l1.2 2c.2.4.1.9-.3 1.1l-1.2.7c.1.55.1 1.1 0 1.65l1.2.7c.4.2.5.7.3 1.1l-1.2 2c-.2.4-.7.6-1.1.4l-1.3-.6a7.4 7.4 0 0 1-1.6.9l-.3 1.4c-.1.5-.5.8-1 .8h-2.4c-.5 0-.9-.3-1-.8l-.3-1.4a7.4 7.4 0 0 1-1.6-.9l-1.3.6c-.4.2-.9 0-1.1-.4l-1.2-2c-.2-.4-.1-.9.3-1.1l1.2-.7a7.6 7.6 0 0 1 0-1.65l-1.2-.7c-.4-.2-.5-.7-.3-1.1l1.2-2c.2-.4.7-.6 1.1-.4l1.3.6a7.4 7.4 0 0 1 1.6-.9l.3-1.4c.1-.5.5-.8 1-.8H12Z"/></svg>
         <span class="tab-label">Impostazioni</span>
       </button>
     </nav>
 
-    <section id="step1Screen" class="stage">
+    <section id="step1Screen" class="stage lobby-stage">
+      <div class="lobby-glass">
       <div class="step-dots"><span class="step-dot active"></span><span class="step-dot"></span><span class="step-dot"></span></div>
+      <p class="lobby-kicker">Sei al tavolo</p>
       <h1 class="title">Quanti giocatori?</h1>
-      <p class="sub">Power-up · Album olografico · Achievement · Offline</p>
+      <p class="sub">Tabellone 3D · Dadi reali · Album · Offline</p>
       <div class="update-banner" id="updateBanner">
         <span>🔄 Nuova versione disponibile</span>
         <button type="button" class="cta primary" id="applyUpdateBtn" style="flex:none;padding:8px 14px;">Aggiorna ora</button>
@@ -196,20 +199,24 @@
         <div class="history-list" id="historyList"></div>
       </div>
       <button class="cta hidden" id="installBtn" style="width:100%;margin-top:8px;">📲 Installa app</button>
+      </div><!-- /.lobby-glass -->
     </section>
 
-    <section id="step2Screen" class="stage hidden">
+    <section id="step2Screen" class="stage hidden lobby-stage">
+      <div class="lobby-glass">
       <div class="step-dots"><span class="step-dot"></span><span class="step-dot active"></span><span class="step-dot"></span></div>
       <h1 class="title">Chi scende in campo?</h1>
-      <p class="sub">Nome, difficoltà, pedina e colore.</p>
+      <p class="sub">Nome, foto, difficoltà, pedina e colore.</p>
       <div class="players-form" id="playersForm"></div>
       <div class="cta-row">
         <button class="cta" id="backToStep1">Indietro</button>
         <button class="cta primary" id="toStep3Btn">Avanti: Regole</button>
       </div>
+      </div>
     </section>
 
-    <section id="step3Screen" class="stage hidden">
+    <section id="step3Screen" class="stage hidden lobby-stage">
+      <div class="lobby-glass">
       <div class="step-dots"><span class="step-dot"></span><span class="step-dot"></span><span class="step-dot active"></span></div>
       <h1 class="title">Imposta la partita</h1>
       <p class="sub">Modalità, mazzo, timer e nuclei. Power-up con streak ≥ 2.</p>
@@ -258,6 +265,7 @@
         <button class="cta" id="backToStep2">Indietro</button>
         <button class="cta primary" id="launchGameBtn">⚡ INIZIA</button>
       </div>
+      </div><!-- /.lobby-glass -->
     </section>
 
     <section id="wheelScreen" class="stage hidden">
@@ -452,6 +460,9 @@
           <a href="./quiz.json" id="downloadMazzoHome" download="orbita-mazzo-completo.json" style="color:var(--accent2);font-weight:800;text-decoration:underline;">⬇ Scarica mazzo completo (JSON)</a>
         </p>
         <div class="settings-row">
+          <button type="button" class="cta" id="openEditorFromSettings">✏️ Editor domande & pack</button>
+        </div>
+        <div class="settings-row">
           <button type="button" class="cta" id="settingsGuideBtn">❓ Guida e regole</button>
         </div>
       </div>
@@ -462,21 +473,45 @@
     <section id="albumScreen" class="stage hidden">
       <h1 class="title">Album Trading Card</h1>
       <p class="sub">Colleziona carte rispondendo bene · apri le buste per sorprese</p>
-      <div class="album-stats">
-        <span id="albumProgress">Sbloccate: 0 / 120</span>
-        <span class="pack-keys" id="packKeysLabel">Buste: 0</span>
-        <select class="field-select" id="albumFilter" style="width:auto;">
-          <option value="all">Tutte</option>
-          <option value="Geografia">Geografia</option>
-          <option value="Storia">Storia</option>
-          <option value="Scienza">Scienza</option>
-          <option value="Arte">Arte</option>
-          <option value="Sport">Sport</option>
-          <option value="Intrattenimento">Intrattenimento</option>
-        </select>
+
+      <!-- Copertina album -->
+      <div class="album-book" id="albumBook">
+        <div class="album-cover" id="albumCover">
+          <div class="album-cover-inner">
+            <div class="album-cover-logo">SOPHIA</div>
+            <div class="album-cover-title">Trading Card Album</div>
+            <div class="album-cover-progress" id="albumCoverProgress">0 / 0</div>
+            <div class="album-cover-hint">Tocca per aprire</div>
+          </div>
+          <div class="album-cover-shine"></div>
+        </div>
+
+        <div class="album-pages hidden" id="albumPages">
+          <div class="album-stats">
+            <span id="albumProgress">Sbloccate: 0 / 120</span>
+            <span class="pack-keys" id="packKeysLabel">Buste: 0</span>
+            <select class="field-select" id="albumFilter" style="width:auto;">
+              <option value="all">Tutte</option>
+              <option value="Geografia">Geografia</option>
+              <option value="Storia">Storia</option>
+              <option value="Scienza">Scienza</option>
+              <option value="Arte">Arte</option>
+              <option value="Sport">Sport</option>
+              <option value="Intrattenimento">Intrattenimento</option>
+            </select>
+          </div>
+          <button type="button" class="cta primary pack-open-btn" id="openPackBtn">🎁 Apri busta</button>
+          <div class="album-page-nav">
+            <button type="button" class="cta album-nav-btn" id="albumPrevPage" aria-label="Pagina precedente">‹</button>
+            <span id="albumPageLabel" class="album-page-label">Pagina 1</span>
+            <button type="button" class="cta album-nav-btn" id="albumNextPage" aria-label="Pagina successiva">›</button>
+            <button type="button" class="cta album-nav-btn" id="albumBackCover" title="Torna alla copertina">📕</button>
+          </div>
+          <div class="album-spread" id="albumSpread">
+            <div class="album-grid" id="albumGrid"></div>
+          </div>
+        </div>
       </div>
-      <button type="button" class="cta primary pack-open-btn" id="openPackBtn">🎁 Apri busta</button>
-      <div class="album-grid" id="albumGrid"></div>
     </section>
 
     <section id="achScreen" class="stage hidden">
@@ -577,7 +612,7 @@
 
   <script src="vendor/three.min.js" defer></script>
   <script src="wow.js?v=116" defer></script>
-  <script src="board3d.js?v=117" defer></script>
+  <script src="board3d.js?v=179" defer></script>
   <script type="module" src="app.js?v=139"></script>
   <script src="gestures.js?v=1" defer></script>
 </body>

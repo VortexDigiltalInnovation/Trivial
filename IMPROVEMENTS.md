@@ -141,3 +141,45 @@ Collegare `app.js` ai moduli (Fase 1.2) mantenendo 100% di compatibilità funzio
 - Aggiornamenti, cache, installazione PWA, download mazzo, guida
 - Step 3 partita resta su modalità / mazzo / timer / nuclei
 - Voice/Adapt rimossi dalla schermata carta (solo “Leggi”)
+
+## v12.76 — UI densità + navigazione
+
+- Pulsanti "Quanti giocatori?" e modalità più compatti (meno spazio vuoto)
+- Versione app piccola accanto al logo (header)
+- Device pill senza versione ridondante
+- **Editor** rimosso dalla tabbar → accessibile da Impostazioni
+- gestures.js aggiornato (4 tab: Gioca · Album · Trofei · Impostazioni)
+- Swipe orizzontale e back-gesture allineati alla nuova tabbar
+
+## v12.77 — Foto giocatore
+
+- Avatar cliccabile in “Chi scende in campo?”
+- Caricamento foto da galleria o fotocamera (`capture="user"`)
+- Ridimensionamento automatico a 160×160 JPEG
+- Foto mostrata nello strip di gioco e sul podio finale
+- Persistenza in `orbita_looks` (localStorage) e nel salvataggio partita
+- Doppio tap sull’avatar per rimuovere la foto
+
+## v12.78 — Album figurine + dadi realistici + foto tabellone
+
+### Album stile figurine
+- Copertina dedicata con progresso e shine
+- Pagine interne con navigazione (‹ ›) e 12 carte per pagina
+- Carte come tasche/figurine (bordo foil, slot vuoti tratteggiati)
+- Pulsante per tornare alla copertina
+
+### Suono dadi realistico
+- `sfxDice()` riscritto: scossa in mano → cascata impatti legno/plastica → settle
+- `sfxDiceLand()` più solido e con cue leggero sul valore
+
+### Foto nel ranking live
+- Avatar (foto o iniziale colorata) in ogni riga del tabellone live
+
+## v12.79 — Morte del foglio di plastica (Direzione 1)
+
+- Entrata diretta sul tavolo: tabellone 3D ambient a schermo intero dietro i menu
+- Idle animation: rotazione lenta + oscillazione dadi
+- Pannelli lobby a vetro (glass) su step 1/2/3
+- `Board3D.setIdle()` + `Board3D.attachTo()` per passare da ambient a partita
+- Veil leggero per leggibilità dei controlli
+- Copy: «Sei al tavolo»

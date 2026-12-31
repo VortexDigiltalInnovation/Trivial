@@ -56,6 +56,7 @@ export function serializePlayers(players = state.players) {
     diff: p.diff,
     color: p.color,
     token: p.token,
+    photo: p.photo || null,
     score: p.score,
     streak: p.streak,
     earned: [...(p.earned || [])],

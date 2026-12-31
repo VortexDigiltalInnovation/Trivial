@@ -139,30 +139,89 @@ export function sfxSpin() {
   }, 420);
 }
 
-/** Lancio dadi: rattling + impatto */
+/**
+ * Lancio dadi realistico (procedurale):
+ * 1) scossa in mano (rattle plastica)
+ * 2) cascata di impatti legno/plastica
+ * 3) rimbalzi decrescenti fino allo stop
+ */
 export function sfxDice() {
   if (!soundOn) return;
-  for (let i = 0; i < 12; i++) {
-    const f = 110 + Math.random() * 320;
-    setTimeout(() => beep(f, 0.03, 'square', 0.03 + Math.random() * 0.025), i * 48);
-    setTimeout(() => beep(f * 1.35, 0.018, 'triangle', 0.02), i * 48 + 16);
-  }
-  setTimeout(() => noise(0.15, 0.05, 'bandpass', 600, 1.5), 30);
-  setTimeout(() => beep(85, 0.1, 'sine', 0.06), 40);
+  try {
+    const ctx = ensureAudio();
+    const t0 = ctx.currentTime;
+
+    // --- 1. Shake in mano (0–180ms) ---
+    for (let i = 0; i < 7; i++) {
+      const t = t0 + i * 0.022;
+      const f = 280 + Math.random() * 520;
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      const ftr = ctx.createBiquadFilter();
+      o.type = 'square';
+      o.frequency.value = f;
+      ftr.type = 'bandpass';
+      ftr.frequency.value = f * 1.4;
+      ftr.Q.value = 3.5;
+      g.gain.setValueAtTime(0.028 + Math.random() * 0.02, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+      o.connect(ftr); ftr.connect(g); g.connect(dest());
+      o.start(t); o.stop(t + 0.045);
+    }
+    // soft noise bed for the rattle
+    noise(0.16, 0.035, 'highpass', 1800, 0.7);
+
+    // --- 2. Throw + first impacts (180–650ms) ---
+    const impacts = [
+      { at: 0.18, f: 95,  vol: 0.32, noiseF: 700 },
+      { at: 0.28, f: 140, vol: 0.22, noiseF: 900 },
+      { at: 0.36, f: 110, vol: 0.18, noiseF: 650 },
+      { at: 0.44, f: 165, vol: 0.14, noiseF: 1100 },
+      { at: 0.52, f: 125, vol: 0.11, noiseF: 800 },
+      { at: 0.60, f: 150, vol: 0.08, noiseF: 950 },
+    ];
+    impacts.forEach(({ at, f, vol, noiseF }) => {
+      setTimeout(() => {
+        knock(f, vol);
+        noise(0.05, vol * 0.35, 'bandpass', noiseF, 1.8);
+        beep(f * 2.2, 0.035, 'triangle', vol * 0.25);
+      }, at * 1000);
+    });
+
+    // --- 3. Settling wobble (650–950ms) ---
+    setTimeout(() => {
+      knock(100, 0.1);
+      beep(180, 0.08, 'sine', 0.04);
+    }, 680);
+    setTimeout(() => {
+      knock(85, 0.07);
+      noise(0.08, 0.025, 'lowpass', 400, 1);
+    }, 820);
+    setTimeout(() => beep(70, 0.12, 'sine', 0.035), 920);
+
+    haptic(18);
+  } catch (_) {}
 }
 
 export function sfxDiceLand(value = 3) {
   if (!soundOn) return;
-  knock(90, 0.28);
-  setTimeout(() => beep(150, 0.06, 'triangle', 0.08), 35);
-  setTimeout(() => beep(260 + value * 35, 0.09, 'square', 0.05), 80);
-  setTimeout(() => beep(400 + value * 28, 0.12, 'triangle', 0.07), 140);
+  // Final solid plant on the table
+  knock(88, 0.34);
+  setTimeout(() => knock(120, 0.14), 40);
+  setTimeout(() => {
+    noise(0.07, 0.04, 'bandpass', 550, 1.4);
+    beep(145, 0.07, 'triangle', 0.07);
+  }, 55);
+  setTimeout(() => beep(220 + value * 30, 0.1, 'sine', 0.05), 110);
+  // slight pitch cue for the face value
+  setTimeout(() => beep(320 + value * 40, 0.14, 'triangle', 0.055), 170);
   if (value === 6) {
     setTimeout(() => {
-      beep(880, 0.06, 'sine', 0.06);
-      setTimeout(() => beep(1175, 0.1, 'triangle', 0.07), 70);
-    }, 200);
+      beep(880, 0.06, 'sine', 0.055);
+      setTimeout(() => beep(1175, 0.11, 'triangle', 0.06), 65);
+    }, 230);
   }
+  haptic(22);
 }
 
 export function sfxBoardStep(step = 1, last = false) {

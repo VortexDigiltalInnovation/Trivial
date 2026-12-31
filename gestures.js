@@ -2,8 +2,8 @@
 (() => {
   const $ = id => document.getElementById(id);
   const open = el => el && !el.classList.contains('hidden') && el.getClientRects().length > 0;
-  const TABS = ['tabPlay', 'tabAlbum', 'tabAch', 'tabEditor'];
-  const EXTRA = { albumScreen: 1, achScreen: 2, editorScreen: 3 };
+  const TABS = ['tabPlay', 'tabAlbum', 'tabAch', 'tabSettings'];
+  const EXTRA = { albumScreen: 1, achScreen: 2, settingsScreen: 3 };
   const tabIndex = () => { for (const id in EXTRA) if (open($(id))) return EXTRA[id]; return 0; };
   const inGame = () => open($('wheelScreen')) || open($('cardScreen'));
   const go = i => { $(TABS[i]).click(); window.scrollTo(0, 0); navigator.vibrate?.(8); };

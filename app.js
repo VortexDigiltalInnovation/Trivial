@@ -117,17 +117,38 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
       boardPositions = _buildBoardPositions();
     }
 
-    function renderBoardSvg() {
+    function renderBoardSvg(preferredHost) {
       buildBoardPositions();
       const svg = document.getElementById('tpBoardSvg');
-      if (!svg) return;
-      svg.innerHTML = buildBoardSvgHtml(boardPositions);
-      window.Board3D?.build(boardPositions, CATS);
+      if (svg) svg.innerHTML = buildBoardSvgHtml(boardPositions);
+      window.Board3D?.build(boardPositions, CATS, preferredHost || 'tpBoard');
 
       const leg = document.getElementById('tpLegend');
       if (leg) {
         leg.innerHTML = buildLegendHtml(categoryCounts(activePack));
       }
+    }
+
+    /** Lobby: tabellone 3D vivo dietro i menu (direzione 1 del piano esperienza) */
+    function setLobbyAmbient(on) {
+      document.body.classList.toggle('lobby-live', !!on);
+      if (!on) {
+        window.Board3D?.setIdle?.(false);
+        return;
+      }
+      try {
+        if (!boardPositions.length) buildBoardPositions();
+        window.Board3D?.build(boardPositions, CATS, 'ambientBoard');
+        window.Board3D?.attachTo?.('ambientBoard');
+        window.Board3D?.setIdle?.(true);
+        // pedine demo leggera (colori di default) se non in partita
+        if (!players.length) {
+          const demo = PLAYER_COLORS.slice(0, 4).map((color, i) => ({
+            color, token: i, boardPos: (i * 7) % (BOARD_SIZE || 42), earned: new Set(), name: 'P' + (i + 1)
+          }));
+          window.Board3D?.update?.(demo, 0, null);
+        }
+      } catch (_) {}
     }
 
     function boardSpaceToPercent(pos) {
@@ -157,7 +178,12 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
       if (bs) bs.classList.toggle('hidden', !on);
       if (ws) ws.classList.toggle('hidden', !!on);
       if (on) {
-        renderBoardSvg();
+        setLobbyAmbient(false);
+        renderBoardSvg('tpBoard');
+        try {
+          window.Board3D?.attachTo?.('tpBoard');
+          window.Board3D?.setIdle?.(false);
+        } catch (_) {}
         renderBoardTokens();
         const cp = players[currentPlayerIdx];
         setDiceEnabled(!(cp && cp.isBot));
@@ -650,11 +676,67 @@ async function botRollAndPlay() {
     const COLOR_NAMES = ['azzurro', 'rosa', 'giallo', 'verde', 'viola', 'arancione', 'rosso', 'marrone'];
     const TOKEN_NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo'];
     // scelte di ogni posto: restano anche tornando indietro nel menu
-    let looks = PLAYER_COLORS.map((color, i) => ({ color, token: i }));
+    let looks = PLAYER_COLORS.map((color, i) => ({ color, token: i, photo: null }));
     try {
       const saved = JSON.parse(localStorage.getItem('orbita_looks'));
-      if (Array.isArray(saved) && saved.length === looks.length) looks = saved;
+      if (Array.isArray(saved) && saved.length === looks.length) {
+        looks = saved.map((l, i) => ({
+          color: l.color || PLAYER_COLORS[i],
+          token: typeof l.token === 'number' ? l.token : i,
+          photo: typeof l.photo === 'string' ? l.photo : null
+        }));
+      }
     } catch {}
+
+    /** Ridimensiona un'immagine File → dataURL quadrata (max 160px) */
+    function resizePhotoToDataURL(file, max = 160) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const s = Math.min(img.width, img.height);
+            const sx = (img.width - s) / 2, sy = (img.height - s) / 2;
+            const canvas = document.createElement('canvas');
+            canvas.width = max; canvas.height = max;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, sx, sy, s, s, 0, 0, max, max);
+            URL.revokeObjectURL(url);
+            resolve(canvas.toDataURL('image/jpeg', 0.82));
+          } catch (e) { URL.revokeObjectURL(url); reject(e); }
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('img')); };
+        img.src = url;
+      });
+    }
+
+    function applyAvatarPhoto(dot, photo, color, label) {
+      if (!dot) return;
+      if (photo) {
+        dot.style.backgroundImage = `url(${photo})`;
+        dot.style.backgroundColor = color || '#333';
+        dot.classList.add('has-photo');
+        dot.textContent = '';
+        if (!dot.querySelector('.avatar-cam')) {
+          const cam = document.createElement('span');
+          cam.className = 'avatar-cam'; cam.textContent = '📷';
+          dot.appendChild(cam);
+        }
+      } else {
+        dot.style.backgroundImage = '';
+        dot.style.backgroundColor = color || '#333';
+        dot.classList.remove('has-photo');
+        // keep camera overlay if present
+        const cam = dot.querySelector('.avatar-cam');
+        dot.textContent = label || '';
+        if (cam) dot.appendChild(cam);
+        else {
+          const c = document.createElement('span');
+          c.className = 'avatar-cam'; c.textContent = '📷';
+          dot.appendChild(c);
+        }
+      }
+    }
 
     // Se colore o pedina sono già di un altro, i due se li scambiano
     function setLook(i, key, value) {
@@ -677,7 +759,8 @@ async function botRollAndPlay() {
           ).join('')}</div>`;
         box.querySelectorAll('.look-token').forEach(b => b.onclick = () => setLook(i, 'token', Number(b.dataset.token)));
         box.querySelectorAll('.look-color').forEach(b => b.onclick = () => setLook(i, 'color', b.dataset.color));
-        box.parentElement.querySelector('.avatar-dot').style.background = look.color;
+        const dot = box.parentElement.querySelector('.avatar-dot');
+        applyAvatarPhoto(dot, look.photo, look.color, `G${i + 1}`);
       });
     }
 
@@ -1197,21 +1280,43 @@ async function botRollAndPlay() {
         if (!['soundToggle','openSettingsBtn'].includes(b.id)) b.classList.remove('active-tab');
       });
       document.querySelectorAll('.tabbar .tab-btn, .tabbar .icon-btn').forEach(b => b.classList.remove('active-tab'));
-      if (name === 'album') { document.getElementById('tabAlbum').classList.add('active-tab'); renderAlbum(); }
+      if (name === 'album') {
+        document.getElementById('tabAlbum').classList.add('active-tab');
+        // mostra sempre la copertina all'ingresso
+        document.getElementById('albumCover')?.classList.remove('hidden');
+        document.getElementById('albumPages')?.classList.add('hidden');
+        const all = typeof allQuestions === 'function' ? allQuestions() : [];
+        const coverProg = document.getElementById('albumCoverProgress');
+        if (coverProg) coverProg.textContent = `${unlockedAlbum.size} / ${all.length || 0}`;
+      }
       else if (name === 'ach') { document.getElementById('tabAch').classList.add('active-tab'); renderAch(); }
-      else if (name === 'editor') { document.getElementById('tabEditor').classList.add('active-tab'); renderCustomList(); updateStatsRow(); }
+      else if (name === 'editor') { renderCustomList(); updateStatsRow(); }
       else if (name === 'settings') { document.getElementById('tabSettings')?.classList.add('active-tab'); try { syncSettingsUI(); } catch (_) {} }
       else document.getElementById('tabPlay').classList.add('active-tab');
       if (name === 'step1') checkResumeBanner();
+
+      // Direzione 1: tabellone 3D vivo dietro i passi di setup
+      const lobbyScreens = ['step1', 'step2', 'step3'];
+      if (lobbyScreens.includes(name)) {
+        setLobbyAmbient(true);
+      } else {
+        setLobbyAmbient(false);
+        if (name === 'wheel' && gameMode === 'board') {
+          try {
+            window.Board3D?.attachTo?.('tpBoard');
+            window.Board3D?.setIdle?.(false);
+          } catch (_) {}
+        }
+      }
     }
 
     document.getElementById('tabPlay').addEventListener('click', () => show('step1'));
     document.getElementById('tabAlbum').addEventListener('click', () => show('album'));
     document.getElementById('tabAch').addEventListener('click', () => show('ach'));
-    document.getElementById('tabEditor').addEventListener('click', () => show('editor'));
     document.getElementById('tabSettings')?.addEventListener('click', () => show('settings'));
     document.getElementById('openSettingsBtn')?.addEventListener('click', () => show('settings'));
     document.getElementById('openSettingsHint')?.addEventListener('click', () => show('settings'));
+    document.getElementById('openEditorFromSettings')?.addEventListener('click', () => show('editor'));
 
     document.getElementById('resumeBtn').addEventListener('click', () => {
       const data = loadSave(); if (!data) return;
@@ -1247,7 +1352,12 @@ async function botRollAndPlay() {
       if (gameMode === 'bot') playerCount = Math.min(playerCount, 5);
       for (let i = 0; i < playerCount; i++) {
         const row = document.createElement('div'); row.className = 'player-row';
-        row.innerHTML = `<div class="avatar-dot" style="background:${looks[i].color}">G${i+1}</div>
+        const look = looks[i] || { color: PLAYER_COLORS[i], photo: null };
+        row.innerHTML = `
+          <div class="avatar-dot" id="avatar_${i}" role="button" tabindex="0" title="Tocca per aggiungere foto" aria-label="Foto giocatore ${i+1}">
+            <span class="avatar-cam">📷</span>
+          </div>
+          <input type="file" class="avatar-file" id="pphoto_${i}" accept="image/*" capture="user" />
           <input class="p-input" id="pname_${i}" value="Giocatore ${i+1}" maxlength="18" />
           <select class="field-select" id="pdiff_${i}" style="width:auto;">
             <option value="bambini">Bambino</option>
@@ -1259,6 +1369,41 @@ async function botRollAndPlay() {
           <input class="p-input p-team" id="pteam_${i}" placeholder="Squadra: Anna, Luca* (* bambino, + ragazzo)" aria-label="Componenti della squadra ${i+1}" maxlength="60" />
           <div class="look-box" data-player="${i}"></div>`;
         form.appendChild(row);
+
+        const dot = row.querySelector(`#avatar_${i}`);
+        const fileInput = row.querySelector(`#pphoto_${i}`);
+        applyAvatarPhoto(dot, look.photo, look.color, `G${i + 1}`);
+
+        const openPicker = () => fileInput.click();
+        dot.addEventListener('click', openPicker);
+        dot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPicker(); } });
+
+        // long-press / double-tap to clear photo
+        let lastTap = 0;
+        dot.addEventListener('click', () => {
+          const now = Date.now();
+          if (now - lastTap < 350 && looks[i]?.photo) {
+            looks[i].photo = null;
+            try { localStorage.setItem('orbita_looks', JSON.stringify(looks)); } catch {}
+            applyAvatarPhoto(dot, null, looks[i].color, `G${i + 1}`);
+          }
+          lastTap = now;
+        });
+
+        fileInput.addEventListener('change', async () => {
+          const file = fileInput.files && fileInput.files[0];
+          if (!file) return;
+          try {
+            const dataUrl = await resizePhotoToDataURL(file, 160);
+            looks[i].photo = dataUrl;
+            try { localStorage.setItem('orbita_looks', JSON.stringify(looks)); } catch {}
+            applyAvatarPhoto(dot, dataUrl, looks[i].color, `G${i + 1}`);
+            if (typeof showToast === 'function') showToast('Foto giocatore aggiornata');
+          } catch (_) {
+            if (typeof showToast === 'function') showToast('Impossibile caricare la foto');
+          }
+          fileInput.value = '';
+        });
       }
     }
     document.getElementById('toStep2Btn').addEventListener('click', () => {
@@ -1537,7 +1682,9 @@ async function botRollAndPlay() {
         players.push({
           name: (document.getElementById(`pname_${i}`).value || `Giocatore ${i+1}`).trim(),
           diff: document.getElementById(`pdiff_${i}`).value,
-          color: looks[i].color, token: looks[i].token, score: 0, streak: 0, earned: new Set(),
+          color: looks[i].color, token: looks[i].token,
+          photo: looks[i].photo || null,
+          score: 0, streak: 0, earned: new Set(),
           pwr: { f5050: 0, time: 0, skip: 0 }, isBot: false, boardPos: 0
         });
         // squadra: un solo segnalino, i componenti rispondono a turno
@@ -1614,8 +1761,12 @@ async function botRollAndPlay() {
           ? Math.round((p.score / maxScore) * 100)
           : Math.round((progressOf(p) / maxNuclei) * 100);
 
+        const avHtml = p.photo
+          ? `<span class="tb-avatar has-photo" style="background-image:url(${p.photo})"></span>`
+          : `<span class="tb-avatar" style="background:${p.color}">${esc((p.name || '?')[0].toUpperCase())}</span>`;
         row.innerHTML = `
           <div class="tb-rank">${rankLabel}</div>
+          ${avHtml}
           <div class="tb-info">
             <div class="tb-name" style="color:${p.color}">${esc(p.name)}${isActive ? ' · in gioco' : ''}</div>
             <div class="tb-meta">
@@ -1725,9 +1876,13 @@ async function botRollAndPlay() {
         const rankNum = i + 1;
         const crown = rankNum === 1 ? '<div class="podium-crown">👑</div>' : '';
         const letter = (item.p.name || '?')[0].toUpperCase();
+        const photoStyle = item.p.photo
+          ? `background-image:url(${item.p.photo});background-size:cover;background-position:center;`
+          : `background:${item.p.color}`;
+        const photoClass = item.p.photo ? ' has-photo' : '';
         slot.innerHTML = `
           ${crown}
-          <div class="podium-avatar" style="background:${item.p.color}">${letter}</div>
+          <div class="podium-avatar${photoClass}" style="${photoStyle}">${item.p.photo ? '' : letter}</div>
           <div class="podium-name" style="color:${item.p.color}">${esc(item.p.name)}</div>
           <div class="podium-pts">${item.nuclei} nuclei · ${item.score} pt</div>
           <div class="podium-base">${rankNum}</div>
@@ -1759,7 +1914,10 @@ async function botRollAndPlay() {
           chip.className = 'p-chip' + (idx === currentPlayerIdx ? ' active' : '');
           const orbs = CATS.map(c => `<span class="mini-orb ${p.earned.has(c.key)?'on':''}" style="${p.earned.has(c.key)?`background:${c.color};color:${c.color}`:''}"></span>`).join('');
           const botTag = p.isBot ? '<span class="bot-badge">BOT</span>' : '';
-          chip.innerHTML = `<div class="p-chip-top"><span style="color:${p.color}">${esc(p.name)}${botTag}</span><span>${p.score} pt</span></div><div class="p-mini-orbs">${orbs}</div>`;
+          const av = p.photo
+            ? `<span class="p-chip-avatar" style="background-image:url(${p.photo})"></span>`
+            : `<span class="p-chip-avatar" style="background:${p.color}"></span>`;
+          chip.innerHTML = `<div class="p-chip-top"><span style="color:${p.color}">${av}${esc(p.name)}${botTag}</span><span>${p.score} pt</span></div><div class="p-mini-orbs">${orbs}</div>`;
           el.appendChild(chip);
         });
       });
@@ -2621,14 +2779,33 @@ async function botRollAndPlay() {
       g.fillText(line, x, y);
     }
 
+    const ALBUM_PAGE_SIZE = 12;
+    let albumPage = 0;
+
     function renderAlbum() {
       savePackKeys();
-      const grid = document.getElementById('albumGrid'); grid.innerHTML = '';
-      const filter = document.getElementById('albumFilter').value;
+      const grid = document.getElementById('albumGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      const filterEl = document.getElementById('albumFilter');
+      const filter = filterEl ? filterEl.value : 'all';
       const all = allQuestions();
       const filtered = filter === 'all' ? all : all.filter(q => q.categoria === filter);
-      document.getElementById('albumProgress').textContent = `Sbloccate: ${unlockedAlbum.size} / ${all.length}`;
-      filtered.forEach(q => {
+      const progressEl = document.getElementById('albumProgress');
+      if (progressEl) progressEl.textContent = `Sbloccate: ${unlockedAlbum.size} / ${all.length}`;
+      const coverProg = document.getElementById('albumCoverProgress');
+      if (coverProg) coverProg.textContent = `${unlockedAlbum.size} / ${all.length}`;
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / ALBUM_PAGE_SIZE));
+      if (albumPage >= totalPages) albumPage = totalPages - 1;
+      if (albumPage < 0) albumPage = 0;
+      const start = albumPage * ALBUM_PAGE_SIZE;
+      const pageItems = filtered.slice(start, start + ALBUM_PAGE_SIZE);
+
+      const pageLabel = document.getElementById('albumPageLabel');
+      if (pageLabel) pageLabel.textContent = `Pagina ${albumPage + 1} / ${totalPages}`;
+
+      pageItems.forEach(q => {
         const isUnl = unlockedAlbum.has(q.id);
         const ci = CAT_MAP[q.categoria] || CATS[0];
         const card = document.createElement('div');
@@ -2639,11 +2816,26 @@ async function botRollAndPlay() {
           <div style="font-size:0.66rem; color:var(--muted);">${esc(q.id.toUpperCase())}</div>
           ${isUnl ? '<div class="mini-card-actions"><button type="button" data-dl="1">⬇ PNG</button></div>' : ''}
         `;
-        if (isUnl) card.querySelector('[data-dl]').addEventListener('click', (e) => { e.stopPropagation(); downloadCardPng(q); });
+        if (isUnl) card.querySelector('[data-dl]')?.addEventListener('click', (e) => { e.stopPropagation(); downloadCardPng(q); });
         grid.appendChild(card);
       });
     }
-    document.getElementById('albumFilter').addEventListener('change', renderAlbum);
+
+    function openAlbumPages() {
+      document.getElementById('albumCover')?.classList.add('hidden');
+      document.getElementById('albumPages')?.classList.remove('hidden');
+      renderAlbum();
+    }
+    function closeAlbumPages() {
+      document.getElementById('albumPages')?.classList.add('hidden');
+      document.getElementById('albumCover')?.classList.remove('hidden');
+    }
+
+    document.getElementById('albumCover')?.addEventListener('click', openAlbumPages);
+    document.getElementById('albumBackCover')?.addEventListener('click', closeAlbumPages);
+    document.getElementById('albumPrevPage')?.addEventListener('click', () => { albumPage--; renderAlbum(); });
+    document.getElementById('albumNextPage')?.addEventListener('click', () => { albumPage++; renderAlbum(); });
+    document.getElementById('albumFilter')?.addEventListener('change', () => { albumPage = 0; renderAlbum(); });
 
     function renderAch() {
       const grid = document.getElementById('achGrid'); grid.innerHTML = '';
@@ -2950,7 +3142,9 @@ function importQuestions(parsed, mode, packOpts = {}) {
     function startQuick(key) {
       playerCount = 1;
       players = [{
-        name: 'Tu', diff: 'mista', color: PLAYER_COLORS[0],
+        name: 'Tu', diff: 'mista', color: looks[0]?.color || PLAYER_COLORS[0],
+        token: looks[0]?.token ?? 0,
+        photo: looks[0]?.photo || null,
         score: 0, streak: 0, earned: new Set(),
         pwr: { f5050: 0, time: 0, skip: 0 }, isBot: false, boardPos: 0
       }];
@@ -3014,7 +3208,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_VERSION = '12.52.0';
+    const APP_VERSION = '12.79.0';
     const APP_BUILD = 'v' + APP_VERSION;
     function detectDevice() {
       return detectDeviceMod();
@@ -3025,8 +3219,11 @@ function importQuestions(parsed, mode, packOpts = {}) {
       const pill = document.getElementById('devicePill');
       if (pill) {
         const form = d.isPhone ? 'Phone' : d.isTablet ? 'Tablet' : 'Desktop';
-        pill.textContent = d.icon + ' ' + d.label + ' · ' + form + ' · ' + APP_BUILD;
+        // Version is shown near the logo; keep pill short
+        pill.textContent = d.icon + ' ' + d.label + ' · ' + form;
       }
+      const verEl = document.getElementById('appVersion');
+      if (verEl) verEl.textContent = APP_BUILD;
       const ios = document.getElementById('iosHint');
       if (ios) ios.classList.toggle('show', d.isIOS && !d.isStandalone);
       return d;
@@ -3245,7 +3442,8 @@ function importQuestions(parsed, mode, packOpts = {}) {
       window._quickCat = null;
       playerCount = 1;
       players = [{
-        name: 'Daily', diff: 'adulti', color: '#7c3aed', token: 0,
+        name: 'Daily', diff: 'adulti', color: looks[0]?.color || '#7c3aed', token: looks[0]?.token ?? 0,
+        photo: looks[0]?.photo || null,
         score: 0, streak: 0, earned: new Set(), pwr: { f5050: 1, time: 1, skip: 1 },
         isBot: false, catCorrect: 0, boardPos: 0, finalOk: false
       }];
@@ -3623,6 +3821,10 @@ function importQuestions(parsed, mode, packOpts = {}) {
     checkResumeBanner();
     updateAlbumBadge();
     checkAlbumAch();
+    // Avvio: immersione immediata sul tavolo 3D
+    setTimeout(() => {
+      try { setLobbyAmbient(true); } catch (_) {}
+    }, 120);
 
 /* partita a schermo intero: senza barre del telefono; ☰ richiama i menu */
 (() => {

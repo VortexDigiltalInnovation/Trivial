@@ -2,6 +2,7 @@
 window.Board3D = (() => {
   let renderer, scene, camera, pivot, host, statics, failed = false, clock, rolling = null, die = [], wedges = [];
   let spaces = [], last = null, heights = [];
+  let idle = false, idleT = 0;
   const pawns = [], R0 = 4, R1 = 5.6, TAU = Math.PI * 2;
   const GREEN = '#163b2a', CREAM = '#f8f1de', GOLD = '#d9982b', TERRA = '#b44a20';
   const col = c => new THREE.Color(c).convertSRGBToLinear();
@@ -92,9 +93,35 @@ window.Board3D = (() => {
     hint.rotation.x = -Math.PI / 2; hint.position.set(0, .125, 1.75);
   }
 
-  function init() {
-    if (renderer) return true;
-    host = document.getElementById('tpBoard');
+  function resolveHost(preferred) {
+    if (preferred && document.getElementById(preferred)) return document.getElementById(preferred);
+    return document.getElementById('ambientBoard') || document.getElementById('tpBoard');
+  }
+
+  function attachTo(hostId) {
+    const next = resolveHost(hostId);
+    if (!next || !renderer) return false;
+    if (host === next) return true;
+    if (host) host.classList.remove('is-3d');
+    host = next;
+    host.classList.add('is-3d');
+    host.appendChild(renderer.domElement);
+    // force resize on next frame
+    if (renderer.domElement) renderer.domElement.dataset.size = '';
+    return true;
+  }
+
+  function setIdle(on) {
+    idle = !!on;
+    if (idle) idleT = 0;
+  }
+
+  function init(preferredHost) {
+    if (renderer) {
+      if (preferredHost) attachTo(preferredHost);
+      return true;
+    }
+    host = resolveHost(preferredHost);
     if (failed || !host || !window.THREE) return false;
     try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
     catch (e) { failed = true; return false; }
@@ -181,8 +208,9 @@ window.Board3D = (() => {
     return true;
   }
 
-  function build(list, cats) {
-    if (!init()) return false;
+  function build(list, cats, preferredHost) {
+    if (!init(preferredHost)) return false;
+    if (preferredHost) attachTo(preferredHost);
     spaces = list; heights = []; wedges = [];
     if (statics) pivot.remove(statics);
     statics = new THREE.Group(); pivot.add(statics);
@@ -429,6 +457,16 @@ window.Board3D = (() => {
         die.forEach(d => wave(new THREE.Vector3(d.position.x, .02, d.position.z), 0xe8b450, 3));
         const f = rolling.done; rolling = null; f();
       }
+    } else if (idle && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // Scena viva: rotazione lenta + leggera oscillazione dadi
+      idleT += dt;
+      pivot.rotation.y += dt * 0.12;
+      die.forEach((d, i) => {
+        const phase = idleT * 1.4 + i * 1.7;
+        d.position.y = .6 + Math.sin(phase) * 0.04;
+        d.rotation.z = Math.sin(phase * 0.7) * 0.06;
+        d.rotation.x = Math.cos(phase * 0.55) * 0.05;
+      });
     }
     pawns.forEach(p => {
       if (p.t >= 1) return;
@@ -446,5 +484,5 @@ window.Board3D = (() => {
     }
     renderer.render(scene, camera);
   }
-  return { build, update, roll, thumb, names: NAMES };
+  return { build, update, roll, thumb, names: NAMES, setIdle, attachTo };
 })();
