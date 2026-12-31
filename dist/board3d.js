@@ -542,6 +542,7 @@ window.Board3D = (() => {
     tray = null; trayKey = '';
     buildPaintedBoard(list);
     if (worldMode === 'fantasy') buildFantasyWorld();
+    syncWorld();
     if (last) updateTray(last[0], last[1]);
     return true;
   }
@@ -550,9 +551,7 @@ window.Board3D = (() => {
   // misure in pixel sull'originale (raggio esterno 900 px) convertite in unità 3D
   const BOARD_R = 5.8, px = v => v * BOARD_R / 900, TOP = .09;
   let boardTex = null, ringMat = null, glow = null;
-  // anelli e luci animate sopra il disegno: solo in Fantasy, il Classico resta l'immagine dipinta
-  let overlays = [];
-  const syncOverlays = () => overlays.forEach(o => { o.visible = worldMode === 'fantasy'; });
+  let painted = []; // parti del tabellone Classico
   /* Luce disegnata sopra l'immagine: la somma segue i colori del tabellone, quindi ottone e smalti brillano */
   function boardGlow() {
     glow = new THREE.ShaderMaterial({
@@ -610,25 +609,24 @@ window.Board3D = (() => {
         () => requestAnimationFrame(() => requestAnimationFrame(() => dispatchEvent(new Event('sophia:board')))));
       boardTex.encoding = THREE.sRGBEncoding; boardTex.anisotropy = 8; boardTex.userData.keep = true;
     }
-    mesh(cyl(BOARD_R - .02, BOARD_R + .06, .42, 160), walnutMat(2, 0x8a7060), 0, TOP - .225);
+    const rimBase = mesh(cyl(BOARD_R - .02, BOARD_R + .06, .42, 160), walnutMat(2, 0x8a7060), 0, TOP - .225);
     const flatDisc = (material, y) => {
       const m = new THREE.Mesh(new THREE.CircleGeometry(BOARD_R, 160), material);
       m.rotation.x = -Math.PI / 2; m.position.y = y; statics.add(m); return m;
     };
     // colori fedeli all'immagine (luci già dipinte), ombre su un velo separato
-    flatDisc(new THREE.MeshBasicMaterial({ map: boardTex, transparent: true, alphaTest: .5, toneMapped: false }), TOP);
+    const face = flatDisc(new THREE.MeshBasicMaterial({ map: boardTex, transparent: true, alphaTest: .5, toneMapped: false }), TOP);
     flatDisc(new THREE.ShadowMaterial({ opacity: .28, depthWrite: false }), TOP + .002).receiveShadow = true;
-    const light = flatDisc(boardGlow(), TOP + .004); light.renderOrder = 2;
-    overlays = [light];
+    const light = flatDisc(boardGlow(), TOP + .004); light.visible = false;
+    painted = [rimBase, face];
     ringMat = new THREE.MeshBasicMaterial({ color: 0xffd77a, toneMapped: false, transparent: true });
     list.forEach((sp, i) => {
       heights[i] = TOP;
       if (!sp.isHq) return;
       const r = px(711);
       const o = new THREE.Mesh(new THREE.TorusGeometry(px(50), .04, 10, 48), ringMat);
-      o.position.set(Math.cos(sp.angle) * r, TOP + .03, Math.sin(sp.angle) * r); o.rotation.x = Math.PI / 2; statics.add(o); overlays.push(o);
+      o.position.set(Math.cos(sp.angle) * r, TOP + .03, Math.sin(sp.angle) * r); o.rotation.x = Math.PI / 2; statics.add(o); o.visible = false;
     });
-    syncOverlays();
     const hint = decal(1.7, .32, keep('hint', () => tex(512, 96, x => {
       x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '700 58px system-ui, sans-serif';
       x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 8; x.fillStyle = '#f4ecd6'; x.fillText('Tocca i dadi', 256, 48);
@@ -640,71 +638,132 @@ window.Board3D = (() => {
   /* ── Mondo Fantasy: scenografia 3D procedurale, attivabile senza toccare la modalità Classica ── */
   function buildFantasyWorld() {
     if (fantasyWorld) { dispose(fantasyWorld); statics.remove(fantasyWorld); }
-    fantasyWorld = new THREE.Group(); statics.add(fantasyWorld);
-    const add = (g, m, x, y, z) => mesh(g, m, x, y, z, fantasyWorld);
-    const stone = mat('#77736b', { roughness: .92 });
-    const darkStone = mat('#393b43', { roughness: .88 });
-    const leaf = [mat('#244d37'), mat('#356b43'), mat('#527b45')];
-    const crystal = [mat('#36c9d7', { metalness: .28, roughness: .2, emissive: 0x087d91, emissiveIntensity: .65 }), mat('#a66bfa', { metalness: .25, roughness: .2, emissive: 0x4c1688, emissiveIntensity: .6 })];
-    const goldGlow = new THREE.MeshStandardMaterial({ color: 0xf6c75c, emissive: 0x9b5b08, emissiveIntensity: 1.15, metalness: .35, roughness: .28 });
-    // Strada di pietra rialzata: 42 tessere reali, una per ogni posizione del percorso.
-    spaces.forEach((sp, i) => {
-      const a = sp.angle, ri = 4.18, ro = 4.92, half = Math.PI / spaces.length * .82;
-      const shape = new THREE.Shape();
-      shape.absarc(0, 0, ro, -a - half, -a + half, false);
-      shape.absarc(0, 0, ri, -a + half, -a - half, true);
-      const geo = new THREE.ExtrudeGeometry(shape, { depth: .14, bevelEnabled: true, bevelSize: .035, bevelThickness: .035, bevelSegments: 2, curveSegments: 5 });
+    const W = fantasyWorld = new THREE.Group(); statics.add(W);
+    const add = (g, m, x = 0, y = 0, z = 0, p = W) => mesh(g, m, x, y, z, p);
+    const glowM = (c, i = .8) => mat(c, { emissive: col(c), emissiveIntensity: i, roughness: .3 });
+    const ball = (r, m, x, y, z, p, sy = 1) => { const o = add(new THREE.SphereGeometry(r, 16, 12), m, x, y, z, p); o.scale.y = sy; return o; };
+    const cone = (r, h, m, x, y, z, n = 10, p) => add(new THREE.ConeGeometry(r, h, n), m, x, y, z, p);
+    const rod = (a, b, h, m, x, y, z, n = 10, p) => add(cyl(a, b, h, n), m, x, y, z, p);
+    const box = (w, h, d, m, x, y, z, p) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z, p);
+    const flatRing = (ri, ro, m, y) => { const o = add(new THREE.RingGeometry(ri, ro, 96), m, 0, y, 0); o.rotation.x = -Math.PI / 2; o.castShadow = false; return o; };
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+    const grass = mat('#4f7f35', { roughness: .95 }), moss = mat('#2f5c31', { roughness: .95 }), earth = mat('#4a3527', { roughness: 1 });
+    const stone = mat('#8b877c', { roughness: .9 }), dark = mat('#3c4049', { roughness: .85 }), bark = mat('#5b3a26', { roughness: .9 });
+    const sand = mat('#c8ab74', { roughness: .95 }), roof = mat('#7a2f3a'), water = mat('#1f9fb0', { roughness: .12, metalness: .4, emissive: col('#0b5560'), emissiveIntensity: .5 });
+    const cyan = glowM('#6ef2ff'), pink = glowM('#e58bff'), lamp = glowM('#ffd36a');
+    const leaves = ['#2f6b3a', '#4c8a3c', '#a63d35', '#c9772c', '#2b8577'].map(c => mat(c, { roughness: .85 }));
+
+    // isola fluttuante con zolle, roccia e cascate
+    box(15, .5, 15, grass, 0, TOP - .26, 0);
+    box(14.6, .8, 14.6, earth, 0, TOP - .9, 0);
+    cone(9.6, 3.2, dark, 0, TOP - 2.9, 0, 4).rotation.set(Math.PI, Math.PI / 4, 0);
+    for (let k = 0; k < 70; k++) ball(.15 + rnd() * .3, rnd() > .5 ? moss : grass, -7 + rnd() * 14, TOP - .06, -7 + rnd() * 14, W, .3).visible = true;
+    W.children.slice(-70).forEach(o => { if (Math.hypot(o.position.x, o.position.z) < 5.4) W.remove(o); });
+    [[-7.55, 2.5, 0], [7.55, -1.5, 0], [-2.5, 7.55, 1], [3.8, 7.55, 1]].forEach(([x, z, front]) =>
+      box(front ? .9 : .12, 2.6, front ? .12 : .9, water, x, TOP - 1.35, z));
+
+    // radura, sentiero di terra e laghetto centrale
+    flatRing(3.9, 5.25, sand, TOP + .006);
+    flatRing(2.85, 3.1, stone, TOP + .008);
+    flatRing(0, 2.85, mat('#235f5a', { roughness: .25, metalness: .3 }), TOP + .007);
+    [1.1, 1.9, 2.5].forEach(r => flatRing(r, r + .025, cyan, TOP + .01));
+    for (let k = 0; k < 14; k++) {
+      const a = k / 14 * TAU, x = Math.cos(a) * 2.55, z = Math.sin(a) * 2.55;
+      rod(.17, .17, .02, leaves[1], x, TOP + .02, z); if (k % 3 === 0) ball(.07, pink, x, TOP + .07, z);
+    }
+
+    // percorso: una lastra di pietra per casella, con colore e simbolo
+    const sign = { wild: '?', trap: '!', boost: '»', rollagain: '⚄', split: '⇄' };
+    spaces.forEach(sp => {
+      const a = sp.angle, half = Math.PI / spaces.length * .86, s = new THREE.Shape();
+      s.absarc(0, 0, 5.08, -a - half, -a + half, false);
+      s.absarc(0, 0, 4.08, -a + half, -a - half, true);
+      const geo = new THREE.ExtrudeGeometry(s, { depth: .13, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 2 });
       geo.rotateX(-Math.PI / 2);
-      const palette = PAINT[sp.catKey] || '#b69b6b';
-      const base = mat(sp.kind === 'hq' ? '#d5ad4d' : palette, { roughness: .48, metalness: sp.kind === 'hq' ? .5 : .12, emissive: sp.kind === 'hq' ? 0x5d3b08 : 0x000000, emissiveIntensity: .28 });
-      const tileMesh = new THREE.Mesh(geo, [base, darkStone]);
-      tileMesh.position.y = TOP + .018; tileMesh.castShadow = tileMesh.receiveShadow = true; fantasyWorld.add(tileMesh);
-      if (sp.kind === 'hq' || ['trap','boost','wild','rollagain','split'].includes(sp.kind)) {
-        const mark = new THREE.Mesh(new THREE.TorusGeometry(.105, .018, 8, 24), sp.kind === 'hq' ? goldGlow : crystal[sp.kind === 'trap' ? 1 : 0]);
-        mark.rotation.x = Math.PI / 2; mark.position.set(Math.cos(a) * 4.55, TOP + .205, Math.sin(a) * 4.55); fantasyWorld.add(mark);
-      }
+      const top = mat(sp.isHq ? '#e0b64c' : (sign[sp.kind] ? '#d9ccaa' : PAINT[sp.catKey] || '#b69b6b'), { roughness: .55 });
+      add(geo, [top, dark], 0, TOP + .01, 0);
+      const label = sign[sp.kind] || String(sp.catKey || '').charAt(0).toUpperCase();
+      const icon = decal(.44, .44, keep('fw' + label, () => tex(128, 128, x => {
+        x.fillStyle = '#f7edd2'; x.beginPath(); x.arc(64, 64, 58, 0, TAU); x.fill();
+        x.fillStyle = '#3a2a18'; x.font = '700 78px Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(label, 64, 68);
+      })), W);
+      icon.rotation.set(-Math.PI / 2, 0, Math.PI / 2 - a);
+      icon.position.set(Math.cos(a) * 4.58, TOP + .176, Math.sin(a) * 4.58);
+      if (sp.isHq) { const x = Math.cos(a) * 5.45, z = Math.sin(a) * 5.45; box(.26, .7, .26, stone, x, TOP + .35, z); add(new THREE.OctahedronGeometry(.19), lamp, x, TOP + .95, z); }
     });
-    // Fiume luminoso sul fondale, con un ponte ad arco.
-    const riverPts = [new THREE.Vector3(-7.4,.02,-2.8),new THREE.Vector3(-6.5,.02,-1.7),new THREE.Vector3(-6.8,.02,.1),new THREE.Vector3(-5.9,.02,1.8),new THREE.Vector3(-6.2,.02,3.3),new THREE.Vector3(-5.2,.02,4.7)];
-    const river = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(riverPts), 90, .22, 12, false), mat('#168b9a',{roughness:.22,metalness:.28,emissive:0x07505e,emissiveIntensity:.55}));
-    fantasyWorld.add(river);
-    const bridgeCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(-6.8,.12,.1),new THREE.Vector3(-6.5,.42,.1),new THREE.Vector3(-6.2,.48,.1),new THREE.Vector3(-5.9,.12,.1)]);
-    const bridge = new THREE.Mesh(new THREE.TubeGeometry(bridgeCurve, 24, .12, 8, false), walnutMat(.3)); fantasyWorld.add(bridge);
-    // Torre/castello sul lato posteriore del mondo.
-    const tower = (x,z,h) => {
-      add(new THREE.CylinderGeometry(.48,.62,h,8), stone, x, TOP + h/2, z);
-      add(new THREE.ConeGeometry(.58,.9,8), darkStone, x, TOP + h + .42, z);
-      for(let k=0;k<8;k++){const a=k*Math.PI/4;add(new THREE.BoxGeometry(.16,.3,.16),stone,x+Math.cos(a)*.48,TOP+h+.1,z+Math.sin(a)*.48);}
-      add(new THREE.BoxGeometry(.12,.34,.025),goldGlow,x,TOP+h*.55,z-.49);
+
+    // castello sullo sfondo
+    const turret = (x, z, h, r) => { rod(r, r * 1.15, h, stone, x, TOP + h / 2, z, 12); cone(r * 1.35, h * .55, roof, x, TOP + h * 1.27, z, 12); box(r * .5, r, .05, lamp, x, TOP + h * .7, z + r * 1.05); };
+    cone(2.4, .8, dark, 0, TOP + .4, -6.9, 9).scale.z = .5;
+    box(2.2, 1.5, .8, stone, 0, TOP + 1.2, -6.9);
+    turret(0, -7.1, 3.6, .42); turret(-1.25, -6.8, 2.5, .34); turret(1.25, -6.8, 2.5, .34); turret(-.55, -6.5, 2, .2); turret(.55, -6.5, 2, .2);
+    box(.55, .7, .06, bark, 0, TOP + .8, -6.47);
+
+    // fiume con barca e ponte ad arco
+    const river = new THREE.CatmullRomCurve3([[-7.4, -3.4], [-6.3, -1.6], [-6.7, .4], [-5.8, 2.6], [-6.4, 4.6], [-5.2, 7.4]].map(q => new THREE.Vector3(q[0], TOP - .03, q[1])));
+    add(new THREE.TubeGeometry(river, 80, .42, 10), water).castShadow = false;
+    for (let k = -4; k <= 4; k++) box(.17, .08, .7, bark, -6.55 + k * .18, TOP + .62 - k * k * .03, .4);
+    box(.7, .18, .34, bark, -6.1, TOP + .46, 3.4).rotation.y = 1.1;
+
+    // alberi con occhi luminosi
+    const tree = (x, z, s, leaf, eyes) => {
+      const g = new THREE.Group(); g.position.set(x, TOP, z); g.scale.setScalar(s); W.add(g);
+      rod(.14, .27, 1.1, bark, 0, .55, 0, 8, g);
+      [0, 1, 2, 3].forEach(k => cone(.1, .5, bark, Math.cos(k * 1.57) * .25, .12, Math.sin(k * 1.57) * .25, 6, g).rotation.set(Math.sin(k * 1.57) * 1.2, 0, -Math.cos(k * 1.57) * 1.2));
+      [[0, 1.55, 0, .55], [-.4, 1.3, .1, .36], [.42, 1.35, -.05, .38], [.05, 1.95, 0, .34]].forEach(q => ball(q[3], leaves[leaf], q[0], q[1], q[2], g));
+      if (eyes) { [-.08, .08].forEach(e => ball(.045, glowM('#b9ff74'), e, .72, .2, g)); }
     };
-    tower(.1,-7.2,2.4); tower(-1.05,-7.05,1.45); tower(1.15,-7.05,1.65);
-    add(new THREE.BoxGeometry(2.15,1.15,.62), darkStone, .05, TOP+.58, -7.15);
-    // Foresta: tronchi, chiome stratificate e piccoli funghi luminosi.
-    const tree = (x,z,scale=1) => {
-      add(new THREE.CylinderGeometry(.09*scale,.16*scale,.9*scale,7),walnutMat(.5),x,TOP+.45*scale,z);
-      for(let k=0;k<3;k++) add(new THREE.ConeGeometry((.62-k*.12)*scale,.9*scale,7),leaf[(k+Math.round(x+z)+3)%3],x,TOP+(.9+k*.42)*scale,z);
-      add(new THREE.SphereGeometry(.055*scale,10,8),goldGlow,x+.18*scale,TOP+1.25*scale,z-.08*scale);
+    [[-6.3, -5.9, 1.25, 2, 1], [-4.4, -6.7, 1, 4, 1], [-2.8, -7, .85, 0, 0], [3, -6.9, 1.05, 3, 1], [4.8, -6.3, .9, 1, 0], [6.6, -5.4, 1.3, 3, 1],
+     [-7, -1.9, .8, 0, 1], [6.9, -2.4, .9, 4, 0], [7, 2.2, 1, 1, 1], [-6.9, 5.9, .9, 1, 1], [5.9, 5.9, 1, 0, 1]].forEach(q => tree(...q));
+    // pineta lontana
+    for (let k = 0; k < 16; k++) { const x = -7.2 + k * .96, h = .7 + rnd() * .9; if (Math.abs(x) > 2) cone(.3, h, leaves[0], x, TOP + h / 2, -7.3, 7); }
+
+    // funghi, cristalli, colonne runiche e portale
+    const shroom = (x, z, s) => {
+      rod(.13 * s, .18 * s, .55 * s, mat('#f3e6cf'), x, TOP + .27 * s, z);
+      add(new THREE.SphereGeometry(.45 * s, 20, 12, 0, TAU, 0, Math.PI / 2), mat('#d0362f'), x, TOP + .5 * s, z);
+      [[0, .93, 0], [.25, .84, .18], [-.27, .8, .15], [.05, .78, -.33], [-.08, .72, .4]].forEach(q => ball(.065 * s, mat('#fff3dc'), x + q[0] * s, TOP + q[1] * s, z + q[2] * s));
     };
-    [[-7.5,-5.5],[6.8,-5.5],[7.2,-2.9],[7.3,1.9],[6.5,4.8],[-7.4,5.6],[-5.7,-6.2],[4.9,-6.4]].forEach((q,i)=>tree(q[0],q[1],i%3===0?1.15:.82));
-    // Cristalli e portali ai margini del percorso.
-    [[-5.8,-4.6],[5.8,-4.3],[7.1,.2],[-7.2,3.6],[5.6,5.8]].forEach((q,i)=>{
-      for(let k=0;k<3;k++){const h=.45+(k===1?.65:.22);const gem=add(new THREE.OctahedronGeometry(.22+(k===1?.1:0),0),crystal[i%2],q[0]+(k-1)*.28,TOP+h/2,q[1]+(k%2)*.12);gem.scale.y=1.8;}
+    [[5.6, 3.6, 1.1], [6.25, 4.1, .7], [-4.2, 6.4, .9], [-5.6, -3.9, .7]].forEach(q => shroom(...q));
+    [[-5.4, -4.9, cyan], [5.5, -4.4, pink], [6.8, .3, cyan], [1.2, 6.6, pink], [-6.9, 4.1, cyan]].forEach(([x, z, m]) =>
+      [-1, 0, 1].forEach(k => { const o = add(new THREE.OctahedronGeometry(k ? .16 : .26), m, x + k * .26, TOP + (k ? .25 : .45), z); o.scale.y = 1.8; o.rotation.z = -k * .3; }));
+    [[-5.9, -2.9], [5.9, -2.9], [-3.2, 6.2], [3.2, 6.2]].forEach(([x, z], i) => {
+      const h = z > 0 ? .8 : 1.7;
+      box(.42, h, .42, stone, x, TOP + h / 2, z); box(.56, .16, .56, dark, x, TOP + h, z);
+      add(new THREE.OctahedronGeometry(.15), i % 2 ? pink : cyan, x, TOP + h + .45, z);
     });
-    [[-5.7,1.9],[5.9,2.8]].forEach((q,i)=>{
-      const portal = new THREE.Mesh(new THREE.TorusGeometry(.58,.075,12,48),crystal[i]);
-      portal.position.set(q[0],TOP+.85,q[1]); portal.rotation.y=.35; fantasyWorld.add(portal);
-      const core = new THREE.Mesh(new THREE.CircleGeometry(.49,40),new THREE.MeshBasicMaterial({color:i?0x9b66ff:0x29cbd5,transparent:true,opacity:.22,side:THREE.DoubleSide}));
-      core.position.set(q[0],TOP+.85,q[1]); core.rotation.y=.35; fantasyWorld.add(core);
+    add(new THREE.TorusGeometry(.62, .13, 10, 32), stone, 6.3, TOP + .85, -.9).rotation.y = -.8;
+    add(new THREE.CircleGeometry(.5, 32), cyan, 6.3, TOP + .85, -.9).rotation.y = -.8;
+
+    // farfalle, fiori e lucciole
+    [[-5.5, 1.4, 1.4], [5.3, 1.8, 1.7], [2.9, -5.9, 2.2]].forEach(([x, z, y]) => {
+      [-1, 1].forEach(k => { const w = ball(.22, cyan, x + k * .2, y, z, W, .12); w.rotation.z = k * .55; });
+      rod(.03, .03, .3, dark, x, y, z, 6).rotation.x = Math.PI / 2;
     });
+    for (let k = 0; k < 90; k++) {
+      const a = rnd() * TAU, r = 5.6 + rnd() * 1.8;
+      ball(k % 4 ? .05 : .025, [pink, lamp, mat('#ffffff'), mat('#8f7bea')][k % 4], Math.cos(a) * r, TOP + (k % 4 ? .04 : .6 + rnd()), Math.sin(a) * r);
+    }
   }
+
+  // nel mondo Fantasy il disco dipinto sparisce e le pedine salgono sulle lastre
+  function syncWorld() {
+    const fantasy = worldMode === 'fantasy';
+    painted.forEach(o => { o.visible = !fantasy; });
+    spaces.forEach((_, i) => { heights[i] = fantasy ? TOP + .17 : TOP; });
+  }
+
   function setWorldMode(mode) {
     const next = mode === 'fantasy' ? 'fantasy' : 'classic';
     if (next === worldMode) return;
     worldMode = next;
-    syncOverlays();
     if (!statics) return;
     if (fantasyWorld) { dispose(fantasyWorld); statics.remove(fantasyWorld); fantasyWorld = null; }
     if (worldMode === 'fantasy') buildFantasyWorld();
+    syncWorld();
+    pawns.forEach(p => { p.placed = false; });
+    if (last) update(...last);
   }
 
   // fino a 4 giocatori si usano le targhette dipinte (basso, alto, sinistra, destra)
