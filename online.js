@@ -65,19 +65,6 @@
     }
   }
 
-  /* ---------- suoni per gli ospiti, ricavati da cosa cambia nella vista ---------- */
-  function hear(a, b) {
-    const s = window.SophiaSfx;
-    if (!s || !a || !b) return;
-    try {
-      if (b.screen === 'end') { if (a.screen !== 'end') s.sfxWin(); return; }
-      if (b.dice && b.dice !== a.dice) s.sfxDice();
-      if (b.players?.some((p, i) => a.players?.[i] && p.pos !== a.players[i].pos)) s.sfxBoardStep(1, true);
-      if (b.screen === 'card' && a.screen !== 'card') s.sfxCardReveal();
-      if (b.card?.feedback && !a.card?.feedback) (b.card.options.some((o) => o.ko) ? s.sfxWrong : s.sfxCorrect)();
-    } catch (e) { console.warn('[suoni]', e); }
-  }
-
   /* ---------- avvisi ---------- */
   const toasts = document.createElement('div');
   toasts.className = 'ol-toasts';
@@ -145,7 +132,7 @@
     ws = sock;
     sock.onopen = () => {
       if (sock !== ws) return;
-      connected = true; lastSent = ''; tries = 0; lastPong = Date.now(); busy = 0;
+      connected = true; lastSent = ''; window.SophiaMirror.resend(); tries = 0; lastPong = Date.now(); busy = 0;
       voice?.announce();
       send({ t: 'photo', data: load('sophia_online_photo', '') });
       clearInterval(ping);
@@ -162,13 +149,20 @@
       let m;
       try { m = JSON.parse(e.data); } catch (_) { return; }
       if (m.t === 'error') { const msg = m.error; leave(false); lobbyOpen = true; render(msg); return; }
-      if (m.t === 'roster') { roster = m.players; hostOnline = m.hostOnline; hostInfo = m.host || null; lastSent = ''; announce(); voice?.sync(everyone()); render(); }
+      if (m.t === 'roster') { roster = m.players; hostOnline = m.hostOnline; hostInfo = m.host || null; lastSent = ''; window.SophiaMirror.resend(); announce(); voice?.sync(everyone()); render(); }
       if (m.t === 'react' && REACTIONS[m.i]) { const img = new Image(28, 28); img.src = `img/react/${REACTIONS[m.i]}.svg`; img.alt = 'reazione'; addLine(m.from, img); }
       if (m.t === 'chat') addLine(m.from, String(m.text));
       if (m.t === 'photos') { photos = m.photos || {}; voice?.paint(); render(); }
       if (m.t === 'ice') voice?.setServers(m.iceServers);
       if (m.t === 'rtc') voice?.signal(m.from, m.data);
-      if (m.t === 'view' && role === 'guest') { hear(view, m.view); view = m.view; busy = 0; render(); }
+      if (m.t === 'view' && role === 'guest') {
+        if (m.view.assets) { window.SophiaMirror.keep(m.view.assets); return mirror(); }
+        const was = playing(); view = m.view; busy = 0;
+        if (!was && playing()) lobbyOpen = false;
+        if (!playing()) lobbyOpen = true;
+        mirror(); render();
+      }
+      if (!hostOnline && m.t === 'roster' && playing()) toast('Chi ospita è scollegato: aspettiamo');
       if (m.t === 'act' && role === 'host') act(m.pid, m.act || {});
     };
     sock.onclose = (e) => {
@@ -207,7 +201,7 @@
     known = null; hostWas = null; tries = 0; busy = 0;
     voice = window.SophiaVoice?.create({
       send, people: everyone, picture,
-      room: () => (role === 'host' && !lobbyOpen ? code : ''),
+      room: () => ((role === 'host' || playing()) && !lobbyOpen ? code : ''),
       openRoom: () => { lobbyOpen = true; render(); },
     }) || null;
     if (role === 'host') {
@@ -226,6 +220,7 @@
     chat.querySelector('.ol-log').textContent = ''; chat.remove(); emoji(false);
     voice?.destroy(); voice = null; hostInfo = null; wasMine = false;
     if (role === 'host') window.SophiaGame?.setLooks(null);
+    window.SophiaMirror.stop();
     role = null; connected = false; known = null; hostWas = null; clearTimeout(probe); view = null; roster = []; seats = []; lobbyOpen = false;
     clearTimeout(retry); clearInterval(ping); clearInterval(loop);
     ws?.close(); ws = null;
@@ -235,70 +230,17 @@
     render();
   }
 
-  /* ---------- host: vista da mandare ---------- */
   const shown = (el) => !!el && !el.classList.contains('hidden');
   const txt = (id) => $(id)?.textContent.trim() || '';
-
-  function snapshot() {
-    const s = window.SophiaGame?.state();
-    if (!s) return null;
-    const v = { inMatch: s.inMatch, turn: s.turn, players: s.players, ring: s.ring, screen: 'lobby' };
-    if (shown($('endScreen'))) {
-      v.screen = 'end';
-      v.title = txt('endTitle');
-      return v;
-    }
-    if (!s.inMatch) return v;
-    v.seats = seats.map((p) => roster.find((r) => r.pid === p)?.id || 0);
-    const finale = $('finaleOverlay'), hq = $('hqOverlay'), bet = $('betOverlay');
-    const panel = finale || hq || (shown(bet) ? bet : null);
-    if (shown($('cardScreen'))) {
-      v.screen = 'card';
-      const card = $('tradingCard');
-      v.card = {
-        cat: txt('tcCat'), question: txt('tcQuestion'), feedback: txt('feedbackBar').replace(/\\n/g, '\n'),
-        time: Math.ceil(window.SophiaGame.timeLeft()),
-        options: [...document.querySelectorAll('#tcOptions .tc-opt')].map((b) => ({
-          text: b.lastElementChild?.textContent || b.textContent,
-          ok: b.classList.contains('correct'), ko: b.classList.contains('wrong'),
-          off: b.disabled, hidden: b.classList.contains('hidden-opt'),
-        })),
-        next: shown($('nextTurnBtn')),
-        back: card.classList.contains('is-flipped') ? { answer: txt('tcBackAnswer'), explain: txt('tcBackExplain') } : null,
-        powers: [['pwr5050', '50 e 50'], ['pwrTime', '10 secondi in più'], ['pwrSkip', 'Salta la carta']]
-          .filter(([id]) => $(id) && !$(id).disabled).map(([id, label]) => ({ id, label })),
-      };
-    } else if (shown($('wheelScreen'))) {
-      v.screen = 'board';
-      v.canRoll = !!$('rollDiceBtn') && !$('rollDiceBtn').disabled;
-      v.move = txt('boardMoveMsg');
-      v.dice = $('diceTotal')?.hidden ? '' : txt('diceTotal');
-    }
-    if (panel) {
-      const p = {
-        title: panel.querySelector('h3')?.textContent || '',
-        sub: panel.querySelector('.bet-sub')?.innerText || '',
-      };
-      if (panel.querySelector('.pick-btn')) p.picks = [...panel.querySelectorAll('.pick-btn')].map((b) => ({ cat: b.dataset.cat, color: b.style.background }));
-      else if (panel.querySelector('.bet-btn')) {
-        p.bets = {};
-        panel.querySelectorAll('.bet-btn').forEach((b) => {
-          p.bets[b.dataset.idx] = p.bets[b.dataset.idx] || '';
-          if (b.classList.contains('selected')) p.bets[b.dataset.idx] = b.dataset.choice;
-        });
-      } else p.buttons = [...panel.querySelectorAll('button')].map((b) => b.textContent.trim());
-      v.panel = p;
-    }
-    return v;
-  }
 
   function publish() {
     if (role !== 'host') return;
     dock();
-    const v = snapshot();
+    const v = window.SophiaMirror.snapshot((assets) => send({ t: 'view', view: assets }));
     if (!v) return;
+    if (v.inMatch) v.seats = seats.map((p) => roster.find((r) => r.pid === p)?.id || 0);
     // se tocca a un ospite collegato, l'host non può giocare al suo posto
-    const remote = v.inMatch && roster.some((r) => r.online && r.pid === seats[v.turn]);
+    const remote = v.inMatch && v.screen !== 'end' && roster.some((r) => r.online && r.pid === seats[v.turn]);
     document.body.classList.toggle('ol-remote-turn', remote);
     const json = JSON.stringify(v);
     if (json !== lastSent && connected) { lastSent = json; send({ t: 'view', view: v }); }
@@ -311,7 +253,9 @@
     if (!s || !s.inMatch || me < 0) return;
     const bet = $('betOverlay');
     // chiunque al tavolo può far proseguire dopo la risposta
-    if (a.kind === 'continue') {
+    if (a.kind === 'spin') {
+      if (me === s.turn && shown($('wheelScreen'))) $('spinBtn').click();
+    } else if (a.kind === 'continue') {
       if (shown($('cardScreen')) && a.question === txt('tcQuestion')) (shown($('nextTurnBtn')) ? $('nextTurnBtn') : $('tradingCard')).click();
     } else if (a.kind === 'bet') {
       if (shown(bet) && me !== s.turn) bet.querySelector(`.bet-btn[data-idx="${me}"][data-choice="${a.choice === 'wrong' ? 'wrong' : 'correct'}"]`)?.click();
@@ -399,82 +343,47 @@
     }
     return `<h2>Stanza <b class="ol-code">${code}</b></h2>${status}
       ${error ? `<p class="ol-error">${esc(error)}</p>` : ''}
-      <p class="ol-sub">Sei dentro. Aspetta che chi ha creato la stanza avvii la partita.</p>
+      <p class="ol-sub">${playing() ? 'La partita è in corso.' : 'Sei dentro. Aspetta che chi ha creato la stanza avvii la partita.'}</p>
+      ${playing() ? button('close', 'Torna al tabellone', '', 'primary') : ''}
       <ul class="ol-list">${hostInfo ? `<li>${face(hostInfo)}<b>${esc(hostInfo.name)}</b><span>ospita</span></li>` : ''}${list}</ul>
-      ${pickerHtml()}${button('leave', 'Esci dalla stanza')}`;
+      ${playing() ? '' : pickerHtml()}${button('leave', 'Esci dalla stanza')}`;
   }
 
-
-  function guestHtml() {
-    const v = view;
-    const my = v.seats ? mySeat(v) : -1;
-    const mine = my >= 0 && my === v.turn;
-    const turnName = v.players[v.turn]?.name || '';
-    const scores = v.players.map((p, i) => `<li class="${i === v.turn ? 'now' : ''}" style="--c:${esc(p.color)}">
-      ${face(everyone().find((q) => q.id === v.seats?.[i] && (i === 0) === (q.id === 0)))}<b>${esc(p.name)}${i === my ? ' (tu)' : ''}</b><span class="ol-gems">${p.earned.map((c) => `<i style="background:${esc(c)}"></i>`).join('')}</span>
-      <span>${p.score} pt</span></li>`).join('');
-    let body = '';
-    if (v.screen === 'end') body = `<h2>${esc(v.title)}</h2>`;
-    else {
-      body = `<p class="ol-turn">${mine ? 'Tocca a te' : 'Tocca a ' + esc(turnName)}</p>`;
-      if (!hostOnline) body += '<p class="ol-error">Chi ospita la partita si è scollegato: aspettiamo che torni.</p>';
-      if (v.screen === 'card') {
-        const c = v.card;
-        body += `<p class="ol-cat">${esc(c.cat)}${c.back ? '' : ` · ${c.time} s`}</p><h3>${esc(c.question)}</h3>
-          <div class="ol-opts">${c.options.map((o, i) => o.hidden ? '' : button('answer', esc(o.text), `data-i="${i}" ${!mine || o.off ? 'disabled' : ''}`, o.ok ? 'ok' : o.ko ? 'ko' : '')).join('')}</div>`;
-        if (c.feedback) body += `<p class="ol-feedback">${esc(c.feedback)}</p>`;
-        if (c.back) body += `<p class="ol-sub">${esc(c.back.explain)}</p>`;
-        if (c.back || c.next) body += button('continue', 'Continua', '', 'primary ol-big');
-        else if (mine) body += `<div class="ol-row">${c.powers.map((p) => button('power', p.label, `data-id="${p.id}"`)).join('')}</div>`;
-      } else if (v.screen === 'board') {
-        if (v.dice) body += `<p class="ol-dice">${esc(v.dice)}</p>`;
-        if (v.move) body += `<p class="ol-sub">${esc(v.move)}</p>`;
-        if (mine && v.canRoll && !v.panel) body += button('roll', 'Lancia i dadi', '', 'primary ol-big');
-      }
-      const p = v.panel;
-      if (p) {
-        body += `<div class="ol-panel"><h3>${esc(p.title)}</h3><p>${esc(p.sub)}</p>`;
-        if (p.picks && mine) body += `<div class="ol-opts">${p.picks.map((k) => button('pick', esc(k.cat), `data-cat="${esc(k.cat)}" style="background:${esc(k.color)}"`)).join('')}</div>`;
-        if (p.bets) {
-          if (!mine && my in p.bets) body += `<div class="ol-row">${button('bet', 'Indovina', 'data-choice="correct"', p.bets[my] === 'correct' ? 'primary' : '')}${button('bet', 'Sbaglia', 'data-choice="wrong"', p.bets[my] === 'wrong' ? 'primary' : '')}</div>`;
-          if (mine) body += `<p class="ol-sub">Scommesse fatte: ${Object.values(p.bets).filter(Boolean).length} su ${Object.keys(p.bets).length}</p>${button('betGo', 'Mostra la domanda', '', 'primary')}`;
-        }
-        if (p.buttons && mine) body += p.buttons.map((label, i) => button('panel', esc(label), `data-i="${i}"`)).join('');
-        body += '</div>';
-      }
-    }
-    return `<div class="ol-head"><span>Stanza ${code}</span>${button('leave', 'Esci')}</div>${body}
-      ${v.screen === 'card' ? '' : ringHtml(v)}<ul class="ol-scores">${scores}</ul>`;
-  }
 
   // il posto dell'ospite: l'host manda i numeri degli ospiti nell'ordine dei giocatori
   function mySeat(v) {
     const mine = roster.find((r) => r.me);
-    return mine ? v.seats.indexOf(mine.id) : -1;
+    return mine && v?.seats ? v.seats.indexOf(mine.id) : -1;
+  }
+  const playing = () => role === 'guest' && !!view && view.screen !== 'lobby';
+
+  // l'ospite vede le stesse schermate dell'host: tabellone, carte, pedine e tema
+  function mirror() {
+    if (!playing()) return window.SophiaMirror.stop();
+    window.SophiaMirror.apply(view, { seat: mySeat(view), send: move });
   }
 
-  function ringHtml(v) {
-    if (!v.ring?.length) return '';
-    const at = (i, r) => { const a = (i / v.ring.length) * 2 * Math.PI - Math.PI / 2; return `cx="${(100 + r * Math.cos(a)).toFixed(1)}" cy="${(100 + r * Math.sin(a)).toFixed(1)}"`; };
-    return `<svg class="ol-ring" viewBox="0 0 200 200" role="img" aria-label="Posizioni sul tabellone">
-      ${v.ring.map((c, i) => `<circle ${at(i, 88)} r="5.6" fill="${esc(c)}"/>`).join('')}
-      ${v.players.map((p, i) => `<circle ${at(p.pos, 72 - (i % 3) * 11)} r="6" fill="${esc(p.color)}" stroke="#fff" stroke-width="${i === v.turn ? 2.5 : 1}"/>`).join('')}</svg>`;
+  // un tocco alla volta: si sblocca con la vista successiva o dopo un secondo e mezzo
+  function move(a) {
+    if (Date.now() <= busy) return;
+    busy = Date.now() + 1500;
+    if (!send({ t: 'act', act: { ...a, question: view?.card?.question } })) { busy = 0; toast('Mossa non inviata: sei scollegato'); }
   }
 
   let lastHtml = '';
   function render(error) {
     netState();
-    const playing = role === 'guest' && view && view.screen !== 'lobby';
-    const open = playing || (role === 'guest') || lobbyOpen;
+    const open = lobbyOpen || (role === 'guest' && !playing());
+    document.body.classList.toggle('ol-guest', playing());
     root.classList.toggle('hidden', !open);
     voice?.paint(connected && !!hostInfo);
-    const mineNow = playing && view.inMatch && mySeat(view) === view.turn;
+    const mineNow = playing() && view.inMatch && mySeat(view) === view.turn;
     if (mineNow && !wasMine) { navigator.vibrate?.(180); toast('Tocca a te!'); }
     wasMine = !!mineNow;
-    chip.classList.toggle('hidden', !(role === 'host' && !open && !hostInfo)); // altrimenti sta nella barra voce
+    chip.classList.toggle('hidden', !(role && !open && !hostInfo)); // altrimenti sta nella barra voce
     chip.textContent = `Stanza ${code} · ${roster.filter((r) => r.online).length} ospiti`.replace('· 1 ospiti', '· 1 ospite');
     if (!open) { lastHtml = ''; dock(); return; }
-    const html = playing ? guestHtml() : lobbyHtml(error);
+    const html = lobbyHtml(error);
     if (html === lastHtml) return;
     const typed = { n: $('olName')?.value, c: $('olCode')?.value };
     lastHtml = html;
@@ -499,7 +408,6 @@
     } else if (a === 'close') { lobbyOpen = false; render(); }
     else if (a === 'leave') { if (confirm(role === 'host' ? 'Chiudere la stanza per tutti?' : 'Uscire dalla stanza?')) leave(); }
     else if (a === 'copy') navigator.clipboard?.writeText(code).then(() => toast('Codice copiato'), () => toast('Copia non riuscita'));
-    else if (a === 'react') { if (!send({ t: 'react', i: Number(b.dataset.i) })) toast('Sei scollegato'); }
     else if (a === 'prepare') prepare();
     else if (a === 'share') {
       const url = `${location.origin}${location.pathname}?stanza=${code}`;
@@ -510,10 +418,6 @@
     else if (a === 'nophoto') setPhoto('');
     else if (a === 'look') {
       send({ t: 'look', look: { [b.dataset.key]: Number(b.dataset.v) } });
-    } else if (Date.now() > busy) {
-      // un tocco alla volta: si sblocca con la vista successiva o dopo un secondo e mezzo
-      busy = Date.now() + 1500;
-      if (!send({ t: 'act', act: { kind: a, i: Number(b.dataset.i), id: b.dataset.id, cat: b.dataset.cat, choice: b.dataset.choice, question: view?.card?.question } })) { busy = 0; toast('Mossa non inviata: sei scollegato'); }
     }
   });
 

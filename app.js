@@ -79,6 +79,7 @@ import {
   setVoiceEnabled,
   isVoiceEnabled,
   announce,
+  comment,
 } from './src/audio/voice.js';
 
 
@@ -227,7 +228,14 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
     }
 
 
+    function diceComment(v1, v2) {
+      if (v1 === v2) say('doubles');
+      else if (v1 + v2 <= 4) say('lowRoll');
+      else if (v1 + v2 >= 10) say('bigRoll');
+    }
     async function applyDiceResult(v1, v2) {
+      note('roll', { v1, v2 });
+      diceComment(v1, v2);
       const d1 = document.getElementById('dice1');
       const d2 = document.getElementById('dice2');
       setDiceFace(d1, v1);
@@ -439,6 +447,7 @@ let currentBets = {}; // playerIdx -> 'correct' | 'wrong' | null
     }
 
     async function rollDice() {
+      if (mirroring) return window.SophiaMirror?.act({ kind: 'roll' });
       if (gameMode !== 'board') {
         if (typeof showToast === 'function') showToast('I dadi si usano nella modalità Tabellone');
         return;
@@ -493,6 +502,7 @@ async function botRollAndPlay() {
       const v1 = 1 + Math.floor(Math.random() * 6);
       const v2 = 1 + Math.floor(Math.random() * 6);
       [d1, d2].forEach(d => d && d.classList.add('rolling'));
+      note('roll', { v1, v2 });
       try { ensureAudio(); } catch (_) {}
       sfxDice();
       try { navigator.vibrate?.(30); } catch (_) {}
@@ -512,6 +522,7 @@ async function botRollAndPlay() {
         setTimeout(() => { totalEl.style.transform = ''; }, 350);
       }
       if (doubles) { try { sfxDoubles(); } catch (_) {} if (typeof showToast === 'function') showToast('✨ Doppio! Turno extra se rispondi bene'); }
+      diceComment(v1, v2);
       await new Promise(r => setTimeout(r, 480));
       return { steps, v1, v2, doubles };
     }
@@ -588,6 +599,9 @@ async function botRollAndPlay() {
       document.querySelectorAll('.tp-space').forEach(el => {
         el.classList.toggle('hl', Number(el.dataset.idx) === p.boardPos);
       });
+      if (space.isHq) say('hq');
+      else if (space.kind === 'trap') say('trap');
+      else if (space.kind === 'rollagain') say('rollAgain');
       await new Promise(r => setTimeout(r, 450));
       window._boardHq = !!space.isHq;
       window._boardKind = space.kind || 'normal';
@@ -836,6 +850,17 @@ async function botRollAndPlay() {
     let voiceOn = localStorage.getItem('orbita_voice') === 'on';
     setVoiceEnabled(voiceOn);
 
+
+    // ultimi eventi della partita: servono a chi guarda dalla stanza online
+    const live = { roll: null, say: null, toast: null, fx: null, orbit: null };
+    let liveN = 0, mirroring = false, mirrorKeep = null;
+    const note = (key, data) => { live[key] = { n: ++liveN, ...data }; };
+    function say(key, name) {
+      const p = players[currentPlayerIdx];
+      const text = announce(key, { name: name ?? p?.name, gentle: p?.diff === 'bambini' });
+      note('say', { text });
+      return text;
+    }
 
     // esc imported from src/utils/dom.js
     let inMatch = false, turnToken = 0;
@@ -1156,7 +1181,7 @@ async function botRollAndPlay() {
         view.classList.add('is-locked');
         setTimeout(() => view.classList.remove('is-locked'), 700);
       }
-      try { announce('diceLock'); } catch (_) {}
+      try { say('diceLock'); } catch (_) {}
       const col = players[currentPlayerIdx]?.color || '#e8b450';
       trailToCurrentPawn(col);
       haptic(20);
@@ -1190,6 +1215,7 @@ async function botRollAndPlay() {
     }
     function celebrateWin(winner) {
       window.Wow?.victory(winner.name, winner.color);
+      if (!mirroring) say('win', winner.name);
       cannons(); setTimeout(cannons, 700); setTimeout(cannons, 1400); fireworks(7); sfxWin(); sfxTriumph();
     }
     function fireworks(times = 3) {
@@ -1643,6 +1669,7 @@ async function botRollAndPlay() {
     });
 
     function showToast(msg, ms = 2400) {
+      note('toast', { text: msg });
       const t = document.getElementById('toast');
       if (!t) return;
       t.textContent = msg;
@@ -2173,7 +2200,7 @@ async function botRollAndPlay() {
           </div>
         </div>`;
       overlay.classList.remove('hidden');
-      try { announce('bets'); } catch (_) {}
+      try { say('bets'); } catch (_) {}
       const list = document.getElementById('betList');
       others.forEach(({ p, i }) => {
         const row = document.createElement('div');
@@ -2420,7 +2447,8 @@ async function botRollAndPlay() {
       wowText('⏱ TEMPO!', '#fbbf24');
       try { sfxTimeout(); } catch (_) { sfxWrong(); } haptic(30);
       document.getElementById('feedbackBar').style.color = 'var(--err)';
-      document.getElementById('feedbackBar').textContent = `Tempo scaduto! Era: ${q.risposta_corretta}`;
+      document.getElementById('feedbackBar').textContent = `Tempo scaduto! Era: ${q.risposta_corretta}\n${say('timeout')}`;
+      note('fx', { ok: false, late: true });
       setTimeout(() => flipCardToBack(q, false), 280);
       resolveBets(false);
       logWrong(q); showExplain(q);
@@ -2517,6 +2545,7 @@ async function botRollAndPlay() {
         .sort((a, b) => b.n - a.n || b.s - a.s)
         .findIndex(r => r.i === currentPlayerIdx);
 
+      let cheer = '';
       if (chosen === q.risposta_corretta) {
         btn.classList.add('correct'); cp.streak++;
         const pts = 10 + Math.round(Math.max(0, timeLeft)) + cp.streak * 5;
@@ -2537,9 +2566,8 @@ async function botRollAndPlay() {
         }
         try {
           {
-            if (cp.streak >= 3) announce('combo');
-            else announce('correct');
-            if (gameMode === 'board' && window._boardHq && isNew) announce('wedge');
+            const key = gameMode === 'board' && window._boardHq && isNew ? 'wedge' : cp.streak >= 3 ? 'combo' : 'correct';
+            cheer = say(key, cp.name);
           }
         } catch (_) {}
         // Sorpasso in classifica
@@ -2548,7 +2576,7 @@ async function botRollAndPlay() {
             .map((p, i) => ({ i, n: p.earned?.size || 0, s: p.score || 0 }))
             .sort((a, b) => b.n - a.n || b.s - a.s)
             .findIndex(r => r.i === currentPlayerIdx);
-          if (rankBefore > 0 && rankAfter === 0) announce('overtakes');
+          if (rankBefore > 0 && rankAfter === 0) say('overtakes', cp.name);
         } catch (_) {}
         // Board advanced rules
         if (gameMode === 'board') {
@@ -2584,15 +2612,14 @@ async function botRollAndPlay() {
         setTimeout(() => flipCardToBack(q, true), 380);
         sfxCorrect(); haptic(15);
         fb.style.color = 'var(--ok)';
-        const praise = isNew
-          ? ['Un colpo da campione! La categoria è tua! 🏆', 'Sophia applaude: cervellone inarrestabile! 🧠✨', 'Risposta da enciclopedia con le gambe! 📚', 'Punto, applauso e corona immaginaria! 👑', 'Che memoria! Hai appena umiliato il quiz! 😎']
-          : ['Esatto! La carta è tua: collezionista di sapere! 📚', 'Il tuo neurone oggi lavora in modalità turbo! ⚡', 'Sophia segna: qui non si improvvisa! 🎯', 'La cultura fa punti… e tu fai bottino! 💎'];
         fb.textContent = (isNew
           ? `${cp.name === 'Tu' ? 'Hai conquistato' : cp.name + ' conquista'} ${q.categoria}! (+${pts} pt)`
-          : `Esatto! Carta in Album (+${pts} pt)`) + '\\n' + praise[Math.floor(Math.random() * praise.length)];
+          : `Esatto! Carta in Album (+${pts} pt)`) + '\n' + cheer;
+        note('fx', { ok: true, pts, combo: cp.streak, wedge: isNew ? { cat: q.categoria, name: cp.name, earned: [...cp.earned] } : null });
       } else {
         btn.classList.add('wrong'); cp.streak = 0;
-        try { announce('wrong'); } catch (_) {}
+        let roast = '';
+        try { roast = say('wrong', cp.name); } catch (_) {}
         if (gameMode === 'board' && !inFinale) {
           const back = window._boardKind === 'trap' ? 2 : 1;
           cp.boardPos = ((cp.boardPos || 0) - back + BOARD_SIZE * 3) % BOARD_SIZE;
@@ -2614,12 +2641,8 @@ async function botRollAndPlay() {
         setTimeout(() => flipCardToBack(q, false), 380);
         sfxWrong(); haptic(40);
         fb.style.color = 'var(--err)';
-        const roasts = ['Ops! La risposta giusta era lì… nascosta dietro un neurone in ferie! 🏖️',
-          'Questa l’ha indovinata il cugino del dado? 😅 Dai, si recupera!',
-          'Il sapere ha fatto una curva imprevista! La prossima è tua! 🧭',
-          'Sophia scuote la testa, ma ti concede la rivincita! 🤓',
-          'Risposta sbagliata, autostima intatta: avanti tutta! 🚀'];
-        fb.textContent = `Sbagliato! Era: ${q.risposta_corretta}\\n${roasts[Math.floor(Math.random() * roasts.length)]}`;
+        fb.textContent = `Sbagliato! Era: ${q.risposta_corretta}\n${roast}`;
+        note('fx', { ok: false });
       }
       // Bet You Know It: risolvi scommesse
       resolveBets(chosen === q.risposta_corretta);
@@ -2716,6 +2739,111 @@ async function botRollAndPlay() {
       },
       resizePhoto: (file) => resizePhotoToDataURL(file, 96),
       timeLeft: () => Math.max(0, timeLeft),
+      // quello che serve a ridisegnare le stesse schermate su un altro telefono
+      model: () => ({
+        mode: gameMode, goal: winGoal, world: boardWorldMode, quick: window._quickCat || null,
+        turn: currentPlayerIdx, time: [Math.ceil(Math.max(0, timeLeft)), questionTime], live,
+        players: players.map(p => ({
+          name: p.name, color: p.color, token: p.token, photo: p.photo || null, score: p.score || 0,
+          boardPos: p.boardPos || 0, streak: p.streak || 0, isBot: !!p.isBot, catCorrect: p.catCorrect || 0,
+          earned: [...(p.earned || [])], pwr: p.pwr,
+        })),
+        end: lastEndSnapshot,
+      }),
+      mirror: {
+        on: () => mirroring,
+        apply(m) {
+          if (!mirroring) {
+            if (inMatch) { saveGame(); leaveMatch(); }
+            mirrorKeep = { players, currentPlayerIdx, gameMode, winGoal, boardWorldMode, lastEndSnapshot, quick: window._quickCat };
+            mirroring = true;
+            document.getElementById('betOverlay')?.classList.add('hidden');
+          }
+          gameMode = m.mode; winGoal = m.goal; window._quickCat = m.quick;
+          if (boardWorldMode !== m.world) {
+            boardWorldMode = m.world;
+            window.Board3D?.setWorldMode?.(boardWorldMode);
+            syncBoardWorldUI();
+          }
+          players = m.players.map(p => ({ ...p, earned: new Set(p.earned) }));
+          currentPlayerIdx = m.turn;
+          setSoloClass();
+        },
+        screen(name) {
+          if (!screens[name].classList.contains('hidden')) return;
+          show(name);
+          if (name === 'wheel') setBoardModeUI(gameMode === 'board');
+          if (name === 'card') window.scrollTo(0, 0);
+        },
+        redraw() {
+          renderPlayersStrip(); updateComboUI();
+          if (gameMode === 'board' && !screens.wheel.classList.contains('hidden')) renderBoardTokens();
+        },
+        roll(v1, v2) {
+          try { ensureAudio(); } catch (_) {}
+          sfxDice();
+          Promise.resolve(window.Board3D?.roll(v1, v2)).then(() => {
+            if (!mirroring) return;
+            setDiceFace(document.getElementById('dice1'), v1);
+            setDiceFace(document.getElementById('dice2'), v2);
+            sfxDiceLand(v1);
+          });
+        },
+        card(cat) {
+          document.getElementById('tcIcon').innerHTML = (CAT_MAP[cat] || CATS[0]).svg;
+          document.getElementById('tcArt').style.setProperty('--card-glow', (CAT_MAP[cat] || CATS[0]).color);
+          const card = document.getElementById('tradingCard');
+          resetTilt();
+          card.classList.remove('reveal-3d', 'deal-left', 'deal-right', 'wow-glow', 'wow-bad', 'float-3d');
+          void card.offsetWidth;
+          card.classList.add('reveal-3d');
+          sfxCardReveal();
+        },
+        fx(f) {
+          const card = document.getElementById('tradingCard');
+          card.classList.remove('wow-glow', 'wow-bad', 'float-3d', 'reveal-3d'); void card.offsetWidth;
+          card.classList.add(f.ok ? 'wow-glow' : 'wow-bad');
+          if (f.ok) {
+            const won = f.wedge;
+            if (won) { sfxWedge(); window.Wow?.wedge(CATS, new Set(won.earned), won.cat, won.name); }
+            else { burst(players[currentPlayerIdx]?.color || '#a855f7', 36, { spread: .8 }); window.Wow?.combo(f.combo); }
+            window.Wow?.points(card, f.pts);
+            flashScreen(won ? 'gold' : 'ok'); sfxCorrect();
+          } else {
+            burst(f.late ? '#f59e0b' : '#ef4444', 28, { spread: .75 });
+            flashScreen('err'); shakeScreen(); wowText(f.late ? '⏱ TEMPO!' : '✗ OPS!', '#f87171');
+            f.late ? sfxTimeout() : sfxWrong();
+          }
+        },
+        say: comment,
+        toast: showToast,
+        flip: sfxCardFlip,
+        step: () => sfxBoardStep(1, true),
+        read: (domanda) => { if (voiceOn) speakQuestion({ domanda }, false); },
+        orbit: (i) => window.Board3D?.orbit?.(i),
+        end(end, title, sub) {
+          show('end');
+          lastEndSnapshot = end;
+          document.getElementById('endTitle').textContent = title;
+          document.getElementById('endSub').textContent = sub;
+          document.getElementById('recapBox').classList.add('hidden');
+          document.getElementById('leaderboard').innerHTML = '';
+          renderPodium(); renderEndTabellone();
+          const winner = players.find(p => p.name === end?.winner);
+          if (winner) celebrateWin(winner);
+        },
+        stop() {
+          if (!mirroring) return;
+          window.Wow?.close?.();
+          ({ players, currentPlayerIdx, gameMode, winGoal, lastEndSnapshot } = mirrorKeep);
+          window._quickCat = mirrorKeep.quick;
+          boardWorldMode = mirrorKeep.boardWorldMode;
+          window.Board3D?.setWorldMode?.(boardWorldMode);
+          syncBoardWorldUI(); setSoloClass();
+          mirroring = false; mirrorKeep = null;
+          show('step1');
+        },
+      },
       state: () => ({
         inMatch, turn: currentPlayerIdx,
         ring: boardPositions.map(s => CAT_MAP[s.catKey]?.color || '#888'),
@@ -2794,7 +2922,7 @@ async function botRollAndPlay() {
     // il presentatore chiama chi gioca (nelle squadre anche il componente)
     function announceTurn() {
       const p = players[currentPlayerIdx];
-      if (p) try { announce(`Tocca a ${p.name.replace(' · ', ', ')}.`); } catch (_) {}
+      if (p) try { say('yourTurn', p.name); } catch (_) {}
     }
     function advanceTurn() {
       const fp = players[currentPlayerIdx];
@@ -2807,6 +2935,7 @@ async function botRollAndPlay() {
       if (winner) {
         if (gameMode === 'board' && !winner._orbited && window.Board3D?.orbit) {
           winner._orbited = true;
+          note('orbit', { i: players.indexOf(winner) });
           show('wheel');
           renderBoardTokens();
           setDiceEnabled(false);
@@ -3492,7 +3621,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_VERSION = '15.2.0';
+    const APP_VERSION = '16.21.0'; // scripts/set-version.mjs
     const APP_BUILD = 'v' + APP_VERSION;
     function detectDevice() {
       return detectDeviceMod();

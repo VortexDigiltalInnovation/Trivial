@@ -48,6 +48,7 @@ const FILES = [
   'README.md',
   'cards.css',
   'online.js',
+  'mirror.js',
   'voice.js',
   'fantasy3d.js',
   'online.css',
@@ -92,7 +93,6 @@ for (const dir of DIRS) {
 const swPath = join(dist, 'sw.js');
 if (existsSync(swPath)) {
   let sw = readFileSync(swPath, 'utf8');
-  sw = sw.replace(/sophia-v[\w-]+/, 'sophia-v16-15-0-classiche');
   // ensure packs in ASSETS
   if (!sw.includes('./packs/')) {
     sw = sw.replace(
@@ -101,7 +101,6 @@ if (existsSync(swPath)) {
     );
   }
   writeFileSync(swPath, sw);
-  console.log('  ~ sw.js cache → sophia-v16-15-0-classiche');
 }
 
 // version

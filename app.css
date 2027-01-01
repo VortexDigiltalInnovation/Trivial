@@ -1972,6 +1972,7 @@ body:has(#cardScreen:not(.hidden)) :is(.shell, #cardScreen) { padding:4px !impor
 #cardScreen .tc-scene { margin:0 auto !important; }
 #cardScreen .tc-inner { padding:10px; }
 #cardScreen .tc-question { font-size:1.3rem; min-height:0; margin:10px 0; }
+#feedbackBar { white-space:pre-line; }
 #cardScreen .tc-opt { min-height:48px; padding-top:8px; padding-bottom:8px; margin-bottom:0; }
 body:not(.show-bars) .tp-board.is-3d, .tp-board.is-3d { height:min(calc(100dvh - 250px), 108vw) !important; }
 

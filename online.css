@@ -34,6 +34,7 @@
 .ol-chip { position: fixed; left: 8px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 29000; border: 1px solid #fcd34d; background: #12102b; color: #fcd34d; border-radius: 99px; padding: 5px 11px; font-weight: 800; font-size: .75rem; }
 .ol-entry { width: 100%; margin-top: 8px; display: flex; flex-direction: column; align-items: center; }
 .ol-entry small { font-weight: 600; opacity: .75; }
+body.ol-guest :is(#diceCamBtn, #reportBtn, #speakQuestionBtn, #betSkipBtn, #betOffBtn, #endScreen .cta-row, #menuFromWheel, #openFsTb) { display: none !important; }
 body.ol-remote-turn :is(#boardStage, #tcOptions, #tradingCard, #feedbackBar, #pickGrid, #finaleOverlay, #hqOverlay, #diceCamBtn, #cardScreen [id^="pwr"]) { pointer-events: none; }
 .ol-list li b { flex: 1; text-align: left; }
 .ol-face { object-fit: cover; background: #ffffff1f; width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--c); flex: none; }
