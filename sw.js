@@ -1,5 +1,5 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v16-19-0';
+const SW_VERSION = 'sophia-v16-20-0';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
@@ -122,7 +122,7 @@ const ASSETS = [
   './fantasy-world.css?v=9',
   './gestures.js?v=1',
   './board3d.js?v=1227',
-  './egypt-world.js?v=4',
+  './egypt-world.js?v=5',
   './img/egypt/tempio-di-hatshepsut.glb',
   './img/egypt/statua-di-anubi.glb',
   './img/egypt/tempio-di-abu-simbel.glb',

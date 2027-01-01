@@ -39,9 +39,6 @@
     const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
     const flat = (geo, m, x, y, z) => { const o = add(geo, m, x, y, z); o.rotation.x = -Q; o.castShadow = false; return o; };
 
-    const wood = std({ roughness: .6, map: tex(THREE, 512, 512, (x, w, h) => {
-      x.fillStyle = '#43230f'; x.fillRect(0, 0, w, h); speckle(x, w, h, ['#1c0d05', '#73431f'], 900, 28);
-    }) });
     const sandMap = tex(THREE, 512, 512, (x, w, h) => {
       x.fillStyle = '#c9a366'; x.fillRect(0, 0, w, h); speckle(x, w, h, ['#8a6633', '#f0d49a', '#a88045'], 3500, 5);
     });
@@ -52,7 +49,6 @@
     }) });
 
     // tavolo, cassa del tabellone, Nilo
-    add(box(19, .3, 17), wood, 0, TOP - .72, 0);
     add(box(11.3, .5, 11.3), dark, 0, TOP - .34, 0);
     flat(new THREE.PlaneGeometry(10.9, 10.9), water, 0, TOP - .07, 0);
     const ripple = water.map.clone(); ripple.needsUpdate = true;
@@ -111,13 +107,50 @@
     // palme
     const trunk = std({ color: 0x74502a }), leaf = std({ color: 0x3f6b2a, side: THREE.DoubleSide });
     const frond = new THREE.ConeGeometry(.12, .75, 4); frond.scale(1, 1, .18); frond.translate(0, .36, 0);
-    [[-1.65, -3.5], [1.7, -3.6], [-3.9, -1.75], [3.9, -1.8], [-2.5, .5], [2.55, .45], [-3.95, 2.5], [3.95, 2.45], [-1.75, .85], [1.75, .85]].forEach(([x, z], i) => {
-      const h = (z < -3 ? .4 : .85) + rnd() * .45, palm = new THREE.Group(); palm.position.set(x, TOP, z); group.add(palm);
-      add(new THREE.CylinderGeometry(.045, .085, h, 7), trunk, 0, h / 2, 0, palm);
-      const crown = new THREE.Group(); crown.position.y = h; palm.add(crown);
+    const palm = (x, z, y, h, i) => {
+      const tree = new THREE.Group(); tree.position.set(x, y, z); group.add(tree);
+      add(new THREE.CylinderGeometry(.045, .085, h, 7), trunk, 0, h / 2, 0, tree);
+      const crown = new THREE.Group(); crown.position.y = h; tree.add(crown);
       for (let k = 0; k < 7; k++) { const f = add(frond, leaf, 0, 0, 0, crown); f.rotation.order = 'YXZ'; f.rotation.set(1.25 + rnd() * .35, k * .9, 0); }
       anim.push(t => { crown.rotation.z = Math.sin(t * .9 + i) * .04; });
+    };
+    [[-1.65, -3.5], [1.7, -3.6], [-3.9, -1.75], [3.9, -1.8], [-2.5, .5], [2.55, .45], [-3.95, 2.5], [3.95, 2.45], [-1.75, .85], [1.75, .85]]
+      .forEach(([x, z], i) => palm(x, z, TOP, (z < -3 ? .4 : .85) + rnd() * .45, i));
+
+    // il deserto continua oltre il tabellone: piano vicino al gioco, dune più lontano
+    const GROUND = TOP - .58;
+    const OASES = [[-8.6, 2, 1.7, 2.3], [8.7, -1.5, 1.7, 2.5], [-9, -8.5, 2.6, 1.9], [1, -12.5, 3.4, 1.8], [9.5, 7.5, 2.4, 1.7], [-6, 10, 2.8, 1.8], [13, -11, 3, 2.2]];
+    const smooth = (v) => { const k = Math.min(Math.max(v, 0), 1); return k * k * (3 - 2 * k); };
+    const dune = (x, z) => {
+      let flatness = smooth((Math.hypot(x / 1.25, z / 1.35) - 8.5) / 6);
+      OASES.forEach(([ox, oz, rx, rz]) => { flatness *= smooth(Math.hypot((x - ox) / rx, (z - oz) / rz) - 1.4); });
+      return flatness * (1.1 + Math.sin(x * .33 + Math.sin(z * .21) * 2) * .75 + Math.sin(z * .47 + x * .13) * .45);
+    };
+    const land = new THREE.PlaneGeometry(140, 140, 140, 140); land.rotateX(-Q);
+    const pos = land.attributes.position;
+    for (let i = 0; i < pos.count; i++) pos.setY(i, dune(pos.getX(i), pos.getZ(i)));
+    land.computeVertexNormals();
+    const landMap = sandMap.clone(); landMap.needsUpdate = true;
+    landMap.wrapS = landMap.wrapT = THREE.RepeatWrapping; landMap.repeat.set(22, 22);
+    add(land, std({ map: landMap, roughness: 1 }), 0, GROUND, 0).castShadow = false;
+
+    // oasi: prato, specchio d'acqua, palme, cespugli e sassi
+    const grass = std({ color: 0x5f7d2e }), bush = std({ color: 0x4a7a2c, flatShading: true }), rock = std({ color: 0x9c7c52, flatShading: true });
+    const pond = new THREE.CircleGeometry(1, 36), clump = new THREE.IcosahedronGeometry(.28, 0);
+    OASES.forEach(([x, z, rx, rz], n) => {
+      flat(pond, grass, x, GROUND + .02, z).scale.set(rx * 1.35, rz * 1.35, 1);
+      flat(pond, water, x, GROUND + .04, z).scale.set(rx * .85, rz * .85, 1);
+      for (let k = 0; k < 14; k++) {
+        const a = k / 14 * Math.PI * 2 + rnd() * .3, d = 1.02 + rnd() * .3, px = x + Math.cos(a) * rx * d, pz = z + Math.sin(a) * rz * d;
+        if (k % 3 === 0) palm(px, pz, GROUND, .9 + rnd() * 1.1, n + k);
+        else { const o = add(clump, k % 4 ? bush : rock, px, GROUND + .08, pz); o.scale.set(.6 + rnd(), .4 + rnd() * .6, .6 + rnd()); o.rotation.y = rnd() * 6; }
+      }
     });
+    // piramidi all'orizzonte
+    [[-19, -24, 5], [-8, -29, 3.4], [21, -22, 4.2], [27, 8, 3.6], [-28, 6, 4.4]].forEach(([x, z, r]) => {
+      add(new THREE.ConeGeometry(r, r * 1.15, 4), stone, x, GROUND + r * .55, z).rotation.y = Q / 2;
+    });
+
     // case di mattoni e obelischi
     [[-3.75, -3.45], [-2.6, -3.55], [2.7, -3.55], [3.8, -3.4], [-3.7, .45], [3.75, .4]].forEach(([x, z]) => {
       const h = .3 + rnd() * .35;
@@ -191,7 +224,7 @@
     });
 
     return {
-      group, background: new THREE.Color('#140c07'),
+      group, background: new THREE.Color('#e9c48a'),
       dispose() { alive = false; },
       setTaken(set) { busy = set; cast.forEach((list, id) => list.forEach(o => { o.visible = !set.has(id); })); },
       tick(t) { const dt = last === null ? 0 : Math.min(t - last, .05); last = t; anim.forEach(fn => fn(t, dt)); }
