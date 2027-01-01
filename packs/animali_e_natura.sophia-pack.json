@@ -1,347 +1,191 @@
 {
-  "format": "sophia-pack-v1",
-  "name": "Animali e natura",
-  "author": "Sophia Official",
-  "version": "1.0",
-  "description": "Animali e natura: 12 domande sulle sei categorie.",
-  "createdAt": "2026-12-31",
-  "questionCount": 24,
-  "questions": [
-    {
-      "id": "animali_e_natura_00",
-      "categoria": "Geografia",
-      "difficolta": "ragazzi",
-      "domanda": "In quale isola vivono in natura i lemuri?",
-      "opzioni": [
-        "Madagascar",
-        "Borneo",
-        "Sri Lanka",
-        "Tasmania"
-      ],
-      "risposta_corretta": "Madagascar",
-      "gruppo": "animali_e_natura_00",
-      "spiegazione": "Sono primati endemici."
-    },
-    {
-      "id": "animali_e_natura_01",
-      "categoria": "Geografia",
-      "difficolta": "adulti",
-      "domanda": "In quale continente vive in natura il canguro?",
-      "opzioni": [
-        "Asia",
-        "Oceania",
-        "Sud America",
-        "Africa"
-      ],
-      "risposta_corretta": "Oceania",
-      "gruppo": "animali_e_natura_01",
-      "spiegazione": "È un marsupiale."
-    },
-    {
-      "id": "animali_e_natura_02",
-      "categoria": "Storia",
-      "difficolta": "ragazzi",
-      "domanda": "Chi scrisse «L'origine delle specie»?",
-      "opzioni": [
-        "Charles Darwin",
-        "Linneo",
-        "Gregor Mendel",
-        "Lamarck"
-      ],
-      "risposta_corretta": "Charles Darwin",
-      "gruppo": "animali_e_natura_02",
-      "spiegazione": "Uscì nel 1859."
-    },
-    {
-      "id": "animali_e_natura_03",
-      "categoria": "Storia",
-      "difficolta": "adulti",
-      "domanda": "Quale uccello estinto viveva a Mauritius?",
-      "opzioni": [
-        "Il dodo",
-        "Il moa",
-        "Il kiwi",
-        "L'alca gigante"
-      ],
-      "risposta_corretta": "Il dodo",
-      "gruppo": "animali_e_natura_03",
-      "spiegazione": "Scomparve nel Seicento."
-    },
-    {
-      "id": "animali_e_natura_04",
-      "categoria": "Scienza",
-      "difficolta": "ragazzi",
-      "domanda": "Qual è l'animale più grande oggi vivente?",
-      "opzioni": [
-        "Lo squalo balena",
-        "La balenottera azzurra",
-        "L'elefante africano",
-        "La giraffa"
-      ],
-      "risposta_corretta": "La balenottera azzurra",
-      "gruppo": "animali_e_natura_04",
-      "spiegazione": "Può superare i 25 metri."
-    },
-    {
-      "id": "animali_e_natura_05",
-      "categoria": "Scienza",
-      "difficolta": "adulti",
-      "domanda": "Quanti cuori ha un polpo?",
-      "opzioni": [
-        "2",
-        "1",
-        "3",
-        "4"
-      ],
-      "risposta_corretta": "3",
-      "gruppo": "animali_e_natura_05",
-      "spiegazione": "Due servono le branchie."
-    },
-    {
-      "id": "animali_e_natura_06",
-      "categoria": "Arte",
-      "difficolta": "ragazzi",
-      "domanda": "Quale animale compare nella celebre incisione di Dürer del 1515?",
-      "opzioni": [
-        "Un rinoceronte",
-        "Un cammello",
-        "Un leone",
-        "Un elefante"
-      ],
-      "risposta_corretta": "Un rinoceronte",
-      "gruppo": "animali_e_natura_06",
-      "spiegazione": "Dürer non lo vide mai dal vero."
-    },
-    {
-      "id": "animali_e_natura_07",
-      "categoria": "Arte",
-      "difficolta": "adulti",
-      "domanda": "Di quale animale Leonardo ritrasse la «Dama»?",
-      "opzioni": [
-        "Un ermellino",
-        "Un gatto",
-        "Un cagnolino",
-        "Un furetto nero"
-      ],
-      "risposta_corretta": "Un ermellino",
-      "gruppo": "animali_e_natura_07",
-      "spiegazione": "Il quadro è a Cracovia."
-    },
-    {
-      "id": "animali_e_natura_08",
-      "categoria": "Sport",
-      "difficolta": "ragazzi",
-      "domanda": "Quale animale dà il nome allo stile di nuoto «a farfalla» in inglese?",
-      "opzioni": [
-        "La rana",
-        "La farfalla",
-        "La foca",
-        "Il delfino"
-      ],
-      "risposta_corretta": "La farfalla",
-      "gruppo": "animali_e_natura_08",
-      "spiegazione": "In inglese si dice butterfly."
-    },
-    {
-      "id": "animali_e_natura_09",
-      "categoria": "Sport",
-      "difficolta": "adulti",
-      "domanda": "Quale animale è il simbolo della Juventus?",
-      "opzioni": [
-        "Il toro",
-        "La zebra",
-        "L'aquila",
-        "Il lupo"
-      ],
-      "risposta_corretta": "La zebra",
-      "gruppo": "animali_e_natura_09",
-      "spiegazione": "Richiama le strisce bianconere."
-    },
-    {
-      "id": "animali_e_natura_10",
-      "categoria": "Intrattenimento",
-      "difficolta": "ragazzi",
-      "domanda": "Che animale è Baloo ne «Il libro della giungla»?",
-      "opzioni": [
-        "Un elefante",
-        "Un orso",
-        "Una pantera",
-        "Una tigre"
-      ],
-      "risposta_corretta": "Un orso",
-      "gruppo": "animali_e_natura_10",
-      "spiegazione": "Bagheera è la pantera."
-    },
-    {
-      "id": "animali_e_natura_11",
-      "categoria": "Intrattenimento",
-      "difficolta": "adulti",
-      "domanda": "Che razza di cani è al centro de «La carica dei 101»?",
-      "opzioni": [
-        "Collie",
-        "Dalmata",
-        "Barboncino",
-        "Beagle"
-      ],
-      "risposta_corretta": "Dalmata",
-      "gruppo": "animali_e_natura_11",
-      "spiegazione": "Hanno il mantello a macchie."
-    },
-    {
-      "id": "animali_e_natura_x00",
-      "categoria": "Geografia",
-      "difficolta": "bambini",
-      "domanda": "In quale continente vivono i canguri allo stato selvatico?",
-      "opzioni": [
-        "Asia",
-        "America del Sud",
-        "Africa",
-        "Oceania"
-      ],
-      "risposta_corretta": "Oceania"
-    },
-    {
-      "id": "animali_e_natura_x01",
-      "categoria": "Geografia",
-      "difficolta": "ragazzi",
-      "domanda": "Su quale grande isola africana vivono i lemuri allo stato selvatico?",
-      "opzioni": [
-        "Mauritius",
-        "Zanzibar",
-        "Sardegna",
-        "Madagascar"
-      ],
-      "risposta_corretta": "Madagascar"
-    },
-    {
-      "id": "animali_e_natura_x02",
-      "categoria": "Storia",
-      "difficolta": "adulti",
-      "domanda": "Quale naturalista scrisse L'origine delle specie?",
-      "opzioni": [
-        "Gregor Mendel",
-        "Carlo Linneo",
-        "Charles Darwin",
-        "Jean-Baptiste Lamarck"
-      ],
-      "risposta_corretta": "Charles Darwin"
-    },
-    {
-      "id": "animali_e_natura_x03",
-      "categoria": "Storia",
-      "difficolta": "adulti",
-      "domanda": "Come si chiamava la pecora clonata nata nel 1996?",
-      "opzioni": [
-        "Laika",
-        "Molly",
-        "Polly",
-        "Dolly"
-      ],
-      "risposta_corretta": "Dolly"
-    },
-    {
-      "id": "animali_e_natura_x04",
-      "categoria": "Scienza",
-      "difficolta": "bambini",
-      "domanda": "Qual è l'animale più grande del pianeta?",
-      "opzioni": [
-        "Giraffa",
-        "Elefante africano",
-        "Squalo balena",
-        "Balenottera azzurra"
-      ],
-      "risposta_corretta": "Balenottera azzurra"
-    },
-    {
-      "id": "animali_e_natura_x05",
-      "categoria": "Scienza",
-      "difficolta": "ragazzi",
-      "domanda": "Come si chiama il processo con cui le piante producono nutrimento usando la luce?",
-      "opzioni": [
-        "Fotosintesi",
-        "Traspirazione",
-        "Respirazione",
-        "Fermentazione"
-      ],
-      "risposta_corretta": "Fotosintesi"
-    },
-    {
-      "id": "animali_e_natura_x06",
-      "categoria": "Arte",
-      "difficolta": "adulti",
-      "domanda": "Quale artista disegnò nel 1515 un celebre rinoceronte senza averlo visto?",
-      "opzioni": [
-        "Albrecht Dürer",
-        "Raffaello",
-        "Hieronymus Bosch",
-        "Leonardo da Vinci"
-      ],
-      "risposta_corretta": "Albrecht Dürer"
-    },
-    {
-      "id": "animali_e_natura_x07",
-      "categoria": "Arte",
-      "difficolta": "adulti",
-      "domanda": "Chi compose Il carnevale degli animali?",
-      "opzioni": [
-        "Camille Saint-Saëns",
-        "Sergej Prokof'ev",
-        "Maurice Ravel",
-        "Georges Bizet"
-      ],
-      "risposta_corretta": "Camille Saint-Saëns"
-    },
-    {
-      "id": "animali_e_natura_x08",
-      "categoria": "Sport",
-      "difficolta": "ragazzi",
-      "domanda": "Qual è l'animale terrestre più veloce sulle brevi distanze?",
-      "opzioni": [
-        "Ghepardo",
-        "Cavallo",
-        "Leone",
-        "Antilocapra"
-      ],
-      "risposta_corretta": "Ghepardo"
-    },
-    {
-      "id": "animali_e_natura_x09",
-      "categoria": "Sport",
-      "difficolta": "adulti",
-      "domanda": "In quale stile di nuoto il nome richiama un insetto con grandi ali?",
-      "opzioni": [
-        "Rana",
-        "Delfino",
-        "Farfalla",
-        "Libellula"
-      ],
-      "risposta_corretta": "Farfalla"
-    },
-    {
-      "id": "animali_e_natura_x10",
-      "categoria": "Intrattenimento",
-      "difficolta": "bambini",
-      "domanda": "Quale animale è il protagonista del film Bambi?",
-      "opzioni": [
-        "Un cervo",
-        "Un coniglio",
-        "Una volpe",
-        "Un orso"
-      ],
-      "risposta_corretta": "Un cervo"
-    },
-    {
-      "id": "animali_e_natura_x11",
-      "categoria": "Intrattenimento",
-      "difficolta": "ragazzi",
-      "domanda": "Quale animale era Lassie?",
-      "opzioni": [
-        "Un cavallo",
-        "Un cane",
-        "Un delfino",
-        "Un gatto"
-      ],
-      "risposta_corretta": "Un cane"
-    }
-  ]
+ "format": "sophia-pack-v1",
+ "name": "Animali e natura",
+ "author": "Sophia Official",
+ "version": "1.0",
+ "description": "Animali e natura: 12 domande sulle sei categorie.",
+ "createdAt": "2026-12-31",
+ "questionCount": 12,
+ "questions": [
+  {
+   "id": "animali_e_natura_00",
+   "categoria": "Geografia",
+   "difficolta": "ragazzi",
+   "domanda": "In quale isola vivono in natura i lemuri?",
+   "opzioni": [
+    "Madagascar",
+    "Borneo",
+    "Sri Lanka",
+    "Tasmania"
+   ],
+   "risposta_corretta": "Madagascar",
+   "gruppo": "animali_e_natura_00",
+   "spiegazione": "Sono primati endemici."
+  },
+  {
+   "id": "animali_e_natura_01",
+   "categoria": "Geografia",
+   "difficolta": "adulti",
+   "domanda": "In quale continente vive in natura il canguro?",
+   "opzioni": [
+    "Asia",
+    "Oceania",
+    "Sud America",
+    "Africa"
+   ],
+   "risposta_corretta": "Oceania",
+   "gruppo": "animali_e_natura_01",
+   "spiegazione": "È un marsupiale."
+  },
+  {
+   "id": "animali_e_natura_02",
+   "categoria": "Storia",
+   "difficolta": "ragazzi",
+   "domanda": "Chi scrisse «L'origine delle specie»?",
+   "opzioni": [
+    "Charles Darwin",
+    "Linneo",
+    "Gregor Mendel",
+    "Lamarck"
+   ],
+   "risposta_corretta": "Charles Darwin",
+   "gruppo": "animali_e_natura_02",
+   "spiegazione": "Uscì nel 1859."
+  },
+  {
+   "id": "animali_e_natura_03",
+   "categoria": "Storia",
+   "difficolta": "adulti",
+   "domanda": "Quale uccello estinto viveva a Mauritius?",
+   "opzioni": [
+    "Il dodo",
+    "Il moa",
+    "Il kiwi",
+    "L'alca gigante"
+   ],
+   "risposta_corretta": "Il dodo",
+   "gruppo": "animali_e_natura_03",
+   "spiegazione": "Scomparve nel Seicento."
+  },
+  {
+   "id": "animali_e_natura_04",
+   "categoria": "Scienza",
+   "difficolta": "ragazzi",
+   "domanda": "Qual è l'animale più grande oggi vivente?",
+   "opzioni": [
+    "Lo squalo balena",
+    "La balenottera azzurra",
+    "L'elefante africano",
+    "La giraffa"
+   ],
+   "risposta_corretta": "La balenottera azzurra",
+   "gruppo": "animali_e_natura_04",
+   "spiegazione": "Può superare i 25 metri."
+  },
+  {
+   "id": "animali_e_natura_05",
+   "categoria": "Scienza",
+   "difficolta": "adulti",
+   "domanda": "Quanti cuori ha un polpo?",
+   "opzioni": [
+    "2",
+    "1",
+    "3",
+    "4"
+   ],
+   "risposta_corretta": "3",
+   "gruppo": "animali_e_natura_05",
+   "spiegazione": "Due servono le branchie."
+  },
+  {
+   "id": "animali_e_natura_06",
+   "categoria": "Arte",
+   "difficolta": "ragazzi",
+   "domanda": "Quale animale compare nella celebre incisione di Dürer del 1515?",
+   "opzioni": [
+    "Un rinoceronte",
+    "Un cammello",
+    "Un leone",
+    "Un elefante"
+   ],
+   "risposta_corretta": "Un rinoceronte",
+   "gruppo": "animali_e_natura_06",
+   "spiegazione": "Dürer non lo vide mai dal vero."
+  },
+  {
+   "id": "animali_e_natura_07",
+   "categoria": "Arte",
+   "difficolta": "adulti",
+   "domanda": "Di quale animale Leonardo ritrasse la «Dama»?",
+   "opzioni": [
+    "Un ermellino",
+    "Un gatto",
+    "Un cagnolino",
+    "Un furetto nero"
+   ],
+   "risposta_corretta": "Un ermellino",
+   "gruppo": "animali_e_natura_07",
+   "spiegazione": "Il quadro è a Cracovia."
+  },
+  {
+   "id": "animali_e_natura_08",
+   "categoria": "Sport",
+   "difficolta": "ragazzi",
+   "domanda": "Quale animale dà il nome allo stile di nuoto «a farfalla» in inglese?",
+   "opzioni": [
+    "La rana",
+    "La farfalla",
+    "La foca",
+    "Il delfino"
+   ],
+   "risposta_corretta": "La farfalla",
+   "gruppo": "animali_e_natura_08",
+   "spiegazione": "In inglese si dice butterfly."
+  },
+  {
+   "id": "animali_e_natura_09",
+   "categoria": "Sport",
+   "difficolta": "adulti",
+   "domanda": "Quale animale è il simbolo della Juventus?",
+   "opzioni": [
+    "Il toro",
+    "La zebra",
+    "L'aquila",
+    "Il lupo"
+   ],
+   "risposta_corretta": "La zebra",
+   "gruppo": "animali_e_natura_09",
+   "spiegazione": "Richiama le strisce bianconere."
+  },
+  {
+   "id": "animali_e_natura_10",
+   "categoria": "Intrattenimento",
+   "difficolta": "ragazzi",
+   "domanda": "Che animale è Baloo ne «Il libro della giungla»?",
+   "opzioni": [
+    "Un elefante",
+    "Un orso",
+    "Una pantera",
+    "Una tigre"
+   ],
+   "risposta_corretta": "Un orso",
+   "gruppo": "animali_e_natura_10",
+   "spiegazione": "Bagheera è la pantera."
+  },
+  {
+   "id": "animali_e_natura_11",
+   "categoria": "Intrattenimento",
+   "difficolta": "adulti",
+   "domanda": "Che razza di cani è al centro de «La carica dei 101»?",
+   "opzioni": [
+    "Collie",
+    "Dalmata",
+    "Barboncino",
+    "Beagle"
+   ],
+   "risposta_corretta": "Dalmata",
+   "gruppo": "animali_e_natura_11",
+   "spiegazione": "Hanno il mantello a macchie."
+  }
+ ]
 }

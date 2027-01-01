@@ -25,7 +25,9 @@
   function build({ THREE, spaces, TOP, PAINT }) {
     seed = 7;
     const group = new THREE.Group(), anim = [];
-    let alive = true, last = null;
+    let alive = true, last = null, busy = new Set();
+    const cast = new Map(); // pedina → figure nello scenario
+    const role = (id, o) => { cast.set(id, (cast.get(id) || []).concat(o)); o.visible = !busy.has(id); };
     const std = (o) => new THREE.MeshStandardMaterial(Object.assign({ roughness: .9 }, o));
     const add = (geo, m, x, y, z, parent = group) => {
       const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; parent.add(o); return o;
@@ -78,7 +80,7 @@
     const isle = (x, z, w, d, y = TOP + .02) => { add(box(w, .2, d), sand, x, y - .04, z); add(box(w + .16, .08, d + .16), stone, x, y - .12, z); };
     isle(0, -.9, 3.8, 3.8, TOP + .06);
     isle(0, -3.55, 3.4, 1.4); isle(-3.15, -2.7, 1.9, 2.3); isle(3.15, -2.7, 1.9, 2.3);
-    isle(-3.25, 1.4, 1.7, 2.6); isle(3.25, 1.4, 1.7, 2.6);
+    isle(-3.6, -.6, 1, 1); isle(-3.25, 1.4, 1.7, 2.6); isle(3.25, 1.4, 1.7, 2.6);
     [[-2.35, -.9, 1.1, .4], [2.35, -.9, 1.1, .4]].forEach(([x, z, w, d]) => add(box(w, .1, d), stone, x, TOP + .01, z));
 
     // piramide centrale a blocchi, con la punta d'oro
@@ -122,17 +124,23 @@
       model.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
       return holder;
     };
-    const place = (file, spots) => load('egypt/' + file, g => spots.forEach(([size, byH, pos, ry, y]) => fit(g.scene.clone(true), size, byH, pos, ry, y)));
+    const place = (file, spots) => load('egypt/' + file, g => spots.forEach(([size, byH, pos, ry, y, id]) => { const o = fit(g.scene.clone(true), size, byH, pos, ry, y); if (id) role(id, o); }));
     place('piramide-egizia-in-pietra', [[1.6, false, [-3.15, -2.75], .5]]);
     place('tempio-di-karnak', [[1.7, false, [0, -3.5], 0]]);
     place('statua-della-grande-sfinge', [[1.7, false, [-3.15, 1.5], .5]]);
     place('camera-funeraria-egizia', [[1.5, false, [3.1, -2.95], -.5]]);
     place('sarcofago-egizio', [[1.2, false, [3.25, 1.55], -.6]]);
     // personaggi (più grandi dei monumenti, come miniature da gioco)
-    place('faraone-egizio', [[1.4, true, [2.75, -2.05], -.35]]);
+    place('faraone-egizio', [[1.4, true, [2.75, -2.05], -.35, undefined, 13]]);
     place('faraone-egizio-antico', [[1.35, true, [-1.05, .85], .15, TOP + .11]]);
-    place('soldato-egizio-antico', [[1.15, true, [-2.35, 2.05], .35, TOP], [1.15, true, [2.35, 2.05], -.35, TOP]]);
-    place('assassino-incappucciato', [[1.15, true, [4.0, .95], -.9]]);
+    place('soldato-egizio-antico', [[1.15, true, [-2.35, 2.05], .35, TOP, 12], [1.15, true, [2.35, 2.05], -.35, TOP, 12]]);
+    place('assassino-incappucciato', [[1.15, true, [4.0, .95], -.9, undefined, 24]]);
+
+    place('statua-di-anubi', [[1.45, true, [-3.6, -.6], .5, undefined, 23]]);
+    // grandi templi alle spalle del tabellone
+    [-3.1, 3.1].forEach(x => { add(box(5.2, .3, 2.9), sand, x, TOP - .45, -7.3); });
+    place('tempio-di-abu-simbel', [[3.9, false, [-3.1, -7.3], 0, TOP - .3]]);
+    place('tempio-di-hatshepsut', [[4.4, false, [3.1, -7.3], 0, TOP - .3]]);
 
     // la Regina passeggia davanti alla piramide
     load('models/regina', g => {
@@ -145,7 +153,7 @@
         for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i); o.boneTransform(i, v); b.expandByPoint(v.applyMatrix4(o.matrixWorld)); }
       });
       const figure = THREE.SkeletonUtils.clone(g.scene), holder = new THREE.Group(), k = 1.65 / (b.max.y - b.min.y);
-      holder.add(figure); holder.scale.setScalar(k); group.add(holder);
+      holder.add(figure); holder.scale.setScalar(k); group.add(holder); role(11, holder);
       const mixer = new THREE.AnimationMixer(figure), acts = {};
       g.animations.forEach(c => {
         const clip = c.clone();
@@ -170,6 +178,7 @@
     return {
       group, background: new THREE.Color('#140c07'),
       dispose() { alive = false; },
+      setTaken(set) { busy = set; cast.forEach((list, id) => list.forEach(o => { o.visible = !set.has(id); })); },
       tick(t) { const dt = last === null ? 0 : Math.min(t - last, .05); last = t; anim.forEach(fn => fn(t, dt)); }
     };
   }

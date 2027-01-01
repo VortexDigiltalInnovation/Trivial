@@ -54,7 +54,6 @@ import {
   deletePackFromLibrary,
   getPackFromLibrary,
   mergeQuestions,
-  OFFICIAL_PACKS,
 } from './src/data/packs.js';
 import {
   adaptiveDifficulty,
@@ -696,9 +695,9 @@ async function botRollAndPlay() {
     const PICK_COLORS = [...PLAYER_COLORS, '#ef4444', '#a16207'];
     const CAM_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
     const COLOR_NAMES = ['azzurro', 'rosa', 'giallo', 'verde', 'viola', 'arancione', 'rosso', 'marrone'];
-    const TOKEN_NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere', 'Regina', 'Soldato', 'Faraone', 'Incantatrice', 'Elfa', 'Sovrana', 'Paladino', 'Nano', 'Drago', 'Barbaro', 'Viverna', 'Demone'];
+    const TOKEN_NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere', 'Regina', 'Soldato', 'Faraone', 'Incantatrice', 'Elfa', 'Sovrana', 'Paladino', 'Nano', 'Drago', 'Barbaro', 'Viverna', 'Demone', 'Anubi', 'Assassino'];
     // ogni tema ha il suo tabellone e le sue pedine
-    const THEME_TOKENS = { classic: [0, 1, 2, 3, 4, 5], fantasy: [6, 7, 8, 9, 10, 14, 15, 16, 17, 18, 19, 20, 21, 22], egypt: [11, 12, 13] };
+    const THEME_TOKENS = { classic: [0, 1, 2, 3, 4, 5], fantasy: [6, 7, 8, 9, 10, 14, 15, 16, 17, 18, 19, 20, 21, 22], egypt: [11, 12, 13, 23, 24] };
     const themeTokens = () => THEME_TOKENS[boardWorldMode];
     // scelte di ogni posto: restano anche tornando indietro nel menu
     let looks = PLAYER_COLORS.map((color, i) => ({ color, token: i, photo: null }));
@@ -1061,21 +1060,7 @@ async function botRollAndPlay() {
       } else banner.classList.add('hidden');
     }
 
-    // Mazzo base = quiz.json + tutti i mazzi tematici, senza doppioni
-    (async function loadAllDecks() {
-      const get = (url) => fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
-      const [base, ...packs] = await Promise.all(['./quiz.json', ...OFFICIAL_PACKS].map(get));
-      if (!Array.isArray(base)) return;
-      const extra = packs.flatMap(p => p ? normalizePack(p).mapped : []);
-      // Id uguale ma domanda diversa: nuovo id, per non perderla
-      const textById = new Map(base.map(q => [q.id, q.domanda]));
-      extra.forEach((q, i) => {
-        if (textById.has(q.id) && textById.get(q.id) !== q.domanda) q.id = `${q.id}_p${i}`;
-        textById.set(q.id, q.domanda);
-      });
-      baseQuestions = mergeQuestions(base, extra).merged;
-      _setBaseQuestions(baseQuestions); updateAlbumBadge(); checkAlbumAch(); updateMazzoMeta();
-    })();
+    fetch('./quiz.json').then(r => r.json()).then(d => { baseQuestions = d; _setBaseQuestions(d); updateAlbumBadge(); checkAlbumAch(); updateMazzoMeta(); }).catch(() => {});
     /* SW: registerSW() at boot */
 
     // Offline indicator
@@ -4023,11 +4008,22 @@ function importQuestions(parsed, mode, packOpts = {}) {
     // —— Seed pack ufficiali in libreria (una volta) ——
     (async function seedOfficialPacks() {
       const seeded = localStorage.getItem('orbita_packs_seeded');
-      if (seeded === '4') {
+      if (seeded === '2') {
         renderPackLibrary();
         return;
       }
-      for (const url of OFFICIAL_PACKS) {
+      const files = [
+        './packs/anni_80_e_90.sophia-pack.json',
+        './packs/cartoni_anime.sophia-pack.json',
+        './packs/sport.sophia-pack.json',
+        './packs/italia.sophia-pack.json',
+        './packs/disney_e_pixar.sophia-pack.json',
+        './packs/musica_italiana.sophia-pack.json',
+        './packs/cucina_e_sapori.sophia-pack.json',
+        './packs/animali_e_natura.sophia-pack.json',
+        './packs/misteri_e_leggende.sophia-pack.json',
+      ];
+      for (const url of seeded === '1' ? files.slice(-5) : files) {
         try {
           const res = await fetch(url, { cache: 'no-store' });
           if (!res.ok) continue;
@@ -4036,7 +4032,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
           savePackToLibrary({ ...pack, questions: mapped, id: 'official_' + (pack.name || url).toLowerCase().replace(/[^\w]+/g, '_').slice(0, 40) });
         } catch (_) {}
       }
-      localStorage.setItem('orbita_packs_seeded', '4');
+      localStorage.setItem('orbita_packs_seeded', '2');
       renderPackLibrary();
     })();
 

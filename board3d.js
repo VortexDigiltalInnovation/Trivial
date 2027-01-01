@@ -643,6 +643,7 @@ window.Board3D = (() => {
     if (!window.FantasyWorld) return;
     fantasy = window.FantasyWorld.build({ THREE, spaces, TOP, PAINT, mat, col });
     fantasy.setTaken?.(taken);
+    syncBench();
     fantasyWorld = fantasy.group; statics.add(fantasyWorld);
   }
   function buildEgyptWorld() {
@@ -674,6 +675,7 @@ window.Board3D = (() => {
     painted.forEach(o => { o.visible = !on; });
     spaces.forEach((_, i) => { heights[i] = on ? TOP + .17 : TOP; });
     placeDice();
+    syncBench();
     scene.background = on && fantasy ? fantasy.background : null;
     renderer.domElement.dataset.size = ''; // l'inquadratura cambia con il mondo
   }
@@ -965,6 +967,8 @@ window.Board3D = (() => {
     20: { file: '../pawns/guerriero-barbaro', yaw: Math.PI / 2, size: 1.3 },
     21: { file: '../pawns/creatura-viverna', yaw: Math.PI / 2, len: 1.25 },
     22: { file: '../pawns/signore-dei-demoni-anime', yaw: Math.PI / 2, size: 1.4 },
+    23: { file: '../egypt/statua-di-anubi', yaw: Math.PI / 2, size: 1.35 },
+    24: { file: '../egypt/assassino-incappucciato', yaw: Math.PI / 2, size: 1.25 },
     12: { file: '../egypt/soldato-egizio-antico', yaw: Math.PI / 2, size: 1.3 },
     13: { file: '../egypt/faraone-egizio', yaw: Math.PI / 2, size: 1.3 },
   };
@@ -1274,10 +1278,12 @@ window.Board3D = (() => {
     function p19(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; },
     function p20(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; },
     function p21(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; },
-    function p22(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; }
+    function p22(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; },
+    function p23(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; },
+    function p24(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; }
   ];
   const buildToken = (i, g, m) => { if (!MODELS[i] || !glbModel(g, m, MODELS[i])) TOKENS[i](g, m); };
-  const NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere', 'Regina', 'Soldato', 'Faraone', 'Incantatrice', 'Elfa', 'Sovrana', 'Paladino', 'Nano', 'Drago', 'Barbaro', 'Viverna', 'Demone'];
+  const NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere', 'Regina', 'Soldato', 'Faraone', 'Incantatrice', 'Elfa', 'Sovrana', 'Paladino', 'Nano', 'Drago', 'Barbaro', 'Viverna', 'Demone', 'Anubi', 'Assassino'];
   // anteprima della pedina per la scelta a inizio partita
   let shot; const thumbs = {};
   function thumb(i, color) {
@@ -1424,9 +1430,33 @@ window.Board3D = (() => {
     };
   }
 
+  /* Regola comune: le pedine libere del tema aspettano nello scenario.
+     Quelle modellate degli altri mondi le gestiscono egypt-world.js e fantasy3d.js. */
+  let bench = null;
+  const BENCH = {
+    fantasy: [[6, -6.9, -1.9], [7, 6.9, -1.2], [8, -5.4, 3.4], [9, 1.9, 6.5], [10, 5.6, -2.6]],
+  };
+  function syncBench() {
+    if (!renderer) return;
+    if (!bench) { bench = new THREE.Group(); pivot.add(bench); }
+    const list = BENCH[worldMode] || [];
+    bench.children.slice().forEach(g => { g.visible = false; });
+    list.forEach(([id, x, z]) => {
+      const key = worldMode + id, ready = !MODELS[id] || !!MODELS[id].scene;
+      let g = bench.children.find(c => c.userData.key === key);
+      if (g && g.userData.ready !== ready) { bench.remove(g); g = null; }
+      if (!g) {
+        g = new THREE.Group(); buildToken(id, g, enamel('#d9c9a3', scene)); Object.assign(g.userData, { key, ready });
+        g.position.set(x, TOP, z); bench.add(g);
+      }
+      g.visible = !taken.has(id);
+    });
+  }
+
   function update(players, current, earned) {
-    taken = new Set(players.map((p, i) => p.token ?? i));
+    taken = new Set(players.flatMap((p, i) => (p.photo ? [] : [p.token ?? i])));
     fantasy?.setTaken?.(taken);
+    syncBench();
     last = [players, current, earned];
     if (!renderer || !spaces.length) return;
     updateTray(players, current);
@@ -1564,7 +1594,7 @@ window.Board3D = (() => {
         pts.push(new THREE.Vector3(x * fitRadius, 0, z * fitRadius), new THREE.Vector3(x * 1.4, .8, z * 1.4));
       }
       // tabellone quadrato: si inquadrano i quattro angoli
-      if (egypt) { pts.length = 0; [-5.6, 5.6].forEach(x => [-5.6, 5.6].forEach(z => pts.push(new THREE.Vector3(x, 0, z)))); pts.push(new THREE.Vector3(0, 2.4, -3)); }
+      if (egypt) { pts.length = 0; [-5.6, 5.6].forEach(x => [-5.6, 5.6].forEach(z => pts.push(new THREE.Vector3(x, 0, z)))); [-5, 5].forEach(x => pts.push(new THREE.Vector3(x, 2, -8))); }
       let d = 28, mid = 0;
       for (let k = 0; k < 8; k++) {
         camera.position.copy(dir).multiplyScalar(d); camera.position.z += mid; camera.lookAt(0, 0, mid);

@@ -1,14 +1,14 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v16-10-0-eroi';
+const SW_VERSION = 'sophia-v16-11-1-classico';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
-  './online.js?v=8',
+  './online.js?v=9',
   './online.css?v=4',
   './themes.css?v=3',
   './src/ui/themes.js',
   './voice.js?v=2',
-  './fantasy3d.js?v=3',
+  './fantasy3d.js?v=4',
   './img/pawns/creatura-viverna.glb',
   './img/pawns/drago-nero.glb',
   './img/pawns/guerriera-elfica.glb',
@@ -36,7 +36,7 @@ const ASSETS = [
   './icon-maskable.png',
   './quiz.json',
   './app.css?v=170',
-  './app.js?v=161',
+  './app.js?v=162',
   './src/constants.js',
   './src/audio/sfx.js',
   './src/game/dice-model/weights.json',
@@ -68,8 +68,11 @@ const ASSETS = [
   './anim3d.css?v=3',
   './fantasy-world.css?v=9',
   './gestures.js?v=1',
-  './board3d.js?v=222',
-  './egypt-world.js?v=2',
+  './board3d.js?v=224',
+  './egypt-world.js?v=3',
+  './img/egypt/tempio-di-hatshepsut.glb',
+  './img/egypt/statua-di-anubi.glb',
+  './img/egypt/tempio-di-abu-simbel.glb',
   './img/egypt/assassino-incappucciato.glb',
   './img/egypt/camera-funeraria-egizia.glb',
   './img/egypt/faraone-egizio-antico.glb',

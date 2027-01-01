@@ -184,20 +184,3 @@ export function mergeQuestions(existing, incoming) {
   }
   return { merged: [...existing, ...fresh], added: fresh.length, skippedDup };
 }
-
-/** Mazzi inclusi nell'app (i nuovi vanno in coda) */
-export const OFFICIAL_PACKS = [
-  './packs/anni_80_e_90.sophia-pack.json',
-  './packs/cartoni_anime.sophia-pack.json',
-  './packs/sport.sophia-pack.json',
-  './packs/italia.sophia-pack.json',
-  './packs/disney_e_pixar.sophia-pack.json',
-  './packs/musica_italiana.sophia-pack.json',
-  './packs/cucina_e_sapori.sophia-pack.json',
-  './packs/animali_e_natura.sophia-pack.json',
-  './packs/misteri_e_leggende.sophia-pack.json',
-  './packs/cinema.sophia-pack.json',
-  './packs/spazio.sophia-pack.json',
-  './packs/mitologia.sophia-pack.json',
-  './packs/videogiochi.sophia-pack.json',
-];
