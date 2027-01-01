@@ -1,5 +1,5 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v16-11-1-classico';
+const SW_VERSION = 'sophia-v16-13-0-scelte';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
@@ -35,8 +35,9 @@ const ASSETS = [
   './icon-512.png',
   './icon-maskable.png',
   './quiz.json',
-  './app.css?v=170',
-  './app.js?v=162',
+  './app.css?v=171',
+  './app.js?v=163',
+  './setup.js?v=1',
   './src/constants.js',
   './src/audio/sfx.js',
   './src/game/dice-model/weights.json',
@@ -64,6 +65,7 @@ const ASSETS = [
   './src/game/daily.js',
   './src/game/adaptive.js',
   './src/data/packs.js',
+  './packs/index.json',
   './polish.css?v=12',
   './anim3d.css?v=3',
   './fantasy-world.css?v=9',
@@ -188,7 +190,7 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('app.js') ||
     url.pathname.includes('/src/') ||
     url.pathname.endsWith('board3d.js') ||
-    url.pathname.endsWith('app.css?v=170') ||
+    url.pathname.endsWith('app.css?v=171') ||
     url.pathname.endsWith('sw.js') ||
     url.pathname.endsWith('/') ||
     url.pathname.endsWith('manifest.json');

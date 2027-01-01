@@ -2271,3 +2271,23 @@ body .tp-board.is-3d { background: radial-gradient(ellipse at 50% 48%, #423c74 0
 
 /* molte pedine nel tema: vanno a capo in griglia */
 .look-row .look-token{flex:0 0 66px;}
+
+/* ── Preparazione partita più chiara ── */
+.step-dots.steps{display:flex;gap:6px;list-style:none;margin:0 0 12px;padding:0}
+.step-dots.steps .step-dot{flex:1;width:auto;height:auto;padding:6px 2px;border-radius:99px;font-size:.75rem;font-weight:800;text-align:center;color:inherit;background:rgba(255,255,255,.08)}
+.step-dots.steps .step-dot.active{background:#e5a93a;color:#1c1206}
+#step2Screen .look-row{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:8px;padding:4px 2px;scroll-snap-type:x proximity;touch-action:pan-x pan-y}
+#step2Screen .look-row .look-token{flex:0 0 68px;scroll-snap-align:center}
+#step2Screen .look-row:has(.look-color){overflow:visible;flex-wrap:nowrap;justify-content:space-between;gap:4px}
+#step2Screen .look-color{min-width:0;flex:0 1 44px;height:auto;aspect-ratio:1}
+#step3Screen #modeGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#step3Screen #modeGrid .mode-btn{grid-column:auto;margin:0}
+#step3Screen .rules-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#step3Screen #betGrid{grid-template-columns:1fr 1fr}
+.start-bar{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:5;margin-top:12px;padding:8px;border-radius:18px;background:#141c2cf2;color:#fff}
+.start-bar .setup-summary{margin:0 0 6px;font-size:.8rem;text-align:center;font-weight:700}
+.start-bar .cta-row{margin:0}
+#devicePill{display:none!important}
+#step2Screen .look-row:has(.look-color){display:grid;grid-template-columns:repeat(4,44px);justify-content:center;gap:8px 14px}
+#step2Screen .look-color{width:44px;height:44px}
+#sysBar:has(#installBtnTop.hidden){display:none!important}

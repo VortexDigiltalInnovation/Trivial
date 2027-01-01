@@ -40,6 +40,7 @@ import {
   setBaseQuestions as _setBaseQuestions,
   setCustomQuestions as _setCustomQuestions,
   allQuestions as _allQuestions,
+  setDeckQuestions,
   getReported as _getReported,
   setReportedMap as _setReportedMap,
   reportQuestion as _reportQuestion,
@@ -3208,7 +3209,7 @@ async function botRollAndPlay() {
       const nBase = baseQuestions.length;
       const nCustom = customQuestions.length;
       const nAll = allQuestions().length;
-      el.innerHTML = `Mazzo base: <b>${nBase}</b> · Custom: <b>${nCustom}</b> · Totale in gioco: <b>${nAll}</b>`;
+      el.innerHTML = `Mazzo base: <b>${nBase}</b> · Custom: <b>${nCustom}</b> · Totale in gioco, con tutti i mazzi: <b>${nAll}</b>`;
       // keep href fresh for base file
       const a = document.getElementById('downloadMazzoBtn');
       if (a) a.setAttribute('download', 'orbita-mazzo-completo-' + nBase + 'q.json');
@@ -3276,6 +3277,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
     }
 
     function renderPackLibrary() {
+      refreshDecks();
       const box = document.getElementById('packLibrary');
       if (!box) return;
       const list = listSavedPacks();
@@ -3314,6 +3316,18 @@ function importQuestions(parsed, mode, packOpts = {}) {
       });
     }
 
+
+    // mazzi in gioco: quelli in libreria più tutti quelli nella cartella packs/
+    let folderDecks = [];
+    function refreshDecks() {
+      setDeckQuestions([...listSavedPacks().flatMap(p => p.questions || []), ...folderDecks]);
+      updateMazzoMeta(); updateAlbumBadge();
+    }
+    fetch('./packs/index.json', { cache: 'no-cache' }).then(r => r.json()).then(async files => {
+      const decks = await Promise.all(files.map(f => fetch('./packs/' + encodeURIComponent(f))
+        .then(r => r.json()).then(d => normalizePack(d).mapped).catch(() => [])));
+      folderDecks = decks.flat(); refreshDecks();
+    }).catch(() => {});
 
     function handleImport(e, mode) {
       const file = e.target.files[0]; if (!file) return;

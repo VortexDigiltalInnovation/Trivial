@@ -150,8 +150,8 @@ export function savePackToLibrary(packMeta) {
   const idx = list.findIndex((p) => p.id === id || p.name === entry.name);
   if (idx >= 0) list[idx] = entry;
   else list.unshift(entry);
-  // max 20 pack in libreria
-  saveJSON(PACKS_KEY, list.slice(0, 20));
+  // nessun taglio: ogni mazzo aggiunto resta in gioco
+  saveJSON(PACKS_KEY, list);
   return entry;
 }
 

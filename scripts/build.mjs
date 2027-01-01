@@ -24,6 +24,7 @@ const dist = join(root, 'dist');
 const FILES = [
   'index.html',
   'app.js',
+  'setup.js',
   'app.css',
   'themes.css',
   'polish.css',
@@ -76,6 +77,9 @@ for (const f of FILES) {
     console.log('  +', f);
   }
 }
+// elenco dei mazzi: basta copiare un file in packs/ e rifare la build
+writeFileSync(join(root, 'packs', 'index.json'), JSON.stringify(readdirSync(join(root, 'packs')).filter((f) => f.endsWith('.json') && f !== 'index.json').sort(), null, 2) + '\n');
+
 for (const dir of DIRS) {
   const src = join(root, dir);
   if (existsSync(src)) {
@@ -88,7 +92,7 @@ for (const dir of DIRS) {
 const swPath = join(dist, 'sw.js');
 if (existsSync(swPath)) {
   let sw = readFileSync(swPath, 'utf8');
-  sw = sw.replace(/sophia-v[\w-]+/, 'sophia-v16-11-1-classico');
+  sw = sw.replace(/sophia-v[\w-]+/, 'sophia-v16-13-0-scelte');
   // ensure packs in ASSETS
   if (!sw.includes('./packs/')) {
     sw = sw.replace(
@@ -97,7 +101,7 @@ if (existsSync(swPath)) {
     );
   }
   writeFileSync(swPath, sw);
-  console.log('  ~ sw.js cache → sophia-v16-11-1-classico');
+  console.log('  ~ sw.js cache → sophia-v16-13-0-scelte');
 }
 
 // version

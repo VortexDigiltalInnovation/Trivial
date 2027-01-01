@@ -34,8 +34,23 @@ export function setCustomQuestions(list) {
   store.setCustomQuestions(customQuestions);
 }
 
+/* Tutti i mazzi aggiunti (libreria + cartella packs/) entrano in gioco, senza doppioni */
+let deckQuestions = [];
+let pool = null, poolOf = [];
+
+export function setDeckQuestions(list) {
+  deckQuestions = Array.isArray(list) ? list : [];
+}
+
 export function allQuestions() {
-  return [...baseQuestions, ...customQuestions];
+  const now = [baseQuestions, customQuestions, deckQuestions, baseQuestions.length, customQuestions.length];
+  if (pool && now.every((v, i) => v === poolOf[i])) return pool;
+  const text = (q) => String(q.domanda || q.id || '').trim().toLowerCase();
+  const have = new Set([...baseQuestions, ...customQuestions].map(text));
+  const extra = deckQuestions.filter((q) => !have.has(text(q)) && have.add(text(q)));
+  poolOf = now;
+  pool = [...baseQuestions, ...customQuestions, ...extra];
+  return pool;
 }
 
 export function isPackMatch(q, pack) {

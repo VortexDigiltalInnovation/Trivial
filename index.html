@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-maskable.png" />
-  <link rel="stylesheet" href="app.css?v=170" />
+  <link rel="stylesheet" href="app.css?v=171" />
   <link rel="stylesheet" href="themes.css?v=3" />
   <link rel="stylesheet" href="wow.css?v=117" />
   <link rel="stylesheet" href="polish.css?v=12">
@@ -152,10 +152,10 @@
 
     <section id="step1Screen" class="stage lobby-stage">
       <div class="lobby-glass">
-      <div class="step-dots"><span class="step-dot active"></span><span class="step-dot"></span><span class="step-dot"></span></div>
+      <ol class="step-dots steps"><li class="step-dot active">1. Giocatori</li><li class="step-dot">2. Pedine</li><li class="step-dot">3. Regole</li></ol>
       <p class="lobby-kicker">Sei al tavolo</p>
       <h1 class="title">Quanti giocatori?</h1>
-      <p class="sub">Tabellone 3D · Dadi reali · Album · Offline</p>
+      <p class="sub">Poi scegli pedine e regole.</p>
       <div class="update-banner" id="updateBanner">
         <span>🔄 Nuova versione disponibile</span>
         <button type="button" class="cta primary" id="applyUpdateBtn" style="flex:none;padding:8px 14px;">Aggiorna ora</button>
@@ -166,7 +166,7 @@
           <button type="button" class="primary-sys hidden" id="installBtnTop">Installa app</button>
         </div>
       </div>
-      <p class="sub settings-hint" style="margin:4px 0 10px;">
+      <p class="sub settings-hint" hidden style="margin:4px 0 10px;">
         Tema, audio e app → <button type="button" class="linkish" id="openSettingsHint">Impostazioni</button>
       </p>
       <div id="resumeBanner" class="resume-banner hidden">
@@ -184,8 +184,8 @@
         <button class="count-btn" data-count="5">5<small>Gruppo</small></button>
         <button class="count-btn" data-count="6">6<small>8-12 a squadre</small></button>
       </div>
-      <button class="cta primary" id="toStep2Btn" style="width:100%;">Gioca a Trivial<small>Dadi, tabellone e scommesse</small></button>
-      <p class="sub" style="margin:14px 0 4px;">Oppure partita rapida (1 giocatore)</p>
+      <button class="cta primary" id="toStep2Btn" style="width:100%;">Avanti: scegli le pedine →</button>
+      <p class="sub" style="margin:14px 0 4px;">Partita veloce da solo: tocca un argomento</p>
       <div class="cta-row" style="margin:10px 0 6px;">
         <button type="button" class="cta" id="dailyChallengeBtn" style="flex:1;">📅 Daily Challenge <span id="dailyBadge" class="daily-badge">Nuova</span></button>
       </div>
@@ -194,11 +194,11 @@
         <button type="button" class="quick-chip" data-quick="80s90s">80/90</button>
         <button type="button" class="quick-chip" data-quick="cartoni">Cartoni</button>
         <button type="button" class="quick-chip" data-quick="sport">Sport</button>
-        <button type="button" class="quick-chip" data-quick="Geografia">GEO</button>
-        <button type="button" class="quick-chip" data-quick="Storia">STO</button>
-        <button type="button" class="quick-chip" data-quick="Scienza">SCI</button>
-        <button type="button" class="quick-chip" data-quick="Arte">ART</button>
-        <button type="button" class="quick-chip" data-quick="Intrattenimento">INT</button>
+        <button type="button" class="quick-chip" data-quick="Geografia">Geografia</button>
+        <button type="button" class="quick-chip" data-quick="Storia">Storia</button>
+        <button type="button" class="quick-chip" data-quick="Scienza">Scienza</button>
+        <button type="button" class="quick-chip" data-quick="Arte">Arte</button>
+        <button type="button" class="quick-chip" data-quick="Intrattenimento">Spettacolo</button>
       </div>
       <div id="historyBox" style="margin-top:14px;">
         <p class="sub" style="margin-bottom:6px;text-align:left;font-weight:800;">Ultime partite</p>
@@ -210,9 +210,9 @@
 
     <section id="step2Screen" class="stage hidden lobby-stage">
       <div class="lobby-glass">
-      <div class="step-dots"><span class="step-dot"></span><span class="step-dot active"></span><span class="step-dot"></span></div>
+      <ol class="step-dots steps"><li class="step-dot">1. Giocatori</li><li class="step-dot active">2. Pedine</li><li class="step-dot">3. Regole</li></ol>
       <h1 class="title">Chi scende in campo?</h1>
-      <p class="sub">Nome, foto, difficoltà, pedina e colore.</p>
+      <p class="sub">Scegli il tema, poi tocca pedina e colore. Scorri per vederle tutte.</p>
       <p class="sub board-world-label" style="margin:12px 0 6px;font-weight:800;text-align:left;">Scegli il tema: tabellone e pedine</p>
       <div class="board-world-switch" id="boardWorldSwitch" role="group" aria-label="Tema">
         <button type="button" class="board-world-btn active" data-world="classic" aria-pressed="true">🎲 Classico<small>6 pedine tradizionali</small></button>
@@ -229,15 +229,15 @@
 
     <section id="step3Screen" class="stage hidden lobby-stage">
       <div class="lobby-glass">
-      <div class="step-dots"><span class="step-dot"></span><span class="step-dot"></span><span class="step-dot active"></span></div>
+      <ol class="step-dots steps"><li class="step-dot">1. Giocatori</li><li class="step-dot">2. Pedine</li><li class="step-dot active">3. Regole</li></ol>
       <h1 class="title">Imposta la partita</h1>
-      <p class="sub">Modalità, mazzo, timer e nuclei. Power-up con streak ≥ 2.</p>
-      <p class="sub" style="margin-bottom:6px;font-weight:800;text-align:left;">Modalità</p>
+      <p class="sub">Va già bene così? Premi Inizia.</p>
+      <p class="sub" style="margin-bottom:6px;font-weight:800;text-align:left;">Come si gioca</p>
       <div class="mode-grid" id="modeGrid">
-        <button type="button" class="mode-btn mode-main active" data-mode="board">Trivial<small>Dadi, tabellone, scommesse e spicchi</small></button>
-        <button type="button" class="mode-btn" data-mode="classic">Classica<small>A turni</small></button>
-        <button type="button" class="mode-btn" data-mode="timed">A tempo<small>3 / 5 / 8 min</small></button>
-        <button type="button" class="mode-btn" data-mode="bot">Vs Bot IA<small>+ 1 avversario</small></button>
+        <button type="button" class="mode-btn mode-main active" data-mode="board">Tabellone<small>Dadi e spicchi</small></button>
+        <button type="button" class="mode-btn" data-mode="classic">Solo quiz<small>A turni</small></button>
+        <button type="button" class="mode-btn" data-mode="timed">A tempo<small>Gara contro l’orologio</small></button>
+        <button type="button" class="mode-btn" data-mode="bot">Contro il bot<small>Sfidi il telefono</small></button>
       </div>
       <div class="rules-grid hidden" id="matchTimeGrid">
         <button type="button" class="rule-btn" data-match="180">3 min<small>Sprint</small></button>
@@ -249,33 +249,37 @@
         <button type="button" class="diff-btn active" data-botdiff="medium">Medio<small>~78% skill</small></button>
         <button type="button" class="diff-btn" data-botdiff="hard">Difficile<small>~92% skill</small></button>
       </div>
-      <p class="sub" style="margin-bottom:6px;font-weight:800;text-align:left;">Scommesse (modalità Trivial)</p>
+      <p class="sub" id="betLabel" style="margin-bottom:6px;font-weight:800;text-align:left;">Gli altri possono scommettere?</p>
       <div class="rules-grid" id="betGrid">
-        <button type="button" class="rule-btn active" data-bets="on">Attive<small>Gli altri scommettono</small></button>
-        <button type="button" class="rule-btn" data-bets="off">Disattivate<small>Subito la domanda</small></button>
+        <button type="button" class="rule-btn active" data-bets="on">Sì<small>Con scommesse</small></button>
+        <button type="button" class="rule-btn" data-bets="off">No<small>Subito la domanda</small></button>
       </div>
-      <p class="sub" style="margin-bottom:6px;font-weight:800;text-align:left;">Mazzo / Pack</p>
+      <p class="sub" style="margin-bottom:6px;font-weight:800;text-align:left;">Argomento delle domande</p>
       <div class="pack-grid" id="packGrid">
-        <button type="button" class="pack-btn active" data-pack="all">Completo<small>Tutto il vault</small></button>
+        <button type="button" class="pack-btn active" data-pack="all">Tutto<small>Ogni mazzo</small></button>
         <button type="button" class="pack-btn" data-pack="80s90s">Anni 80/90<small>Vintage</small></button>
         <button type="button" class="pack-btn" data-pack="cartoni">Cartoni<small>Anime & cartoon</small></button>
         <button type="button" class="pack-btn" data-pack="sport">Sport<small>Campo e cartoni</small></button>
       </div>
       <div class="cat-count-strip" id="catCountStrip"></div>
-      <p class="sub" style="margin-bottom:6px;font-weight:800;text-align:left;">Timer carta & obiettivi</p>
+      <p class="sub" style="margin-bottom:6px;font-weight:800;text-align:left;">Secondi per rispondere</p>
       <div class="rules-grid" id="timerGrid">
         <button class="rule-btn" data-timer="15">15 s<small>Veloce</small></button>
         <button class="rule-btn active" data-timer="25">25 s<small>Bilanciato</small></button>
         <button class="rule-btn" data-timer="40">40 s<small>Rilassato</small></button>
       </div>
+      <p class="sub" style="margin-bottom:6px;font-weight:800;text-align:left;">Quanto dura? Spicchi per vincere</p>
       <div class="rules-grid" id="goalGrid">
-        <button class="rule-btn" data-goal="3">3 Nuclei<small>Rapida</small></button>
-        <button class="rule-btn active" data-goal="6">6 Nuclei<small>Completa</small></button>
-        <button class="rule-btn" data-goal="9">9 Nuclei<small>Maratona</small></button>
+        <button class="rule-btn" data-goal="3">3 spicchi<small>Rapida</small></button>
+        <button class="rule-btn active" data-goal="6">6 spicchi<small>Completa</small></button>
+        <button class="rule-btn" data-goal="9">9 spicchi<small>Maratona</small></button>
       </div>
+      <div class="start-bar">
+      <p class="setup-summary" id="setupSummary" aria-live="polite"></p>
       <div class="cta-row">
         <button class="cta" id="backToStep2">Indietro</button>
         <button class="cta primary" id="launchGameBtn">⚡ INIZIA</button>
+      </div>
       </div>
       </div><!-- /.lobby-glass -->
     </section>
@@ -629,9 +633,10 @@
   <script src="egypt-world.js?v=3" defer></script>
   <script src="wow.js?v=116" defer></script>
   <script src="board3d.js?v=224" defer></script>
-  <script type="module" src="app.js?v=162"></script>
+  <script type="module" src="app.js?v=163"></script>
   <script src="gestures.js?v=1" defer></script>
   <script src="voice.js?v=2" defer></script>
   <script src="online.js?v=9" defer></script>
+<script src="setup.js?v=1" defer></script>
 </body>
 </html>
