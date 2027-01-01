@@ -5,7 +5,7 @@ import { DurableObject } from 'cloudflare:workers';
 const MAX_GUESTS = 5;
 const TTL = 8 * 3600 * 1000;
 // quante scelte ci sono: colori, pedine (vedi online.js)
-const LOOKS = { c: 8, k: 25 };
+const LOOKS = { c: 8, k: 27 };
 // foto: solo un JPEG piccolo, già ridotto dal telefono
 const PHOTO = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]{100,16000}$/;
 const STUN = [{ urls: 'stun:stun.cloudflare.com:3478' }];
@@ -119,6 +119,7 @@ export class Room extends DurableObject {
     if (msg.t === 'voice' && data.length < 200) return this.setVoice(ws, me, msg.sid);
     if (msg.t === 'rtc' && data.length < 20000) return this.signal(me, msg);
     if (msg.t === 'react' && data.length < 100) return this.react(ws, me, msg.i);
+    if (msg.t === 'chat' && data.length < 600) return this.chat(ws, me, msg.text);
     const socks = this.live();
     if (msg.t === 'leave' && me.role === 'guest') {
       // libera posto, colore e pedina
@@ -209,12 +210,23 @@ export class Room extends DurableObject {
 
   // reazione rapida a tutti, al massimo una ogni secondo e mezzo a testa
   async react(ws, me, i) {
-    if (!Number.isInteger(i) || i < 0 || i > 5 || Date.now() - (me.reacted || 0) < 1500) return;
+    if (!Number.isInteger(i) || i < 0 || i > 39 || Date.now() - (me.reacted || 0) < 1500) return;
     const members = (await this.ctx.storage.get('members')) || {};
     const from = me.role === 'host' ? 0 : members[me.pid]?.id;
     if (from === undefined) return;
     ws.serializeAttachment({ ...me, reacted: Date.now() });
     for (const s of this.live()) this.send(s, { t: 'react', from, i });
+  }
+
+  // messaggio di chat a tutti, non salvato
+  async chat(ws, me, text) {
+    const body = String(text || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 200);
+    if (!body || Date.now() - (me.chatted || 0) < 700) return;
+    const members = (await this.ctx.storage.get('members')) || {};
+    const from = me.role === 'host' ? 0 : members[me.pid]?.id;
+    if (from === undefined) return;
+    ws.serializeAttachment({ ...ws.deserializeAttachment(), chatted: Date.now() });
+    for (const s of this.live()) this.send(s, { t: 'chat', from, text: body });
   }
 
   async signal(me, msg) {

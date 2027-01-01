@@ -953,8 +953,13 @@ window.Board3D = (() => {
   /* ── Pedine modellate (img/models/*.glb) ──
      yaw porta il muso verso +x; size è l'altezza (len: la lunghezza); tint ridipinge quella tinta col colore del giocatore */
   const MODELS = {
-    1: { file: 'auto', yaw: -Math.PI / 2, len: 1.05, tint: [340, 15] },
-    2: { file: 'nave', yaw: -Math.PI / 2, size: 1.05, tint: [215, 235] },
+    2: { file: '../classic/1920s-boattail-speedster', yaw: Math.PI / 2, len: 1.2 },
+    3: { file: '../classic/cane-corso-dog', yaw: Math.PI / 2, size: 1.1 },
+    7: { file: '../classic/1960s-luxury-sedan', yaw: Math.PI / 2, len: 1.2 },
+    8: { file: '../classic/adventure-touring-motorcycle', yaw: Math.PI / 2, len: 1.1 },
+    9: { file: '../classic/triplano-d-epoca', yaw: Math.PI / 2, len: 1.2 },
+    25: { file: '../classic/pirate-ship', yaw: -Math.PI / 2, size: 1.25 },
+    26: { file: '../classic/fantasy-flying-ship', yaw: Math.PI / 2, size: 1.3 },
     6: { file: 'mago', yaw: Math.PI / 2, size: 1.25, tint: [215, 235] },
     10: { file: 'cavaliere', yaw: Math.PI / 2, size: 1.25, tint: [195, 250] },
     // pedine egizie: colori originali, il giocatore si riconosce dalla basetta
@@ -1282,8 +1287,9 @@ window.Board3D = (() => {
     function p23(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; },
     function p24(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; }
   ];
-  const buildToken = (i, g, m) => { if (!MODELS[i] || !glbModel(g, m, MODELS[i])) TOKENS[i](g, m); };
-  const NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere', 'Regina', 'Soldato', 'Faraone', 'Incantatrice', 'Elfa', 'Sovrana', 'Paladino', 'Nano', 'Drago', 'Barbaro', 'Viverna', 'Demone', 'Anubi', 'Assassino'];
+  TOKENS.push(TOKENS[2], TOKENS[2]); // 25 e 26: navi, con sagoma di riserva
+  const buildToken = (i, g, m) => { if (!MODELS[i] || !glbModel(g, m, MODELS[i])) TOKENS[{ 7: 1, 8: 1, 9: 2 }[i] ?? i](g, m); };
+  const NAMES = ['Berlina', 'Moto', 'Spider', 'Cane', 'Berlina', 'Moto', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere', 'Regina', 'Soldato', 'Faraone', 'Incantatrice', 'Elfa', 'Sovrana', 'Paladino', 'Nano', 'Drago', 'Barbaro', 'Viverna', 'Demone', 'Anubi', 'Assassino'];
   // anteprima della pedina per la scelta a inizio partita
   let shot; const thumbs = {};
   function thumb(i, color) {

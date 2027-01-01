@@ -696,9 +696,9 @@ async function botRollAndPlay() {
     const PICK_COLORS = [...PLAYER_COLORS, '#ef4444', '#a16207'];
     const CAM_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
     const COLOR_NAMES = ['azzurro', 'rosa', 'giallo', 'verde', 'viola', 'arancione', 'rosso', 'marrone'];
-    const TOKEN_NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere', 'Regina', 'Soldato', 'Faraone', 'Incantatrice', 'Elfa', 'Sovrana', 'Paladino', 'Nano', 'Drago', 'Barbaro', 'Viverna', 'Demone', 'Anubi', 'Assassino'];
+    const TOKEN_NAMES = ['Cilindro', 'Auto', 'Speedster', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Berlina', 'Moto', 'Triplano', 'Cavaliere', 'Regina', 'Soldato', 'Faraone', 'Incantatrice', 'Elfa', 'Sovrana', 'Paladino', 'Nano', 'Drago', 'Barbaro', 'Viverna', 'Demone', 'Anubi', 'Assassino', 'Veliero', 'Nave volante'];
     // ogni tema ha il suo tabellone e le sue pedine
-    const THEME_TOKENS = { classic: [0, 1, 2, 3, 4, 5], fantasy: [6, 10, 14, 15, 16, 17, 18, 19, 20, 21, 22], egypt: [11, 12, 13, 23, 24] };
+    const THEME_TOKENS = { classic: [1, 4, 0, 5, 3, 7, 8, 2, 9, 25, 26], fantasy: [6, 10, 14, 15, 16, 17, 18, 19, 20, 21, 22], egypt: [11, 12, 13, 23, 24] };
     const themeTokens = () => THEME_TOKENS[boardWorldMode];
     // scelte di ogni posto: restano anche tornando indietro nel menu
     let looks = PLAYER_COLORS.map((color, i) => ({ color, token: i, photo: null }));
@@ -2704,6 +2704,7 @@ async function botRollAndPlay() {
       continueAfterCard();
     });
     // Vista in sola lettura per il gioco online (online.js)
+    window.SophiaSfx = sfx;
     window.SophiaGame = {
       // scelte arrivate dalla stanza online; null = torna a quelle salvate
       setLooks: (list) => {

@@ -18,7 +18,48 @@
   let hostInfo = null; // null = server vecchio: niente voce né personaggi
   let voice = null, wasMine = false;
   let lastPong = 0, tries = 0, known = null, hostWas = null, busy = 0, probe = null;
-  const REACTIONS = ['👏', '😂', '😮', '🔥', '🐢', '🍀'];
+  const REACTIONS = '1f44f 1f602 1f62e 1f525 1f422 1f340 1f600 1f923 1f60d 1f60e 1f914 1f92f 1f62d 1f621 1f631 1f634 1f92a 1f973 1f607 1f608 1f643 1f605 1f62c 1f970 1f44d 1f44e 1f4aa 1f64f 1f91e 1f44b 1f389 1f3c6 2764 1f494 2b50 1f4a9 1f47b 1f984 1f680 1f9e0'.split(' ');
+  const pic = (c) => `<img src="img/react/${c}.svg" alt="" width="28" height="28">`;
+
+  /* ---------- chat: resta la stessa anche quando la schermata si ridisegna ---------- */
+  const chat = document.createElement('section');
+  chat.className = 'ol-chat';
+  chat.innerHTML = `<div class="ol-log" aria-live="polite"></div>
+    <div class="ol-react" aria-label="Reazioni">${REACTIONS.map((c, i) => `<button type="button" data-ol="react" data-i="${i}" aria-label="Reazione ${i + 1}">${pic(c)}</button>`).join('')}</div>
+    <form><input maxlength="200" placeholder="Scrivi un messaggio" aria-label="Messaggio" autocomplete="off" enterkeyhint="send"><button>Invia</button></form>`;
+  chat.querySelector('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const box = e.target.querySelector('input'), text = box.value.trim();
+    if (!text) return;
+    if (send({ t: 'chat', text })) box.value = ''; else toast('Sei scollegato');
+  });
+  function addLine(from, content) {
+    const p = everyone().find((q) => q.id === from);
+    if (!p) return;
+    const line = document.createElement('p'), who = document.createElement('b'), log = chat.querySelector('.ol-log');
+    who.textContent = (p.me ? 'Tu' : p.name) + ': ';
+    line.append(who, content);
+    log.append(line);
+    while (log.children.length > 50) log.firstChild.remove();
+    log.scrollTop = log.scrollHeight;
+    if (!p.me && root.classList.contains('hidden')) {
+      toast('');
+      toasts.lastChild.append(...line.cloneNode(true).childNodes);
+    }
+  }
+
+  /* ---------- suoni per gli ospiti, ricavati da cosa cambia nella vista ---------- */
+  function hear(a, b) {
+    const s = window.SophiaSfx;
+    if (!s || !a || !b) return;
+    try {
+      if (b.screen === 'end') { if (a.screen !== 'end') s.sfxWin(); return; }
+      if (b.dice && b.dice !== a.dice) s.sfxDice();
+      if (b.players?.some((p, i) => a.players?.[i] && p.pos !== a.players[i].pos)) s.sfxBoardStep(1, true);
+      if (b.screen === 'card' && a.screen !== 'card') s.sfxCardReveal();
+      if (b.card?.feedback && !a.card?.feedback) (b.card.options.some((o) => o.ko) ? s.sfxWrong : s.sfxCorrect)();
+    } catch (e) { console.warn('[suoni]', e); }
+  }
 
   /* ---------- avvisi ---------- */
   const toasts = document.createElement('div');
@@ -64,7 +105,7 @@
   }
   const COLORS = ['#06b6d4', '#ec4899', '#f59e0b', '#10b981', '#8b5cf6', '#f97316', '#ef4444', '#a16207'];
   const COLOR_NAMES = ['azzurro', 'rosa', 'giallo', 'verde', 'viola', 'arancione', 'rosso', 'marrone'];
-  const TOKENS = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere', 'Regina', 'Soldato', 'Faraone', 'Incantatrice', 'Elfa', 'Sovrana', 'Paladino', 'Nano', 'Drago', 'Barbaro', 'Viverna', 'Demone', 'Anubi', 'Assassino'];
+  const TOKENS = ['Cilindro', 'Auto', 'Speedster', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Berlina', 'Moto', 'Triplano', 'Cavaliere', 'Regina', 'Soldato', 'Faraone', 'Incantatrice', 'Elfa', 'Sovrana', 'Paladino', 'Nano', 'Drago', 'Barbaro', 'Viverna', 'Demone', 'Anubi', 'Assassino', 'Veliero', 'Nave volante'];
   let photos = {}; // numero di posto -> foto
   const isPhoto = (s) => typeof s === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s);
   const thumbOf = (l) => { try { return window.Board3D?.thumb(l.k, COLORS[l.c]) || ''; } catch (_) { return ''; } };
@@ -105,11 +146,12 @@
       try { m = JSON.parse(e.data); } catch (_) { return; }
       if (m.t === 'error') { const msg = m.error; leave(false); lobbyOpen = true; render(msg); return; }
       if (m.t === 'roster') { roster = m.players; hostOnline = m.hostOnline; hostInfo = m.host || null; lastSent = ''; announce(); voice?.sync(everyone()); render(); }
-      if (m.t === 'react') { const p = everyone().find((q) => q.id === m.from); if (p && REACTIONS[m.i]) toast(`${p.me ? 'Tu' : p.name}: ${REACTIONS[m.i]}`); }
+      if (m.t === 'react' && REACTIONS[m.i]) { const img = new Image(28, 28); img.src = `img/react/${REACTIONS[m.i]}.svg`; img.alt = 'reazione'; addLine(m.from, img); }
+      if (m.t === 'chat') addLine(m.from, String(m.text));
       if (m.t === 'photos') { photos = m.photos || {}; voice?.paint(); render(); }
       if (m.t === 'ice') voice?.setServers(m.iceServers);
       if (m.t === 'rtc') voice?.signal(m.from, m.data);
-      if (m.t === 'view' && role === 'guest') { view = m.view; busy = 0; render(); }
+      if (m.t === 'view' && role === 'guest') { hear(view, m.view); view = m.view; busy = 0; render(); }
       if (m.t === 'act' && role === 'host') act(m.pid, m.act || {});
     };
     sock.onclose = (e) => {
@@ -164,6 +206,7 @@
   function leave(closeRoom = true) {
     if (closeRoom && role === 'host') send({ t: 'close' });
     if (closeRoom && role === 'guest') send({ t: 'leave' });
+    chat.querySelector('.ol-log').textContent = '';
     voice?.destroy(); voice = null; hostInfo = null; wasMine = false;
     if (role === 'host') window.SophiaGame?.setLooks(null);
     role = null; connected = false; known = null; hostWas = null; clearTimeout(probe); view = null; roster = []; seats = []; lobbyOpen = false;
@@ -203,6 +246,7 @@
           ok: b.classList.contains('correct'), ko: b.classList.contains('wrong'),
           off: b.disabled, hidden: b.classList.contains('hidden-opt'),
         })),
+        next: shown($('nextTurnBtn')),
         back: card.classList.contains('is-flipped') ? { answer: txt('tcBackAnswer'), explain: txt('tcBackExplain') } : null,
         powers: [['pwr5050', '50 e 50'], ['pwrTime', '10 secondi in più'], ['pwrSkip', 'Salta la carta']]
           .filter(([id]) => $(id) && !$(id).disabled).map(([id, label]) => ({ id, label })),
@@ -248,7 +292,10 @@
     const me = seats.indexOf(from);
     if (!s || !s.inMatch || me < 0) return;
     const bet = $('betOverlay');
-    if (a.kind === 'bet') {
+    // chiunque al tavolo può far proseguire dopo la risposta
+    if (a.kind === 'continue') {
+      if (shown($('cardScreen')) && a.question === txt('tcQuestion')) (shown($('nextTurnBtn')) ? $('nextTurnBtn') : $('tradingCard')).click();
+    } else if (a.kind === 'bet') {
       if (shown(bet) && me !== s.turn) bet.querySelector(`.bet-btn[data-idx="${me}"][data-choice="${a.choice === 'wrong' ? 'wrong' : 'correct'}"]`)?.click();
     } else if (me === s.turn) {
       if (a.kind === 'roll' && !$('rollDiceBtn').disabled && shown($('wheelScreen'))) window.rollDice();
@@ -261,7 +308,6 @@
           if (b && !b.disabled && !b.classList.contains('hidden-opt')) b.click();
         }
         if (a.kind === 'power' && ['pwr5050', 'pwrTime', 'pwrSkip'].includes(a.id)) $(a.id)?.click();
-        if (a.kind === 'continue') $('tradingCard').click();
       }
     }
     publish();
@@ -293,7 +339,7 @@
 
   const face = (p) => { const src = picture(p); return src ? `<img class="ol-face" style="--c:${COLORS[p.look?.c] || '#888'}" src="${src}" alt="">` : ''; };
 
-  const THEMES = [['Classico', [0, 1, 2, 3, 4, 5]], ['Fantasy', [6, 10, 14, 15, 16, 17, 18, 19, 20, 21, 22]], ['Egitto', [11, 12, 13, 23, 24]]];
+  const THEMES = [['Classico', [1, 4, 0, 5, 3, 7, 8, 2, 9, 25, 26]], ['Fantasy', [6, 10, 14, 15, 16, 17, 18, 19, 20, 21, 22]], ['Egitto', [11, 12, 13, 23, 24]]];
   function pickerHtml() {
     const all = everyone(), me = all.find((p) => p.me);
     if (!me?.look) return '';
@@ -327,7 +373,6 @@
       return `<h2>Stanza <b class="ol-code">${code}</b></h2>${status}
         <p class="ol-sub">Condividi il codice. Tieni questa app aperta: la partita gira sul tuo telefono.</p>
         <div class="ol-row">${button('share', 'Invia il link')}${button('copy', 'Copia codice')}</div>
-        ${roster.length ? reactHtml() : ''}
         <ul class="ol-list">${list || '<li>Nessuno è ancora entrato</li>'}</ul>
         ${window.SophiaGame?.state().inMatch ? '' : pickerHtml()}
         ${window.SophiaGame?.state().inMatch ? '' : button('prepare', 'Prepara la partita', roster.some((r) => r.online) ? '' : 'disabled', 'primary')}
@@ -341,7 +386,6 @@
       ${pickerHtml()}${button('leave', 'Esci dalla stanza')}`;
   }
 
-  const reactHtml = () => `<div class="ol-react" aria-label="Reazioni">${REACTIONS.map((r, i) => button('react', r, `data-i="${i}"`)).join('')}</div>`;
 
   function guestHtml() {
     const v = view;
@@ -361,7 +405,8 @@
         body += `<p class="ol-cat">${esc(c.cat)}${c.back ? '' : ` · ${c.time} s`}</p><h3>${esc(c.question)}</h3>
           <div class="ol-opts">${c.options.map((o, i) => o.hidden ? '' : button('answer', esc(o.text), `data-i="${i}" ${!mine || o.off ? 'disabled' : ''}`, o.ok ? 'ok' : o.ko ? 'ko' : '')).join('')}</div>`;
         if (c.feedback) body += `<p class="ol-feedback">${esc(c.feedback)}</p>`;
-        if (c.back) body += `<p class="ol-sub">${esc(c.back.explain)}</p>${mine ? button('continue', 'Continua', '', 'primary') : ''}`;
+        if (c.back) body += `<p class="ol-sub">${esc(c.back.explain)}</p>`;
+        if (c.back || c.next) body += button('continue', 'Continua', '', 'primary ol-big');
         else if (mine) body += `<div class="ol-row">${c.powers.map((p) => button('power', p.label, `data-id="${p.id}"`)).join('')}</div>`;
       } else if (v.screen === 'board') {
         if (v.dice) body += `<p class="ol-dice">${esc(v.dice)}</p>`;
@@ -381,7 +426,7 @@
       }
     }
     return `<div class="ol-head"><span>Stanza ${code}</span>${button('leave', 'Esci')}</div>${body}
-      ${v.screen === 'card' ? '' : ringHtml(v)}<ul class="ol-scores">${scores}</ul>${reactHtml()}`;
+      ${v.screen === 'card' ? '' : ringHtml(v)}<ul class="ol-scores">${scores}</ul>`;
   }
 
   // il posto dell'ospite: l'host manda i numeri degli ospiti nell'ordine dei giocatori
@@ -415,11 +460,14 @@
     if (html === lastHtml) return;
     const typed = { n: $('olName')?.value, c: $('olCode')?.value };
     lastHtml = html;
+    const writing = chat.contains(document.activeElement) && document.activeElement;
     root.innerHTML = `<div class="ol-box">${html}</div>`;
+    if (role) { root.firstChild.append(chat); if (writing) writing.focus({ preventScroll: true }); }
     if (typed.n !== undefined && $('olName')) { $('olName').value = typed.n; $('olCode').value = typed.c; }
   }
 
   root.addEventListener('click', (e) => {
+    window.SophiaSfx?.unlockAudio();
     const b = e.target.closest('[data-ol]');
     if (!b || b.disabled) return;
     const a = b.dataset.ol;
