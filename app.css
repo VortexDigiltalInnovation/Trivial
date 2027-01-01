@@ -2292,3 +2292,9 @@ body .tp-board.is-3d { background: radial-gradient(ellipse at 50% 48%, #423c74 0
 #step2Screen .look-row:has(.look-color){display:grid;grid-template-columns:repeat(4,44px);justify-content:center;gap:8px 14px}
 #step2Screen .look-color{width:44px;height:44px}
 #sysBar:has(#installBtnTop.hidden){display:none!important}
+
+/* nomi scritti in nero o in bianco: un alone li tiene leggibili su ogni sfondo */
+[style*="color:#111827"]:not(button):not(i) { text-shadow: 0 0 2px #fff, 0 0 4px #fff; }
+[style*="color:#f8fafc"]:not(button):not(i) { text-shadow: 0 0 2px #000, 0 0 4px #000; }
+/* il pallino nero deve staccarsi anche sui temi scuri */
+.look-color:not(.on), .ol-color { box-shadow: 0 0 0 1px #ffffff80; }

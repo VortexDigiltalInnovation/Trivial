@@ -707,12 +707,12 @@ async function botRollAndPlay() {
 
 
     const PLAYER_COLORS = ['#06b6d4', '#ec4899', '#f59e0b', '#10b981', '#8b5cf6', '#f97316'];
-    const PICK_COLORS = [...PLAYER_COLORS, '#ef4444', '#a16207'];
+    const PICK_COLORS = [...PLAYER_COLORS, '#ef4444', '#a16207', '#111827', '#f8fafc', '#2563eb', '#6b7280', '#84cc16'];
     const CAM_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
-    const COLOR_NAMES = ['azzurro', 'rosa', 'giallo', 'verde', 'viola', 'arancione', 'rosso', 'marrone'];
+    const COLOR_NAMES = ['azzurro', 'rosa', 'giallo', 'verde', 'viola', 'arancione', 'rosso', 'marrone', 'nero', 'bianco', 'blu', 'grigio', 'lime'];
     const TOKEN_NAMES = ['Cilindro', 'Auto', 'Speedster', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Berlina', 'Moto', 'Triplano', 'Cavaliere', 'Regina', 'Soldato', 'Faraone', 'Incantatrice', 'Elfa', 'Sovrana', 'Paladino', 'Nano', 'Drago', 'Barbaro', 'Viverna', 'Demone', 'Anubi', 'Assassino', 'Veliero', 'Nave volante'];
     // ogni tema ha il suo tabellone e le sue pedine
-    const THEME_TOKENS = { classic: [1, 4, 0, 5, 3, 7, 8, 2, 9, 25, 26], fantasy: [6, 10, 14, 15, 16, 17, 18, 19, 20, 21, 22], egypt: [11, 12, 13, 23, 24] };
+    const THEME_TOKENS = { classic: [4, 0, 3, 7, 2, 1, 25], fantasy: [6, 10, 14, 15, 16, 17, 18, 19, 20, 21, 22], egypt: [11, 12, 13, 23, 24] };
     const themeTokens = () => THEME_TOKENS[boardWorldMode];
     // scelte di ogni posto: restano anche tornando indietro nel menu
     let looks = PLAYER_COLORS.map((color, i) => ({ color, token: i, photo: null }));
@@ -782,7 +782,8 @@ async function botRollAndPlay() {
 
     function applyPawnTheme() {
       const set = themeTokens();
-      looks.forEach((l, j) => { if (!set.includes(l.token)) l.token = set[j % set.length]; });
+      // chi ha una pedina non più disponibile ne riceve una ancora libera
+      looks.forEach((l, j) => { if (!set.includes(l.token)) l.token = set.find(t => !looks.some(o => o.token === t)) ?? set[j % set.length]; });
       try { localStorage.setItem('orbita_looks', JSON.stringify(looks)); } catch {}
     }
     applyPawnTheme();
@@ -1860,7 +1861,7 @@ async function botRollAndPlay() {
       if (gameMode === 'bot') {
         players.push({
           name: 'OrbitaBot', diff: 'mista', color: '#94a3b8',
-          token: [0, 1, 2, 3, 4, 5].find(t => !players.some(p => p.token === t)) ?? 0,
+          token: themeTokens().find(t => !players.some(p => p.token === t)) ?? themeTokens()[0],
           score: 0, streak: 0, earned: new Set(),
           pwr: { f5050: 1, time: 1, skip: 0 }, isBot: true, boardPos: 0
         });
@@ -3621,7 +3622,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_VERSION = '16.21.0'; // scripts/set-version.mjs
+    const APP_VERSION = '16.23.0'; // scripts/set-version.mjs
     const APP_BUILD = 'v' + APP_VERSION;
     function detectDevice() {
       return detectDeviceMod();

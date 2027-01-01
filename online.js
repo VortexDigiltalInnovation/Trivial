@@ -107,8 +107,8 @@
     old?.close();
     render(); connect();
   }
-  const COLORS = ['#06b6d4', '#ec4899', '#f59e0b', '#10b981', '#8b5cf6', '#f97316', '#ef4444', '#a16207'];
-  const COLOR_NAMES = ['azzurro', 'rosa', 'giallo', 'verde', 'viola', 'arancione', 'rosso', 'marrone'];
+  const COLORS = ['#06b6d4', '#ec4899', '#f59e0b', '#10b981', '#8b5cf6', '#f97316', '#ef4444', '#a16207', '#111827', '#f8fafc', '#2563eb', '#6b7280', '#84cc16'];
+  const COLOR_NAMES = ['azzurro', 'rosa', 'giallo', 'verde', 'viola', 'arancione', 'rosso', 'marrone', 'nero', 'bianco', 'blu', 'grigio', 'lime'];
   const TOKENS = ['Cilindro', 'Auto', 'Speedster', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Berlina', 'Moto', 'Triplano', 'Cavaliere', 'Regina', 'Soldato', 'Faraone', 'Incantatrice', 'Elfa', 'Sovrana', 'Paladino', 'Nano', 'Drago', 'Barbaro', 'Viverna', 'Demone', 'Anubi', 'Assassino', 'Veliero', 'Nave volante'];
   let photos = {}; // numero di posto -> foto
   const isPhoto = (s) => typeof s === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s);
@@ -149,7 +149,7 @@
       let m;
       try { m = JSON.parse(e.data); } catch (_) { return; }
       if (m.t === 'error') { const msg = m.error; leave(false); lobbyOpen = true; render(msg); return; }
-      if (m.t === 'roster') { roster = m.players; hostOnline = m.hostOnline; hostInfo = m.host || null; lastSent = ''; window.SophiaMirror.resend(); announce(); voice?.sync(everyone()); render(); }
+      if (m.t === 'roster') { queueMicrotask(fixPawn); roster = m.players; hostOnline = m.hostOnline; hostInfo = m.host || null; lastSent = ''; window.SophiaMirror.resend(); announce(); voice?.sync(everyone()); render(); }
       if (m.t === 'react' && REACTIONS[m.i]) { const img = new Image(28, 28); img.src = `img/react/${REACTIONS[m.i]}.svg`; img.alt = 'reazione'; addLine(m.from, img); }
       if (m.t === 'chat') addLine(m.from, String(m.text));
       if (m.t === 'photos') { photos = m.photos || {}; voice?.paint(); render(); }
@@ -301,7 +301,16 @@
 
   const face = (p) => { const src = picture(p); return src ? `<img class="ol-face" style="--c:${COLORS[p.look?.c] || '#888'}" src="${src}" alt="">` : ''; };
 
-  const THEMES = [['Classico', [1, 4, 0, 5, 3, 7, 8, 2, 9, 25, 26]], ['Fantasy', [6, 10, 14, 15, 16, 17, 18, 19, 20, 21, 22]], ['Egitto', [11, 12, 13, 23, 24]]];
+  const THEMES = [['Classico', [4, 0, 3, 7, 2, 1, 25]], ['Fantasy', [6, 10, 14, 15, 16, 17, 18, 19, 20, 21, 22]], ['Egitto', [11, 12, 13, 23, 24]]];
+  // il server può assegnare una pedina tolta: se ne chiede una libera
+  function fixPawn() {
+    const all = everyone(), me = all.find((p) => p.me);
+    const usable = THEMES.flatMap((t) => t[1]);
+    if (!me?.look || usable.includes(me.look.k)) return;
+    const free = usable.find((k) => !all.some((p) => p.look?.k === k));
+    if (free !== undefined) send({ t: 'look', look: { k: free } });
+  }
+
   function pickerHtml() {
     const all = everyone(), me = all.find((p) => p.me);
     if (!me?.look) return '';

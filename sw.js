@@ -1,15 +1,13 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v16-21-0';
+const SW_VERSION = 'sophia-v16-23-0';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
   './img/classic/1920s-boattail-speedster.glb',
   './img/classic/cane-corso-dog.glb',
+  './img/classic/red-sports-car.glb',
   './img/classic/1960s-luxury-sedan.glb',
-  './img/classic/adventure-touring-motorcycle.glb',
-  './img/classic/triplano-d-epoca.glb',
   './img/classic/pirate-ship.glb',
-  './img/classic/fantasy-flying-ship.glb',
   './img/react/1f44f.svg',
   './img/react/1f602.svg',
   './img/react/1f62e.svg',
@@ -51,7 +49,7 @@ const ASSETS = [
   './img/react/1f680.svg',
   './img/react/1f9e0.svg',
   './mirror.js?v=1',
-  './online.js?v=15',
+  './online.js?v=17',
   './online.css?v=8',
   './themes.css?v=3',
   './src/ui/themes.js',
@@ -83,8 +81,8 @@ const ASSETS = [
   './icon-512.png',
   './icon-maskable.png',
   './quiz.json',
-  './app.css?v=172',
-  './app.js?v=168',
+  './app.css?v=173',
+  './app.js?v=170',
   './setup.js?v=1',
   './src/constants.js',
   './src/audio/sfx.js',
@@ -122,7 +120,7 @@ const ASSETS = [
   './anim3d.css?v=3',
   './fantasy-world.css?v=9',
   './gestures.js?v=1',
-  './board3d.js?v=1227',
+  './board3d.js?v=1228',
   './egypt-world.js?v=5',
   './img/egypt/tempio-di-hatshepsut.glb',
   './img/egypt/statua-di-anubi.glb',
@@ -240,7 +238,7 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('app.js') ||
     url.pathname.includes('/src/') ||
     url.pathname.endsWith('board3d.js') ||
-    url.pathname.endsWith('app.css?v=172') ||
+    url.pathname.endsWith('app.css?v=173') ||
     url.pathname.endsWith('sw.js') ||
     url.pathname.endsWith('/') ||
     url.pathname.endsWith('manifest.json');

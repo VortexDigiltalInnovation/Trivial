@@ -953,13 +953,11 @@ window.Board3D = (() => {
   /* ── Pedine modellate (img/models/*.glb) ──
      yaw porta il muso verso +x; size è l'altezza (len: la lunghezza); tint ridipinge quella tinta col colore del giocatore */
   const MODELS = {
+    1: { file: '../classic/red-sports-car', yaw: -Math.PI / 2, len: 1.2, draco: true },
     2: { file: '../classic/1920s-boattail-speedster', yaw: Math.PI / 2, len: 1.2 },
     3: { file: '../classic/cane-corso-dog', yaw: Math.PI / 2, size: 1.1 },
     7: { file: '../classic/1960s-luxury-sedan', yaw: Math.PI / 2, len: 1.2 },
-    8: { file: '../classic/adventure-touring-motorcycle', yaw: Math.PI / 2, len: 1.1 },
-    9: { file: '../classic/triplano-d-epoca', yaw: Math.PI / 2, len: 1.2 },
     25: { file: '../classic/pirate-ship', yaw: -Math.PI / 2, size: 1.25 },
-    26: { file: '../classic/fantasy-flying-ship', yaw: Math.PI / 2, size: 1.3 },
     6: { file: 'mago', yaw: Math.PI / 2, size: 1.25, tint: [215, 235] },
     10: { file: 'cavaliere', yaw: Math.PI / 2, size: 1.25, tint: [195, 250] },
     // pedine egizie: colori originali, il giocatore si riconosce dalla basetta
@@ -999,11 +997,28 @@ window.Board3D = (() => {
     out.magFilter = map.magFilter; out.minFilter = map.minFilter; out.anisotropy = 4;
     return out;
   }
+  /* I modelli compressi con Draco hanno bisogno del decodificatore di Three.js r147: si scarica
+     solo per loro (e resta in cache). Se non arriva, rimane la pedina disegnata. */
+  const DRACO = 'https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/';
+  let draco = null;
+  function dracoLoader() {
+    return draco || (draco = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = DRACO + 'loaders/DRACOLoader.js'; s.crossOrigin = 'anonymous';
+      s.onload = () => { const d = new THREE.DRACOLoader(); d.setDecoderPath(DRACO + 'libs/draco/gltf/'); resolve(d); };
+      s.onerror = () => { draco = null; s.remove(); reject(new Error('decodificatore Draco non scaricato')); };
+      document.head.append(s);
+    }));
+  }
   function loadModels() {
     if (!THREE.GLTFLoader) return;
-    Object.entries(MODELS).forEach(([id, def]) => {
-      const token = Number(id);
-      new THREE.GLTFLoader().load('img/models/' + def.file + '.glb', gltf => {
+    Object.entries(MODELS).forEach(async ([id, def]) => {
+      const token = Number(id), loader = new THREE.GLTFLoader();
+      if (def.draco) {
+        try { loader.setDRACOLoader(await dracoLoader()); }
+        catch (e) { console.warn('[sophia] ' + def.file, e.message); addEventListener('online', loadModels, { once: true }); return; }
+      }
+      loader.load('img/models/' + def.file + '.glb', gltf => {
         gltf.scene.traverse(o => { if (o.isMesh && !o.geometry.attributes.normal) o.geometry.computeVertexNormals(); });
         const box = new THREE.Box3().setFromObject(gltf.scene), dim = box.getSize(new THREE.Vector3());
         def.k = def.len ? def.len / Math.max(dim.x, dim.z) : def.size / dim.y;

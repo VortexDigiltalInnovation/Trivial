@@ -5,7 +5,7 @@ import { DurableObject } from 'cloudflare:workers';
 const MAX_GUESTS = 5;
 const TTL = 8 * 3600 * 1000;
 // quante scelte ci sono: colori, pedine (vedi online.js)
-const LOOKS = { c: 8, k: 27 };
+const LOOKS = { c: 13, k: 27 };
 // foto: solo un JPEG piccolo, già ridotto dal telefono
 const PHOTO = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]{100,16000}$/;
 const STUN = [{ urls: 'stun:stun.cloudflare.com:3478' }];
