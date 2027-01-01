@@ -21,13 +21,10 @@ npm run preview      # serve dist/
 
 In alternativa apri `index.html` tramite un server HTTP locale.
 
-## Vite (opzionale)
 
-`vite.config.js` è pronto. Su macchina con symlink ok:
 
 ```bash
 npm install
-npm run build:vite
 ```
 
 ## Pack ufficiali
