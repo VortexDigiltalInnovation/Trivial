@@ -1434,7 +1434,7 @@ window.Board3D = (() => {
      Quelle modellate degli altri mondi le gestiscono egypt-world.js e fantasy3d.js. */
   let bench = null;
   const BENCH = {
-    fantasy: [[6, -6.9, -1.9], [7, 6.9, -1.2], [8, -5.4, 3.4], [9, 1.9, 6.5], [10, 5.6, -2.6]],
+    fantasy: [[6, -6.9, -1.9], [10, 5.6, -2.6]],
   };
   function syncBench() {
     if (!renderer) return;

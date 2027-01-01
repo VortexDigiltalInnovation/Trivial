@@ -698,7 +698,7 @@ async function botRollAndPlay() {
     const COLOR_NAMES = ['azzurro', 'rosa', 'giallo', 'verde', 'viola', 'arancione', 'rosso', 'marrone'];
     const TOKEN_NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere', 'Regina', 'Soldato', 'Faraone', 'Incantatrice', 'Elfa', 'Sovrana', 'Paladino', 'Nano', 'Drago', 'Barbaro', 'Viverna', 'Demone', 'Anubi', 'Assassino'];
     // ogni tema ha il suo tabellone e le sue pedine
-    const THEME_TOKENS = { classic: [0, 1, 2, 3, 4, 5], fantasy: [6, 7, 8, 9, 10, 14, 15, 16, 17, 18, 19, 20, 21, 22], egypt: [11, 12, 13, 23, 24] };
+    const THEME_TOKENS = { classic: [0, 1, 2, 3, 4, 5], fantasy: [6, 10, 14, 15, 16, 17, 18, 19, 20, 21, 22], egypt: [11, 12, 13, 23, 24] };
     const themeTokens = () => THEME_TOKENS[boardWorldMode];
     // scelte di ogni posto: restano anche tornando indietro nel menu
     let looks = PLAYER_COLORS.map((color, i) => ({ color, token: i, photo: null }));

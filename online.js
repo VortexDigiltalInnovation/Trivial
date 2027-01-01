@@ -293,7 +293,7 @@
 
   const face = (p) => { const src = picture(p); return src ? `<img class="ol-face" style="--c:${COLORS[p.look?.c] || '#888'}" src="${src}" alt="">` : ''; };
 
-  const THEMES = [['Classico', [0, 1, 2, 3, 4, 5]], ['Fantasy', [6, 7, 8, 9, 10, 14, 15, 16, 17, 18, 19, 20, 21, 22]], ['Egitto', [11, 12, 13, 23, 24]]];
+  const THEMES = [['Classico', [0, 1, 2, 3, 4, 5]], ['Fantasy', [6, 10, 14, 15, 16, 17, 18, 19, 20, 21, 22]], ['Egitto', [11, 12, 13, 23, 24]]];
   function pickerHtml() {
     const all = everyone(), me = all.find((p) => p.me);
     if (!me?.look) return '';

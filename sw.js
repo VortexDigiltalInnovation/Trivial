@@ -1,9 +1,9 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v16-13-1-leggera';
+const SW_VERSION = 'sophia-v16-14-0-mazzi';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
-  './online.js?v=9',
+  './online.js?v=10',
   './online.css?v=4',
   './themes.css?v=3',
   './src/ui/themes.js',
@@ -36,7 +36,7 @@ const ASSETS = [
   './icon-maskable.png',
   './quiz.json',
   './app.css?v=171',
-  './app.js?v=163',
+  './app.js?v=164',
   './setup.js?v=1',
   './src/constants.js',
   './src/audio/sfx.js',
@@ -66,11 +66,15 @@ const ASSETS = [
   './src/game/adaptive.js',
   './src/data/packs.js',
   './packs/index.json',
+  './packs/videogiochi.sophia-pack.json',
+  './packs/spazio.sophia-pack.json',
+  './packs/mitologia.sophia-pack.json',
+  './packs/cinema.sophia-pack.json',
   './polish.css?v=12',
   './anim3d.css?v=3',
   './fantasy-world.css?v=9',
   './gestures.js?v=1',
-  './board3d.js?v=224',
+  './board3d.js?v=225',
   './egypt-world.js?v=3',
   './img/egypt/tempio-di-hatshepsut.glb',
   './img/egypt/statua-di-anubi.glb',
