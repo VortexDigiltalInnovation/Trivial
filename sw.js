@@ -1,5 +1,5 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v16-2-0-dadi';
+const SW_VERSION = 'sophia-v16-3-0-mago';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
@@ -48,7 +48,7 @@ const ASSETS = [
   './anim3d.css?v=3',
   './fantasy-world.css?v=1',
   './gestures.js?v=1',
-  './board3d.js?v=214',
+  './board3d.js?v=215',
   './vendor/three.min.js',
   './wow.js?v=116',
   './wow.css?v=117',
@@ -57,6 +57,8 @@ const ASSETS = [
   './img/laurel.svg',
   './img/board-wow.webp',
   './img/album-cover.webp',
+  './img/models/mago.bin',
+  './img/models/mago.jpg',
   './cards.css?v=3',
   './sophia_theme.css?v=2',
   './img/cards/earth-africa-europe.svg',

@@ -925,6 +925,60 @@ window.Board3D = (() => {
     lathe([[0, 0], [.42, 0], [.445, .025], [.44, .065], [.39, .1], [0, .1]], m, g);
     hoop(.425, .022, gold(), g, .068);
   }
+  /* ── Mago modellato (img/models): veste e cappello prendono il colore del giocatore ── */
+  let mago3d = null;
+  const magoSkins = {};
+  function loadMago() {
+    const image = new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = 'img/models/mago.jpg'; });
+    const data = fetch('img/models/mago.bin').then(r => { if (!r.ok) throw new Error('mago ' + r.status); return r.arrayBuffer(); });
+    Promise.all([data, image]).then(([buf, img]) => {
+      const [nv, ni] = new Uint32Array(buf, 0, 2);
+      const pos = Float32Array.from(new Int16Array(buf, 8, nv * 3), v => v / 32000);
+      const uv = Float32Array.from(new Uint16Array(buf, 8 + nv * 6, nv * 2), v => v / 65535);
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+      geo.setIndex(new THREE.BufferAttribute(new Uint16Array(buf.slice(8 + nv * 10), 0, ni), 1));
+      geo.computeVertexNormals();
+      mago3d = { geo, img };
+      // le pedine già in tavola vengono rifatte col modello
+      Object.keys(thumbs).filter(k => k.startsWith('6#')).forEach(k => delete thumbs[k]);
+      pawns.forEach(p => { if (p.token === 6 && !p.isAvatar) p.color = null; });
+      if (last) update(...last);
+    }).catch(e => console.warn('[sophia] mago', e));
+  }
+  /** la texture originale ha veste e cappello blu: si ridipinge solo il blu, ombre comprese */
+  function magoSkin(hex) {
+    if (magoSkins[hex]) return magoSkins[hex];
+    const cv = document.createElement('canvas'); cv.width = mago3d.img.width; cv.height = mago3d.img.height;
+    const g = cv.getContext('2d');
+    g.drawImage(mago3d.img, 0, 0);
+    const px = g.getImageData(0, 0, cv.width, cv.height), d = px.data;
+    const n = parseInt(hex.slice(1), 16), to = [n >> 16, (n >> 8) & 255, n & 255];
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i], gr = d[i + 1], b = d[i + 2], max = Math.max(r, gr, b), span = max - Math.min(r, gr, b);
+      if (max !== b || span < max * .35) continue;
+      const hue = 240 + 60 * (r - gr) / span;
+      if (hue < 195 || hue > 250) continue;
+      const k = (.3 * r + .59 * gr + .11 * b) / 105; // 105 = luminosità del blu di base
+      for (let c = 0; c < 3; c++) d[i + c] = Math.min(255, to[c] * k);
+    }
+    g.putImageData(px, 0, 0);
+    const tex = new THREE.CanvasTexture(cv);
+    tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 4;
+    return (magoSkins[hex] = tex);
+  }
+  function magoModel(g, m) {
+    base(g, m);
+    const o = new THREE.Mesh(mago3d.geo, new THREE.MeshStandardMaterial({
+      map: magoSkin('#' + m.color.clone().convertLinearToSRGB().getHexString()), roughness: .8, metalness: 0, flatShading: true }));
+    const k = .6;
+    o.scale.setScalar(k); o.position.y = .095 + .895 * k;
+    o.castShadow = o.receiveShadow = true;
+    g.add(o);
+    g.userData.model = true;
+  }
+
   const TOKENS = [
     function cilindro(g, m) {
       base(g, m);
@@ -987,6 +1041,7 @@ window.Board3D = (() => {
 
     // Fantasy collection: silhouette leggibili, volumi stratificati, accessori e dettagli scolpiti.
     function mago(g,m) {
+      if (mago3d) return magoModel(g, m);
       base(g,m); const robe=mat('#54249a',{roughness:.32}), violet=mat('#7d45c8'), skin=mat('#efbd91'), ivory=mat('#f3e8d4'), goldm=gold();
       // tunica, pieghe e cintura
       mesh(new THREE.ConeGeometry(.34,.58,40),robe,0,.39,0,g); mesh(new THREE.ConeGeometry(.27,.34,40),violet,0,.63,0,g);
@@ -1104,7 +1159,7 @@ window.Board3D = (() => {
     } catch (e) { shot = null; return ''; }
     const g = new THREE.Group(); shot.sc.add(g);
     try {
-      TOKENS[i](g, enamel(color, shot.sc)); if (i >= 6) fantasyFinish(g, i); shine(g, shot.sc);
+      TOKENS[i](g, enamel(color, shot.sc)); if (i >= 6 && !g.userData.model) fantasyFinish(g, i); shine(g, shot.sc);
       g.rotation.y = -.35;
       shot.r.render(shot.sc, shot.cam);
     } finally { shot.sc.remove(g); }
@@ -1214,7 +1269,7 @@ window.Board3D = (() => {
     const group = new THREE.Group(); pivot.add(group);
     const body = new THREE.Group(); group.add(body); body.scale.setScalar(.85);
     TOKENS[i % TOKENS.length](body, enamel(color, scene));
-    if (i % TOKENS.length >= 6) fantasyFinish(body, i % TOKENS.length);
+    if (i % TOKENS.length >= 6 && !body.userData.model) fantasyFinish(body, i % TOKENS.length);
     shine(body, scene);
     blob(1.35, group).position.set(.1, .006, .06);
     const ring = mesh(new THREE.TorusGeometry(.43, .05, 12, 64), fresnelRingMat(GOLD), 0, .04, 0, group);
@@ -1574,5 +1629,6 @@ window.Board3D = (() => {
       }
     }
   }
+  if (window.THREE) loadMago();
   return { build, update, roll, thumb, names: NAMES, setIdle, attachTo, intro, orbit, lift, setWorldMode };
 })();
