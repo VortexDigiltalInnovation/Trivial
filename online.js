@@ -25,8 +25,25 @@
   const chat = document.createElement('section');
   chat.className = 'ol-chat';
   chat.innerHTML = `<div class="ol-log" aria-live="polite"></div>
-    <div class="ol-react" aria-label="Reazioni">${REACTIONS.map((c, i) => `<button type="button" data-ol="react" data-i="${i}" aria-label="Reazione ${i + 1}">${pic(c)}</button>`).join('')}</div>
-    <form><input maxlength="200" placeholder="Scrivi un messaggio" aria-label="Messaggio" autocomplete="off" enterkeyhint="send"><button>Invia</button></form>`;
+    <form><button type="button" class="ol-emo" aria-label="Faccine" aria-expanded="false">${pic('1f600')}</button><input maxlength="200" placeholder="Scrivi un messaggio" aria-label="Messaggio" autocomplete="off" enterkeyhint="send"><button>Invia</button></form>
+    <div class="ol-react" aria-label="Reazioni" hidden>${REACTIONS.map((c, i) => `<button type="button" data-r="${i}" aria-label="Reazione ${i + 1}">${pic(c)}</button>`).join('')}</div>`;
+  const emoji = (show) => { chat.querySelector('.ol-react').hidden = !show; chat.querySelector('.ol-emo').setAttribute('aria-expanded', String(show)); };
+  // i tasti scritti in chat non devono arrivare al gioco (A, B, C, D, spazio, invio)
+  chat.addEventListener('keydown', (e) => e.stopPropagation());
+  chat.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    window.SophiaSfx?.unlockAudio();
+    if (b.classList.contains('ol-emo')) emoji(chat.querySelector('.ol-react').hidden);
+    else if (b.dataset.r) { if (send({ t: 'react', i: Number(b.dataset.r) })) emoji(false); else toast('Sei scollegato'); }
+  });
+  // fuori dalla schermata della stanza, la chat sta subito sotto il tabellone
+  function dock() {
+    if (!role) return chat.remove();
+    if (!root.classList.contains('hidden')) return;
+    const under = document.querySelector('#boardStage .dice-panel');
+    if (under && chat.parentNode !== under) under.prepend(chat);
+  }
   chat.querySelector('form').addEventListener('submit', (e) => {
     e.preventDefault();
     const box = e.target.querySelector('input'), text = box.value.trim();
@@ -42,7 +59,7 @@
     log.append(line);
     while (log.children.length > 50) log.firstChild.remove();
     log.scrollTop = log.scrollHeight;
-    if (!p.me && root.classList.contains('hidden')) {
+    if (!p.me && !chat.offsetParent) {
       toast('');
       toasts.lastChild.append(...line.cloneNode(true).childNodes);
     }
@@ -206,7 +223,7 @@
   function leave(closeRoom = true) {
     if (closeRoom && role === 'host') send({ t: 'close' });
     if (closeRoom && role === 'guest') send({ t: 'leave' });
-    chat.querySelector('.ol-log').textContent = '';
+    chat.querySelector('.ol-log').textContent = ''; chat.remove(); emoji(false);
     voice?.destroy(); voice = null; hostInfo = null; wasMine = false;
     if (role === 'host') window.SophiaGame?.setLooks(null);
     role = null; connected = false; known = null; hostWas = null; clearTimeout(probe); view = null; roster = []; seats = []; lobbyOpen = false;
@@ -277,6 +294,7 @@
 
   function publish() {
     if (role !== 'host') return;
+    dock();
     const v = snapshot();
     if (!v) return;
     // se tocca a un ospite collegato, l'host non può giocare al suo posto
@@ -455,14 +473,14 @@
     wasMine = !!mineNow;
     chip.classList.toggle('hidden', !(role === 'host' && !open && !hostInfo)); // altrimenti sta nella barra voce
     chip.textContent = `Stanza ${code} · ${roster.filter((r) => r.online).length} ospiti`.replace('· 1 ospiti', '· 1 ospite');
-    if (!open) { lastHtml = ''; return; }
+    if (!open) { lastHtml = ''; dock(); return; }
     const html = playing ? guestHtml() : lobbyHtml(error);
     if (html === lastHtml) return;
     const typed = { n: $('olName')?.value, c: $('olCode')?.value };
     lastHtml = html;
     const writing = chat.contains(document.activeElement) && document.activeElement;
     root.innerHTML = `<div class="ol-box">${html}</div>`;
-    if (role) { root.firstChild.append(chat); if (writing) writing.focus({ preventScroll: true }); }
+    if (role) { const ring = root.querySelector('.ol-ring'); if (ring) ring.after(chat); else root.firstChild.append(chat); if (writing) writing.focus({ preventScroll: true }); }
     if (typed.n !== undefined && $('olName')) { $('olName').value = typed.n; $('olCode').value = typed.c; }
   }
 

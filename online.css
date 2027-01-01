@@ -72,8 +72,8 @@ body.vc-on { padding-bottom: calc(76px + env(safe-area-inset-bottom)) !important
 .ol-net.hidden{display:none}
 body.ol-off .ol [data-ol]:not([data-ol="leave"]):not([data-ol="close"]){opacity:.45;pointer-events:none}
 
-.ol-chat{margin-top:16px;padding:8px;border:1px solid #ffffff33;border-radius:14px;display:grid;gap:8px;margin-bottom:72px}
-.ol-log{height:150px;overflow-y:auto;text-align:left;overflow-wrap:anywhere}
+.ol-chat{margin-top:10px;color:#f4f1ff;background:#12102b;width:100%;box-sizing:border-box;padding:8px;border:1px solid #ffffff33;border-radius:14px;display:grid;gap:8px;margin-bottom:10px}
+.ol-log{height:96px;overflow-y:auto;text-align:left;overflow-wrap:anywhere}
 .ol-log:empty::before{content:"Nessun messaggio";opacity:.6}
 .ol-log p,.ol-toasts p img{vertical-align:middle}
 .ol-chat .ol-react{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:4px;max-height:138px;overflow-y:auto}
@@ -82,3 +82,6 @@ body.ol-off .ol [data-ol]:not([data-ol="leave"]):not([data-ol="close"]){opacity:
 .ol-chat form{display:flex;gap:6px}
 .ol-chat input{flex:1;min-width:0;min-height:44px;border-radius:10px;border:0;padding:0 10px;font-size:16px}
 .ol-chat form button{min-height:44px;border:0;border-radius:10px;padding:0 14px;background:#fcd34d;color:#12102b;font-weight:800}
+.ol-chat .ol-react[hidden]{display:none}
+.ol-chat form .ol-emo{background:#ffffff14;padding:0 8px}
+.ol-log p{margin:0 0 4px}

@@ -1,5 +1,5 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v16-17-0';
+const SW_VERSION = 'sophia-v16-18-0';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
@@ -50,8 +50,8 @@ const ASSETS = [
   './img/react/1f984.svg',
   './img/react/1f680.svg',
   './img/react/1f9e0.svg',
-  './online.js?v=13',
-  './online.css?v=5',
+  './online.js?v=14',
+  './online.css?v=6',
   './themes.css?v=3',
   './src/ui/themes.js',
   './voice.js?v=2',
