@@ -88,7 +88,7 @@ for (const dir of DIRS) {
 const swPath = join(dist, 'sw.js');
 if (existsSync(swPath)) {
   let sw = readFileSync(swPath, 'utf8');
-  sw = sw.replace(/sophia-v[\w-]+/, 'sophia-v16-8-0-temi');
+  sw = sw.replace(/sophia-v[\w-]+/, 'sophia-v16-10-0-eroi');
   // ensure packs in ASSETS
   if (!sw.includes('./packs/')) {
     sw = sw.replace(
@@ -97,7 +97,7 @@ if (existsSync(swPath)) {
     );
   }
   writeFileSync(swPath, sw);
-  console.log('  ~ sw.js cache → sophia-v16-8-0-temi');
+  console.log('  ~ sw.js cache → sophia-v16-10-0-eroi');
 }
 
 // version

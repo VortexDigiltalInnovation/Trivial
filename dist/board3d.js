@@ -4,6 +4,7 @@ window.Board3D = (() => {
   let tray = null, seats = [], trayKey = '', trayTarget = 0;
   let spaces = [], last = null, heights = [];
   let worldMode = 'classic', fantasyWorld = null, fantasy = null;
+  let taken = new Set();
   let idle = false, idleT = 0;
   const pawns = [], R0 = 3.98, R1 = 5.78, FELT_R = 2.38, CROWN_R = 3.9, TAU = Math.PI * 2;
   // Palette legno / feltro / ottone (asset pack + reference board)
@@ -392,7 +393,7 @@ window.Board3D = (() => {
     scene.add(new THREE.HemisphereLight(0xffefd6, 0x1a1230, .1));
     lamp = new THREE.DirectionalLight(0xffdfae, 1.28); lamp.position.set(-5, 11, 3); lamp.castShadow = true;
     lamp.shadow.bias = -.0004; lamp.shadow.normalBias = .02; lamp.shadow.radius = 3;
-    Object.assign(lamp.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7 }); scene.add(lamp);
+    Object.assign(lamp.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10 }); scene.add(lamp);
     renderer.shadowMap.type = THREE.PCFSoftShadowMap; lamp.shadow.mapSize.set(1024, 1024);
     const rimLight = new THREE.DirectionalLight(0x9db4ff, .24); rimLight.position.set(7, 4, -6); scene.add(rimLight);
     candle = new THREE.PointLight(0xffc27a, .4, 11, 2); candle.position.set(-1.5, 3.2, -1); scene.add(candle);
@@ -641,6 +642,7 @@ window.Board3D = (() => {
     removeFantasy();
     if (!window.FantasyWorld) return;
     fantasy = window.FantasyWorld.build({ THREE, spaces, TOP, PAINT, mat, col });
+    fantasy.setTaken?.(taken);
     fantasyWorld = fantasy.group; statics.add(fantasyWorld);
   }
   function buildEgyptWorld() {
@@ -954,6 +956,15 @@ window.Board3D = (() => {
     6: { file: 'mago', yaw: Math.PI / 2, size: 1.25, tint: [215, 235] },
     10: { file: 'cavaliere', yaw: Math.PI / 2, size: 1.25, tint: [195, 250] },
     // pedine egizie: colori originali, il giocatore si riconosce dalla basetta
+    14: { file: '../pawns/incantatrice-fantasy', yaw: Math.PI / 2, size: 1.3 },
+    15: { file: '../pawns/guerriera-elfica', yaw: Math.PI / 2, size: 1.3 },
+    16: { file: '../pawns/regina-fantasy-con-scettro', yaw: Math.PI / 2, size: 1.35 },
+    17: { file: '../pawns/personaggio-paladino-fantasy', yaw: Math.PI / 2, size: 1.3 },
+    18: { file: '../pawns/nano-guerriero', yaw: Math.PI / 2, size: 1.05 },
+    19: { file: '../pawns/drago-nero', yaw: Math.PI / 2, len: 1.25 },
+    20: { file: '../pawns/guerriero-barbaro', yaw: Math.PI / 2, size: 1.3 },
+    21: { file: '../pawns/creatura-viverna', yaw: Math.PI / 2, len: 1.25 },
+    22: { file: '../pawns/signore-dei-demoni-anime', yaw: Math.PI / 2, size: 1.4 },
     12: { file: '../egypt/soldato-egizio-antico', yaw: Math.PI / 2, size: 1.3 },
     13: { file: '../egypt/faraone-egizio', yaw: Math.PI / 2, size: 1.3 },
   };
@@ -1254,10 +1265,19 @@ window.Board3D = (() => {
     },
     // sagome provvisorie finché il modello non è caricato
     function soldato(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; },
-    function faraone(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; }
+    function faraone(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; },
+    function p14(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; },
+    function p15(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; },
+    function p16(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; },
+    function p17(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; },
+    function p18(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; },
+    function p19(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; },
+    function p20(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; },
+    function p21(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; },
+    function p22(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; }
   ];
   const buildToken = (i, g, m) => { if (!MODELS[i] || !glbModel(g, m, MODELS[i])) TOKENS[i](g, m); };
-  const NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere', 'Regina', 'Soldato', 'Faraone'];
+  const NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere', 'Regina', 'Soldato', 'Faraone', 'Incantatrice', 'Elfa', 'Sovrana', 'Paladino', 'Nano', 'Drago', 'Barbaro', 'Viverna', 'Demone'];
   // anteprima della pedina per la scelta a inizio partita
   let shot; const thumbs = {};
   function thumb(i, color) {
@@ -1405,6 +1425,8 @@ window.Board3D = (() => {
   }
 
   function update(players, current, earned) {
+    taken = new Set(players.map((p, i) => p.token ?? i));
+    fantasy?.setTaken?.(taken);
     last = [players, current, earned];
     if (!renderer || !spaces.length) return;
     updateTray(players, current);
@@ -1538,7 +1560,7 @@ window.Board3D = (() => {
       const pts = [];
       for (let i = 0; i < 48; i++) {
         const x = Math.cos(i * TAU / 48), z = Math.sin(i * TAU / 48);
-        const fitRadius = wide ? 6.55 : 6;
+        const fitRadius = worldMode === 'fantasy' ? 8.6 : wide ? 6.55 : 6;
         pts.push(new THREE.Vector3(x * fitRadius, 0, z * fitRadius), new THREE.Vector3(x * 1.4, .8, z * 1.4));
       }
       // tabellone quadrato: si inquadrano i quattro angoli

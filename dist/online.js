@@ -64,7 +64,7 @@
   }
   const COLORS = ['#06b6d4', '#ec4899', '#f59e0b', '#10b981', '#8b5cf6', '#f97316', '#ef4444', '#a16207'];
   const COLOR_NAMES = ['azzurro', 'rosa', 'giallo', 'verde', 'viola', 'arancione', 'rosso', 'marrone'];
-  const TOKENS = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere', 'Regina', 'Soldato', 'Faraone'];
+  const TOKENS = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere', 'Regina', 'Soldato', 'Faraone', 'Incantatrice', 'Elfa', 'Sovrana', 'Paladino', 'Nano', 'Drago', 'Barbaro', 'Viverna', 'Demone'];
   let photos = {}; // numero di posto -> foto
   const isPhoto = (s) => typeof s === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s);
   const thumbOf = (l) => { try { return window.Board3D?.thumb(l.k, COLORS[l.c]) || ''; } catch (_) { return ''; } };
@@ -293,7 +293,7 @@
 
   const face = (p) => { const src = picture(p); return src ? `<img class="ol-face" style="--c:${COLORS[p.look?.c] || '#888'}" src="${src}" alt="">` : ''; };
 
-  const THEMES = [['Classico', [0, 1, 2, 3, 4, 5]], ['Fantasy', [6, 7, 8, 9, 10]], ['Egitto', [11, 12, 13]]];
+  const THEMES = [['Classico', [0, 1, 2, 3, 4, 5]], ['Fantasy', [6, 7, 8, 9, 10, 14, 15, 16, 17, 18, 19, 20, 21, 22]], ['Egitto', [11, 12, 13]]];
   function pickerHtml() {
     const all = everyone(), me = all.find((p) => p.me);
     if (!me?.look) return '';

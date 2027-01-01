@@ -2268,3 +2268,6 @@ body .tp-board.is-3d { background: radial-gradient(ellipse at 50% 48%, #423c74 0
 .pawn-style-btn{min-height:42px;padding:9px 16px;border:1px solid #71809b;border-radius:11px;background:#1a2740;color:#f4f7ff;font-weight:800;font-size:clamp(14px,2.8vw,17px);cursor:pointer}
 .pawn-style-btn.active{background:linear-gradient(135deg,#5945a8,#147da5);border:2px solid #ffe27a;color:#fff;box-shadow:0 0 0 2px rgba(255,226,122,.18)}
 .look-token small{color:#f4f7ff!important;text-shadow:0 1px 3px #000;font-weight:700}
+
+/* molte pedine nel tema: vanno a capo in griglia */
+.look-row .look-token{flex:0 0 66px;}

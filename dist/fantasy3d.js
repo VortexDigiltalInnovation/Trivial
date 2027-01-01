@@ -57,7 +57,7 @@
     const pebble = (x, z, s, y = TOP) => put('pebble', blobGeo, () => stoneMat, x, y + s * .25, z, s, s * .65, s, rnd(), rnd() * 3, rnd());
 
     /* ---------- isola ---------- */
-    const edgeR = (a) => 7.35 + Math.sin(a * 3 + 1) * .32 + Math.sin(a * 7) * .18 + Math.sin(a * 13 + 2) * .09;
+    const edgeR = (a) => 9.35 + Math.sin(a * 3 + 1) * .32 + Math.sin(a * 7) * .18 + Math.sin(a * 13 + 2) * .09;
     const groundTex = keep('ground', () => canvasTex(1024, 1024, (x) => {
       let s = 3; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
       x.fillStyle = '#23522a'; x.fillRect(0, 0, 1024, 1024);
@@ -78,7 +78,7 @@
       const n = 96, pos = [], uv = [], idx = [];
       for (let i = 0; i <= n; i++) {
         const a = i / n * TAU, r = radius(a), px = Math.cos(a) * r, pz = Math.sin(a) * r;
-        pos.push(px, y, pz); uv.push(px / 16 + .5, .5 - pz / 16);
+        pos.push(px, y, pz); uv.push(px / 20 + .5, .5 - pz / 20);
       }
       pos.push(0, y, 0); uv.push(.5, .5);
       for (let i = 0; i < n; i++) idx.push(n + 1, i + 1, i);
@@ -191,21 +191,35 @@
     pond.rotation.x = -Math.PI / 2;
 
     /* ---------- vegetazione ---------- */
-    const free = (x, z) => { const r = Math.hypot(x, z); return r > 5.75 && r < edgeR(Math.atan2(z, x)) - .2; };
+    // modelli dell'anello esterno: [file, x, z, misura, rotazione, quota]
+    const LANDMARKS = [
+      ['torre-dello-stregone-oscuro', -2.3, -7.6, 3.5, .15],
+      ['portale-nanico-di-montagna', 2.5, -7.7, 3.2, -.15],
+      ['fortezza-degli-orchi-low-poly', -6.5, -5.4, 2.9, .6],
+      ['diorama-di-villaggio-fantasy', 7.6, -3.7, 2.8, -.6],
+      ['ingresso-di-dungeon-low-poly', -8.1, .2, 2.2, .9],
+      ['stanza-di-dungeon-in-pietra', 8.1, 1.2, 2.2, -.8],
+      ['statua-di-gargoyle-in-pietra', -7.0, 4.4, 1.7, .6],
+      ['forziere-mimic-fantasy', 6.5, 5.2, 1.35, -.55],
+      ['pietra-runica-fantasy', -4.0, 7.1, 1.7, .35],
+      ['forziere-in-legno-chiuso', 3.8, 7.2, 1.2, -.35],
+      ['antico-libro-degli-incantesimi', 0, 7.7, 1.15, 0, .55],
+    ];
+    const free = (x, z) => { const r = Math.hypot(x, z); return r > 5.75 && r < edgeR(Math.atan2(z, x)) - .2 && LANDMARKS.every((m) => Math.hypot(x - m[1], z - m[2]) > m[3] * .6) && [[-6.1,2],[6,3.3],[-1.6,-6],[1.5,-6],[-6,6],[-4.6,-3.9],[5.9,6.3],[4.7,-4.9],[-1.9,6.6]].every(([a, b]) => Math.hypot(x - a, z - b) > 1.1); };
     const scatter = (n, fn) => {
       for (let i = 0; i < n; i++) {
-        const a = rnd() * TAU, r = between(5.6, 7.3), x = Math.cos(a) * r, z = Math.sin(a) * r;
+        const a = rnd() * TAU, r = between(5.6, 9.3), x = Math.cos(a) * r, z = Math.sin(a) * r;
         if (free(x, z)) fn(x, z, i);
       }
     };
-    scatter(520, (x, z, i) => put('grass' + (i % 2), () => new THREE.ConeGeometry(.045, .24, 4), () => flat(i % 2 ? '#7ec94a' : '#3f9a48'), x, TOP + .1, z, 1, between(.6, 1.5), 1, between(-.3, .3), 0, between(-.3, .3)));
+    scatter(850, (x, z, i) => put('grass' + (i % 2), () => new THREE.ConeGeometry(.045, .24, 4), () => flat(i % 2 ? '#7ec94a' : '#3f9a48'), x, TOP + .1, z, 1, between(.6, 1.5), 1, between(-.3, .3), 0, between(-.3, .3)));
     const blooms = ['#ff7ac4', '#ffe36e', '#b98cff', '#ffffff', '#ff9a4d', '#6fd8ff'];
-    scatter(230, (x, z, i) => put('bloom' + (i % 6), blobGeo, () => shine(blooms[i % 6], .35), x, TOP + .09, z, .075, .05));
+    scatter(360, (x, z, i) => put('bloom' + (i % 6), blobGeo, () => shine(blooms[i % 6], .35), x, TOP + .09, z, .075, .05));
     for (let i = 0; i < 46; i++) {
       const a = rnd() * TAU, r = between(3.28, 3.75);
       put('bloom' + (i % 6), blobGeo, () => shine(blooms[i % 6], .35), Math.cos(a) * r, TOP + .05, Math.sin(a) * r, .06, .04);
     }
-    scatter(60, (x, z) => pebble(x, z, between(.09, .26)));
+    scatter(100, (x, z) => pebble(x, z, between(.09, .26)));
 
     const bush = (x, z, s, color, y = TOP) => {
       for (let i = 0; i < 7; i++) {
@@ -213,7 +227,7 @@
           x + between(-.3, .3) * s, y + between(.05, .35) * s, z + between(-.3, .3) * s, between(.16, .3) * s, undefined, undefined, rnd(), rnd(), rnd());
       }
     };
-    scatter(34, (x, z, i) => bush(x, z, between(.6, 1.05), ['#2f7d3c', '#1f8a74', '#6c3f9e', '#4d9a34'][i % 4]));
+    scatter(52, (x, z, i) => bush(x, z, between(.6, 1.05), ['#2f7d3c', '#1f8a74', '#6c3f9e', '#4d9a34'][i % 4]));
 
     // alberi antichi: tronco contorto, radici, chioma a ciuffi, frutti di luce e volto
     const limb = (points, r0, r1, m) => {
@@ -263,7 +277,6 @@
     tree(-5.9, -3.5, 2.7, '#1f9c80', '#7dfff0', true);
     tree(-4.3, -5.5, 2.2, '#b8433f', '#ffb36a', true);
     tree(5.7, -3.9, 2.4, '#d07b28', '#ffe27a', true);
-    tree(-6.5, .4, 1.9, '#3f8f34', '#d6ff7a', false);
     tree(-6.2, -1.6, 1.5, '#7a46b0', '#f29bff', true);
     tree(-5.6, 3.9, 1.25, '#2b7d4a', '#9affc0', false);
 
@@ -299,25 +312,7 @@
     crystal(-3.7, 5.7, '#3fd8ff', 1); crystal(4.1, 5.35, '#d25cff', 1.1); crystal(6.75, -.45, '#3fd8ff', .75); crystal(-5.0, -1.9, '#d25cff', .65);
 
     /* ---------- montagne con il drago e castello ---------- */
-    const peak = (x, z, r, h) => {
-      const g = new THREE.ConeGeometry(r, h, 9, 4);
-      const p = g.attributes.position, colors = [];
-      const rock = col('#4c4f72'), snow = col('#dfeaff'), moss = col('#2f6b46');
-      for (let i = 0; i < p.count; i++) {
-        const y = p.getY(i), k = y / h + .5;
-        if (k < .97) {
-          const n = 1 + Math.sin(p.getX(i) * 9 + p.getZ(i) * 7 + y * 5) * .16;
-          p.setX(i, p.getX(i) * n); p.setZ(i, p.getZ(i) * n);
-        }
-        const c = k > .68 ? snow : k < .2 ? moss : rock;
-        colors.push(c.r, c.g, c.b);
-      }
-      g.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3)); g.computeVertexNormals();
-      add(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .9, flatShading: true }), x, TOP + h / 2 - .05, z);
-    };
-    peak(3.2, -6.0, 1.35, 3.1); peak(4.55, -5.35, 1.15, 2.2); peak(1.9, -6.5, .95, 2.0);
-
-    const dragon = new THREE.Group(); dragon.position.set(3.2, TOP + 3.55, -5.85); dragon.scale.setScalar(.92); W.add(dragon);
+    const dragon = new THREE.Group(); dragon.position.set(3.2, TOP + 4.3, -6.3); dragon.scale.setScalar(.92); W.add(dragon);
     const skin = flat('#e2622b', { emissive: col('#7a240a'), emissiveIntensity: .45 }), belly = flat('#ffc36a');
     const part = (geo, m, x, y, z, p = dragon) => add(geo, m, x, y, z, p);
     part(new THREE.IcosahedronGeometry(.42, 1), skin, 0, 0, 0).scale.set(1, .85, 1.25);
@@ -340,20 +335,8 @@
       add(new THREE.ShapeGeometry(wingShape), wingMat, 0, 0, 0, hinge);
       anim.push((t) => { hinge.rotation.y = s * (-.15 + Math.sin(t * 2.2) * .35); });
     });
-    anim.push((t) => { dragon.position.y = TOP + 3.55 + Math.sin(t * 1.3) * .14; });
-    halo(0xff8a30, 2.6, 3.2, TOP + 3.6, -6.1, .25);
-
-    const castle = new THREE.Group(); castle.position.set(-1.35, TOP, -6.35); castle.scale.setScalar(.95); W.add(castle);
-    const wall = flat('#b7a9c4'), roof = flat('#7b2f6e', { emissive: col('#3a0f38'), emissiveIntensity: .5 }), windowM = shine('#ffcf66', 1.7);
-    add(new THREE.CylinderGeometry(1.25, 1.55, .45, 9), darkStone, 0, .2, 0, castle);
-    add(new THREE.BoxGeometry(1.45, .9, .7), wall, 0, .85, 0, castle);
-    [[0, -.15, 2.3, .3], [-.78, .08, 1.55, .25], [.78, .08, 1.55, .25], [-.36, .34, 1.15, .15], [.36, .34, 1.15, .15]].forEach(([x, z, h, r]) => {
-      add(new THREE.CylinderGeometry(r, r * 1.12, h, 10), wall, x, .4 + h / 2, z, castle);
-      add(new THREE.ConeGeometry(r * 1.45, h * .55, 10), roof, x, .4 + h + h * .27, z, castle);
-      add(new THREE.BoxGeometry(r * .45, r * .9, .04), windowM, x, .4 + h * .72, z + r * 1.06, castle, false);
-    });
-    add(new THREE.BoxGeometry(.34, .5, .05), windowM, 0, .66, .37, castle, false);
-    halo(0xffb04d, 1.8, -1.35, TOP + .9, -5.8, .3);
+    anim.push((t) => { dragon.position.y = TOP + 4.3 + Math.sin(t * 1.3) * .14; });
+    halo(0xff8a30, 2.6, 3.2, TOP + 4.35, -6.55, .25);
 
     /* ---------- fiume, ponte, cascate ---------- */
     const flowTex = keep('flow', () => {
@@ -391,6 +374,55 @@
       halo(0x8ff4ff, .9, Math.cos(a) * r, TOP - .05, Math.sin(a) * r, .4);
     });
     anim.push((t) => { flowTex.offset.x = -t * .12; falls.offset.y = t * .7; pond.rotation.z = t * .035; });
+
+    /* ---------- i luoghi dell'anello esterno ---------- */
+    let alive = true;
+    const loader = THREE.GLTFLoader && new THREE.GLTFLoader();
+    LANDMARKS.forEach(([file, x, z, size, ry, lift = 0]) => {
+      if (!lift) add(new THREE.CylinderGeometry(size * .52, size * .6, .12, 10), darkStone, x, TOP + .03, z);
+      loader?.load('img/fantasy/' + file + '.glb', (g) => {
+        if (!alive) return;
+        const m = g.scene, box = new THREE.Box3().setFromObject(m), d = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+        const holder = new THREE.Group();
+        m.position.set(-c.x, -box.min.y, -c.z); holder.add(m);
+        holder.scale.setScalar(size / Math.max(d.x, d.y, d.z)); holder.rotation.y = ry;
+        const y = TOP + .09 + lift; holder.position.set(x, y, z); W.add(holder);
+        m.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+        if (lift) { halo(0x9ad8ff, 2, x, y + .4, z, .4); anim.push((t) => { holder.position.y = y + Math.sin(t * 1.5) * .12; holder.rotation.y = Math.sin(t * .5) * .35; }); }
+        // il mimic ogni tanto si scuote e salta
+        if (file.includes('mimic')) anim.push((t) => { const k = t % 5; holder.position.y = y + (k < .9 ? Math.abs(Math.sin(k * 10.5)) * .22 * (1 - k) : 0); holder.rotation.z = k < .9 ? Math.sin(k * 24) * .09 : 0; });
+      }, undefined, (e) => console.warn('[fantasy]', file, e));
+    });
+    // le pedine che nessuno sta usando vivono nello scenario: [pedina, file, x, z, misura]
+    const heroes = new Map();
+    let busy = new Set();
+    [
+      [14, 'incantatrice-fantasy', -6.1, 2.0, 1.37],
+      [15, 'guerriera-elfica', 6.0, 3.3, 1.37],
+      [16, 'regina-fantasy-con-scettro', -1.6, -6.0, 1.42],
+      [17, 'personaggio-paladino-fantasy', 1.5, -6.0, 1.37],
+      [18, 'nano-guerriero', -6.0, 6.0, 1.1],
+      [19, 'drago-nero', -4.6, -3.9, 1.8],
+      [20, 'guerriero-barbaro', 5.9, 6.3, 1.37],
+      [21, 'creatura-viverna', 4.7, -4.9, 1.8],
+      [22, 'signore-dei-demoni-anime', -1.9, 6.6, 1.47],
+    ].forEach(([id, file, x, z, size], i) => {
+      loader?.load('img/pawns/' + file + '.glb', (g) => {
+        if (!alive) return;
+        const m = g.scene, box = new THREE.Box3().setFromObject(m), d = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+        const holder = new THREE.Group();
+        m.position.set(-c.x, -box.min.y, -c.z); holder.add(m);
+        const flying = file.includes('drago') || file.includes('viverna');
+        holder.scale.setScalar(size * 1.4 / (flying ? Math.max(d.x, d.z) : d.y));
+        holder.position.set(x, TOP, z); holder.rotation.y = Math.atan2(-x, -z) * .35;
+        holder.visible = !busy.has(id); heroes.set(id, holder); W.add(holder);
+        m.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+        anim.push((t) => { holder.position.y = TOP + Math.abs(Math.sin(t * (flying ? 1.4 : .8) + i)) * (flying ? .25 : .025); });
+      }, undefined, (e) => console.warn('[fantasy]', file, e));
+    });
+
+    halo(0x7fd8ff, 2.1, -4.0, TOP + 1, 7.2, .3);
+    halo(0xb070ff, 1.6, -2.3, TOP + 3.4, -7.2, .4);
 
     /* ---------- creature e luci vaganti ---------- */
     const wing = new THREE.Shape();
@@ -477,7 +509,7 @@
       }
     }));
 
-    return { group: W, background, tick: (t) => anim.forEach((f) => f(t)) };
+    return { group: W, dispose() { alive = false; }, setTaken(set) { busy = set; heroes.forEach((h, id) => { h.visible = !set.has(id); }); }, background, tick: (t) => anim.forEach((f) => f(t)) };
   }
 
   window.FantasyWorld = { build };

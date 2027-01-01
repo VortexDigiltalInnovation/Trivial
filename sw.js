@@ -1,22 +1,42 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v16-8-0-temi';
+const SW_VERSION = 'sophia-v16-10-0-eroi';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
-  './online.js?v=7',
+  './online.js?v=8',
   './online.css?v=4',
   './themes.css?v=3',
   './src/ui/themes.js',
   './voice.js?v=2',
-  './fantasy3d.js?v=1',
+  './fantasy3d.js?v=3',
+  './img/pawns/creatura-viverna.glb',
+  './img/pawns/drago-nero.glb',
+  './img/pawns/guerriera-elfica.glb',
+  './img/pawns/guerriero-barbaro.glb',
+  './img/pawns/incantatrice-fantasy.glb',
+  './img/pawns/nano-guerriero.glb',
+  './img/pawns/personaggio-paladino-fantasy.glb',
+  './img/pawns/regina-fantasy-con-scettro.glb',
+  './img/pawns/signore-dei-demoni-anime.glb',
+  './img/fantasy/antico-libro-degli-incantesimi.glb',
+  './img/fantasy/diorama-di-villaggio-fantasy.glb',
+  './img/fantasy/fortezza-degli-orchi-low-poly.glb',
+  './img/fantasy/forziere-in-legno-chiuso.glb',
+  './img/fantasy/forziere-mimic-fantasy.glb',
+  './img/fantasy/ingresso-di-dungeon-low-poly.glb',
+  './img/fantasy/pietra-runica-fantasy.glb',
+  './img/fantasy/portale-nanico-di-montagna.glb',
+  './img/fantasy/stanza-di-dungeon-in-pietra.glb',
+  './img/fantasy/statua-di-gargoyle-in-pietra.glb',
+  './img/fantasy/torre-dello-stregone-oscuro.glb',
   './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
   './icon-maskable.png',
   './quiz.json',
-  './app.css?v=190',
-  './app.js?v=160',
+  './app.css?v=170',
+  './app.js?v=161',
   './src/constants.js',
   './src/audio/sfx.js',
   './src/game/dice-model/weights.json',
@@ -48,7 +68,7 @@ const ASSETS = [
   './anim3d.css?v=3',
   './fantasy-world.css?v=9',
   './gestures.js?v=1',
-  './board3d.js?v=220',
+  './board3d.js?v=222',
   './egypt-world.js?v=2',
   './img/egypt/assassino-incappucciato.glb',
   './img/egypt/camera-funeraria-egizia.glb',
@@ -165,7 +185,7 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('app.js') ||
     url.pathname.includes('/src/') ||
     url.pathname.endsWith('board3d.js') ||
-    url.pathname.endsWith('app.css') ||
+    url.pathname.endsWith('app.css?v=170') ||
     url.pathname.endsWith('sw.js') ||
     url.pathname.endsWith('/') ||
     url.pathname.endsWith('manifest.json');
