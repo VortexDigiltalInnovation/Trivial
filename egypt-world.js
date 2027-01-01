@@ -1,79 +1,177 @@
-/* Mondo Egitto: ambientazione archeologica 3D con modelli GLB forniti. */
+/* Mondo Egitto: plastico su tabellone quadrato (Nilo, isole, templi, piramide, personaggi). */
 (() => {
-  const cache = new Map();
-  function build({ THREE, spaces, TOP, PAINT, mat }) {
-    const group = new THREE.Group();
-    const anim = [];
-    const loader = THREE.GLTFLoader ? new THREE.GLTFLoader() : null;
-    const stone = mat('#c8a66b', { roughness: .92 });
-    const dark = mat('#73502d', { roughness: .9 });
-    const gold = mat('#d7a52f', { metalness: .72, roughness: .3, emissive: 0x4b2b08, emissiveIntensity: .12 });
-    const blue = mat('#087f9b', { metalness: .3, roughness: .3 });
-    const disk = (ri, ro, material, y) => {
-      const o = new THREE.Mesh(new THREE.RingGeometry(ri, ro, 128), material);
-      o.rotation.x = -Math.PI/2; o.position.y = y; group.add(o); return o;
-    };
-    // piattaforma di arenaria e anelli decorativi
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 7.8, .42, 128), dark);
-    base.position.y = TOP - .34; base.receiveShadow = true; base.castShadow = true; group.add(base);
-    disk(5.55, 7.35, stone, TOP - .115);
-    disk(5.48, 5.57, gold, TOP - .105);
-    disk(3.55, 5.42, mat('#b58d50', { roughness: .95 }), TOP - .09);
-    disk(3.48, 3.56, gold, TOP - .075);
-    // mosaico centrale blu
-    const pool = new THREE.Mesh(new THREE.CircleGeometry(2.85, 96), blue);
-    pool.rotation.x = -Math.PI/2; pool.position.y = TOP - .055; group.add(pool);
-    // anello di geroglifici semplificati incisi, alternati a rosette
-    for (let i=0;i<96;i++) {
-      const a=i/96*Math.PI*2, r=6.45;
-      const pillar = new THREE.Mesh(new THREE.BoxGeometry(.045,.018,.22), i%3===0?gold:dark);
-      pillar.position.set(Math.cos(a)*r, TOP-.085, Math.sin(a)*r);
-      pillar.rotation.y=-a; group.add(pillar);
-    }
-    // obelisco centrale
-    const ob = new THREE.Mesh(new THREE.CylinderGeometry(.13,.25,2.25,4), stone);
-    ob.position.set(0, TOP+1.05, 0); ob.rotation.y=Math.PI/4; group.add(ob);
-    const tip = new THREE.Mesh(new THREE.ConeGeometry(.19,.42,4), gold);
-    tip.position.set(0, TOP+2.38, 0); tip.rotation.y=Math.PI/4; group.add(tip);
-    // colonne e bracieri intorno alla scena
-    for(let i=0;i<8;i++){
-      const a=i*Math.PI/4, x=Math.cos(a)*6.0, z=Math.sin(a)*6.0;
-      const col=new THREE.Mesh(new THREE.CylinderGeometry(.18,.24,1.35,12), stone);
-      col.position.set(x,TOP+.62,z); group.add(col);
-      const cap=new THREE.Mesh(new THREE.CylinderGeometry(.32,.22,.16,12),gold);
-      cap.position.set(x,TOP+1.36,z); group.add(cap);
-      const flame=new THREE.Mesh(new THREE.OctahedronGeometry(.16,1),mat('#ff9c32',{emissive:0xff6a00,emissiveIntensity:1.6}));
-      flame.position.set(x,TOP+1.62,z); group.add(flame);
-      anim.push(t=>{flame.scale.set(1,1+Math.sin(t*5+i)*.18,1);});
-    }
-    // loto decorativi galleggianti
-    for(let i=0;i<10;i++){
-      const a=i*2.399, r=1.5+(i%3)*.35;
-      const petal=new THREE.Mesh(new THREE.SphereGeometry(.18,12,8),i%2?gold:mat('#f2b8a4'));
-      petal.scale.set(.65,.22,1.8); petal.position.set(Math.cos(a)*r,TOP+.02,Math.sin(a)*r); petal.rotation.y=-a; group.add(petal);
-    }
-    // Carica i modelli reali allegati; normalizzazione robusta per modelli di scale diverse.
-    const models=[
-      ['tempio-di-karnak.glb', [0,0,-6.2], 4.0, 0],
-      ['statua-della-grande-sfinge.glb', [-5.5,0,1.0], 2.3, Math.PI/2],
-      ['piramide-egizia-in-pietra.glb', [5.4,0,1.0], 2.8, -Math.PI/2],
-      ['camera-funeraria-egizia.glb', [-5.1,0,-4.2], 1.65, .6],
-      ['sarcofago-egizio.glb', [5.0,0,-4.1], 1.35, -.6],
-    ];
-    if(loader) models.forEach(([file,pos,size,rot])=>{
-      loader.load('img/egypt/'+file, gltf=>{
-        const model=gltf.scene;
-        model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(!o.geometry.attributes.normal)o.geometry.computeVertexNormals();}});
-        const box=new THREE.Box3().setFromObject(model), dim=box.getSize(new THREE.Vector3());
-        const max=Math.max(dim.x,dim.y,dim.z)||1;
-        model.scale.setScalar(size/max);
-        const b2=new THREE.Box3().setFromObject(model);
-        model.position.set(pos[0], TOP-b2.min.y, pos[2]); model.rotation.y=rot;
-        group.add(model);
-      }, undefined, err=>console.warn('Modello egizio non caricato:',file,err));
-    });
-    const sky = new THREE.Color('#d9a85d');
-    return { group, background: sky, tick(t){anim.forEach(fn=>fn(t));} };
+  const HALF = 4.9, BASE_R = 4.58, Q = Math.PI / 2;
+  /* angolo della casella (percorso tondo) → punto sul quadrato, a passo costante. side: fianco, out: verso l'esterno */
+  function map(a, r = BASE_R, side = 0) {
+    const u = (((a + 3 * Math.PI / 4) / Q) % 4 + 4) % 4, n = Math.floor(u), s = (u - n) * 2 - 1;
+    const h = HALF + r - BASE_R, t = s * HALF + side;
+    const [x, z] = [[t, -h], [h, t], [-t, h], [-h, -t]][n];
+    return { x, z, yaw: -n * Q }; // yaw: verso di marcia sul lato
   }
-  window.EgyptWorld={build};
+  const tex = (THREE, w, h, draw) => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t;
+  };
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const speckle = (x, w, h, colors, n, max) => {
+    for (let i = 0; i < n; i++) {
+      x.fillStyle = colors[i % colors.length]; x.globalAlpha = .12 + rnd() * .25;
+      x.beginPath(); x.ellipse(rnd() * w, rnd() * h, 1 + rnd() * max, 1 + rnd() * max * .5, rnd() * 3, 0, 7); x.fill();
+    }
+    x.globalAlpha = 1;
+  };
+
+  function build({ THREE, spaces, TOP, PAINT }) {
+    seed = 7;
+    const group = new THREE.Group(), anim = [];
+    let alive = true, last = null;
+    const std = (o) => new THREE.MeshStandardMaterial(Object.assign({ roughness: .9 }, o));
+    const add = (geo, m, x, y, z, parent = group) => {
+      const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; parent.add(o); return o;
+    };
+    const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+    const flat = (geo, m, x, y, z) => { const o = add(geo, m, x, y, z); o.rotation.x = -Q; o.castShadow = false; return o; };
+
+    const wood = std({ roughness: .6, map: tex(THREE, 512, 512, (x, w, h) => {
+      x.fillStyle = '#43230f'; x.fillRect(0, 0, w, h); speckle(x, w, h, ['#1c0d05', '#73431f'], 900, 28);
+    }) });
+    const sandMap = tex(THREE, 512, 512, (x, w, h) => {
+      x.fillStyle = '#c9a366'; x.fillRect(0, 0, w, h); speckle(x, w, h, ['#8a6633', '#f0d49a', '#a88045'], 3500, 5);
+    });
+    const sand = std({ map: sandMap }), stone = std({ color: 0xc9a66a, map: sandMap });
+    const dark = std({ color: 0x5a3a1c }), gold = std({ color: 0xd9a83c, metalness: .7, roughness: .35 });
+    const water = std({ roughness: .18, metalness: .25, map: tex(THREE, 512, 512, (x, w, h) => {
+      x.fillStyle = '#12667a'; x.fillRect(0, 0, w, h); speckle(x, w, h, ['#06303f', '#2fa3a8', '#0a4a66', '#7fcabc'], 1600, 30);
+    }) });
+
+    // tavolo, cassa del tabellone, Nilo
+    add(box(19, .3, 17), wood, 0, TOP - .72, 0);
+    add(box(11.3, .5, 11.3), dark, 0, TOP - .34, 0);
+    flat(new THREE.PlaneGeometry(10.9, 10.9), water, 0, TOP - .07, 0);
+
+    // caselle in pietra, colorate per categoria
+    const tiles = {};
+    spaces.forEach(sp => {
+      const key = sp.catKey + sp.kind;
+      tiles[key] = tiles[key] || std({ roughness: .75, map: tex(THREE, 128, 128, (x) => {
+        x.fillStyle = '#cfae72'; x.fillRect(0, 0, 128, 128); speckle(x, 128, 128, ['#7b5a2c', '#f3dcaa'], 260, 4);
+        x.fillStyle = String(PAINT[sp.catKey] && PAINT[sp.catKey].getStyle ? PAINT[sp.catKey].getStyle() : typeof PAINT[sp.catKey] === 'number' ? '#' + PAINT[sp.catKey].toString(16).padStart(6, '0') : PAINT[sp.catKey]);
+        x.globalAlpha = sp.isHq ? .95 : .78; x.fillRect(11, 11, 106, 106); x.globalAlpha = 1;
+        x.strokeStyle = sp.isHq ? '#ffd56a' : '#5a3a1c'; x.lineWidth = sp.isHq ? 12 : 6; x.strokeRect(11, 11, 106, 106);
+        // simboli disegnati (niente font: i geroglifici mancano su molti telefoni)
+        x.strokeStyle = x.fillStyle = '#fff1c9'; x.lineWidth = 7; x.beginPath();
+        if (sp.isHq) { x.ellipse(64, 60, 34, 17, 0, 0, 7); x.moveTo(64, 77); x.lineTo(58, 100); x.moveTo(32, 38); x.quadraticCurveTo(64, 24, 98, 40); x.stroke(); x.beginPath(); x.arc(64, 60, 11, 0, 7); x.fill(); }
+        else if (sp.kind !== 'normal') { x.arc(64, 44, 17, 0, 7); x.moveTo(64, 61); x.lineTo(64, 104); x.moveTo(40, 74); x.lineTo(88, 74); x.stroke(); }
+        else { x.moveTo(64, 34); x.lineTo(96, 92); x.lineTo(32, 92); x.closePath(); x.stroke(); }
+      }) });
+      const p = map(sp.angle);
+      const t = add(box(.88, .22, .88), [stone, stone, tiles[key], stone, stone, stone], p.x, TOP + .06, p.z);
+      t.rotation.y = p.yaw;
+    });
+    // bordo dorato interno ed esterno
+    [HALF - .52, HALF + .52].forEach(h => [[0, -h, 0], [0, h, 0], [-h, 0, Q], [h, 0, Q]].forEach(([x, z, r]) => {
+      add(box(h * 2 + .1, .12, .09), gold, x, TOP + .06, z).rotation.y = r;
+    }));
+
+    // isole di sabbia e ponti verso il percorso
+    const isle = (x, z, w, d, y = TOP + .02) => { add(box(w, .2, d), sand, x, y - .04, z); add(box(w + .16, .08, d + .16), stone, x, y - .12, z); };
+    isle(0, -.9, 3.8, 3.8, TOP + .06);
+    isle(0, -3.55, 3.4, 1.4); isle(-3.15, -2.7, 1.9, 2.3); isle(3.15, -2.7, 1.9, 2.3);
+    isle(-3.25, 1.4, 1.7, 2.6); isle(3.25, 1.4, 1.7, 2.6);
+    [[-2.35, -.9, 1.1, .4], [2.35, -.9, 1.1, .4]].forEach(([x, z, w, d]) => add(box(w, .1, d), stone, x, TOP + .01, z));
+
+    // piramide centrale a blocchi, con la punta d'oro
+    const blocks = tex(THREE, 512, 512, (x) => {
+      x.fillStyle = '#d6ad68'; x.fillRect(0, 0, 512, 512); speckle(x, 512, 512, ['#8a6330', '#f6dba0'], 1800, 5);
+      x.fillStyle = 'rgba(80,48,18,.55)';
+      for (let y = 0, r = 0; y < 512; y += 32, r++) { x.fillRect(0, y, 512, 3); for (let i = (r % 2) * 32; i < 512; i += 64) x.fillRect(i, y, 2, 32); }
+    });
+    blocks.wrapS = THREE.RepeatWrapping; blocks.repeat.x = 4;
+    add(new THREE.ConeGeometry(2.25, 2.7, 4, 1, true), std({ map: blocks, flatShading: true }), 0, TOP + 1.46, -1.15).rotation.y = Q / 2;
+    add(new THREE.ConeGeometry(.37, .45, 4), gold, 0, TOP + 2.6, -1.15).rotation.y = Q / 2;
+
+    // palme
+    const trunk = std({ color: 0x74502a }), leaf = std({ color: 0x3f6b2a, side: THREE.DoubleSide });
+    const frond = new THREE.ConeGeometry(.12, .75, 4); frond.scale(1, 1, .18); frond.translate(0, .36, 0);
+    [[-1.65, -3.5], [1.7, -3.6], [-3.9, -1.75], [3.9, -1.8], [-2.5, .5], [2.55, .45], [-3.95, 2.5], [3.95, 2.45], [-1.75, .85], [1.75, .85]].forEach(([x, z], i) => {
+      const h = .85 + rnd() * .45, palm = new THREE.Group(); palm.position.set(x, TOP, z); group.add(palm);
+      add(new THREE.CylinderGeometry(.045, .085, h, 7), trunk, 0, h / 2, 0, palm);
+      const crown = new THREE.Group(); crown.position.y = h; palm.add(crown);
+      for (let k = 0; k < 7; k++) { const f = add(frond, leaf, 0, 0, 0, crown); f.rotation.order = 'YXZ'; f.rotation.set(1.25 + rnd() * .35, k * .9, 0); }
+      anim.push(t => { crown.rotation.z = Math.sin(t * .9 + i) * .04; });
+    });
+    // case di mattoni e obelischi
+    [[-3.75, -3.45], [-2.6, -3.55], [2.7, -3.55], [3.8, -3.4], [-3.7, .45], [3.75, .4]].forEach(([x, z]) => {
+      const h = .3 + rnd() * .35;
+      add(box(.55, h, .5), stone, x, TOP + h / 2, z); add(box(.66, .07, .6), dark, x, TOP + h + .03, z);
+    });
+    [-1.55, 1.55].forEach(x => {
+      const o = add(new THREE.CylinderGeometry(.08, .15, 1.5, 4), stone, x, TOP + .8, .65); o.rotation.y = Q / 2;
+      add(new THREE.ConeGeometry(.11, .24, 4), gold, x, TOP + 1.67, .65).rotation.y = Q / 2;
+    });
+
+    // modelli GLB: altezza o ingombro normalizzati, appoggiati a terra
+    const loader = new THREE.GLTFLoader();
+    const load = (file, done) => loader.load('img/' + file + '.glb', g => { if (alive) done(g); }, undefined, e => console.warn('[egitto]', file, e));
+    const fit = (model, size, byHeight, [x, z], ry, y = TOP + .06) => {
+      const holder = new THREE.Group(), b = new THREE.Box3().setFromObject(model), d = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
+      const k = size / (byHeight ? d.y : Math.max(d.x, d.y, d.z));
+      model.position.set(-c.x, -b.min.y, -c.z); holder.add(model); holder.scale.setScalar(k);
+      holder.position.set(x, y, z); holder.rotation.y = ry; group.add(holder);
+      model.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
+      return holder;
+    };
+    const place = (file, spots) => load('egypt/' + file, g => spots.forEach(([size, byH, pos, ry, y]) => fit(g.scene.clone(true), size, byH, pos, ry, y)));
+    place('piramide-egizia-in-pietra', [[1.6, false, [-3.15, -2.75], .5]]);
+    place('tempio-di-karnak', [[1.7, false, [0, -3.5], 0]]);
+    place('statua-della-grande-sfinge', [[1.7, false, [-3.15, 1.5], .5]]);
+    place('camera-funeraria-egizia', [[1.5, false, [3.1, -2.95], -.5]]);
+    place('sarcofago-egizio', [[1.2, false, [3.25, 1.55], -.6]]);
+    // personaggi (più grandi dei monumenti, come miniature da gioco)
+    place('faraone-egizio', [[1.4, true, [2.75, -2.05], -.35]]);
+    place('faraone-egizio-antico', [[1.35, true, [-1.05, .85], .15, TOP + .11]]);
+    place('soldato-egizio-antico', [[1.15, true, [-2.35, 2.05], .35, TOP], [1.15, true, [2.35, 2.05], -.35, TOP]]);
+    place('assassino-incappucciato', [[1.15, true, [4.0, .95], -.9]]);
+
+    // la Regina passeggia davanti alla piramide
+    load('models/regina', g => {
+      g.scene.updateMatrixWorld(true);
+      const b = new THREE.Box3(), v = new THREE.Vector3();
+      g.scene.traverse(o => {
+        if (!o.isSkinnedMesh) return;
+        o.frustumCulled = false; o.castShadow = true;
+        const pos = o.geometry.attributes.position;
+        for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i); o.boneTransform(i, v); b.expandByPoint(v.applyMatrix4(o.matrixWorld)); }
+      });
+      const figure = THREE.SkeletonUtils.clone(g.scene), holder = new THREE.Group(), k = 1.65 / (b.max.y - b.min.y);
+      holder.add(figure); holder.scale.setScalar(k); group.add(holder);
+      const mixer = new THREE.AnimationMixer(figure), acts = {};
+      g.animations.forEach(c => {
+        const clip = c.clone();
+        clip.tracks.filter(t => t.name === 'Hips.position').forEach(t => {
+          for (let i = 3; i < t.values.length; i += 3) { t.values[i] = t.values[0]; t.values[i + 2] = t.values[2]; }
+        });
+        acts[clip.name] = mixer.clipAction(clip);
+      });
+      let cur = acts.walk; cur.play();
+      anim.push((t, dt) => {
+        // 6 s di cammino, 3 s di sosta rivolta al giocatore
+        const c = t % 18, half = c % 9, back = c >= 9, walking = half < 6;
+        const next = walking ? acts.walk : acts['idle-subtle'];
+        if (next !== cur) { next.reset().play().crossFadeFrom(cur, .3, false); cur = next; }
+        const f = Math.min(half / 6, 1), x = -.35 + f * 1.4;
+        holder.position.set(back ? .7 - x : x, TOP + .11 - b.min.y * k, .82);
+        holder.rotation.y = walking ? (back ? -Q : Q) : 0;
+        mixer.update(dt);
+      });
+    });
+
+    return {
+      group, background: new THREE.Color('#140c07'),
+      dispose() { alive = false; },
+      tick(t) { const dt = last === null ? 0 : Math.min(t - last, .05); last = t; anim.forEach(fn => fn(t, dt)); }
+    };
+  }
+  window.EgyptWorld = { build, map, HALF };
 })();

@@ -1,9 +1,9 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v16-5-1-colori';
+const SW_VERSION = 'sophia-v16-7-0-pedine';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
-  './online.js?v=5',
+  './online.js?v=6',
   './online.css?v=4',
   './themes.css?v=3',
   './src/ui/themes.js',
@@ -16,7 +16,7 @@ const ASSETS = [
   './icon-maskable.png',
   './quiz.json',
   './app.css?v=190',
-  './app.js?v=158',
+  './app.js?v=159',
   './src/constants.js',
   './src/audio/sfx.js',
   './src/game/dice-model/weights.json',
@@ -48,7 +48,17 @@ const ASSETS = [
   './anim3d.css?v=3',
   './fantasy-world.css?v=1',
   './gestures.js?v=1',
-  './board3d.js?v=218',
+  './board3d.js?v=220',
+  './egypt-world.js?v=2',
+  './img/egypt/assassino-incappucciato.glb',
+  './img/egypt/camera-funeraria-egizia.glb',
+  './img/egypt/faraone-egizio-antico.glb',
+  './img/egypt/faraone-egizio.glb',
+  './img/egypt/piramide-egizia-in-pietra.glb',
+  './img/egypt/sarcofago-egizio.glb',
+  './img/egypt/soldato-egizio-antico.glb',
+  './img/egypt/statua-della-grande-sfinge.glb',
+  './img/egypt/tempio-di-karnak.glb',
   './vendor/three.min.js',
   './wow.js?v=116',
   './wow.css?v=117',

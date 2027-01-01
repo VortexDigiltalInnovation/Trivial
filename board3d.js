@@ -650,8 +650,20 @@ window.Board3D = (() => {
     fantasyWorld = fantasy.group; statics.add(fantasyWorld);
   }
   function removeFantasy() {
+    fantasy?.dispose?.();
     if (fantasyWorld) { dispose(fantasyWorld); fantasyWorld.parent?.remove(fantasyWorld); }
     fantasyWorld = null; fantasy = null;
+  }
+
+  /* punto del percorso: tondo nel Classico e Fantasy, quadrato in Egitto */
+  const onTrack = (a, r, side = 0) => worldMode === 'egypt' && window.EgyptWorld ? window.EgyptWorld.map(a, r, side)
+    : { x: Math.cos(a) * r - Math.sin(a) * side, z: Math.sin(a) * r + Math.cos(a) * side, yaw: -a - Math.PI / 2 };
+  // in Egitto i dadi rotolano davanti alla piramide
+  let diceRoot = null;
+  function placeDice() {
+    if (!diceRoot) { diceRoot = new THREE.Group(); pivot.add(diceRoot); die.forEach(d => diceRoot.add(d, d.userData.blob)); }
+    const eg = worldMode === 'egypt';
+    diceRoot.scale.setScalar(eg ? .68 : 1); diceRoot.position.set(0, eg ? .09 : 0, eg ? 2.65 : 0);
   }
 
   // nel mondo Fantasy il disco dipinto sparisce e le pedine salgono sulle lastre
@@ -659,6 +671,7 @@ window.Board3D = (() => {
     const on = worldMode === 'fantasy' || worldMode === 'egypt';
     painted.forEach(o => { o.visible = !on; });
     spaces.forEach((_, i) => { heights[i] = on ? TOP + .17 : TOP; });
+    placeDice();
     scene.background = on && fantasy ? fantasy.background : null;
     renderer.domElement.dataset.size = ''; // l'inquadratura cambia con il mondo
   }
@@ -940,6 +953,9 @@ window.Board3D = (() => {
     2: { file: 'nave', yaw: -Math.PI / 2, size: 1.05, tint: [215, 235] },
     6: { file: 'mago', yaw: Math.PI / 2, size: 1.25, tint: [215, 235] },
     10: { file: 'cavaliere', yaw: Math.PI / 2, size: 1.25, tint: [195, 250] },
+    // pedine egizie: colori originali, il giocatore si riconosce dalla basetta
+    12: { file: '../egypt/soldato-egizio-antico', yaw: Math.PI / 2, size: 1.3 },
+    13: { file: '../egypt/faraone-egizio', yaw: Math.PI / 2, size: 1.3 },
   };
   /** ridipinge solo i pixel della tinta indicata, ombre comprese */
   function recolor(map, range, hex) {
@@ -1235,10 +1251,13 @@ window.Board3D = (() => {
     function regina(g, m) {
       if (regina3d) return reginaModel(g, m);
       base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true;
-    }
+    },
+    // sagome provvisorie finché il modello non è caricato
+    function soldato(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; },
+    function faraone(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; }
   ];
   const buildToken = (i, g, m) => { if (!MODELS[i] || !glbModel(g, m, MODELS[i])) TOKENS[i](g, m); };
-  const NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere', 'Regina'];
+  const NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere', 'Regina', 'Soldato', 'Faraone'];
   // anteprima della pedina per la scelta a inizio partita
   let shot; const thumbs = {};
   function thumb(i, color) {
@@ -1409,10 +1428,11 @@ window.Board3D = (() => {
       const k = mates.indexOf(i), crowd = mates.length > 2, rows = Math.ceil(mates.length / 2);
       const r = px(711) + (crowd ? (Math.floor(k / 2) - (rows - 1) / 2) * .34 : (k - (mates.length - 1) / 2) * .5);
       const side = crowd ? (k % 2 ? .13 : -.13) : 0;
-      p.group.scale.setScalar((crowd ? .6 : mates.length > 1 ? .72 : .86) * (worldMode === 'fantasy' ? 1.5 : 1));
-      const to = new THREE.Vector3(Math.cos(a) * r - Math.sin(a) * side, heights[idx] + .03, Math.sin(a) * r + Math.cos(a) * side);
+      p.group.scale.setScalar((crowd ? .6 : mates.length > 1 ? .72 : .86) * (worldMode === 'fantasy' ? 1.5 : worldMode === 'egypt' ? 1.3 : 1));
+      const at2 = onTrack(a, r, side);
+      const to = new THREE.Vector3(at2.x, heights[idx] + .03, at2.z);
       p.ring.visible = i === current;
-      if (!p.rig || p.t >= 1) p.group.rotation.y = -a - Math.PI / 2; // rivolto nel verso di marcia
+      if (!p.rig || p.t >= 1) p.group.rotation.y = at2.yaw; // rivolto nel verso di marcia
       if (!p.placed) {
         p.group.position.copy(to); p.to.copy(to); p.placed = true; p.boardIndex = idx; p.route = [];
       } else if (p.boardIndex !== idx) {
@@ -1426,7 +1446,8 @@ window.Board3D = (() => {
           const kx = (p.boardIndex + dir * n + count) % count;
           const sp = spaces[kx];
           const rr = px(711);
-          p.route.push(new THREE.Vector3(Math.cos(sp.angle) * rr, (heights[kx] ?? TOP) + .05, Math.sin(sp.angle) * rr));
+          const q = onTrack(sp.angle, rr);
+          p.route.push(new THREE.Vector3(q.x, (heights[kx] ?? TOP) + .05, q.z));
         }
         p.boardIndex = idx;
         if (p.route.length) {
@@ -1512,13 +1533,16 @@ window.Board3D = (() => {
     if (c.dataset.size !== w + 'x' + h) {
       c.dataset.size = w + 'x' + h; renderer.setSize(w, h); camera.aspect = w / h;
       const wide = worldMode === 'fantasy' || worldMode === 'egypt';
-      const dir = new THREE.Vector3(0, wide ? .7 : .855, wide ? .71 : .52).normalize();
+      const egypt = worldMode === 'egypt';
+      const dir = new THREE.Vector3(0, egypt ? .68 : wide ? .7 : .855, egypt ? .73 : wide ? .71 : .52).normalize();
       const pts = [];
       for (let i = 0; i < 48; i++) {
         const x = Math.cos(i * TAU / 48), z = Math.sin(i * TAU / 48);
         const fitRadius = wide ? 6.55 : 6;
         pts.push(new THREE.Vector3(x * fitRadius, 0, z * fitRadius), new THREE.Vector3(x * 1.4, .8, z * 1.4));
       }
+      // tabellone quadrato: si inquadrano i quattro angoli
+      if (egypt) { pts.length = 0; [-5.6, 5.6].forEach(x => [-5.6, 5.6].forEach(z => pts.push(new THREE.Vector3(x, 0, z)))); pts.push(new THREE.Vector3(0, 2.4, -3)); }
       let d = 28, mid = 0;
       for (let k = 0; k < 8; k++) {
         camera.position.copy(dir).multiplyScalar(d); camera.position.z += mid; camera.lookAt(0, 0, mid);

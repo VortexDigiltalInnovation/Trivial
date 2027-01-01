@@ -695,7 +695,7 @@ async function botRollAndPlay() {
     const PICK_COLORS = [...PLAYER_COLORS, '#ef4444', '#a16207'];
     const CAM_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
     const COLOR_NAMES = ['azzurro', 'rosa', 'giallo', 'verde', 'viola', 'arancione', 'rosso', 'marrone'];
-    const TOKEN_NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere', 'Regina'];
+    const TOKEN_NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere', 'Regina', 'Soldato', 'Faraone'];
     let pawnStyle = localStorage.getItem('sophia_pawn_style') === 'fantasy' ? 'fantasy' : 'classic';
     const CLASSIC_TOKENS = TOKEN_NAMES.slice(0, 6);
     const FANTASY_TOKENS = TOKEN_NAMES.slice(6);

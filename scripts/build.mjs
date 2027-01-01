@@ -32,6 +32,7 @@ const FILES = [
   'wow.css',
   'wow.js',
   'board3d.js',
+  'egypt-world.js',
   'fantasy-world.css',
   'gestures.js',
   'sw.js',
@@ -87,7 +88,7 @@ for (const dir of DIRS) {
 const swPath = join(dist, 'sw.js');
 if (existsSync(swPath)) {
   let sw = readFileSync(swPath, 'utf8');
-  sw = sw.replace(/sophia-v[\w-]+/, 'sophia-v16-5-1-colori');
+  sw = sw.replace(/sophia-v[\w-]+/, 'sophia-v16-7-0-pedine');
   // ensure packs in ASSETS
   if (!sw.includes('./packs/')) {
     sw = sw.replace(
@@ -96,7 +97,7 @@ if (existsSync(swPath)) {
     );
   }
   writeFileSync(swPath, sw);
-  console.log('  ~ sw.js cache → sophia-v16-5-1-colori');
+  console.log('  ~ sw.js cache → sophia-v16-7-0-pedine');
 }
 
 // version
