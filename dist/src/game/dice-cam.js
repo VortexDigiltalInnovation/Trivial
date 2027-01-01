@@ -4,11 +4,10 @@
  * L'utente può correggere prima di confermare.
  */
 
-import { findDice } from './dice-detect.js';
-import { loadDiceModel, predictDieGray, cropToGray32, isModelReady } from './dice-model/infer.js';
-
+let worker = null;
+let nextId = 0;
+const pending = new Map();
 let stream = null;
-let modelReady = false;
 let lastValues = { v1: null, v2: null, confidence: 0 };
 
 export function isCameraSupported() {
@@ -26,8 +25,8 @@ async function openStream(videoEl, mode, strict) {
     audio: false,
     video: {
       facingMode: strict ? { exact: mode } : { ideal: mode },
-      width: { ideal: 1280 },
-      height: { ideal: 720 },
+      width: { ideal: 1920 },
+      height: { ideal: 1080 },
     },
   });
   // finestra chiusa (o altra richiesta) nel frattempo: non lasciare la camera accesa
@@ -78,15 +77,36 @@ export function stopCamera() {
   }
 }
 
+const WEIGHTS_URL = new URL('./dice-model/weights.json', import.meta.url).href;
+
+function getWorker() {
+  if (worker) return worker;
+  worker = new Worker(new URL('./dice-worker.js', import.meta.url), { type: 'module' });
+  worker.onmessage = ({ data }) => {
+    pending.get(data.id)?.(data);
+    pending.delete(data.id);
+  };
+  worker.onerror = (e) => {
+    console.warn('dice worker', e.message);
+    pending.forEach((done) => done({ error: 'worker' }));
+    pending.clear();
+    worker = null;
+  };
+  return worker;
+}
+
+function ask(message, transfer) {
+  return new Promise((done) => {
+    const id = ++nextId;
+    pending.set(id, done);
+    getWorker().postMessage({ ...message, id, weights: WEIGHTS_URL }, transfer);
+  });
+}
+
 export async function ensureDiceModel() {
-  try {
-    await loadDiceModel('./src/game/dice-model/weights.json');
-    modelReady = true;
-  } catch (e) {
-    console.warn('dice model load failed', e);
-    modelReady = false;
-  }
-  return modelReady;
+  const reply = await ask({});
+  if (reply.error) console.warn('dice model load failed', reply.error);
+  return !reply.error;
 }
 
 function clampDie(n) {
@@ -99,14 +119,15 @@ function clampDie(n) {
  * Analizza un frame del video.
  * Senza due dadi riconoscibili non restituisce nessun numero (v1 = v2 = null).
  */
-export function analyzeFrame(videoEl, canvasEl) {
+export async function analyzeFrame(videoEl, canvasEl) {
   const vw = videoEl.videoWidth;
   const vh = videoEl.videoHeight;
   if (!vw || !vh) return { v1: null, v2: null, confidence: 0, error: 'Nessun frame', method: 'none' };
 
-  const scale = Math.min(1, 400 / Math.max(vw, vh));
-  const w = Math.max(48, Math.floor(vw * scale));
-  const h = Math.max(36, Math.floor(vh * scale));
+  // risoluzione alta: con un fotogramma piccolo i puntini spariscono
+  const scale = Math.min(1, 1280 / Math.max(vw, vh));
+  const w = Math.floor(vw * scale);
+  const h = Math.floor(vh * scale);
   canvasEl.width = w;
   canvasEl.height = h;
   const ctx = canvasEl.getContext('2d', { willReadFrequently: true });
@@ -117,28 +138,38 @@ export function analyzeFrame(videoEl, canvasEl) {
     gray[p] = (img.data[i] * 0.299 + img.data[i + 1] * 0.587 + img.data[i + 2] * 0.114) | 0;
   }
 
-  const dice = findDice(gray, w, h);
+  const reply = await ask({ gray, w, h }, [gray.buffer]);
+  if (reply.error) return { v1: null, v2: null, confidence: 0, error: reply.error, method: 'none' };
+  const dice = reply.dice;
+  drawBoxes(videoEl, dice, w, h);
   if (!dice) return { v1: null, v2: null, confidence: 0, method: 'none' };
+  return { v1: dice[0].value, v2: dice[1].value, confidence: Math.min(dice[0].conf, dice[1].conf), method: 'rete',
+    spots: dice.map((d) => ({ x: d.cx, y: d.cy, side: d.side })) };
+}
 
-  // Il conteggio dei puntini decide; la rete neurale fa da seconda opinione
-  const agrees = (d) => {
-    if (!isModelReady()) return false;
-    try {
-      const m = d.side * 0.06;
-      const crop = cropToGray32(img,
-        Math.max(0, Math.floor(d.x0 - m)), Math.max(0, Math.floor(d.y0 - m)),
-        Math.min(w, Math.ceil(d.x1 + m)), Math.min(h, Math.ceil(d.y1 + m)));
-      return predictDieGray(crop).value === d.value;
-    } catch (_) {
-      return false;
-    }
-  };
-  const confidence = 0.7 + (agrees(dice[0]) ? 0.12 : 0) + (agrees(dice[1]) ? 0.12 : 0);
-  return { v1: dice[0].value, v2: dice[1].value, confidence, method: 'puntini' };
+/** riquadri e numeri sopra il video, per vedere cosa sta leggendo */
+function drawBoxes(videoEl, dice, w, h) {
+  const view = videoEl.parentElement;
+  if (!view) return;
+  let svg = view.querySelector('.dice-boxes');
+  if (!svg) {
+    svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'dice-boxes');
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    svg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2';
+    videoEl.after(svg);
+  }
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  const line = Math.max(w, h) / 220;
+  svg.innerHTML = (dice || []).map((d) => `
+    <rect x="${d.x0}" y="${d.y0}" width="${d.side}" height="${d.side}" rx="${line * 2}" fill="none" stroke="#fde047" stroke-width="${line}"/>
+    <text x="${d.cx}" y="${d.y0 - line * 2}" text-anchor="middle" font-size="${line * 10}" font-weight="900" font-family="system-ui" fill="#fde047" stroke="#000" stroke-width="${line}" paint-order="stroke">${d.value}</text>`).join('');
 }
 
 /* —— Real-time detection + stillness + auto-confirm —— */
 let liveRaf = null;
+let busy = false;
+let liveRun = 0;
 let liveRunning = false;
 let liveFrozen = false;
 let autoEnabled = true;
@@ -150,7 +181,7 @@ let autoFired = false;
 const liveHist = [];
 const LIVE_HIST = 10;
 const MOTION_THRESH = 12; // mean abs diff on 64px gray
-const STILL_NEED_MS = 550;
+const STILL_NEED_MS = 600;
 const STABLE_NEED = 3; // same vote consecutive still frames
 const AUTO_CONF = 0.55;
 
@@ -221,16 +252,19 @@ export function startLiveDetect(videoEl, canvasEl, onResult) {
   prevGraySmall = null;
   liveHist.length = 0;
   lastMotionTs = performance.now();
+  const run = ++liveRun;
+  busy = false;
   lastValues = { v1: null, v2: null, confidence: 0 };
   let lastTs = 0;
-  const INTERVAL = 180;
+  const INTERVAL = 200;
+  const STILL_GAP = 1500; // le letture sono più lente del video
 
-  const tick = (ts) => {
+  const tick = async (ts) => {
     if (!liveRunning) return;
     liveRaf = requestAnimationFrame(tick);
-    if (liveFrozen) return;
+    if (liveFrozen || busy) return;
     if (ts - lastTs < INTERVAL) return;
-    const dt = lastTs ? (ts - lastTs) : INTERVAL;
+    const dt = lastTs ? Math.min(ts - lastTs, STILL_GAP) : INTERVAL;
     lastTs = ts;
     if (!videoEl || videoEl.readyState < 2) return;
 
@@ -244,7 +278,10 @@ export function startLiveDetect(videoEl, canvasEl, onResult) {
         lastMotionTs = ts;
       }
 
-      const r = analyzeFrame(videoEl, canvasEl);
+      busy = true;
+      const r = await analyzeFrame(videoEl, canvasEl);
+      // finestra chiusa, lettura bloccata o corretta a mano nel frattempo
+      if (run !== liveRun || !liveRunning || liveFrozen) return;
       if (!r || r.error) return;
       if (r.v1 === null) {
         // niente dadi: si riparte da zero, nessun numero e nessun lancio
@@ -256,7 +293,14 @@ export function startLiveDetect(videoEl, canvasEl, onResult) {
         }
         return;
       }
-      liveHist.push({ v1: r.v1, v2: r.v2, conf: r.confidence || 0, t: ts, method: r.method });
+      // dadi spostati rispetto alla lettura prima: stanno ancora rotolando
+      const prev = liveHist[liveHist.length - 1];
+      if (prev && r.spots.some((d, i) => Math.hypot(d.x - prev.spots[i].x, d.y - prev.spots[i].y) > d.side * 0.5)) {
+        liveHist.length = 0;
+        stableCount = 0;
+        stillMs = 0;
+      }
+      liveHist.push({ spots: r.spots, v1: r.v1, v2: r.v2, conf: r.confidence || 0, t: ts, method: r.method });
       if (liveHist.length > LIVE_HIST) liveHist.shift();
       const voted = majorityVote(liveHist);
       if (!voted) return;
@@ -300,12 +344,16 @@ export function startLiveDetect(videoEl, canvasEl, onResult) {
       if (typeof onResult === 'function') onResult(payload);
     } catch (e) {
       console.warn('live detect', e);
+    } finally {
+      if (run === liveRun) busy = false;
     }
   };
   liveRaf = requestAnimationFrame(tick);
 }
 
 export function stopLiveDetect() {
+  document.querySelector('.dice-boxes')?.remove();
+  liveRun++;
   liveRunning = false;
   liveFrozen = false;
   autoFired = false;
