@@ -1,0 +1,310 @@
+{
+  "format": "sophia-pack-v1",
+  "name": "Mitologia",
+  "author": "Sophia Official",
+  "version": "1.0",
+  "description": "Dei, eroi e leggende antiche.",
+  "createdAt": "2027-01-01",
+  "questionCount": 23,
+  "questions": [
+    {
+      "id": "mito_00",
+      "categoria": "Geografia",
+      "difficolta": "ragazzi",
+      "domanda": "Su quale monte vivevano gli dei greci?",
+      "opzioni": [
+        "Olimpo",
+        "Ida",
+        "Etna",
+        "Parnaso"
+      ],
+      "risposta_corretta": "Olimpo"
+    },
+    {
+      "id": "mito_01",
+      "categoria": "Geografia",
+      "difficolta": "adulti",
+      "domanda": "Su quale isola si trovava il labirinto del Minotauro?",
+      "opzioni": [
+        "Itaca",
+        "Creta",
+        "Cipro",
+        "Rodi"
+      ],
+      "risposta_corretta": "Creta"
+    },
+    {
+      "id": "mito_02",
+      "categoria": "Storia",
+      "difficolta": "bambini",
+      "domanda": "Secondo la leggenda, chi fondò Roma?",
+      "opzioni": [
+        "Enea",
+        "Remo",
+        "Romolo",
+        "Numa Pompilio"
+      ],
+      "risposta_corretta": "Romolo"
+    },
+    {
+      "id": "mito_03",
+      "categoria": "Storia",
+      "difficolta": "ragazzi",
+      "domanda": "Con quale stratagemma i Greci entrarono a Troia?",
+      "opzioni": [
+        "Un tunnel sotterraneo",
+        "Un cavallo di legno",
+        "Una torre mobile",
+        "Un travestimento da mercanti"
+      ],
+      "risposta_corretta": "Un cavallo di legno"
+    },
+    {
+      "id": "mito_04",
+      "categoria": "Scienza",
+      "difficolta": "adulti",
+      "domanda": "Quale pianeta porta il nome romano del dio del mare?",
+      "opzioni": [
+        "Mercurio",
+        "Nettuno",
+        "Plutone",
+        "Urano"
+      ],
+      "risposta_corretta": "Nettuno"
+    },
+    {
+      "id": "mito_05",
+      "categoria": "Scienza",
+      "difficolta": "esperto",
+      "domanda": "Quale tendine prende il nome da un eroe dell'Iliade?",
+      "opzioni": [
+        "Tendine rotuleo",
+        "Tendine di Ettore",
+        "Tendine sovraspinato",
+        "Tendine d'Achille"
+      ],
+      "risposta_corretta": "Tendine d'Achille"
+    },
+    {
+      "id": "mito_06",
+      "categoria": "Arte",
+      "difficolta": "adulti",
+      "domanda": "Chi dipinse La nascita di Venere conservata agli Uffizi?",
+      "opzioni": [
+        "Sandro Botticelli",
+        "Raffaello",
+        "Tiziano",
+        "Leonardo da Vinci"
+      ],
+      "risposta_corretta": "Sandro Botticelli"
+    },
+    {
+      "id": "mito_07",
+      "categoria": "Arte",
+      "difficolta": "esperto",
+      "domanda": "Quale scultore realizzò Apollo e Dafne della Galleria Borghese?",
+      "opzioni": [
+        "Gian Lorenzo Bernini",
+        "Donatello",
+        "Antonio Canova",
+        "Michelangelo"
+      ],
+      "risposta_corretta": "Gian Lorenzo Bernini"
+    },
+    {
+      "id": "mito_08",
+      "categoria": "Sport",
+      "difficolta": "ragazzi",
+      "domanda": "In quale antico santuario greco si svolgevano i Giochi olimpici?",
+      "opzioni": [
+        "Epidauro",
+        "Dodona",
+        "Delfi",
+        "Olimpia"
+      ],
+      "risposta_corretta": "Olimpia"
+    },
+    {
+      "id": "mito_09",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale corsa moderna si ispira alla leggenda del messaggero Filippide?",
+      "opzioni": [
+        "Staffetta",
+        "Maratona",
+        "Siepi",
+        "Decathlon"
+      ],
+      "risposta_corretta": "Maratona"
+    },
+    {
+      "id": "mito_10",
+      "categoria": "Intrattenimento",
+      "difficolta": "ragazzi",
+      "domanda": "Quale eroe dovette affrontare dodici fatiche?",
+      "opzioni": [
+        "Teseo",
+        "Ercole",
+        "Perseo",
+        "Giasone"
+      ],
+      "risposta_corretta": "Ercole"
+    },
+    {
+      "id": "mito_11",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Quale divinità norrena impugna il martello Mjolnir?",
+      "opzioni": [
+        "Thor",
+        "Loki",
+        "Odino",
+        "Freyr"
+      ],
+      "risposta_corretta": "Thor"
+    },
+    {
+      "id": "mitologia_x01",
+      "categoria": "Geografia",
+      "difficolta": "adulti",
+      "domanda": "Di quale isola era re Ulisse?",
+      "opzioni": [
+        "Rodi",
+        "Lesbo",
+        "Creta",
+        "Itaca"
+      ],
+      "risposta_corretta": "Itaca"
+    },
+    {
+      "id": "mitologia_x02",
+      "categoria": "Storia",
+      "difficolta": "adulti",
+      "domanda": "Secondo la tradizione, in quale anno avanti Cristo fu fondata Roma?",
+      "opzioni": [
+        "476",
+        "753",
+        "776",
+        "509"
+      ],
+      "risposta_corretta": "753"
+    },
+    {
+      "id": "mitologia_x03",
+      "categoria": "Storia",
+      "difficolta": "ragazzi",
+      "domanda": "Quale animale allattò Romolo e Remo?",
+      "opzioni": [
+        "Un'orsa",
+        "Una capra",
+        "Una cerva",
+        "Una lupa"
+      ],
+      "risposta_corretta": "Una lupa"
+    },
+    {
+      "id": "mitologia_x04",
+      "categoria": "Scienza",
+      "difficolta": "adulti",
+      "domanda": "Quale pianeta porta il nome romano della dea dell'amore?",
+      "opzioni": [
+        "Marte",
+        "Venere",
+        "Giove",
+        "Saturno"
+      ],
+      "risposta_corretta": "Venere"
+    },
+    {
+      "id": "mitologia_x05",
+      "categoria": "Scienza",
+      "difficolta": "adulti",
+      "domanda": "Quale elemento chimico prende il nome dai Titani?",
+      "opzioni": [
+        "Torio",
+        "Tellurio",
+        "Tantalio",
+        "Titanio"
+      ],
+      "risposta_corretta": "Titanio"
+    },
+    {
+      "id": "mitologia_x06",
+      "categoria": "Arte",
+      "difficolta": "ragazzi",
+      "domanda": "Quale celebre statua senza braccia è esposta al Louvre?",
+      "opzioni": [
+        "Nike di Samotracia",
+        "Afrodite Cnidia",
+        "Venere di Milo",
+        "Venere de' Medici"
+      ],
+      "risposta_corretta": "Venere di Milo"
+    },
+    {
+      "id": "mitologia_x07",
+      "categoria": "Arte",
+      "difficolta": "adulti",
+      "domanda": "A quale poeta sono attribuite l'Iliade e l'Odissea?",
+      "opzioni": [
+        "Virgilio",
+        "Pindaro",
+        "Esiodo",
+        "Omero"
+      ],
+      "risposta_corretta": "Omero"
+    },
+    {
+      "id": "mitologia_x08",
+      "categoria": "Sport",
+      "difficolta": "esperto",
+      "domanda": "Di quale pianta era la corona per i vincitori di Olimpia?",
+      "opzioni": [
+        "Edera",
+        "Quercia",
+        "Alloro",
+        "Ulivo"
+      ],
+      "risposta_corretta": "Ulivo"
+    },
+    {
+      "id": "mitologia_x09",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale dea greca della vittoria dà il nome a un marchio sportivo?",
+      "opzioni": [
+        "Era",
+        "Artemide",
+        "Nike",
+        "Atena"
+      ],
+      "risposta_corretta": "Nike"
+    },
+    {
+      "id": "mitologia_x10",
+      "categoria": "Intrattenimento",
+      "difficolta": "ragazzi",
+      "domanda": "Quale creatura aveva serpenti al posto dei capelli?",
+      "opzioni": [
+        "Sfinge",
+        "Chimera",
+        "Arpia",
+        "Medusa"
+      ],
+      "risposta_corretta": "Medusa"
+    },
+    {
+      "id": "mitologia_x11",
+      "categoria": "Intrattenimento",
+      "difficolta": "bambini",
+      "domanda": "Come si chiama il cavallo alato della mitologia greca?",
+      "opzioni": [
+        "Cerbero",
+        "Centauro",
+        "Grifone",
+        "Pegaso"
+      ],
+      "risposta_corretta": "Pegaso"
+    }
+  ]
+}

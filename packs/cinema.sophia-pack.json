@@ -1,0 +1,323 @@
+{
+  "format": "sophia-pack-v1",
+  "name": "Cinema",
+  "author": "Sophia Official",
+  "version": "1.0",
+  "description": "Film, registi e set famosi.",
+  "createdAt": "2027-01-01",
+  "questionCount": 24,
+  "questions": [
+    {
+      "id": "cine_00",
+      "categoria": "Geografia",
+      "difficolta": "ragazzi",
+      "domanda": "In quale città francese si tiene il celebre festival della Palma d'oro?",
+      "opzioni": [
+        "Marsiglia",
+        "Cannes",
+        "Lione",
+        "Nizza"
+      ],
+      "risposta_corretta": "Cannes"
+    },
+    {
+      "id": "cine_01",
+      "categoria": "Geografia",
+      "difficolta": "adulti",
+      "domanda": "In quale Paese è stata girata la trilogia de Il Signore degli Anelli di Peter Jackson?",
+      "opzioni": [
+        "Canada",
+        "Australia",
+        "Nuova Zelanda",
+        "Irlanda"
+      ],
+      "risposta_corretta": "Nuova Zelanda"
+    },
+    {
+      "id": "cine_02",
+      "categoria": "Storia",
+      "difficolta": "adulti",
+      "domanda": "Chi organizzò a Parigi nel 1895 la celebre proiezione pubblica a pagamento con il Cinématographe?",
+      "opzioni": [
+        "I fratelli Lumière",
+        "Thomas Edison",
+        "Georges Méliès",
+        "Charles Pathé"
+      ],
+      "risposta_corretta": "I fratelli Lumière"
+    },
+    {
+      "id": "cine_03",
+      "categoria": "Storia",
+      "difficolta": "esperto",
+      "domanda": "Quale fu il primo lungometraggio con dialoghi sincronizzati, uscito nel 1927?",
+      "opzioni": [
+        "Aurora",
+        "Il circo",
+        "Il cantante di jazz",
+        "Metropolis"
+      ],
+      "risposta_corretta": "Il cantante di jazz"
+    },
+    {
+      "id": "cine_04",
+      "categoria": "Scienza",
+      "difficolta": "adulti",
+      "domanda": "Quanti fotogrammi al secondo è lo standard tradizionale del cinema sonoro?",
+      "opzioni": [
+        "60",
+        "30",
+        "18",
+        "24"
+      ],
+      "risposta_corretta": "24"
+    },
+    {
+      "id": "cine_05",
+      "categoria": "Scienza",
+      "difficolta": "esperto",
+      "domanda": "Quale processo di colore rese celebri i film hollywoodiani degli anni Trenta?",
+      "opzioni": [
+        "Autochrome",
+        "Polaroid",
+        "Cibachrome",
+        "Technicolor"
+      ],
+      "risposta_corretta": "Technicolor"
+    },
+    {
+      "id": "cine_06",
+      "categoria": "Arte",
+      "difficolta": "adulti",
+      "domanda": "Chi ha diretto La dolce vita?",
+      "opzioni": [
+        "Vittorio De Sica",
+        "Federico Fellini",
+        "Michelangelo Antonioni",
+        "Luchino Visconti"
+      ],
+      "risposta_corretta": "Federico Fellini"
+    },
+    {
+      "id": "cine_07",
+      "categoria": "Arte",
+      "difficolta": "ragazzi",
+      "domanda": "Chi ha composto la colonna sonora de Il buono, il brutto, il cattivo?",
+      "opzioni": [
+        "Hans Zimmer",
+        "John Williams",
+        "Nino Rota",
+        "Ennio Morricone"
+      ],
+      "risposta_corretta": "Ennio Morricone"
+    },
+    {
+      "id": "cine_08",
+      "categoria": "Sport",
+      "difficolta": "ragazzi",
+      "domanda": "In quale film il pugile protagonista si allena salendo la scalinata del museo di Filadelfia?",
+      "opzioni": [
+        "Toro scatenato",
+        "Million Dollar Baby",
+        "Cinderella Man",
+        "Rocky"
+      ],
+      "risposta_corretta": "Rocky"
+    },
+    {
+      "id": "cine_09",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale film di Clint Eastwood racconta il Sudafrica ai Mondiali di rugby del 1995?",
+      "opzioni": [
+        "Gran Torino",
+        "Invictus",
+        "Sully",
+        "Changeling"
+      ],
+      "risposta_corretta": "Invictus"
+    },
+    {
+      "id": "cine_10",
+      "categoria": "Intrattenimento",
+      "difficolta": "bambini",
+      "domanda": "Come si chiama il giovane mago protagonista della saga di J.K. Rowling?",
+      "opzioni": [
+        "Frodo Baggins",
+        "Harry Potter",
+        "Percy Jackson",
+        "Peter Pan"
+      ],
+      "risposta_corretta": "Harry Potter"
+    },
+    {
+      "id": "cine_11",
+      "categoria": "Intrattenimento",
+      "difficolta": "ragazzi",
+      "domanda": "Quale film di James Cameron è ambientato sulla luna Pandora?",
+      "opzioni": [
+        "Avatar",
+        "The Abyss",
+        "Terminator",
+        "Aliens"
+      ],
+      "risposta_corretta": "Avatar"
+    },
+    {
+      "id": "cinema_x00",
+      "categoria": "Geografia",
+      "difficolta": "adulti",
+      "domanda": "In quale città italiana si trovano gli studi di Cinecittà?",
+      "opzioni": [
+        "Milano",
+        "Torino",
+        "Napoli",
+        "Roma"
+      ],
+      "risposta_corretta": "Roma"
+    },
+    {
+      "id": "cinema_x01",
+      "categoria": "Geografia",
+      "difficolta": "ragazzi",
+      "domanda": "In quale Stato americano si trova Hollywood?",
+      "opzioni": [
+        "Texas",
+        "Florida",
+        "California",
+        "Nevada"
+      ],
+      "risposta_corretta": "California"
+    },
+    {
+      "id": "cinema_x02",
+      "categoria": "Storia",
+      "difficolta": "adulti",
+      "domanda": "Come si intitola il film di Georges Méliès del 1902 sul viaggio lunare?",
+      "opzioni": [
+        "La donna nella Luna",
+        "Viaggio nella Luna",
+        "Destinazione Luna",
+        "Uomini sulla Luna"
+      ],
+      "risposta_corretta": "Viaggio nella Luna"
+    },
+    {
+      "id": "cinema_x03",
+      "categoria": "Storia",
+      "difficolta": "adulti",
+      "domanda": "In quale città si tenne nel 1932 la prima Mostra del cinema oggi legata al Leone d'oro?",
+      "opzioni": [
+        "Roma",
+        "Locarno",
+        "Taormina",
+        "Venezia"
+      ],
+      "risposta_corretta": "Venezia"
+    },
+    {
+      "id": "cinema_x04",
+      "categoria": "Scienza",
+      "difficolta": "adulti",
+      "domanda": "Quale tecnica anima pupazzi e oggetti fotografandoli un movimento alla volta?",
+      "opzioni": [
+        "Stop motion",
+        "Rotoscopio",
+        "Green screen",
+        "Motion capture"
+      ],
+      "risposta_corretta": "Stop motion"
+    },
+    {
+      "id": "cinema_x05",
+      "categoria": "Scienza",
+      "difficolta": "ragazzi",
+      "domanda": "Come si chiama lo schermo colorato usato per sostituire lo sfondo al computer?",
+      "opzioni": [
+        "Green screen",
+        "Blue ray",
+        "Gobbo",
+        "Steadicam"
+      ],
+      "risposta_corretta": "Green screen"
+    },
+    {
+      "id": "cinema_x06",
+      "categoria": "Arte",
+      "difficolta": "ragazzi",
+      "domanda": "Chi ha diretto Nuovo Cinema Paradiso?",
+      "opzioni": [
+        "Gabriele Salvatores",
+        "Ettore Scola",
+        "Giuseppe Tornatore",
+        "Nanni Moretti"
+      ],
+      "risposta_corretta": "Giuseppe Tornatore"
+    },
+    {
+      "id": "cinema_x07",
+      "categoria": "Arte",
+      "difficolta": "adulti",
+      "domanda": "Chi ha diretto Psyco, uscito nel 1960?",
+      "opzioni": [
+        "Alfred Hitchcock",
+        "Stanley Kubrick",
+        "Orson Welles",
+        "Billy Wilder"
+      ],
+      "risposta_corretta": "Alfred Hitchcock"
+    },
+    {
+      "id": "cinema_x08",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "In quale film Robert De Niro interpreta il pugile Jake LaMotta?",
+      "opzioni": [
+        "The Fighter",
+        "Toro scatenato",
+        "Rocky",
+        "Alì"
+      ],
+      "risposta_corretta": "Toro scatenato"
+    },
+    {
+      "id": "cinema_x09",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale sport è al centro del film Momenti di gloria?",
+      "opzioni": [
+        "Rugby",
+        "Nuoto",
+        "Atletica",
+        "Canottaggio"
+      ],
+      "risposta_corretta": "Atletica"
+    },
+    {
+      "id": "cinema_x10",
+      "categoria": "Intrattenimento",
+      "difficolta": "bambini",
+      "domanda": "Come si chiama l'orco verde con un amico Ciuchino?",
+      "opzioni": [
+        "Sulley",
+        "Hulk",
+        "Grinch",
+        "Shrek"
+      ],
+      "risposta_corretta": "Shrek"
+    },
+    {
+      "id": "cinema_x11",
+      "categoria": "Intrattenimento",
+      "difficolta": "ragazzi",
+      "domanda": "Quale attore interpreta Jack Sparrow nella saga Pirati dei Caraibi?",
+      "opzioni": [
+        "Brad Pitt",
+        "Hugh Jackman",
+        "Johnny Depp",
+        "Orlando Bloom"
+      ],
+      "risposta_corretta": "Johnny Depp"
+    }
+  ]
+}

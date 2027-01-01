@@ -54,6 +54,7 @@ import {
   deletePackFromLibrary,
   getPackFromLibrary,
   mergeQuestions,
+  OFFICIAL_PACKS,
 } from './src/data/packs.js';
 import {
   adaptiveDifficulty,
@@ -1060,7 +1061,21 @@ async function botRollAndPlay() {
       } else banner.classList.add('hidden');
     }
 
-    fetch('./quiz.json').then(r => r.json()).then(d => { baseQuestions = d; _setBaseQuestions(d); updateAlbumBadge(); checkAlbumAch(); updateMazzoMeta(); }).catch(() => {});
+    // Mazzo base = quiz.json + tutti i mazzi tematici, senza doppioni
+    (async function loadAllDecks() {
+      const get = (url) => fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
+      const [base, ...packs] = await Promise.all(['./quiz.json', ...OFFICIAL_PACKS].map(get));
+      if (!Array.isArray(base)) return;
+      const extra = packs.flatMap(p => p ? normalizePack(p).mapped : []);
+      // Id uguale ma domanda diversa: nuovo id, per non perderla
+      const textById = new Map(base.map(q => [q.id, q.domanda]));
+      extra.forEach((q, i) => {
+        if (textById.has(q.id) && textById.get(q.id) !== q.domanda) q.id = `${q.id}_p${i}`;
+        textById.set(q.id, q.domanda);
+      });
+      baseQuestions = mergeQuestions(base, extra).merged;
+      _setBaseQuestions(baseQuestions); updateAlbumBadge(); checkAlbumAch(); updateMazzoMeta();
+    })();
     /* SW: registerSW() at boot */
 
     // Offline indicator
@@ -4008,22 +4023,11 @@ function importQuestions(parsed, mode, packOpts = {}) {
     // —— Seed pack ufficiali in libreria (una volta) ——
     (async function seedOfficialPacks() {
       const seeded = localStorage.getItem('orbita_packs_seeded');
-      if (seeded === '2') {
+      if (seeded === '4') {
         renderPackLibrary();
         return;
       }
-      const files = [
-        './packs/anni_80_e_90.sophia-pack.json',
-        './packs/cartoni_anime.sophia-pack.json',
-        './packs/sport.sophia-pack.json',
-        './packs/italia.sophia-pack.json',
-        './packs/disney_e_pixar.sophia-pack.json',
-        './packs/musica_italiana.sophia-pack.json',
-        './packs/cucina_e_sapori.sophia-pack.json',
-        './packs/animali_e_natura.sophia-pack.json',
-        './packs/misteri_e_leggende.sophia-pack.json',
-      ];
-      for (const url of seeded === '1' ? files.slice(-5) : files) {
+      for (const url of OFFICIAL_PACKS) {
         try {
           const res = await fetch(url, { cache: 'no-store' });
           if (!res.ok) continue;
@@ -4032,7 +4036,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
           savePackToLibrary({ ...pack, questions: mapped, id: 'official_' + (pack.name || url).toLowerCase().replace(/[^\w]+/g, '_').slice(0, 40) });
         } catch (_) {}
       }
-      localStorage.setItem('orbita_packs_seeded', '2');
+      localStorage.setItem('orbita_packs_seeded', '4');
       renderPackLibrary();
     })();
 

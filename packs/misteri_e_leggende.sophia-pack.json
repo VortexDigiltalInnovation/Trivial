@@ -1,191 +1,295 @@
 {
- "format": "sophia-pack-v1",
- "name": "Misteri e leggende",
- "author": "Sophia Official",
- "version": "1.0",
- "description": "Misteri e leggende: 12 domande sulle sei categorie.",
- "createdAt": "2026-12-31",
- "questionCount": 12,
- "questions": [
-  {
-   "id": "misteri_e_leggende_00",
-   "categoria": "Geografia",
-   "difficolta": "ragazzi",
-   "domanda": "In quale paese si trova il lago di Loch Ness?",
-   "opzioni": [
-    "Scozia",
-    "Irlanda",
-    "Galles",
-    "Norvegia"
-   ],
-   "risposta_corretta": "Scozia",
-   "gruppo": "misteri_e_leggende_00",
-   "spiegazione": "È famoso per «Nessie»."
-  },
-  {
-   "id": "misteri_e_leggende_01",
-   "categoria": "Geografia",
-   "difficolta": "adulti",
-   "domanda": "Su quale isola si trovano i moai?",
-   "opzioni": [
-    "Bali",
-    "Creta",
-    "Isola di Pasqua",
-    "Islanda"
-   ],
-   "risposta_corretta": "Isola di Pasqua",
-   "gruppo": "misteri_e_leggende_01",
-   "spiegazione": "Appartiene al Cile."
-  },
-  {
-   "id": "misteri_e_leggende_02",
-   "categoria": "Storia",
-   "difficolta": "ragazzi",
-   "domanda": "Quale filosofo greco raccontò di Atlantide?",
-   "opzioni": [
-    "Platone",
-    "Aristotele",
-    "Socrate",
-    "Pitagora"
-   ],
-   "risposta_corretta": "Platone",
-   "gruppo": "misteri_e_leggende_02",
-   "spiegazione": "Ne parla nel «Timeo» e nel «Crizia»."
-  },
-  {
-   "id": "misteri_e_leggende_03",
-   "categoria": "Storia",
-   "difficolta": "adulti",
-   "domanda": "Secondo il mito, chi estrasse la spada nella roccia?",
-   "opzioni": [
-    "Artù",
-    "Parsifal",
-    "Merlino",
-    "Lancillotto"
-   ],
-   "risposta_corretta": "Artù",
-   "gruppo": "misteri_e_leggende_03",
-   "spiegazione": "Diventò così re."
-  },
-  {
-   "id": "misteri_e_leggende_04",
-   "categoria": "Scienza",
-   "difficolta": "ragazzi",
-   "domanda": "Quale stella indica approssimativamente il Nord?",
-   "opzioni": [
-    "Antares",
-    "Vega",
-    "La Stella Polare",
-    "Sirio"
-   ],
-   "risposta_corretta": "La Stella Polare",
-   "gruppo": "misteri_e_leggende_04",
-   "spiegazione": "Sta nell'Orsa Minore."
-  },
-  {
-   "id": "misteri_e_leggende_05",
-   "categoria": "Scienza",
-   "difficolta": "adulti",
-   "domanda": "Che cosa provoca un'eclissi solare?",
-   "opzioni": [
-    "La Luna davanti al Sole",
-    "Le nubi",
-    "La Terra davanti al Sole",
-    "Una cometa"
-   ],
-   "risposta_corretta": "La Luna davanti al Sole",
-   "gruppo": "misteri_e_leggende_05",
-   "spiegazione": "Avviene con la Luna nuova."
-  },
-  {
-   "id": "misteri_e_leggende_06",
-   "categoria": "Arte",
-   "difficolta": "ragazzi",
-   "domanda": "Chi dipinse la «Gioconda», famosa per il sorriso enigmatico?",
-   "opzioni": [
-    "Raffaello",
-    "Michelangelo",
-    "Botticelli",
-    "Leonardo da Vinci"
-   ],
-   "risposta_corretta": "Leonardo da Vinci",
-   "gruppo": "misteri_e_leggende_06",
-   "spiegazione": "È conservata al Louvre."
-  },
-  {
-   "id": "misteri_e_leggende_07",
-   "categoria": "Arte",
-   "difficolta": "adulti",
-   "domanda": "Quale creatura ha testa umana e corpo di leone a Giza?",
-   "opzioni": [
-    "La Sfinge",
-    "La Chimera",
-    "Il Minotauro",
-    "Il Grifone"
-   ],
-   "risposta_corretta": "La Sfinge",
-   "gruppo": "misteri_e_leggende_07",
-   "spiegazione": "Sorge vicino alle piramidi."
-  },
-  {
-   "id": "misteri_e_leggende_08",
-   "categoria": "Sport",
-   "difficolta": "ragazzi",
-   "domanda": "Secondo la leggenda, da dove partì il messaggero della «maratona»?",
-   "opzioni": [
-    "Maratona",
-    "Sparta",
-    "Olimpia",
-    "Corinto"
-   ],
-   "risposta_corretta": "Maratona",
-   "gruppo": "misteri_e_leggende_08",
-   "spiegazione": "Corse fino ad Atene."
-  },
-  {
-   "id": "misteri_e_leggende_09",
-   "categoria": "Sport",
-   "difficolta": "adulti",
-   "domanda": "Quale pugile fu chiamato «The Greatest»?",
-   "opzioni": [
-    "Rocky Marciano",
-    "Muhammad Ali",
-    "Mike Tyson",
-    "Joe Frazier"
-   ],
-   "risposta_corretta": "Muhammad Ali",
-   "gruppo": "misteri_e_leggende_09",
-   "spiegazione": "Si chiamava Cassius Clay."
-  },
-  {
-   "id": "misteri_e_leggende_10",
-   "categoria": "Intrattenimento",
-   "difficolta": "ragazzi",
-   "domanda": "Quale detective indaga sul mastino dei Baskerville?",
-   "opzioni": [
-    "Hercule Poirot",
-    "Sherlock Holmes",
-    "Maigret",
-    "Padre Brown"
-   ],
-   "risposta_corretta": "Sherlock Holmes",
-   "gruppo": "misteri_e_leggende_10",
-   "spiegazione": "È un romanzo di Conan Doyle."
-  },
-  {
-   "id": "misteri_e_leggende_11",
-   "categoria": "Intrattenimento",
-   "difficolta": "adulti",
-   "domanda": "Chi scrisse il romanzo «Frankenstein»?",
-   "opzioni": [
-    "Mary Shelley",
-    "Edgar Allan Poe",
-    "H. G. Wells",
-    "Bram Stoker"
-   ],
-   "risposta_corretta": "Mary Shelley",
-   "gruppo": "misteri_e_leggende_11",
-   "spiegazione": "Uscì nel 1818."
-  }
- ]
+  "format": "sophia-pack-v1",
+  "name": "Misteri e leggende",
+  "author": "Sophia Official",
+  "version": "1.0",
+  "description": "Misteri e leggende: 12 domande sulle sei categorie.",
+  "createdAt": "2026-12-31",
+  "questionCount": 20,
+  "questions": [
+    {
+      "id": "misteri_e_leggende_00",
+      "categoria": "Geografia",
+      "difficolta": "ragazzi",
+      "domanda": "In quale paese si trova il lago di Loch Ness?",
+      "opzioni": [
+        "Scozia",
+        "Irlanda",
+        "Galles",
+        "Norvegia"
+      ],
+      "risposta_corretta": "Scozia",
+      "gruppo": "misteri_e_leggende_00",
+      "spiegazione": "È famoso per «Nessie»."
+    },
+    {
+      "id": "misteri_e_leggende_01",
+      "categoria": "Geografia",
+      "difficolta": "adulti",
+      "domanda": "Su quale isola si trovano i moai?",
+      "opzioni": [
+        "Bali",
+        "Creta",
+        "Isola di Pasqua",
+        "Islanda"
+      ],
+      "risposta_corretta": "Isola di Pasqua",
+      "gruppo": "misteri_e_leggende_01",
+      "spiegazione": "Appartiene al Cile."
+    },
+    {
+      "id": "misteri_e_leggende_02",
+      "categoria": "Storia",
+      "difficolta": "ragazzi",
+      "domanda": "Quale filosofo greco raccontò di Atlantide?",
+      "opzioni": [
+        "Platone",
+        "Aristotele",
+        "Socrate",
+        "Pitagora"
+      ],
+      "risposta_corretta": "Platone",
+      "gruppo": "misteri_e_leggende_02",
+      "spiegazione": "Ne parla nel «Timeo» e nel «Crizia»."
+    },
+    {
+      "id": "misteri_e_leggende_03",
+      "categoria": "Storia",
+      "difficolta": "adulti",
+      "domanda": "Secondo il mito, chi estrasse la spada nella roccia?",
+      "opzioni": [
+        "Artù",
+        "Parsifal",
+        "Merlino",
+        "Lancillotto"
+      ],
+      "risposta_corretta": "Artù",
+      "gruppo": "misteri_e_leggende_03",
+      "spiegazione": "Diventò così re."
+    },
+    {
+      "id": "misteri_e_leggende_04",
+      "categoria": "Scienza",
+      "difficolta": "ragazzi",
+      "domanda": "Quale stella indica approssimativamente il Nord?",
+      "opzioni": [
+        "Antares",
+        "Vega",
+        "La Stella Polare",
+        "Sirio"
+      ],
+      "risposta_corretta": "La Stella Polare",
+      "gruppo": "misteri_e_leggende_04",
+      "spiegazione": "Sta nell'Orsa Minore."
+    },
+    {
+      "id": "misteri_e_leggende_05",
+      "categoria": "Scienza",
+      "difficolta": "adulti",
+      "domanda": "Che cosa provoca un'eclissi solare?",
+      "opzioni": [
+        "La Luna davanti al Sole",
+        "Le nubi",
+        "La Terra davanti al Sole",
+        "Una cometa"
+      ],
+      "risposta_corretta": "La Luna davanti al Sole",
+      "gruppo": "misteri_e_leggende_05",
+      "spiegazione": "Avviene con la Luna nuova."
+    },
+    {
+      "id": "misteri_e_leggende_06",
+      "categoria": "Arte",
+      "difficolta": "ragazzi",
+      "domanda": "Chi dipinse la «Gioconda», famosa per il sorriso enigmatico?",
+      "opzioni": [
+        "Raffaello",
+        "Michelangelo",
+        "Botticelli",
+        "Leonardo da Vinci"
+      ],
+      "risposta_corretta": "Leonardo da Vinci",
+      "gruppo": "misteri_e_leggende_06",
+      "spiegazione": "È conservata al Louvre."
+    },
+    {
+      "id": "misteri_e_leggende_07",
+      "categoria": "Arte",
+      "difficolta": "adulti",
+      "domanda": "Quale creatura ha testa umana e corpo di leone a Giza?",
+      "opzioni": [
+        "La Sfinge",
+        "La Chimera",
+        "Il Minotauro",
+        "Il Grifone"
+      ],
+      "risposta_corretta": "La Sfinge",
+      "gruppo": "misteri_e_leggende_07",
+      "spiegazione": "Sorge vicino alle piramidi."
+    },
+    {
+      "id": "misteri_e_leggende_08",
+      "categoria": "Sport",
+      "difficolta": "ragazzi",
+      "domanda": "Secondo la leggenda, da dove partì il messaggero della «maratona»?",
+      "opzioni": [
+        "Maratona",
+        "Sparta",
+        "Olimpia",
+        "Corinto"
+      ],
+      "risposta_corretta": "Maratona",
+      "gruppo": "misteri_e_leggende_08",
+      "spiegazione": "Corse fino ad Atene."
+    },
+    {
+      "id": "misteri_e_leggende_09",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale pugile fu chiamato «The Greatest»?",
+      "opzioni": [
+        "Rocky Marciano",
+        "Muhammad Ali",
+        "Mike Tyson",
+        "Joe Frazier"
+      ],
+      "risposta_corretta": "Muhammad Ali",
+      "gruppo": "misteri_e_leggende_09",
+      "spiegazione": "Si chiamava Cassius Clay."
+    },
+    {
+      "id": "misteri_e_leggende_10",
+      "categoria": "Intrattenimento",
+      "difficolta": "ragazzi",
+      "domanda": "Quale detective indaga sul mastino dei Baskerville?",
+      "opzioni": [
+        "Hercule Poirot",
+        "Sherlock Holmes",
+        "Maigret",
+        "Padre Brown"
+      ],
+      "risposta_corretta": "Sherlock Holmes",
+      "gruppo": "misteri_e_leggende_10",
+      "spiegazione": "È un romanzo di Conan Doyle."
+    },
+    {
+      "id": "misteri_e_leggende_11",
+      "categoria": "Intrattenimento",
+      "difficolta": "adulti",
+      "domanda": "Chi scrisse il romanzo «Frankenstein»?",
+      "opzioni": [
+        "Mary Shelley",
+        "Edgar Allan Poe",
+        "H. G. Wells",
+        "Bram Stoker"
+      ],
+      "risposta_corretta": "Mary Shelley",
+      "gruppo": "misteri_e_leggende_11",
+      "spiegazione": "Uscì nel 1818."
+    },
+    {
+      "id": "misteri_e_leggende_x02",
+      "categoria": "Storia",
+      "difficolta": "adulti",
+      "domanda": "Su quale isola del Pacifico si trovano le statue Moai?",
+      "opzioni": [
+        "Tahiti",
+        "Galápagos",
+        "Isola di Pasqua",
+        "Samoa"
+      ],
+      "risposta_corretta": "Isola di Pasqua"
+    },
+    {
+      "id": "misteri_e_leggende_x03",
+      "categoria": "Storia",
+      "difficolta": "adulti",
+      "domanda": "In quale anno avvenne il presunto incidente UFO di Roswell?",
+      "opzioni": [
+        "1969",
+        "1938",
+        "1977",
+        "1947"
+      ],
+      "risposta_corretta": "1947"
+    },
+    {
+      "id": "misteri_e_leggende_x04",
+      "categoria": "Scienza",
+      "difficolta": "adulti",
+      "domanda": "Quale fenomeno ottico fa vedere acqua inesistente sull'asfalto caldo?",
+      "opzioni": [
+        "Arcobaleno",
+        "Aurora",
+        "Miraggio",
+        "Eclissi"
+      ],
+      "risposta_corretta": "Miraggio"
+    },
+    {
+      "id": "misteri_e_leggende_x05",
+      "categoria": "Scienza",
+      "difficolta": "adulti",
+      "domanda": "Che cosa produce le aurore polari?",
+      "opzioni": [
+        "Gas emessi dai vulcani",
+        "La luce della Luna sui ghiacci",
+        "Particelle solari che colpiscono l'atmosfera",
+        "Fulmini ad alta quota"
+      ],
+      "risposta_corretta": "Particelle solari che colpiscono l'atmosfera"
+    },
+    {
+      "id": "misteri_e_leggende_x08",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale colore di maglia è legato alla leggenda sportiva del Giro d'Italia per il leader?",
+      "opzioni": [
+        "Gialla",
+        "Azzurra",
+        "Rosa",
+        "Verde"
+      ],
+      "risposta_corretta": "Rosa"
+    },
+    {
+      "id": "misteri_e_leggende_x09",
+      "categoria": "Sport",
+      "difficolta": "esperto",
+      "domanda": "Quale squadra di baseball fu legata alla Maledizione del Bambino fino al 2004?",
+      "opzioni": [
+        "Chicago Cubs",
+        "Boston Red Sox",
+        "New York Yankees",
+        "Cleveland"
+      ],
+      "risposta_corretta": "Boston Red Sox"
+    },
+    {
+      "id": "misteri_e_leggende_x10",
+      "categoria": "Intrattenimento",
+      "difficolta": "ragazzi",
+      "domanda": "Come si chiama l'uomo delle nevi delle leggende himalayane?",
+      "opzioni": [
+        "Wendigo",
+        "Yeti",
+        "Bigfoot",
+        "Troll"
+      ],
+      "risposta_corretta": "Yeti"
+    },
+    {
+      "id": "misteri_e_leggende_x11",
+      "categoria": "Intrattenimento",
+      "difficolta": "bambini",
+      "domanda": "Quale personaggio leggendario rubava ai ricchi per dare ai poveri?",
+      "opzioni": [
+        "Zorro",
+        "Robin Hood",
+        "Re Artù",
+        "Lancillotto"
+      ],
+      "risposta_corretta": "Robin Hood"
+    }
+  ]
 }

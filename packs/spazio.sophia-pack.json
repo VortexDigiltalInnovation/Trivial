@@ -1,0 +1,310 @@
+{
+  "format": "sophia-pack-v1",
+  "name": "Spazio",
+  "author": "Sophia Official",
+  "version": "1.0",
+  "description": "Pianeti, missioni e stelle.",
+  "createdAt": "2027-01-01",
+  "questionCount": 23,
+  "questions": [
+    {
+      "id": "spz_00",
+      "categoria": "Geografia",
+      "difficolta": "bambini",
+      "domanda": "Quale pianeta è chiamato il pianeta rosso?",
+      "opzioni": [
+        "Giove",
+        "Marte",
+        "Mercurio",
+        "Venere"
+      ],
+      "risposta_corretta": "Marte"
+    },
+    {
+      "id": "spz_01",
+      "categoria": "Geografia",
+      "difficolta": "adulti",
+      "domanda": "Su quale pianeta si trova il Monte Olimpo, un enorme vulcano?",
+      "opzioni": [
+        "Marte",
+        "Terra",
+        "Mercurio",
+        "Venere"
+      ],
+      "risposta_corretta": "Marte"
+    },
+    {
+      "id": "spz_02",
+      "categoria": "Storia",
+      "difficolta": "ragazzi",
+      "domanda": "Chi fu il primo essere umano a volare nello spazio?",
+      "opzioni": [
+        "Buzz Aldrin",
+        "John Glenn",
+        "Neil Armstrong",
+        "Jurij Gagarin"
+      ],
+      "risposta_corretta": "Jurij Gagarin"
+    },
+    {
+      "id": "spz_03",
+      "categoria": "Storia",
+      "difficolta": "ragazzi",
+      "domanda": "In quale anno l'uomo mise piede per la prima volta sulla Luna?",
+      "opzioni": [
+        "1969",
+        "1972",
+        "1965",
+        "1961"
+      ],
+      "risposta_corretta": "1969"
+    },
+    {
+      "id": "spz_04",
+      "categoria": "Scienza",
+      "difficolta": "bambini",
+      "domanda": "Quale pianeta è famoso per la Grande Macchia Rossa, un enorme vortice?",
+      "opzioni": [
+        "Saturno",
+        "Giove",
+        "Nettuno",
+        "Marte"
+      ],
+      "risposta_corretta": "Giove"
+    },
+    {
+      "id": "spz_05",
+      "categoria": "Scienza",
+      "difficolta": "adulti",
+      "domanda": "Quale gas è il principale componente del Sole?",
+      "opzioni": [
+        "Elio",
+        "Idrogeno",
+        "Ossigeno",
+        "Azoto"
+      ],
+      "risposta_corretta": "Idrogeno"
+    },
+    {
+      "id": "spz_06",
+      "categoria": "Arte",
+      "difficolta": "adulti",
+      "domanda": "Quale pittore dipinse la Notte stellata?",
+      "opzioni": [
+        "Vincent van Gogh",
+        "Edvard Munch",
+        "Claude Monet",
+        "Paul Gauguin"
+      ],
+      "risposta_corretta": "Vincent van Gogh"
+    },
+    {
+      "id": "spz_07",
+      "categoria": "Arte",
+      "difficolta": "adulti",
+      "domanda": "Chi compose la suite orchestrale I pianeti?",
+      "opzioni": [
+        "Claude Debussy",
+        "Gustav Holst",
+        "Igor Stravinskij",
+        "Edward Elgar"
+      ],
+      "risposta_corretta": "Gustav Holst"
+    },
+    {
+      "id": "spz_08",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale sport praticò Alan Shepard sulla Luna durante Apollo 14?",
+      "opzioni": [
+        "Baseball",
+        "Tennis",
+        "Golf",
+        "Calcio"
+      ],
+      "risposta_corretta": "Golf"
+    },
+    {
+      "id": "spz_09",
+      "categoria": "Sport",
+      "difficolta": "esperto",
+      "domanda": "Quale astronauta corse una maratona su un tapis roulant in orbita nel 2016?",
+      "opzioni": [
+        "Luca Parmitano",
+        "Tim Peake",
+        "Chris Hadfield",
+        "Thomas Pesquet"
+      ],
+      "risposta_corretta": "Tim Peake"
+    },
+    {
+      "id": "spz_10",
+      "categoria": "Intrattenimento",
+      "difficolta": "bambini",
+      "domanda": "In Toy Story, come si chiama lo space ranger amico di Woody?",
+      "opzioni": [
+        "Buzz Lightyear",
+        "Rex",
+        "Hamm",
+        "Slinky"
+      ],
+      "risposta_corretta": "Buzz Lightyear"
+    },
+    {
+      "id": "spz_11",
+      "categoria": "Intrattenimento",
+      "difficolta": "ragazzi",
+      "domanda": "Quale saga ha come simbolo le spade laser?",
+      "opzioni": [
+        "Dune",
+        "Alien",
+        "Star Trek",
+        "Star Wars"
+      ],
+      "risposta_corretta": "Star Wars"
+    },
+    {
+      "id": "spazio_x00",
+      "categoria": "Geografia",
+      "difficolta": "adulti",
+      "domanda": "Da quale cosmodromo partì Jurij Gagarin?",
+      "opzioni": [
+        "Bajkonur",
+        "Cape Canaveral",
+        "Pleseck",
+        "Kourou"
+      ],
+      "risposta_corretta": "Bajkonur"
+    },
+    {
+      "id": "spazio_x01",
+      "categoria": "Geografia",
+      "difficolta": "adulti",
+      "domanda": "In quale Stato americano si trova il Kennedy Space Center?",
+      "opzioni": [
+        "Florida",
+        "Texas",
+        "Arizona",
+        "California"
+      ],
+      "risposta_corretta": "Florida"
+    },
+    {
+      "id": "spazio_x02",
+      "categoria": "Storia",
+      "difficolta": "adulti",
+      "domanda": "Quale fu il primo satellite artificiale, lanciato nel 1957?",
+      "opzioni": [
+        "Luna 1",
+        "Sputnik 1",
+        "Explorer 1",
+        "Vostok 1"
+      ],
+      "risposta_corretta": "Sputnik 1"
+    },
+    {
+      "id": "spazio_x03",
+      "categoria": "Storia",
+      "difficolta": "ragazzi",
+      "domanda": "Chi fu la prima donna nello spazio?",
+      "opzioni": [
+        "Valentina Tereškova",
+        "Sally Ride",
+        "Samantha Cristoforetti",
+        "Svetlana Savickaja"
+      ],
+      "risposta_corretta": "Valentina Tereškova"
+    },
+    {
+      "id": "spazio_x05",
+      "categoria": "Scienza",
+      "difficolta": "adulti",
+      "domanda": "Come si chiama la galassia che contiene il nostro sistema solare?",
+      "opzioni": [
+        "Via Lattea",
+        "Andromeda",
+        "Triangolo",
+        "Sombrero"
+      ],
+      "risposta_corretta": "Via Lattea"
+    },
+    {
+      "id": "spazio_x06",
+      "categoria": "Arte",
+      "difficolta": "adulti",
+      "domanda": "Quale regista ha diretto 2001: Odissea nello spazio?",
+      "opzioni": [
+        "Stanley Kubrick",
+        "Ridley Scott",
+        "Steven Spielberg",
+        "George Lucas"
+      ],
+      "risposta_corretta": "Stanley Kubrick"
+    },
+    {
+      "id": "spazio_x07",
+      "categoria": "Arte",
+      "difficolta": "esperto",
+      "domanda": "Quale pittore raffigurò una cometa nell'Adorazione dei Magi della Cappella degli Scrovegni?",
+      "opzioni": [
+        "Masaccio",
+        "Giotto",
+        "Cimabue",
+        "Duccio"
+      ],
+      "risposta_corretta": "Giotto"
+    },
+    {
+      "id": "spazio_x08",
+      "categoria": "Sport",
+      "difficolta": "adulti",
+      "domanda": "Quale oggetto sportivo volò sulla Luna con Alan Shepard?",
+      "opzioni": [
+        "Una palla da rugby",
+        "Una pallina da golf",
+        "Una pallina da tennis",
+        "Un disco da hockey"
+      ],
+      "risposta_corretta": "Una pallina da golf"
+    },
+    {
+      "id": "spazio_x09",
+      "categoria": "Sport",
+      "difficolta": "esperto",
+      "domanda": "Quale astronauta americana corse a distanza la maratona di Boston nel 2007?",
+      "opzioni": [
+        "Sunita Williams",
+        "Christina Koch",
+        "Peggy Whitson",
+        "Sally Ride"
+      ],
+      "risposta_corretta": "Sunita Williams"
+    },
+    {
+      "id": "spazio_x10",
+      "categoria": "Intrattenimento",
+      "difficolta": "ragazzi",
+      "domanda": "In quale film Matt Damon interpreta un astronauta che coltiva patate su Marte?",
+      "opzioni": [
+        "Sopravvissuto - The Martian",
+        "Gravity",
+        "Ad Astra",
+        "Interstellar"
+      ],
+      "risposta_corretta": "Sopravvissuto - The Martian"
+    },
+    {
+      "id": "spazio_x11",
+      "categoria": "Intrattenimento",
+      "difficolta": "bambini",
+      "domanda": "Come si chiama il robot di Star Wars piccolo e a forma di barile?",
+      "opzioni": [
+        "C-3PO",
+        "R2-D2",
+        "BB-8",
+        "WALL-E"
+      ],
+      "risposta_corretta": "R2-D2"
+    }
+  ]
+}

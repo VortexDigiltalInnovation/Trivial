@@ -1,5 +1,5 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v16-10-0-eroi';
+const SW_VERSION = 'sophia-v16-12-0-mazzi';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
@@ -36,7 +36,7 @@ const ASSETS = [
   './icon-maskable.png',
   './quiz.json',
   './app.css?v=170',
-  './app.js?v=161',
+  './app.js?v=163',
   './src/constants.js',
   './src/audio/sfx.js',
   './src/game/dice-model/weights.json',
@@ -61,6 +61,10 @@ const ASSETS = [
   './packs/cucina_e_sapori.sophia-pack.json',
   './packs/animali_e_natura.sophia-pack.json',
   './packs/misteri_e_leggende.sophia-pack.json',
+  './packs/cinema.sophia-pack.json',
+  './packs/spazio.sophia-pack.json',
+  './packs/mitologia.sophia-pack.json',
+  './packs/videogiochi.sophia-pack.json',
   './src/game/daily.js',
   './src/game/adaptive.js',
   './src/data/packs.js',
