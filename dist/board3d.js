@@ -542,6 +542,7 @@ window.Board3D = (() => {
     tray = null; trayKey = '';
     buildPaintedBoard(list);
     if (worldMode === 'fantasy') buildFantasyWorld();
+    else if (worldMode === 'egypt') buildEgyptWorld();
     syncWorld();
     if (last) updateTray(last[0], last[1]);
     return true;
@@ -642,6 +643,12 @@ window.Board3D = (() => {
     fantasy = window.FantasyWorld.build({ THREE, spaces, TOP, PAINT, mat, col });
     fantasyWorld = fantasy.group; statics.add(fantasyWorld);
   }
+  function buildEgyptWorld() {
+    removeFantasy();
+    if (!window.EgyptWorld) return;
+    fantasy = window.EgyptWorld.build({ THREE, spaces, TOP, PAINT, mat, col });
+    fantasyWorld = fantasy.group; statics.add(fantasyWorld);
+  }
   function removeFantasy() {
     if (fantasyWorld) { dispose(fantasyWorld); fantasyWorld.parent?.remove(fantasyWorld); }
     fantasyWorld = null; fantasy = null;
@@ -649,7 +656,7 @@ window.Board3D = (() => {
 
   // nel mondo Fantasy il disco dipinto sparisce e le pedine salgono sulle lastre
   function syncWorld() {
-    const on = worldMode === 'fantasy';
+    const on = worldMode === 'fantasy' || worldMode === 'egypt';
     painted.forEach(o => { o.visible = !on; });
     spaces.forEach((_, i) => { heights[i] = on ? TOP + .17 : TOP; });
     scene.background = on && fantasy ? fantasy.background : null;
@@ -657,12 +664,13 @@ window.Board3D = (() => {
   }
 
   function setWorldMode(mode) {
-    const next = mode === 'fantasy' ? 'fantasy' : 'classic';
+    const next = ['fantasy', 'egypt'].includes(mode) ? mode : 'classic';
     if (next === worldMode) return;
     worldMode = next;
     if (!statics) return;
     removeFantasy();
     if (worldMode === 'fantasy') buildFantasyWorld();
+    else if (worldMode === 'egypt') buildEgyptWorld();
     syncWorld();
     pawns.forEach(p => { p.placed = false; });
     if (last) update(...last);
@@ -1503,7 +1511,7 @@ window.Board3D = (() => {
     const c = renderer.domElement;
     if (c.dataset.size !== w + 'x' + h) {
       c.dataset.size = w + 'x' + h; renderer.setSize(w, h); camera.aspect = w / h;
-      const wide = worldMode === 'fantasy';
+      const wide = worldMode === 'fantasy' || worldMode === 'egypt';
       const dir = new THREE.Vector3(0, wide ? .7 : .855, wide ? .71 : .52).normalize();
       const pts = [];
       for (let i = 0; i < 48; i++) {

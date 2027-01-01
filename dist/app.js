@@ -110,7 +110,7 @@ const haptic = sfx.haptic;
 // ——— Trivial Pursuit board (Bet You Know It) ———
 // Outer ring 42 caselle (classic PDF), 6 Sedi di Categoria (HQ) equidistanti, Tira Ancora
 let boardPositions = []; // {catKey, isHq, kind, angle, x, y}
-let boardWorldMode = localStorage.getItem('sophia_board_world') === 'fantasy' ? 'fantasy' : 'classic';
+let boardWorldMode = ['fantasy','egypt'].includes(localStorage.getItem('sophia_board_world')) ? localStorage.getItem('sophia_board_world') : 'classic';
 window.Board3D?.setWorldMode?.(boardWorldMode);
 let rollingDice = false;
 // Bet You Know It: gettoni scommessa e stato
@@ -1595,11 +1595,11 @@ async function botRollAndPlay() {
     }
     document.querySelectorAll('#boardWorldSwitch .board-world-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        boardWorldMode = btn.dataset.world === 'fantasy' ? 'fantasy' : 'classic';
+        boardWorldMode = ['fantasy','egypt'].includes(btn.dataset.world) ? btn.dataset.world : 'classic';
         try { localStorage.setItem('sophia_board_world', boardWorldMode); } catch (_) {}
         window.Board3D?.setWorldMode?.(boardWorldMode);
         syncBoardWorldUI();
-        if (typeof showToast === 'function') showToast(boardWorldMode === 'fantasy' ? '✨ Mondo Fantasy 3D attivato' : '🎲 Tabellone Classico ripristinato');
+        if (typeof showToast === 'function') showToast(boardWorldMode === 'fantasy' ? '✨ Mondo Fantasy 3D attivato' : boardWorldMode === 'egypt' ? '𓂀 Mondo Antico Egitto attivato' : '🎲 Tabellone Classico ripristinato');
       });
     });
     syncBoardWorldUI();
