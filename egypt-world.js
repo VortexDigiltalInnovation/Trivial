@@ -3,7 +3,11 @@
   const HALF = 4.9, BASE_R = 4.58, Q = Math.PI / 2;
   /* angolo della casella (percorso tondo) → punto sul quadrato, a passo costante. side: fianco, out: verso l'esterno */
   function map(a, r = BASE_R, side = 0) {
-    const u = (((a + 3 * Math.PI / 4) / Q) % 4 + 4) % 4, n = Math.floor(u), s = (u - n) * 2 - 1;
+    // 42 caselle: una per angolo, poi lati da 11 e 10 passi, così non si accavallano
+    const i = ((((a + Math.PI / 2 - Math.PI / 120) / (4 * Q)) * 42) % 42 + 42) % 42;
+    const START = [36, 5, 15, 26], LEN = [11, 10, 11, 10];
+    const n = START.findIndex((from, k) => (i - from + 42) % 42 < LEN[k] - 1e-6);
+    const s = ((i - START[n] + 42) % 42) / LEN[n] * 2 - 1;
     const h = HALF + r - BASE_R, t = s * HALF + side;
     const [x, z] = [[t, -h], [h, t], [-t, h], [-h, -t]][n];
     return { x, z, yaw: -n * Q }; // yaw: verso di marcia sul lato
@@ -51,25 +55,36 @@
     add(box(19, .3, 17), wood, 0, TOP - .72, 0);
     add(box(11.3, .5, 11.3), dark, 0, TOP - .34, 0);
     flat(new THREE.PlaneGeometry(10.9, 10.9), water, 0, TOP - .07, 0);
+    const ripple = water.map.clone(); ripple.needsUpdate = true;
+    [water.map, ripple].forEach(m => { m.wrapS = m.wrapT = THREE.RepeatWrapping; m.repeat.set(2, 2); });
+    flat(new THREE.PlaneGeometry(10.9, 10.9), std({ map: ripple, transparent: true, opacity: .45, depthWrite: false }), 0, TOP - .06, 0);
+    anim.push(t => {
+      water.map.offset.set(Math.sin(t * .5) * .03, (t * .045) % 1);
+      ripple.offset.set((t * .03) % 1, Math.cos(t * .7) * .05);
+    });
 
-    // caselle in pietra, colorate per categoria
+    // caselle in pietra: colore e icona della categoria, dritte verso chi gioca
     const tiles = {};
+    const ICONS = { Geografia: 'earth-africa-europe', Storia: 'ancient-columns', Scienza: 'atom', Arte: 'palette', Sport: 'soccer-ball', Intrattenimento: 'clapperboard', rollagain: 'dice-six-faces-five', boost: 'rocket' };
+    const MARKS = { trap: '!', wild: '?', split: '⇄' };
+    const face = (sp) => {
+      const colour = PAINT[sp.catKey], mark = MARKS[sp.kind], icon = ICONS[sp.kind] || ICONS[sp.catKey];
+      let ctx;
+      const t = tex(THREE, 128, 128, (x) => {
+        ctx = x;
+        x.fillStyle = typeof colour === 'number' ? '#' + colour.toString(16).padStart(6, '0') : colour.getStyle ? colour.getStyle() : colour;
+        x.fillRect(0, 0, 128, 128);
+        x.strokeStyle = sp.isHq ? '#ffd56a' : '#f3dcaa'; x.lineWidth = sp.isHq ? 18 : 8; x.strokeRect(5, 5, 118, 118);
+        if (mark) { x.fillStyle = '#fff'; x.font = '900 86px system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(mark, 64, 68); }
+      });
+      if (!mark) { const img = new Image(); img.onload = () => { ctx.drawImage(img, 22, 22, 84, 84); t.needsUpdate = true; }; img.src = 'img/cards/' + icon + '.svg'; }
+      return t;
+    };
     spaces.forEach(sp => {
       const key = sp.catKey + sp.kind;
-      tiles[key] = tiles[key] || std({ roughness: .75, map: tex(THREE, 128, 128, (x) => {
-        x.fillStyle = '#cfae72'; x.fillRect(0, 0, 128, 128); speckle(x, 128, 128, ['#7b5a2c', '#f3dcaa'], 260, 4);
-        x.fillStyle = String(PAINT[sp.catKey] && PAINT[sp.catKey].getStyle ? PAINT[sp.catKey].getStyle() : typeof PAINT[sp.catKey] === 'number' ? '#' + PAINT[sp.catKey].toString(16).padStart(6, '0') : PAINT[sp.catKey]);
-        x.globalAlpha = sp.isHq ? .95 : .78; x.fillRect(11, 11, 106, 106); x.globalAlpha = 1;
-        x.strokeStyle = sp.isHq ? '#ffd56a' : '#5a3a1c'; x.lineWidth = sp.isHq ? 12 : 6; x.strokeRect(11, 11, 106, 106);
-        // simboli disegnati (niente font: i geroglifici mancano su molti telefoni)
-        x.strokeStyle = x.fillStyle = '#fff1c9'; x.lineWidth = 7; x.beginPath();
-        if (sp.isHq) { x.ellipse(64, 60, 34, 17, 0, 0, 7); x.moveTo(64, 77); x.lineTo(58, 100); x.moveTo(32, 38); x.quadraticCurveTo(64, 24, 98, 40); x.stroke(); x.beginPath(); x.arc(64, 60, 11, 0, 7); x.fill(); }
-        else if (sp.kind !== 'normal') { x.arc(64, 44, 17, 0, 7); x.moveTo(64, 61); x.lineTo(64, 104); x.moveTo(40, 74); x.lineTo(88, 74); x.stroke(); }
-        else { x.moveTo(64, 34); x.lineTo(96, 92); x.lineTo(32, 92); x.closePath(); x.stroke(); }
-      }) });
+      tiles[key] = tiles[key] || std({ roughness: .75, map: face(sp) });
       const p = map(sp.angle);
-      const t = add(box(.88, .22, .88), [stone, stone, tiles[key], stone, stone, stone], p.x, TOP + .06, p.z);
-      t.rotation.y = p.yaw;
+      add(box(.86, .22, .86), [stone, stone, tiles[key], stone, stone, stone], p.x, TOP + .06, p.z);
     });
     // bordo dorato interno ed esterno
     [HALF - .52, HALF + .52].forEach(h => [[0, -h, 0], [0, h, 0], [-h, 0, Q], [h, 0, Q]].forEach(([x, z, r]) => {
@@ -97,7 +112,7 @@
     const trunk = std({ color: 0x74502a }), leaf = std({ color: 0x3f6b2a, side: THREE.DoubleSide });
     const frond = new THREE.ConeGeometry(.12, .75, 4); frond.scale(1, 1, .18); frond.translate(0, .36, 0);
     [[-1.65, -3.5], [1.7, -3.6], [-3.9, -1.75], [3.9, -1.8], [-2.5, .5], [2.55, .45], [-3.95, 2.5], [3.95, 2.45], [-1.75, .85], [1.75, .85]].forEach(([x, z], i) => {
-      const h = .85 + rnd() * .45, palm = new THREE.Group(); palm.position.set(x, TOP, z); group.add(palm);
+      const h = (z < -3 ? .4 : .85) + rnd() * .45, palm = new THREE.Group(); palm.position.set(x, TOP, z); group.add(palm);
       add(new THREE.CylinderGeometry(.045, .085, h, 7), trunk, 0, h / 2, 0, palm);
       const crown = new THREE.Group(); crown.position.y = h; palm.add(crown);
       for (let k = 0; k < 7; k++) { const f = add(frond, leaf, 0, 0, 0, crown); f.rotation.order = 'YXZ'; f.rotation.set(1.25 + rnd() * .35, k * .9, 0); }
@@ -126,7 +141,7 @@
     };
     const place = (file, spots) => load('egypt/' + file, g => spots.forEach(([size, byH, pos, ry, y, id]) => { const o = fit(g.scene.clone(true), size, byH, pos, ry, y); if (id) role(id, o); }));
     place('piramide-egizia-in-pietra', [[1.6, false, [-3.15, -2.75], .5]]);
-    place('tempio-di-karnak', [[1.7, false, [0, -3.5], 0]]);
+    place('tempio-di-karnak', [[1.05, false, [0, -3.3], 0]]);
     place('statua-della-grande-sfinge', [[1.7, false, [-3.15, 1.5], .5]]);
     place('camera-funeraria-egizia', [[1.5, false, [3.1, -2.95], -.5]]);
     place('sarcofago-egizio', [[1.2, false, [3.25, 1.55], -.6]]);

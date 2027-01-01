@@ -85,3 +85,4 @@ body.ol-off .ol [data-ol]:not([data-ol="leave"]):not([data-ol="close"]){opacity:
 .ol-chat .ol-react[hidden]{display:none}
 .ol-chat form .ol-emo{background:#ffffff14;padding:0 8px}
 .ol-log p{margin:0 0 4px}
+.ol-chat form{order:-1}

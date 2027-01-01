@@ -1,5 +1,5 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v16-18-0';
+const SW_VERSION = 'sophia-v16-19-0';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
@@ -51,7 +51,7 @@ const ASSETS = [
   './img/react/1f680.svg',
   './img/react/1f9e0.svg',
   './online.js?v=14',
-  './online.css?v=6',
+  './online.css?v=7',
   './themes.css?v=3',
   './src/ui/themes.js',
   './voice.js?v=2',
@@ -122,7 +122,7 @@ const ASSETS = [
   './fantasy-world.css?v=9',
   './gestures.js?v=1',
   './board3d.js?v=1227',
-  './egypt-world.js?v=3',
+  './egypt-world.js?v=4',
   './img/egypt/tempio-di-hatshepsut.glb',
   './img/egypt/statua-di-anubi.glb',
   './img/egypt/tempio-di-abu-simbel.glb',
