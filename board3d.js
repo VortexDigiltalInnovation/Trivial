@@ -925,59 +925,148 @@ window.Board3D = (() => {
     lathe([[0, 0], [.42, 0], [.445, .025], [.44, .065], [.39, .1], [0, .1]], m, g);
     hoop(.425, .022, gold(), g, .068);
   }
-  /* ── Mago modellato (img/models): veste e cappello prendono il colore del giocatore ── */
-  let mago3d = null;
-  const magoSkins = {};
-  function loadMago() {
-    const image = new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = 'img/models/mago.jpg'; });
-    const data = fetch('img/models/mago.bin').then(r => { if (!r.ok) throw new Error('mago ' + r.status); return r.arrayBuffer(); });
-    Promise.all([data, image]).then(([buf, img]) => {
-      const [nv, ni] = new Uint32Array(buf, 0, 2);
-      const pos = Float32Array.from(new Int16Array(buf, 8, nv * 3), v => v / 32000);
-      const uv = Float32Array.from(new Uint16Array(buf, 8 + nv * 6, nv * 2), v => v / 65535);
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-      geo.setIndex(new THREE.BufferAttribute(new Uint16Array(buf.slice(8 + nv * 10), 0, ni), 1));
-      geo.computeVertexNormals();
-      mago3d = { geo, img };
-      // le pedine già in tavola vengono rifatte col modello
-      Object.keys(thumbs).filter(k => k.startsWith('6#')).forEach(k => delete thumbs[k]);
-      pawns.forEach(p => { if (p.token === 6 && !p.isAvatar) p.color = null; });
-      if (last) update(...last);
-    }).catch(e => console.warn('[sophia] mago', e));
-  }
-  /** la texture originale ha veste e cappello blu: si ridipinge solo il blu, ombre comprese */
-  function magoSkin(hex) {
-    if (magoSkins[hex]) return magoSkins[hex];
-    const cv = document.createElement('canvas'); cv.width = mago3d.img.width; cv.height = mago3d.img.height;
-    const g = cv.getContext('2d');
-    g.drawImage(mago3d.img, 0, 0);
+  /* ── Pedine modellate (img/models/*.glb) ──
+     yaw porta il muso verso +x; size è l'altezza (len: la lunghezza); tint ridipinge quella tinta col colore del giocatore */
+  const MODELS = {
+    1: { file: 'auto', yaw: -Math.PI / 2, len: 1.05, tint: [340, 15] },
+    2: { file: 'nave', yaw: -Math.PI / 2, size: 1.05, tint: [215, 235] },
+    6: { file: 'mago', yaw: Math.PI / 2, size: 1.25, tint: [215, 235] },
+    10: { file: 'cavaliere', yaw: Math.PI / 2, size: 1.25, tint: [195, 250] },
+  };
+  /** ridipinge solo i pixel della tinta indicata, ombre comprese */
+  function recolor(map, range, hex) {
+    const img = map.image, cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height;
+    const g = cv.getContext('2d'); g.drawImage(img, 0, 0);
     const px = g.getImageData(0, 0, cv.width, cv.height), d = px.data;
     const n = parseInt(hex.slice(1), 16), to = [n >> 16, (n >> 8) & 255, n & 255];
+    const [lo, hi] = range;
     for (let i = 0; i < d.length; i += 4) {
       const r = d[i], gr = d[i + 1], b = d[i + 2], max = Math.max(r, gr, b), span = max - Math.min(r, gr, b);
-      if (max !== b || span < max * .35) continue;
-      const hue = 240 + 60 * (r - gr) / span;
-      if (hue < 195 || hue > 250) continue;
-      const k = (.3 * r + .59 * gr + .11 * b) / 105; // 105 = luminosità del blu di base
+      if (span < max * .45 || max < 40) continue;
+      let hue = max === r ? 60 * (gr - b) / span : max === gr ? 120 + 60 * (b - r) / span : 240 + 60 * (r - gr) / span;
+      if (hue < 0) hue += 360;
+      if (lo < hi ? hue < lo || hue > hi : hue < lo && hue > hi) continue;
+      const k = max / 190;
       for (let c = 0; c < 3; c++) d[i + c] = Math.min(255, to[c] * k);
     }
     g.putImageData(px, 0, 0);
-    const tex = new THREE.CanvasTexture(cv);
-    tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 4;
-    return (magoSkins[hex] = tex);
+    const out = new THREE.CanvasTexture(cv);
+    out.flipY = map.flipY; out.encoding = map.encoding; out.wrapS = map.wrapS; out.wrapT = map.wrapT;
+    out.magFilter = map.magFilter; out.minFilter = map.minFilter; out.anisotropy = 4;
+    return out;
   }
-  function magoModel(g, m) {
+  function loadModels() {
+    if (!THREE.GLTFLoader) return;
+    Object.entries(MODELS).forEach(([id, def]) => {
+      const token = Number(id);
+      new THREE.GLTFLoader().load('img/models/' + def.file + '.glb', gltf => {
+        gltf.scene.traverse(o => { if (o.isMesh && !o.geometry.attributes.normal) o.geometry.computeVertexNormals(); });
+        const box = new THREE.Box3().setFromObject(gltf.scene), dim = box.getSize(new THREE.Vector3());
+        def.k = def.len ? def.len / Math.max(dim.x, dim.z) : def.size / dim.y;
+        def.center = box.getCenter(new THREE.Vector3()); def.floor = box.min.y;
+        def.scene = gltf.scene; def.tinted = {};
+        Object.keys(thumbs).filter(k => k.startsWith(id + '#')).forEach(k => delete thumbs[k]);
+        pawns.forEach(p => { if (p.token === token && !p.isAvatar) p.color = null; });
+        if (last) update(...last);
+        dispatchEvent(new Event('sophia:pawns'));
+      }, undefined, e => console.warn('[sophia] ' + def.file, e));
+    });
+  }
+  /** monta il modello sulla basetta; false finché il file non è arrivato (resta la pedina disegnata) */
+  function glbModel(g, m, def) {
+    if (!def.scene) return false;
     base(g, m);
-    const o = new THREE.Mesh(mago3d.geo, new THREE.MeshStandardMaterial({
-      map: magoSkin('#' + m.color.clone().convertLinearToSRGB().getHexString()), roughness: .8, metalness: 0, flatShading: true }));
-    const k = .6;
-    o.scale.setScalar(k); o.position.y = .095 + .895 * k;
-    o.castShadow = o.receiveShadow = true;
-    g.add(o);
+    const holder = new THREE.Group(), figure = def.scene.clone(true); g.add(holder); holder.add(figure);
+    figure.position.set(-def.center.x, -def.floor, -def.center.z);
+    holder.rotation.y = def.yaw; holder.scale.setScalar(def.k); holder.position.y = .1;
+    const hex = '#' + m.color.clone().convertLinearToSRGB().getHexString();
+    figure.traverse(o => {
+      if (!o.isMesh) return;
+      o.castShadow = o.receiveShadow = true;
+      o.material = o.material.clone(); // l'envMap cambia tra tabellone e anteprima
+      if (def.tint && o.material.map) {
+        const key = o.material.map.uuid + hex;
+        o.material.map = def.tinted[key] || (def.tinted[key] = recolor(o.material.map, def.tint, hex));
+        o.material.map.userData.keep = true;
+      }
+    });
     g.userData.model = true;
+    g.userData.tall = def.size > 1.2;
+    return true;
   }
+
+  /* ── Regina (img/models/regina.glb): modello con scheletro, cammina davvero tra le caselle ── */
+  const REGINA = 11, WALK_MS = 460, HOP_MS = 220, REGINA_H = 1.9;
+  let regina3d = null;
+  function loadRegina() {
+    if (!THREE.GLTFLoader || !THREE.SkeletonUtils) return;
+    new THREE.GLTFLoader().load('img/models/regina.glb', gltf => {
+      // misura sulla posa vera (le ossa), non sulla mesh a riposo
+      gltf.scene.updateMatrixWorld(true);
+      const box = new THREE.Box3(), v = new THREE.Vector3();
+      gltf.scene.traverse(o => {
+        if (!o.isSkinnedMesh) return;
+        const pos = o.geometry.attributes.position;
+        for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i); o.boneTransform(i, v); box.expandByPoint(v.applyMatrix4(o.matrixWorld)); }
+      });
+      const clips = {};
+      gltf.animations.forEach(c => {
+        // tutto sul posto: il balletto altrimenti la porta fuori dalla basetta
+        c.tracks.filter(t => t.name === 'Hips.position').forEach(t => {
+          for (let i = 3; i < t.values.length; i += 3) { t.values[i] = t.values[0]; t.values[i + 2] = t.values[2]; }
+        });
+        clips[c.name] = c;
+      });
+      regina3d = { scene: gltf.scene, clips, min: box.min.y, k: REGINA_H / (box.max.y - box.min.y) };
+      // le pedine e le anteprime già disegnate vengono rifatte col modello
+      Object.keys(thumbs).filter(k => k.startsWith(REGINA + '#')).forEach(k => delete thumbs[k]);
+      pawns.forEach(p => { if (p.token === REGINA && !p.isAvatar) p.color = null; });
+      if (last) update(...last);
+      dispatchEvent(new Event('sophia:pawns'));
+    }, undefined, e => console.warn('[sophia] regina', e));
+  }
+  function reginaModel(g, m) {
+    const plinth = new THREE.Group(); g.add(plinth); base(plinth, m);
+    const figure = THREE.SkeletonUtils.clone(regina3d.scene);
+    const holder = new THREE.Group(); g.add(holder);
+    holder.add(figure);
+    holder.scale.setScalar(regina3d.k);
+    holder.rotation.y = Math.PI / 2; // il modello guarda +z, le pedine marciano verso +x
+    holder.position.y = .1 - regina3d.min * regina3d.k;
+    figure.traverse(o => {
+      if (!o.isMesh) return;
+      o.castShadow = o.receiveShadow = true; o.frustumCulled = false;
+      o.material = o.material.clone(); // l'envMap cambia tra tabellone e anteprima
+    });
+    const mixer = new THREE.AnimationMixer(figure), actions = {};
+    Object.entries(regina3d.clips).forEach(([name, clip]) => { actions[name] = mixer.clipAction(clip); });
+    actions['idle-subtle'].play(); mixer.update(0);
+    g.userData.model = true;
+    g.userData.rig = { mixer, actions, plinth, holder, ground: holder.position.y, current: 'idle-subtle', rest: 0 };
+  }
+  function playClip(rig, name, speed = 1) {
+    rig.actions[name].timeScale = speed;
+    if (rig.current === name) return;
+    rig.actions[name].reset().play().crossFadeFrom(rig.actions[rig.current], .18, false);
+    rig.current = name;
+  }
+  function animateRig(p, dt, still) {
+    const rig = p.rig;
+    const walking = p.t < 1 || !!p.route?.length;
+    rig.rest = walking ? 0 : rig.rest + dt;
+    // tra una casella e l'altra il gioco può tardare un attimo: non si ferma a scatti
+    const moving = walking || rig.rest < .12;
+    // mentre cammina la basetta sparisce e i piedi toccano la casella
+    rig.plinth.visible = !moving;
+    rig.holder.position.y = rig.ground - (moving ? .1 : 0);
+    if (still) return;
+    if (p.dancing) playClip(rig, 'dance-charleston');
+    else if (moving) playClip(rig, 'walk', 1.7);
+    else playClip(rig, 'idle-subtle');
+    rig.mixer.update(dt);
+  }
+  /** quanto il gioco deve aspettare per ogni casella (la Regina cammina, le altre saltano) */
+  const walks = i => pawns[i]?.rig ? WALK_MS + 10 : 0;
 
   const TOKENS = [
     function cilindro(g, m) {
@@ -1041,7 +1130,6 @@ window.Board3D = (() => {
 
     // Fantasy collection: silhouette leggibili, volumi stratificati, accessori e dettagli scolpiti.
     function mago(g,m) {
-      if (mago3d) return magoModel(g, m);
       base(g,m); const robe=mat('#54249a',{roughness:.32}), violet=mat('#7d45c8'), skin=mat('#efbd91'), ivory=mat('#f3e8d4'), goldm=gold();
       // tunica, pieghe e cintura
       mesh(new THREE.ConeGeometry(.34,.58,40),robe,0,.39,0,g); mesh(new THREE.ConeGeometry(.27,.34,40),violet,0,.63,0,g);
@@ -1135,9 +1223,14 @@ window.Board3D = (() => {
       [-.16,.16].forEach(x=>mesh(new THREE.SphereGeometry(.018,12,10),ivory,x,.39,.2,g));
       // piastre e borchie
       [-.12,.12].forEach(x=>mesh(new THREE.SphereGeometry(.025,12,10),goldm,x,.48,.19,g));
+    },
+    function regina(g, m) {
+      if (regina3d) return reginaModel(g, m);
+      base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true;
     }
   ];
-  const NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere'];
+  const buildToken = (i, g, m) => { if (!MODELS[i] || !glbModel(g, m, MODELS[i])) TOKENS[i](g, m); };
+  const NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere', 'Regina'];
   // anteprima della pedina per la scelta a inizio partita
   let shot; const thumbs = {};
   function thumb(i, color) {
@@ -1159,8 +1252,10 @@ window.Board3D = (() => {
     } catch (e) { shot = null; return ''; }
     const g = new THREE.Group(); shot.sc.add(g);
     try {
-      TOKENS[i](g, enamel(color, shot.sc)); if (i >= 6 && !g.userData.model) fantasyFinish(g, i); shine(g, shot.sc);
+      buildToken(i, g, enamel(color, shot.sc)); if (i >= 6 && !g.userData.model) fantasyFinish(g, i); shine(g, shot.sc);
       g.rotation.y = -.35;
+      if (g.userData.rig) g.scale.setScalar(.66); // le pedine alte: nell'anteprima devono starci intere
+      else if (g.userData.tall) g.scale.setScalar(.8);
       shot.r.render(shot.sc, shot.cam);
     } finally { shot.sc.remove(g); }
     return thumbs[key] = shot.r.domElement.toDataURL();
@@ -1268,7 +1363,7 @@ window.Board3D = (() => {
     if (photo) return makeAvatarPawn(color, photo);
     const group = new THREE.Group(); pivot.add(group);
     const body = new THREE.Group(); group.add(body); body.scale.setScalar(.85);
-    TOKENS[i % TOKENS.length](body, enamel(color, scene));
+    buildToken(i % TOKENS.length, body, enamel(color, scene));
     if (i % TOKENS.length >= 6 && !body.userData.model) fantasyFinish(body, i % TOKENS.length);
     shine(body, scene);
     blob(1.35, group).position.set(.1, .006, .06);
@@ -1278,7 +1373,7 @@ window.Board3D = (() => {
     return {
       group, body, ring, color, photo: null, token: i, isAvatar: false,
       from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, placed: false, route: [], boardIndex: null,
-      fromYaw: 0, toYaw: 0, moveSpin: 0, phase: Math.random() * Math.PI * 2
+      fromYaw: 0, toYaw: 0, moveSpin: 0, phase: Math.random() * Math.PI * 2, rig: body.userData.rig || null
     };
   }
 
@@ -1296,18 +1391,20 @@ window.Board3D = (() => {
         if (pawns[i]) pivot.remove(pawns[i].group);
         pawns[i] = makePawn(pl.color, token, photo);
         pawns[i].token = token;
+        pawns[i].dancing = false;
         pawns[i].photoKey = photoKey;
       }
       const p = pawns[i], idx = at(pl), a = spaces[idx].angle;
+      if (p.boardIndex !== null && p.boardIndex !== idx) p.dancing = false;
       const mates = players.map((q, j) => j).filter(j => at(players[j]) === idx);
       // fino a 6 sulla stessa casella: due file affiancate
       const k = mates.indexOf(i), crowd = mates.length > 2, rows = Math.ceil(mates.length / 2);
       const r = px(711) + (crowd ? (Math.floor(k / 2) - (rows - 1) / 2) * .34 : (k - (mates.length - 1) / 2) * .5);
       const side = crowd ? (k % 2 ? .13 : -.13) : 0;
-      p.group.scale.setScalar((crowd ? .46 : mates.length > 1 ? .55 : .66) * (worldMode === 'fantasy' ? 1.7 : 1));
+      p.group.scale.setScalar((crowd ? .6 : mates.length > 1 ? .72 : .86) * (worldMode === 'fantasy' ? 1.5 : 1));
       const to = new THREE.Vector3(Math.cos(a) * r - Math.sin(a) * side, heights[idx] + .03, Math.sin(a) * r + Math.cos(a) * side);
       p.ring.visible = i === current;
-      p.group.rotation.y = -a - Math.PI / 2; // rivolto nel verso di marcia
+      if (!p.rig || p.t >= 1) p.group.rotation.y = -a - Math.PI / 2; // rivolto nel verso di marcia
       if (!p.placed) {
         p.group.position.copy(to); p.to.copy(to); p.placed = true; p.boardIndex = idx; p.route = [];
       } else if (p.boardIndex !== idx) {
@@ -1471,25 +1568,33 @@ window.Board3D = (() => {
     pawns.forEach((p, i) => {
       // movimento tra caselle
       if (p.t < 1) {
-        p.t = Math.min(1, p.t + dt / .22);
-        const e = p.t * p.t * (3 - 2 * p.t);
+        p.t = Math.min(1, p.t + dt * 1000 / (p.rig ? WALK_MS : HOP_MS));
+        // la Regina va a passo costante, le altre pedine saltano
+        const e = p.rig ? p.t : p.t * p.t * (3 - 2 * p.t);
         p.group.position.lerpVectors(p.from, p.to, e);
-        p.group.position.y += Math.sin(p.t * Math.PI) * .42;
+        if (!p.rig) p.group.position.y += Math.sin(p.t * Math.PI) * .42;
+        else {
+          const dx = p.to.x - p.from.x, dz = p.to.z - p.from.z;
+          if (dx * dx + dz * dz > .01) p.group.rotation.y = Math.atan2(-dz, dx);
+        }
         if (p.t === 1) {
-          wave(p.to, p.color, 2.4);
+          if (!p.rig || !p.route?.length) wave(p.to, p.color, 2.4);
           if (p.route?.length) {
             p.from.copy(p.group.position); p.to.copy(p.route.shift()); p.t = 0;
           }
         }
       }
+      if (p.rig) animateRig(p, dt, reduceMotion);
       if (reduceMotion || !p.body) return;
       const ph = (p.phase || 0) + now * (p.ring?.visible ? 2.6 : 1.8) + i * 0.9;
       // bob verticale + leggero sway
       const bobAmp = p.isAvatar ? 0.045 : 0.028;
       const swayAmp = p.isAvatar ? 0.1 : 0.05;
+      if (!p.rig) {
       p.body.position.y = Math.sin(ph) * bobAmp;
       p.body.rotation.z = Math.sin(ph * 0.7) * swayAmp * 0.35;
       p.body.rotation.x = Math.cos(ph * 0.55) * swayAmp * 0.2;
+      }
       // il medaglione guarda sempre la camera, anche se il tabellone è ruotato
       if (p.portrait && camera) p.portrait.quaternion.copy(p.body.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(camera.quaternion));
       // anello attivo: pulsa e gira
@@ -1565,6 +1670,7 @@ window.Board3D = (() => {
   function orbit(i) {
     const pawn = pawns[i];
     if (!pawn) return Promise.resolve();
+    pawn.dancing = true; // la Regina balla e continua anche dopo l'inquadratura
     return play(3200, t => {
       const target = pawn.group.getWorldPosition(new THREE.Vector3());
       const a0 = Math.atan2(target.z, target.x), a = a0 - .9 + ease(t) * 4.2;
@@ -1629,6 +1735,6 @@ window.Board3D = (() => {
       }
     }
   }
-  if (window.THREE) loadMago();
-  return { build, update, roll, thumb, names: NAMES, setIdle, attachTo, intro, orbit, lift, setWorldMode };
+  if (window.THREE) { loadModels(); loadRegina(); }
+  return { build, update, roll, thumb, names: NAMES, setIdle, attachTo, intro, orbit, lift, setWorldMode, walks };
 })();
