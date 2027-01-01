@@ -1,9 +1,9 @@
 /* Orbita Quiz SW v10.0 */
-const SW_VERSION = 'sophia-v16-7-0-pedine';
+const SW_VERSION = 'sophia-v16-8-0-temi';
 const CACHE_NAME = SW_VERSION;
 const ASSETS = [
   './',
-  './online.js?v=6',
+  './online.js?v=7',
   './online.css?v=4',
   './themes.css?v=3',
   './src/ui/themes.js',
@@ -16,7 +16,7 @@ const ASSETS = [
   './icon-maskable.png',
   './quiz.json',
   './app.css?v=190',
-  './app.js?v=159',
+  './app.js?v=160',
   './src/constants.js',
   './src/audio/sfx.js',
   './src/game/dice-model/weights.json',
@@ -46,7 +46,7 @@ const ASSETS = [
   './src/data/packs.js',
   './polish.css?v=12',
   './anim3d.css?v=3',
-  './fantasy-world.css?v=1',
+  './fantasy-world.css?v=9',
   './gestures.js?v=1',
   './board3d.js?v=220',
   './egypt-world.js?v=2',

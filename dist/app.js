@@ -696,9 +696,9 @@ async function botRollAndPlay() {
     const CAM_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
     const COLOR_NAMES = ['azzurro', 'rosa', 'giallo', 'verde', 'viola', 'arancione', 'rosso', 'marrone'];
     const TOKEN_NAMES = ['Cilindro', 'Auto', 'Nave', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere', 'Regina', 'Soldato', 'Faraone'];
-    let pawnStyle = localStorage.getItem('sophia_pawn_style') === 'fantasy' ? 'fantasy' : 'classic';
-    const CLASSIC_TOKENS = TOKEN_NAMES.slice(0, 6);
-    const FANTASY_TOKENS = TOKEN_NAMES.slice(6);
+    // ogni tema ha il suo tabellone e le sue pedine
+    const THEME_TOKENS = { classic: [0, 1, 2, 3, 4, 5], fantasy: [6, 7, 8, 9, 10], egypt: [11, 12, 13] };
+    const themeTokens = () => THEME_TOKENS[boardWorldMode];
     // scelte di ogni posto: restano anche tornando indietro nel menu
     let looks = PLAYER_COLORS.map((color, i) => ({ color, token: i, photo: null }));
     try {
@@ -765,9 +765,19 @@ async function botRollAndPlay() {
       }
     }
 
+    function applyPawnTheme() {
+      const set = themeTokens();
+      looks.forEach((l, j) => { if (!set.includes(l.token)) l.token = set[j % set.length]; });
+      try { localStorage.setItem('orbita_looks', JSON.stringify(looks)); } catch {}
+    }
+    applyPawnTheme();
+    addEventListener('sophia:theme', () => { applyPawnTheme(); renderLooks(); });
+
     // Se colore o pedina sono già di un altro, i due se li scambiano
+    // (nei temi con meno di 6 pedine la stessa si può condividere: distingue il colore)
     function setLook(i, key, value) {
-      const other = looks.findIndex((l, j) => j !== i && l[key] === value);
+      const shared = key === 'token' && themeTokens().length < looks.length;
+      const other = shared ? -1 : looks.findIndex((l, j) => j !== i && l[key] === value);
       if (other >= 0) looks[other][key] = looks[i][key];
       looks[i][key] = value;
       try { localStorage.setItem('orbita_looks', JSON.stringify(looks)); } catch {}
@@ -779,9 +789,8 @@ async function botRollAndPlay() {
       document.querySelectorAll('.look-box').forEach(box => {
         const i = Number(box.dataset.player), look = looks[i];
         box.innerHTML = `
-          <div class="pawn-style-switch" role="group" aria-label="Stile pedine"><button type="button" class="pawn-style-btn ${pawnStyle === 'classic' ? 'active' : ''}" data-style="classic">Classica</button><button type="button" class="pawn-style-btn ${pawnStyle === 'fantasy' ? 'active' : ''}" data-style="fantasy">Fantasy 3D</button></div>
-          <div class="look-row">${(pawnStyle === 'classic' ? CLASSIC_TOKENS : FANTASY_TOKENS).map((name, n) => {
-            const t = pawnStyle === 'classic' ? n : n + 6;
+          <div class="look-row">${themeTokens().map(t => {
+            const name = TOKEN_NAMES[t];
             let img = '';
             try { img = window.Board3D?.thumb(t, look.color); } catch (e) { console.warn('[sophia] anteprima pedina', e); }
             return `<button type="button" class="look-token ${t === look.token ? 'on' : ''}" data-token="${t}" aria-label="Pedina ${name}" aria-pressed="${t === look.token}">${img ? `<img src="${img}" alt="">` : ''}<small>${name}</small></button>`;
@@ -790,13 +799,6 @@ async function botRollAndPlay() {
             `<button type="button" class="look-color ${c === look.color ? 'on' : ''}" data-color="${c}" style="background:${c}" aria-label="Colore ${COLOR_NAMES[n]}" aria-pressed="${c === look.color}"></button>`
           ).join('')}</div>`;
         box.querySelectorAll('.look-token').forEach(b => b.onclick = () => setLook(i, 'token', Number(b.dataset.token)));
-        box.querySelectorAll('.pawn-style-btn').forEach(b => b.onclick = () => {
-          const next = b.dataset.style; if (next === pawnStyle) return; pawnStyle = next;
-          try { localStorage.setItem('sophia_pawn_style', pawnStyle); } catch {}
-          looks.forEach((l, j) => { if (pawnStyle === 'classic' && l.token > 5) l.token = j % 6; if (pawnStyle === 'fantasy' && l.token < 6) l.token = 6 + (j % 6); });
-          try { localStorage.setItem('orbita_looks', JSON.stringify(looks)); } catch {}
-          renderLooks();
-        });
         box.querySelectorAll('.look-color').forEach(b => b.onclick = () => setLook(i, 'color', b.dataset.color));
         const dot = box.parentElement.querySelector('.avatar-dot');
         applyAvatarPhoto(dot, look.photo, look.color, `G${i + 1}`);
@@ -1590,8 +1592,8 @@ async function botRollAndPlay() {
       const label = document.querySelector('.board-world-label');
       const switcher = document.getElementById('boardWorldSwitch');
       const visible = gameMode === 'board';
-      if (label) label.classList.toggle('hidden', !visible);
-      if (switcher) switcher.classList.toggle('hidden', !visible);
+      label?.classList.remove('hidden');
+      switcher?.classList.remove('hidden');
     }
     document.querySelectorAll('#boardWorldSwitch .board-world-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1599,7 +1601,8 @@ async function botRollAndPlay() {
         try { localStorage.setItem('sophia_board_world', boardWorldMode); } catch (_) {}
         window.Board3D?.setWorldMode?.(boardWorldMode);
         syncBoardWorldUI();
-        if (typeof showToast === 'function') showToast(boardWorldMode === 'fantasy' ? '✨ Mondo Fantasy 3D attivato' : boardWorldMode === 'egypt' ? '𓂀 Mondo Antico Egitto attivato' : '🎲 Tabellone Classico ripristinato');
+        dispatchEvent(new Event('sophia:theme'));
+        if (typeof showToast === 'function') showToast('Tema ' + ({ classic: 'Classico', fantasy: 'Fantasy', egypt: 'Antico Egitto' })[boardWorldMode] + ': tabellone e pedine aggiornati');
       });
     });
     syncBoardWorldUI();

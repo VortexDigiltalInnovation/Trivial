@@ -293,6 +293,7 @@
 
   const face = (p) => { const src = picture(p); return src ? `<img class="ol-face" style="--c:${COLORS[p.look?.c] || '#888'}" src="${src}" alt="">` : ''; };
 
+  const THEMES = [['Classico', [0, 1, 2, 3, 4, 5]], ['Fantasy', [6, 7, 8, 9, 10]], ['Egitto', [11, 12, 13]]];
   function pickerHtml() {
     const all = everyone(), me = all.find((p) => p.me);
     if (!me?.look) return '';
@@ -304,7 +305,7 @@
     return `<div class="ol-picker"><h3>Il tuo personaggio</h3>
       ${face(me).replace('ol-face', 'ol-face ol-me')}
       <div class="ol-row">${small('camera', 'Fotocamera')}${small('gallery', 'Galleria')}${mine ? small('nophoto', 'Togli foto') : ''}</div>
-      <div class="ol-grid ol-tokens">${TOKENS.map((n, i) => item('k', i, 'Pedina ' + n, thumb(i), 'ol-token')).join('')}</div>
+      ${THEMES.map(([title, ids]) => `<h4>${title}</h4><div class="ol-grid ol-tokens">${ids.map((i) => item('k', i, 'Pedina ' + TOKENS[i], thumb(i), 'ol-token')).join('')}</div>`).join('')}
       <div class="ol-grid">${COLORS.map((c, i) => item('c', i, 'Colore ' + COLOR_NAMES[i], '', 'ol-color', 'background:' + c)).join('')}</div></div>`;
   }
 
