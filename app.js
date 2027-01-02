@@ -2840,7 +2840,7 @@ async function botRollAndPlay() {
           if (f.ok) {
             const won = f.wedge;
             if (won) { sfxWedge(); window.Wow?.wedge(CATS, new Set(won.earned), won.cat, won.name); }
-            else { burst(players[currentPlayerIdx]?.color || '#a855f7', 36, { spread: .8 }); window.Wow?.combo(f.combo); }
+            else { burst(players[currentPlayerIdx]?.color || '#a855f7', 36, { spread: .8 }); window.Wow?.combo(f.combo); if (f.combo >= 3) sfxCombo(f.combo); }
             window.Wow?.points(card, f.pts);
             flashScreen(won ? 'gold' : 'ok'); sfxCorrect();
           } else {
@@ -2850,6 +2850,8 @@ async function botRollAndPlay() {
           }
         },
         say: comment,
+        // stesso volo di apertura di chi ospita
+        intro: () => setTimeout(() => window.Board3D?.intro?.(), 120),
         toast: showToast,
         flip: sfxCardFlip,
         step: () => sfxBoardStep(1, true),
@@ -3667,7 +3669,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_VERSION = '16.34.0'; // scripts/set-version.mjs
+    const APP_VERSION = '16.35.0'; // scripts/set-version.mjs
     const APP_BUILD = 'v' + APP_VERSION;
     function detectDevice() {
       return detectDeviceMod();

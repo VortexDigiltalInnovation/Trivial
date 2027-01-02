@@ -160,6 +160,7 @@
     } else {
       game.screen(view.screen);
       game.redraw();
+      if (view.screen === 'wheel' && m.mode === 'board' && (!prev || prev.screen === 'end')) game.intro();
       if (view.screen === 'card') card(view, prev?.screen !== 'card' || prev.card?.question !== view.card.question);
       else board(view);
       panels(view.panels);
