@@ -119,7 +119,7 @@
 
     // il deserto continua oltre il tabellone: piano vicino al gioco, dune più lontano
     const GROUND = TOP - .58;
-    const OASES = [[-8.6, 2, 1.7, 2.3], [8.7, -1.5, 1.7, 2.5], [-9, -8.5, 2.6, 1.9], [-13, -4, 3.4, 1.8], [9.5, 7.5, 2.4, 1.7], [-6, 10, 2.8, 1.8], [13, -11, 3, 2.2]];
+    const OASES = [[-8.6, 2, 1.7, 2.3], [9.2, 2.2, 1.7, 2.5], [-9, -8.5, 2.6, 1.9], [-13, -4, 3.4, 1.8], [9.5, 7.5, 2.4, 1.7], [-6, 10, 2.8, 1.8], [13, -11, 3, 2.2]];
     const smooth = (v) => { const k = Math.min(Math.max(v, 0), 1); return k * k * (3 - 2 * k); };
     const dune = (x, z) => {
       let flatness = smooth((Math.hypot(x / 1.25, z / 1.35) - 8.5) / 6);
@@ -178,9 +178,6 @@
 
     place('statua-di-anubi', [[1.45, true, [-3.6, -.6], .5, undefined, 23]]);
     place('obelisco-egizio', [[2, true, [-1.55, .65], 0], [2, true, [1.55, .65], 0]]);
-    // fuori dal tabellone, sullo sfondo: Luxor tra i due templi e la piana di Giza
-    place('tempio-di-luxor', [[3.8, false, [0, -7.4], 0, TOP - .3]]);
-    place('piramidi-di-giza', [[7, false, [0, -12], 0, TOP - .2]]);
     // barca di papiro che naviga sul Nilo, davanti al tabellone
     load('egypt/barca-di-papiro', g => {
       const boat = fit(g.scene, 1.35, false, [0, 3.95], Q);
@@ -193,12 +190,12 @@
     // grandi templi alle spalle del tabellone
     // monumenti sullo sfondo sparsi come in un paesaggio: profondità, angoli e misure diverse
     const mound = (x, z, rx, rz, ry) => { const o = add(new THREE.CylinderGeometry(.82, 1, .3, 9), sand, x, TOP - .45, z); o.scale.set(rx, 1, rz); o.rotation.y = ry; };
-    mound(-4.9, -7.7, 2.6, 1.9, .5); mound(-.5, -9.1, 2.4, 1.8, -.3); mound(4.5, -7, 2.7, 1.9, -.2);
-    place('tempio-di-abu-simbel', [[3.9, false, [-4.8, -7.6], .38, TOP - .32]]);
-    place('tempio-di-luxor', [[3.5, false, [-.6, -9], -.16, TOP - .32]]);
-    place('tempio-di-hatshepsut', [[4, false, [4.5, -7.1], -.34, TOP - .32]]);
-    place('piramidi-di-giza', [[5.5, false, [5, -12.2], -.55, TOP - .4]]);
-    [[-2.55, -7, .9], [-2.9, -7.5, .6], [1.9, -8.6, 1.15], [2.3, -9.2, .75], [-6.9, -6.1, 1], [6.9, -6.4, .7], [-3.2, -10.4, 1.1]]
+    // ogni monumento una volta sola: Luxor sul fondo, i templi rupestri ai due lati
+    mound(-7.4, -3.2, 1.5, 1.5, .5); mound(7.4, -3.2, 1.5, 1.5, -.5); mound(0, -7.5, 2.3, 1.6, 0);
+    place('tempio-di-abu-simbel', [[2.3, false, [-6.95, -3.2], .8, TOP - .32]]);
+    place('tempio-di-hatshepsut', [[2.5, false, [7, -3.2], -.8, TOP - .32]]);
+    place('tempio-di-luxor', [[3.2, false, [0, -7.5], 0, TOP - .32]]);
+    [[-2.55, -7, .9], [-2.9, -7.5, .6], [1.9, -8.6, 1.15], [2.3, -9.2, .75], [-6.9, -6.1, 1], [7.4, -6.2, .7], [-3.2, -10.4, 1.1]]
       .forEach(([x, z, h], i) => palm(x, z, TOP - .56, h, i + 20));
     // la Regina passeggia davanti alla piramide
     load('models/regina', g => {

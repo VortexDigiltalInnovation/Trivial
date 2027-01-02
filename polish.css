@@ -943,3 +943,13 @@ body .board-layout:has(.is-3d) #rollDiceBtn{display:none!important}
 .photo-sheet{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px))}
 .photo-sheet>div{display:grid;gap:8px;width:min(100%,420px);padding:12px;border-radius:18px;background:#121a30}
 .photo-sheet .cta{min-height:48px;width:100%;color:#fff}
+
+/* v16.33: "Dadi reali" è un tasto tondo nell'angolo del tabellone */
+body .board-layout:has(.is-3d) .dice-panel { position: relative; }
+body .board-layout:has(.is-3d) #diceCamBtn {
+  position: absolute; right: 10px; bottom: calc(100% + 10px); z-index: 5;
+  width: 52px !important; height: 52px; min-height: 52px !important; margin: 0 !important; padding: 0;
+  border-radius: 50%; font-size: 0; box-shadow: 0 4px 12px rgba(0,0,0,.35);
+  background: #1e1b4b !important; color: #fff !important; border: 2px solid #c9a44c !important;
+}
+body .board-layout:has(.is-3d) #diceCamBtn::before { content: "📷"; font-size: 22px; }
