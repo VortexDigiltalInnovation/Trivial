@@ -119,7 +119,7 @@
 
     // il deserto continua oltre il tabellone: piano vicino al gioco, dune più lontano
     const GROUND = TOP - .58;
-    const OASES = [[-8.6, 2, 1.7, 2.3], [8.7, -1.5, 1.7, 2.5], [-9, -8.5, 2.6, 1.9], [1, -12.5, 3.4, 1.8], [9.5, 7.5, 2.4, 1.7], [-6, 10, 2.8, 1.8], [13, -11, 3, 2.2]];
+    const OASES = [[-8.6, 2, 1.7, 2.3], [8.7, -1.5, 1.7, 2.5], [-9, -8.5, 2.6, 1.9], [-13, -4, 3.4, 1.8], [9.5, 7.5, 2.4, 1.7], [-6, 10, 2.8, 1.8], [13, -11, 3, 2.2]];
     const smooth = (v) => { const k = Math.min(Math.max(v, 0), 1); return k * k * (3 - 2 * k); };
     const dune = (x, z) => {
       let flatness = smooth((Math.hypot(x / 1.25, z / 1.35) - 8.5) / 6);
@@ -156,11 +156,6 @@
       const h = .3 + rnd() * .35;
       add(box(.55, h, .5), stone, x, TOP + h / 2, z); add(box(.66, .07, .6), dark, x, TOP + h + .03, z);
     });
-    [-1.55, 1.55].forEach(x => {
-      const o = add(new THREE.CylinderGeometry(.08, .15, 1.5, 4), stone, x, TOP + .8, .65); o.rotation.y = Q / 2;
-      add(new THREE.ConeGeometry(.11, .24, 4), gold, x, TOP + 1.67, .65).rotation.y = Q / 2;
-    });
-
     // modelli GLB: altezza o ingombro normalizzati, appoggiati a terra
     const loader = new THREE.GLTFLoader();
     const load = (file, done) => loader.load('img/' + file + '.glb', g => { if (alive) done(g); }, undefined, e => console.warn('[egitto]', file, e));
@@ -173,7 +168,7 @@
       return holder;
     };
     const place = (file, spots) => load('egypt/' + file, g => spots.forEach(([size, byH, pos, ry, y, id]) => { const o = fit(g.scene.clone(true), size, byH, pos, ry, y); if (id) role(id, o); }));
-    place('piramide-egizia-in-pietra', [[1.6, false, [-3.15, -2.75], .5]]);
+    place('piramide-in-sezione', [[1.75, false, [-3.15, -2.75], .5]]);
     place('tempio-di-karnak', [[1.05, false, [0, -3.3], 0]]);
     place('statua-della-grande-sfinge', [[1.7, false, [-3.15, 1.5], .5]]);
     place('camera-funeraria-egizia', [[1.5, false, [3.1, -2.95], -.5]]);
@@ -185,6 +180,20 @@
     place('assassino-incappucciato', [[1.15, true, [4.0, .95], -.9, undefined, 24]]);
 
     place('statua-di-anubi', [[1.45, true, [-3.6, -.6], .5, undefined, 23]]);
+    place('obelisco-egizio', [[2, true, [-1.55, .65], 0], [2, true, [1.55, .65], 0]]);
+    // fuori dal tabellone, sullo sfondo: Luxor tra i due templi e la piana di Giza
+    add(box(5.6, .3, 3.2), sand, 0, TOP - .45, -10.8);
+    place('tempio-di-luxor', [[4.8, false, [0, -10.8], 0, TOP - .3]]);
+    place('piramidi-di-giza', [[9, false, [0, -16.5], 0, TOP - .2]]);
+    // barca di papiro che naviga sul Nilo, davanti al tabellone
+    load('egypt/barca-di-papiro', g => {
+      const boat = fit(g.scene, 1.8, false, [0, 3.6], Q);
+      anim.push(t => {
+        boat.position.x = Math.sin(t * .22) * 1.3;
+        boat.position.y = TOP - .02 + Math.sin(t * 1.4) * .025;
+        boat.rotation.y = Math.cos(t * .22) >= 0 ? Q : -Q;
+      });
+    });
     // grandi templi alle spalle del tabellone
     [-3.1, 3.1].forEach(x => { add(box(5.2, .3, 2.9), sand, x, TOP - .45, -7.3); });
     place('tempio-di-abu-simbel', [[3.9, false, [-3.1, -7.3], 0, TOP - .3]]);

@@ -971,6 +971,8 @@ window.Board3D = (() => {
     21: { file: '../pawns/creatura-viverna', yaw: Math.PI / 2, len: 1.25 },
     22: { file: '../pawns/signore-dei-demoni-anime', yaw: Math.PI / 2, size: 1.4 },
     23: { file: '../egypt/statua-di-anubi', yaw: Math.PI / 2, size: 1.35 },
+    27: { file: '../egypt/horus', yaw: Math.PI / 2, size: 1.45 },
+    28: { file: '../egypt/mummia', yaw: Math.PI / 2, size: 1.3 },
     24: { file: '../egypt/assassino-incappucciato', yaw: Math.PI / 2, size: 1.25 },
     12: { file: '../egypt/soldato-egizio-antico', yaw: Math.PI / 2, size: 1.3 },
     13: { file: '../egypt/faraone-egizio', yaw: Math.PI / 2, size: 1.3 },
@@ -1312,7 +1314,9 @@ window.Board3D = (() => {
     function p21(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; },
     function p22(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; },
     function p23(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; },
-    function p24(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; }
+    function p24(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; },
+    function p27(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; },
+    function p28(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; }
   ];
   TOKENS.push(TOKENS[2], TOKENS[2]); // 25 e 26: navi, con sagoma di riserva
   const buildToken = (i, g, m) => { loadModel(i); if (!MODELS[i] || !glbModel(g, m, MODELS[i])) TOKENS[{ 7: 1, 8: 1, 9: 2 }[i] ?? i](g, m); };
