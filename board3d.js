@@ -956,7 +956,7 @@ window.Board3D = (() => {
     1: { file: '../classic/red-sports-car', yaw: -Math.PI / 2, len: 1.2, draco: true, enamel: true },
     2: { file: '../classic/1920s-boattail-speedster', yaw: Math.PI / 2, len: 1.2, enamel: true },
     3: { file: '../classic/cane-corso-dog', yaw: Math.PI / 2, size: 1.1, enamel: true },
-    8: { file: '../classic/adventure-touring-motorcycle', yaw: Math.PI / 2, len: 1.1, enamel: true },
+    8: { file: '../classic/adventure-touring-motorcycle', yaw: Math.PI / 2, len: 1.2, enamel: true },
     25: { file: '../classic/pirate-ship', yaw: -Math.PI / 2, size: 1.25, enamel: true },
     6: { file: 'mago', yaw: Math.PI / 2, size: 1.25, tint: [215, 235] },
     10: { file: 'cavaliere', yaw: Math.PI / 2, size: 1.25, tint: [195, 250] },
@@ -1319,7 +1319,15 @@ window.Board3D = (() => {
     function p28(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; }
   ];
   TOKENS.push(TOKENS[2], TOKENS[2]); // 25 e 26: navi, con sagoma di riserva
-  const buildToken = (i, g, m) => { loadModel(i); if (!MODELS[i] || !glbModel(g, m, MODELS[i])) TOKENS[{ 7: 1, 8: 1, 9: 2 }[i] ?? i](g, m); };
+  // v16.31: le pedine classiche sono in legno anticato, il colore del giocatore resta sull'anello alla base
+  const CLASSIC = [0, 1, 2, 3, 4, 8, 25];
+  const buildToken = (i, g, m) => {
+    loadModel(i);
+    const old = CLASSIC.includes(i), w = old ? walnutMat(1, 0xffffff, .5) : m;
+    if (old) w.color.setRGB(1.9, 1.6, 1.25);
+    if (!MODELS[i] || !glbModel(g, w, MODELS[i])) TOKENS[{ 7: 1, 8: 1, 9: 2 }[i] ?? i](g, w);
+    if (old) hoop(.43, .04, m, g, .045);
+  };
   const NAMES = ['Berlina', 'Moto', 'Spider', 'Cane', 'Berlina', 'Moto', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere', 'Regina', 'Soldato', 'Faraone', 'Incantatrice', 'Elfa', 'Sovrana', 'Paladino', 'Nano', 'Drago', 'Barbaro', 'Viverna', 'Demone', 'Anubi', 'Assassino'];
   // anteprima della pedina per la scelta a inizio partita
   let shot; const thumbs = {};

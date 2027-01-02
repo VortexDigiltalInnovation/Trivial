@@ -114,7 +114,7 @@
       for (let k = 0; k < 7; k++) { const f = add(frond, leaf, 0, 0, 0, crown); f.rotation.order = 'YXZ'; f.rotation.set(1.25 + rnd() * .35, k * .9, 0); }
       anim.push(t => { crown.rotation.z = Math.sin(t * .9 + i) * .04; });
     };
-    [[-1.65, -3.5], [1.7, -3.6], [-3.9, -1.75], [3.9, -1.8], [-2.5, .5], [2.55, .45], [-3.95, 2.5], [3.95, 2.45], [-1.75, .85], [1.75, .85]]
+    [[-1.7, -3.6], [1.7, -3.6], [-3.95, 2.5], [3.95, 2.5]]
       .forEach(([x, z], i) => palm(x, z, TOP, (z < -3 ? .4 : .85) + rnd() * .45, i));
 
     // il deserto continua oltre il tabellone: piano vicino al gioco, dune più lontano
@@ -174,20 +174,16 @@
     place('camera-funeraria-egizia', [[1.5, false, [3.1, -2.95], -.5]]);
     place('sarcofago-egizio', [[1.2, false, [3.25, 1.55], -.6]]);
     // personaggi (più grandi dei monumenti, come miniature da gioco)
-    place('faraone-egizio', [[1.4, true, [2.75, -2.05], -.35, undefined, 13]]);
-    place('faraone-egizio-antico', [[1.35, true, [-1.05, .85], .15, TOP + .11]]);
-    place('soldato-egizio-antico', [[1.15, true, [-2.35, 2.05], .35, TOP, 12], [1.15, true, [2.35, 2.05], -.35, TOP, 12]]);
-    place('assassino-incappucciato', [[1.15, true, [4.0, .95], -.9, undefined, 24]]);
+    place('soldato-egizio-antico', [[1.05, true, [-1.05, .7], 0, TOP + .11, 12], [1.05, true, [1.05, .7], 0, TOP + .11, 12]]);
 
     place('statua-di-anubi', [[1.45, true, [-3.6, -.6], .5, undefined, 23]]);
     place('obelisco-egizio', [[2, true, [-1.55, .65], 0], [2, true, [1.55, .65], 0]]);
     // fuori dal tabellone, sullo sfondo: Luxor tra i due templi e la piana di Giza
-    add(box(5.6, .3, 3.2), sand, 0, TOP - .45, -10.8);
-    place('tempio-di-luxor', [[4.8, false, [0, -10.8], 0, TOP - .3]]);
-    place('piramidi-di-giza', [[9, false, [0, -16.5], 0, TOP - .2]]);
+    place('tempio-di-luxor', [[3.8, false, [0, -7.4], 0, TOP - .3]]);
+    place('piramidi-di-giza', [[7, false, [0, -12], 0, TOP - .2]]);
     // barca di papiro che naviga sul Nilo, davanti al tabellone
     load('egypt/barca-di-papiro', g => {
-      const boat = fit(g.scene, 1.8, false, [0, 3.6], Q);
+      const boat = fit(g.scene, 1.35, false, [0, 3.95], Q);
       anim.push(t => {
         boat.position.x = Math.sin(t * .22) * 1.3;
         boat.position.y = TOP - .02 + Math.sin(t * 1.4) * .025;
@@ -195,9 +191,9 @@
       });
     });
     // grandi templi alle spalle del tabellone
-    [-3.1, 3.1].forEach(x => { add(box(5.2, .3, 2.9), sand, x, TOP - .45, -7.3); });
-    place('tempio-di-abu-simbel', [[3.9, false, [-3.1, -7.3], 0, TOP - .3]]);
-    place('tempio-di-hatshepsut', [[4.4, false, [3.1, -7.3], 0, TOP - .3]]);
+    add(box(13, .3, 3), sand, 0, TOP - .45, -7.4);
+    place('tempio-di-abu-simbel', [[3.8, false, [-4.3, -7.4], 0, TOP - .3]]);
+    place('tempio-di-hatshepsut', [[4, false, [4.3, -7.4], 0, TOP - .3]]);
 
     // la Regina passeggia davanti alla piramide
     load('models/regina', g => {
