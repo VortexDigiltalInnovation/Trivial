@@ -1639,7 +1639,7 @@ window.Board3D = (() => {
         pts.push(new THREE.Vector3(x * fitRadius, 0, z * fitRadius), new THREE.Vector3(x * 1.4, .8, z * 1.4));
       }
       // tabellone quadrato: si inquadrano i quattro angoli
-      if (egypt) { pts.length = 0; [-5.6, 5.6].forEach(x => [-5.6, 5.6].forEach(z => pts.push(new THREE.Vector3(x, 0, z)))); [-5, 5].forEach(x => pts.push(new THREE.Vector3(x, 2, -8))); }
+      if (egypt) { pts.length = 0; [-5.6, 5.6].forEach(x => [-5.6, 5.6].forEach(z => pts.push(new THREE.Vector3(x, 0, z)))); [-5, 5].forEach(x => pts.push(new THREE.Vector3(x, 2, -10))); }
       let d = 28, mid = 0;
       for (let k = 0; k < 8; k++) {
         camera.position.copy(dir).multiplyScalar(d); camera.position.z += mid; camera.lookAt(0, 0, mid);

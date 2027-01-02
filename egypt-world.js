@@ -191,10 +191,15 @@
       });
     });
     // grandi templi alle spalle del tabellone
-    add(box(13, .3, 3), sand, 0, TOP - .45, -7.4);
-    place('tempio-di-abu-simbel', [[3.8, false, [-4.3, -7.4], 0, TOP - .3]]);
-    place('tempio-di-hatshepsut', [[4, false, [4.3, -7.4], 0, TOP - .3]]);
-
+    // monumenti sullo sfondo sparsi come in un paesaggio: profondità, angoli e misure diverse
+    const mound = (x, z, rx, rz, ry) => { const o = add(new THREE.CylinderGeometry(.82, 1, .3, 9), sand, x, TOP - .45, z); o.scale.set(rx, 1, rz); o.rotation.y = ry; };
+    mound(-4.9, -7.7, 2.6, 1.9, .5); mound(-.5, -9.1, 2.4, 1.8, -.3); mound(4.5, -7, 2.7, 1.9, -.2);
+    place('tempio-di-abu-simbel', [[3.9, false, [-4.8, -7.6], .38, TOP - .32]]);
+    place('tempio-di-luxor', [[3.5, false, [-.6, -9], -.16, TOP - .32]]);
+    place('tempio-di-hatshepsut', [[4, false, [4.5, -7.1], -.34, TOP - .32]]);
+    place('piramidi-di-giza', [[5.5, false, [5, -12.2], -.55, TOP - .4]]);
+    [[-2.55, -7, .9], [-2.9, -7.5, .6], [1.9, -8.6, 1.15], [2.3, -9.2, .75], [-6.9, -6.1, 1], [6.9, -6.4, .7], [-3.2, -10.4, 1.1]]
+      .forEach(([x, z, h], i) => palm(x, z, TOP - .56, h, i + 20));
     // la Regina passeggia davanti alla piramide
     load('models/regina', g => {
       g.scene.updateMatrixWorld(true);

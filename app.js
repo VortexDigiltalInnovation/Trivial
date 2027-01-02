@@ -3667,7 +3667,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_VERSION = '16.31.0'; // scripts/set-version.mjs
+    const APP_VERSION = '16.32.0'; // scripts/set-version.mjs
     const APP_BUILD = 'v' + APP_VERSION;
     function detectDevice() {
       return detectDeviceMod();
