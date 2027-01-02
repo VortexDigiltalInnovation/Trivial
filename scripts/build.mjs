@@ -49,6 +49,7 @@ const FILES = [
   'cards.css',
   'online.js',
   'mirror.js',
+  'catalog.js',
   'voice.js',
   'fantasy3d.js',
   'online.css',

@@ -53,6 +53,7 @@ export function goalUnit() {
 export function serializePlayers(players = state.players) {
   return players.map((p) => ({
     name: p.name,
+    target: !!p.target,
     diff: p.diff,
     color: p.color,
     token: p.token,

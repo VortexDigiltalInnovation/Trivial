@@ -9,15 +9,15 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-maskable.png" />
-  <link rel="stylesheet" href="app.css?v=173" />
-  <link rel="stylesheet" href="themes.css?v=3" />
-  <link rel="stylesheet" href="wow.css?v=117" />
-  <link rel="stylesheet" href="polish.css?v=12">
-  <link rel="stylesheet" href="anim3d.css?v=3">
-  <link rel="stylesheet" href="fantasy-world.css?v=9">
-  <link rel="stylesheet" href="sophia_theme.css?v=2" />
-  <link rel="stylesheet" href="online.css?v=8" />
-  <link rel="stylesheet" href="cards.css?v=3" />
+  <link rel="stylesheet" href="app.css?v=16.26.0" />
+  <link rel="stylesheet" href="themes.css?v=16.26.0" />
+  <link rel="stylesheet" href="wow.css?v=16.26.0" />
+  <link rel="stylesheet" href="polish.css?v=16.26.0">
+  <link rel="stylesheet" href="anim3d.css?v=16.26.0">
+  <link rel="stylesheet" href="fantasy-world.css?v=16.26.0">
+  <link rel="stylesheet" href="sophia_theme.css?v=16.26.0" />
+  <link rel="stylesheet" href="online.css?v=16.26.0" />
+  <link rel="stylesheet" href="cards.css?v=16.26.0" />
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
 </head>
@@ -122,7 +122,7 @@
       <div class="brand">
         <img src="icon-192.png" alt="Logo" />
         <span class="wordmark">SOPHIA</span>
-        <span class="app-version" id="appVersion">v16.23.0</span>
+        <span class="app-version" id="appVersion">v16.26.0</span>
         <span class="offline-pill" id="offlinePill">OFFLINE</span>
       </div>
       <div class="hud-actions">
@@ -176,6 +176,7 @@
           <button class="cta" id="discardSaveBtn" style="flex:none;padding:8px 14px;">Scarta</button>
         </div>
       </div>
+      <button type="button" class="cta primary hidden" id="quickStartBtn" style="width:100%;margin-bottom:10px;">Gioca subito<small></small></button>
       <div class="count-grid" id="countGrid">
         <button class="count-btn active" data-count="1">1<small>Solo</small></button>
         <button class="count-btn" data-count="2">2<small>Sfida</small></button>
@@ -215,7 +216,7 @@
       <p class="sub">Scegli il tema, poi tocca pedina e colore. Scorri per vederle tutte.</p>
       <p class="sub board-world-label" style="margin:12px 0 6px;font-weight:800;text-align:left;">Scegli il tema: tabellone e pedine</p>
       <div class="board-world-switch" id="boardWorldSwitch" role="group" aria-label="Tema">
-        <button type="button" class="board-world-btn active" data-world="classic" aria-pressed="true">🎲 Classico<small>4 pedine: auto, moto, cane</small></button>
+        <button type="button" class="board-world-btn active" data-world="classic" aria-pressed="true">🎲 Classico<small>7 pedine: ditale, cane, moto</small></button>
         <button type="button" class="board-world-btn" data-world="fantasy" aria-pressed="false">✨ Fantasy<small>Torre, villaggio, 11 pedine</small></button>
         <button type="button" class="board-world-btn" data-world="egypt" aria-pressed="false">🔺 Egitto<small>Nilo, piramide, 5 pedine</small></button>
       </div>
@@ -235,9 +236,10 @@
       <p class="sub" style="margin-bottom:6px;font-weight:800;text-align:left;">Come si gioca</p>
       <div class="mode-grid" id="modeGrid">
         <button type="button" class="mode-btn mode-main active" data-mode="board">Tabellone<small>Dadi e spicchi</small></button>
-        <button type="button" class="mode-btn" data-mode="classic">Solo quiz<small>A turni</small></button>
-        <button type="button" class="mode-btn" data-mode="timed">A tempo<small>Gara contro l’orologio</small></button>
-        <button type="button" class="mode-btn" data-mode="bot">Contro il bot<small>Sfidi il telefono</small></button>
+        <button type="button" class="mode-btn" id="moreModesBtn">Altri modi<small>Quiz, a tempo, bot</small></button>
+        <button type="button" class="mode-btn mode-alt" data-mode="classic">Solo quiz<small>A turni</small></button>
+        <button type="button" class="mode-btn mode-alt" data-mode="timed">A tempo<small>Gara contro l’orologio</small></button>
+        <button type="button" class="mode-btn mode-alt" data-mode="bot">Contro il bot<small>Sfidi il telefono</small></button>
       </div>
       <div class="rules-grid hidden" id="matchTimeGrid">
         <button type="button" class="rule-btn" data-match="180">3 min<small>Sprint</small></button>
@@ -626,18 +628,19 @@
     </section>
   </div>
 
+  <script src="catalog.js?v=16.26.0"></script>
   <script src="vendor/three.min.js" defer></script>
   <script src="vendor/GLTFLoader.js" defer></script>
   <script src="vendor/SkeletonUtils.js" defer></script>
-  <script src="fantasy3d.js?v=4" defer></script>
-  <script src="egypt-world.js?v=5" defer></script>
-  <script src="wow.js?v=116" defer></script>
-  <script src="board3d.js?v=1228" defer></script>
-  <script type="module" src="app.js?v=170"></script>
-  <script src="gestures.js?v=1" defer></script>
-  <script src="voice.js?v=2" defer></script>
-  <script src="mirror.js?v=1" defer></script>
-  <script src="online.js?v=17" defer></script>
-<script src="setup.js?v=1" defer></script>
+  <script src="fantasy3d.js?v=16.26.0" defer></script>
+  <script src="egypt-world.js?v=16.26.0" defer></script>
+  <script src="wow.js?v=16.26.0" defer></script>
+  <script src="board3d.js?v=16.26.0" defer></script>
+  <script type="module" src="app.js?v=16.26.0"></script>
+  <script src="gestures.js?v=16.26.0" defer></script>
+  <script src="voice.js?v=16.26.0" defer></script>
+  <script src="mirror.js?v=16.26.0" defer></script>
+  <script src="online.js?v=16.26.0" defer></script>
+<script src="setup.js?v=16.26.0" defer></script>
 </body>
 </html>

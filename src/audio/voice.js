@@ -97,19 +97,55 @@ const GENTLE = {
   lowRoll: ['Piccoli passi, grandi esploratori.'],
 };
 
+/* Una vittima estratta a inizio partita. {n} = chi gioca, {o} = un avversario, {v} = la vittima */
+const ROAST = {
+  yourTurn: ['Tocca di nuovo a {n}. {o} può anche andare a farsi un caffè, tanto non rischia niente.', 'Ecco {n}, il mio bersaglio preferito. Fai vedere a {o} come NON si fa.', '{n}, è il tuo turno. {o} sta già ridendo, e non hai ancora aperto bocca.', 'Signore e signori, {n}. Abbassate le aspettative, poi abbassatele ancora.', 'Tocca a {n}. Ho chiesto a {o} di non suggerire. Anzi, suggerisci pure, serve tutto.', '{n}, ce l’ho con te. Sì, proprio con te, non con {o}.'],
+  correct: ['Giusta. {o} l’avrebbe detta in metà del tempo, ma accontentiamoci.', '{n} ne indovina una! {o}, controlla che non abbia il telefono sotto il tavolo.', 'Esatto, {n}. Era la più facile della serata, quelle difficili le tengo per {o}.', 'Corretto. Anche un orologio fermo segna l’ora giusta due volte al giorno, vero {n}?', 'Bravo {n}. Ora sei quasi al livello di {o} quando dorme.'],
+  combo: ['Due di fila per {n}. {o}, chiama qualcuno, non è normale.', '{n} in serie positiva. Sto già preparando le scuse per quando finirà.'],
+  wedge: ['Uno spicchio a {n}. Devono averlo regalato. {o} se lo è dovuto sudare.', '{n} conquista uno spicchio. Pure le pietre rotolano, ogni tanto.'],
+  wrong: ['Sbagliato! {n}, {o} la sapeva. La sapeva anche il tavolo.', 'No, {n}. {o}, per favore, spiegaglielo con dei disegnini.', 'Ancora tu, {n}? Comincio a pensare che {o} giochi a un altro gioco, quello in cui si risponde bene.', 'Errore magistrale. {n}, sei l’unica persona che riesce a far sembrare {o} un premio Nobel.', '{n}, lo dico con affetto: nessuno. Nessuno avrebbe risposto così. {o} è senza parole.', 'Sbagliato. Segnalo a tutti che {n} era sicurissimo. Che spettacolo.'],
+  timeout: ['{n}, tempo scaduto. {o} in questo tempo rispondeva tre volte.', 'Finito il tempo. {n} sta ancora leggendo la domanda, qualcuno lo avvisi.'],
+  lowRoll: ['Lancio ridicolo, {n}. Perfino i dadi non vogliono stare con te.', '{n} avanza di un niente. {o} ti saluta da lontano.'],
+  bigRoll: ['Gran lancio, {n}. Unico talento della serata: non richiede di sapere nulla.'],
+  doubles: ['Doppio per {n}. La fortuna si è confusa, voleva andare da {o}.'],
+  trap: ['{n} nella trappola! L’avevo messa lì apposta per te.', 'Trappola. {o} l’avrebbe evitata. Tu l’hai cercata.'],
+  overtakes: ['{n} passa in testa. {o}, è un’emergenza, fai qualcosa.'],
+  win: ['Vince {n}? Chiedo il riconteggio. {o}, dimmi che stavi solo scherzando.'],
+  bets: ['Si scommette su {v}. Consiglio dell’esperto: puntate sull’errore.'],
+};
+const PRAISE = {
+  yourTurn: ['Tocca a {n}, mente raffinata. {v}, prendi appunti.', 'Ecco {n}. Finalmente qualcuno di competente.', '{n}, è il tuo momento. Fai vedere a {v} come si fa.', 'Tocca a {n}. Che classe, che portamento. Niente a che vedere con {v}.'],
+  correct: ['Splendido, {n}! {v}, hai visto? Si fa così.', 'Esatto! {n}, sei una gioia per le mie orecchie, dopo {v}.', 'Perfetto, {n}. Un’intelligenza che commuove.', 'Giustissima. {n}, potresti dare ripetizioni a {v}.', 'Magnifico, {n}. Io non avrei saputo dirlo meglio.'],
+  combo: ['{n}, sei inarrestabile. Applausi, anche da {v}.', 'Che serie! {n}, sei un’enciclopedia con le gambe.'],
+  wedge: ['Spicchio meritatissimo per {n}. {v}, questo si chiama talento.', '{n} conquista lo spicchio con un’eleganza rara.'],
+  wrong: ['Peccato, {n}. Domanda cattiva, non era colpa tua.', 'Ci sei andato vicinissimo, {n}. Molto più di quanto farebbe {v}.', 'Capita anche ai migliori, {n}. A {v} capita sempre, è diverso.'],
+  timeout: ['{n} stava ragionando con cura. {v}, impara cos’è la profondità.'],
+  lowRoll: ['Passo misurato, {n}. La saggezza non corre.'],
+  bigRoll: ['Che lancio, {n}! La fortuna sa riconoscere chi vale.'],
+  doubles: ['Doppio! {n}, anche i dadi ti stimano.'],
+  trap: ['Che sfortuna, {n}. Quella trappola era destinata a {v}.'],
+  overtakes: ['{n} passa in testa. Tutto come doveva andare.'],
+  win: ['{n} vince, con pieno merito. {v}, alzati e applaudi.'],
+};
+
 const bags = {};
 /** Pesca una battuta senza ripeterla finché non sono uscite tutte */
-export function cueLine(key, { name = '', gentle = false } = {}) {
-  const pool = (gentle && GENTLE[key]) || CUES[key];
+export function cueLine(key, { name = '', gentle = false, victim = '', other = '' } = {}) {
+  const isVictim = victim && name === victim;
+  // con una vittima in gioco: sfottò per lei, elogi (paragonandoli a lei) per gli altri
+  const special = victim && (isVictim || !gentle) ? (isVictim ? ROAST : PRAISE)[key] : null;
+  const pool = special || (gentle && GENTLE[key]) || CUES[key];
   if (!pool) return String(key || '');
   const who = name && name !== 'Tu' ? name.replace(' · ', ', ') : '';
-  const usable = pool.filter((t) => who || !t.includes('{n}'));
-  const id = (gentle ? 'g:' : '') + key;
+  const usable = pool.filter((t) => (who || !t.includes('{n}')) && (other || !t.includes('{o}')));
+  const id = (special ? (isVictim ? 'r:' : 'p:') : gentle ? 'g:' : '') + key;
   let left = (bags[id] || []).filter((t) => usable.includes(t));
   if (!left.length) left = [...usable];
   const text = left.splice(Math.floor(Math.random() * left.length), 1)[0] || '';
   bags[id] = left;
-  return text.replace('{n}', who);
+  const plain = (t) => String(t).replace(' · ', ', ');
+  return text.replaceAll('{n}', who).replaceAll('{o}', plain(other)).replaceAll('{v}', plain(victim))
+    .replace(/(^|\s)([Aa]) (?=[Aa])/g, '$1$2d ').replace(/(^|\s)([Ee]) (?=[Ee])/g, '$1$2d ');
 }
 
 /** Pronuncia un testo come commento (rispetta il tasto Suoni) */

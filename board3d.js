@@ -953,11 +953,11 @@ window.Board3D = (() => {
   /* ── Pedine modellate (img/models/*.glb) ──
      yaw porta il muso verso +x; size è l'altezza (len: la lunghezza); tint ridipinge quella tinta col colore del giocatore */
   const MODELS = {
-    1: { file: '../classic/red-sports-car', yaw: -Math.PI / 2, len: 1.2, draco: true },
-    2: { file: '../classic/1920s-boattail-speedster', yaw: Math.PI / 2, len: 1.2 },
-    3: { file: '../classic/cane-corso-dog', yaw: Math.PI / 2, size: 1.1 },
-    7: { file: '../classic/1960s-luxury-sedan', yaw: Math.PI / 2, len: 1.2 },
-    25: { file: '../classic/pirate-ship', yaw: -Math.PI / 2, size: 1.25 },
+    1: { file: '../classic/red-sports-car', yaw: -Math.PI / 2, len: 1.2, draco: true, enamel: true },
+    2: { file: '../classic/1920s-boattail-speedster', yaw: Math.PI / 2, len: 1.2, enamel: true },
+    3: { file: '../classic/cane-corso-dog', yaw: Math.PI / 2, size: 1.1, enamel: true },
+    8: { file: '../classic/adventure-touring-motorcycle', yaw: Math.PI / 2, len: 1.1, enamel: true },
+    25: { file: '../classic/pirate-ship', yaw: -Math.PI / 2, size: 1.25, enamel: true },
     6: { file: 'mago', yaw: Math.PI / 2, size: 1.25, tint: [215, 235] },
     10: { file: 'cavaliere', yaw: Math.PI / 2, size: 1.25, tint: [195, 250] },
     // pedine egizie: colori originali, il giocatore si riconosce dalla basetta
@@ -1010,13 +1010,17 @@ window.Board3D = (() => {
       document.head.append(s);
     }));
   }
-  function loadModels() {
-    if (!THREE.GLTFLoader) return;
-    Object.entries(MODELS).forEach(async ([id, def]) => {
-      const token = Number(id), loader = new THREE.GLTFLoader();
+  // ogni modello si scarica solo quando serve davvero (pedina scelta o mostrata)
+  async function loadModel(token) {
+      if (token === REGINA) return loadRegina();
+      const def = MODELS[token];
+      if (!def || def.loading || !THREE.GLTFLoader) return;
+      def.loading = true;
+      const id = String(token), loader = new THREE.GLTFLoader();
+      const retry = () => { def.loading = false; };
       if (def.draco) {
         try { loader.setDRACOLoader(await dracoLoader()); }
-        catch (e) { console.warn('[sophia] ' + def.file, e.message); addEventListener('online', loadModels, { once: true }); return; }
+        catch (e) { console.warn('[sophia] ' + def.file, e.message); addEventListener('online', () => { retry(); loadModel(token); }, { once: true }); return; }
       }
       loader.load('img/models/' + def.file + '.glb', gltf => {
         gltf.scene.traverse(o => { if (o.isMesh && !o.geometry.attributes.normal) o.geometry.computeVertexNormals(); });
@@ -1028,8 +1032,7 @@ window.Board3D = (() => {
         pawns.forEach(p => { if (p.token === token && !p.isAvatar) p.color = null; });
         if (last) update(...last);
         dispatchEvent(new Event('sophia:pawns'));
-      }, undefined, e => console.warn('[sophia] ' + def.file, e));
-    });
+      }, undefined, e => { retry(); console.warn('[sophia] ' + def.file, e); });
   }
   /** monta il modello sulla basetta; false finché il file non è arrivato (resta la pedina disegnata) */
   function glbModel(g, m, def) {
@@ -1042,6 +1045,14 @@ window.Board3D = (() => {
     figure.traverse(o => {
       if (!o.isMesh) return;
       o.castShadow = o.receiveShadow = true;
+      if (def.enamel) {
+        // classiche: pezzi unici come il ditale, smalto del colore del giocatore; del modello resta il rilievo
+        const src = o.material, mat = m.clone();
+        Object.assign(mat, { normalMap: src.normalMap, side: src.side });
+        if (src.alphaTest || src.transparent) Object.assign(mat, { map: src.map, alphaTest: src.alphaTest || .5 });
+        o.material = mat;
+        return;
+      }
       o.material = o.material.clone(); // l'envMap cambia tra tabellone e anteprima
       if (def.tint && o.material.map) {
         const key = o.material.map.uuid + hex;
@@ -1056,9 +1067,10 @@ window.Board3D = (() => {
 
   /* ── Regina (img/models/regina.glb): modello con scheletro, cammina davvero tra le caselle ── */
   const REGINA = 11, WALK_MS = 460, HOP_MS = 220, REGINA_H = 1.9;
-  let regina3d = null;
+  let regina3d = null, reginaAsked = false;
   function loadRegina() {
-    if (!THREE.GLTFLoader || !THREE.SkeletonUtils) return;
+    if (reginaAsked || !THREE.GLTFLoader || !THREE.SkeletonUtils) return;
+    reginaAsked = true;
     new THREE.GLTFLoader().load('img/models/regina.glb', gltf => {
       // misura sulla posa vera (le ossa), non sulla mesh a riposo
       gltf.scene.updateMatrixWorld(true);
@@ -1082,7 +1094,7 @@ window.Board3D = (() => {
       pawns.forEach(p => { if (p.token === REGINA && !p.isAvatar) p.color = null; });
       if (last) update(...last);
       dispatchEvent(new Event('sophia:pawns'));
-    }, undefined, e => console.warn('[sophia] regina', e));
+    }, undefined, e => { reginaAsked = false; console.warn('[sophia] regina', e); });
   }
   function reginaModel(g, m) {
     const plinth = new THREE.Group(); g.add(plinth); base(plinth, m);
@@ -1303,7 +1315,7 @@ window.Board3D = (() => {
     function p24(g, m) { base(g, m); pawnShape(m, g).position.y = .1; g.userData.model = true; }
   ];
   TOKENS.push(TOKENS[2], TOKENS[2]); // 25 e 26: navi, con sagoma di riserva
-  const buildToken = (i, g, m) => { if (!MODELS[i] || !glbModel(g, m, MODELS[i])) TOKENS[{ 7: 1, 8: 1, 9: 2 }[i] ?? i](g, m); };
+  const buildToken = (i, g, m) => { loadModel(i); if (!MODELS[i] || !glbModel(g, m, MODELS[i])) TOKENS[{ 7: 1, 8: 1, 9: 2 }[i] ?? i](g, m); };
   const NAMES = ['Berlina', 'Moto', 'Spider', 'Cane', 'Berlina', 'Moto', 'Mago', 'Esploratrice', 'Robot', 'Volpe', 'Cavaliere', 'Regina', 'Soldato', 'Faraone', 'Incantatrice', 'Elfa', 'Sovrana', 'Paladino', 'Nano', 'Drago', 'Barbaro', 'Viverna', 'Demone', 'Anubi', 'Assassino'];
   // anteprima della pedina per la scelta a inizio partita
   let shot; const thumbs = {};
@@ -1840,6 +1852,5 @@ window.Board3D = (() => {
       }
     }
   }
-  if (window.THREE) { loadModels(); loadRegina(); }
   return { build, update, roll, thumb, names: NAMES, setIdle, attachTo, intro, orbit, lift, setWorldMode, walks };
 })();

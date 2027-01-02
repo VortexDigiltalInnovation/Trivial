@@ -707,12 +707,10 @@ async function botRollAndPlay() {
 
 
     const PLAYER_COLORS = ['#06b6d4', '#ec4899', '#f59e0b', '#10b981', '#8b5cf6', '#f97316'];
-    const PICK_COLORS = [...PLAYER_COLORS, '#ef4444', '#a16207', '#111827', '#f8fafc', '#2563eb', '#6b7280', '#84cc16'];
+    const { colors: PICK_COLORS, colorNames: COLOR_NAMES, tokenNames: TOKEN_NAMES, themes } = window.SOPHIA_CATALOG;
     const CAM_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
-    const COLOR_NAMES = ['azzurro', 'rosa', 'giallo', 'verde', 'viola', 'arancione', 'rosso', 'marrone', 'nero', 'bianco', 'blu', 'grigio', 'lime'];
-    const TOKEN_NAMES = ['Cilindro', 'Auto', 'Speedster', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Berlina', 'Moto', 'Triplano', 'Cavaliere', 'Regina', 'Soldato', 'Faraone', 'Incantatrice', 'Elfa', 'Sovrana', 'Paladino', 'Nano', 'Drago', 'Barbaro', 'Viverna', 'Demone', 'Anubi', 'Assassino', 'Veliero', 'Nave volante'];
     // ogni tema ha il suo tabellone e le sue pedine
-    const THEME_TOKENS = { classic: [4, 0, 3, 7, 2, 1, 25], fantasy: [6, 10, 14, 15, 16, 17, 18, 19, 20, 21, 22], egypt: [11, 12, 13, 23, 24] };
+    const THEME_TOKENS = Object.fromEntries(Object.entries(themes).map(([k, t]) => [k, t[1]]));
     const themeTokens = () => THEME_TOKENS[boardWorldMode];
     // scelte di ogni posto: restano anche tornando indietro nel menu
     let looks = PLAYER_COLORS.map((color, i) => ({ color, token: i, photo: null }));
@@ -857,8 +855,11 @@ async function botRollAndPlay() {
     let liveN = 0, mirroring = false, mirrorKeep = null;
     const note = (key, data) => { live[key] = { n: ++liveN, ...data }; };
     function say(key, name) {
-      const p = players[currentPlayerIdx];
-      const text = announce(key, { name: name ?? p?.name, gentle: p?.diff === 'bambini' });
+      const p = (name && players.find(x => x.name === name)) || players[currentPlayerIdx];
+      const victim = players.find(x => x.target);
+      const rivals = players.filter(x => x !== p && !x.isBot);
+      const other = (rivals.length ? rivals : players.filter(x => x !== p))[Math.floor(Math.random() * (rivals.length || players.length - 1))];
+      const text = announce(key, { name: name ?? p?.name, gentle: p?.diff === 'bambini', victim: victim?.name, other: other?.name });
       note('say', { text });
       return text;
     }
@@ -1636,7 +1637,8 @@ async function botRollAndPlay() {
     syncBoardWorldUI();
 
     // —— Mode selection ——
-    document.querySelectorAll('#modeGrid .mode-btn').forEach(btn => {
+    document.getElementById('moreModesBtn').addEventListener('click', () => document.getElementById('modeGrid').classList.add('all-modes'));
+    document.querySelectorAll('#modeGrid .mode-btn[data-mode]').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#modeGrid .mode-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
@@ -1840,7 +1842,38 @@ async function botRollAndPlay() {
     }
 
 
+    // ---- Gioca subito: ripete l'ultima preparazione premendo gli stessi tasti ----
+    const SETUP_GRIDS = ['modeGrid', 'matchTimeGrid', 'botDiffGrid', 'betGrid', 'packGrid', 'timerGrid', 'goalGrid'];
+    const lastSetup = () => { try { return JSON.parse(localStorage.getItem('orbita_last')); } catch { return null; } };
+    function rememberSetup() {
+      const data = {
+        count: playerCount,
+        players: Array.from({ length: playerCount }, (_, i) => ['pname_', 'pdiff_', 'pteam_'].map(id => document.getElementById(id + i).value)),
+        picks: SETUP_GRIDS.map(id => { const b = document.querySelector(`#${id} button.active`); return b ? { ...b.dataset } : null; }),
+      };
+      try { localStorage.setItem('orbita_last', JSON.stringify(data)); } catch (_) {}
+    }
+    function showQuickStart() {
+      const s = lastSetup(), btn = document.getElementById('quickStartBtn');
+      btn.classList.toggle('hidden', !s);
+      if (s) btn.querySelector('small').textContent = s.players.map(p => p[0]).join(', ');
+    }
+    document.getElementById('quickStartBtn').addEventListener('click', () => {
+      const s = lastSetup(); if (!s) return;
+      document.querySelector(`.count-btn[data-count="${s.count}"]`)?.click();
+      document.getElementById('toStep2Btn').click();
+      s.players.forEach((vals, i) => ['pname_', 'pdiff_', 'pteam_'].forEach((id, j) => { const el = document.getElementById(id + i); if (el) el.value = vals[j]; }));
+      s.picks.forEach((data, i) => {
+        if (!data) return;
+        const attrs = Object.entries(data).map(([k, v]) => `[data-${k.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}="${CSS.escape(v)}"]`).join('');
+        document.querySelector(`#${SETUP_GRIDS[i]} button${attrs}`)?.click();
+      });
+      document.getElementById('launchGameBtn').click();
+    });
+    showQuickStart();
+
     document.getElementById('launchGameBtn').addEventListener('click', () => {
+      rememberSetup(); showQuickStart();
       setHqStop();
       players = [];
       for (let i = 0; i < playerCount; i++) {
@@ -1874,8 +1907,8 @@ async function botRollAndPlay() {
       if (gameMode === 'board') winGoal = 6;
       clearSave(); renderPlayersStrip(); updateComboUI(); show('wheel');
       setBoardModeUI(gameMode === 'board');
+      if (!pickVictim()) announceTurn();
       saveGame();
-      announceTurn();
       startMatchTimer();
       if (gameMode === 'board') {
         renderBoardTokens();
@@ -2921,6 +2954,18 @@ async function botRollAndPlay() {
     }
 
     // il presentatore chiama chi gioca (nelle squadre anche il componente)
+    // a inizio partita si estrae la vittima dei commenti (mai un bambino, serve un avversario)
+    function pickVictim() {
+      players.forEach(p => { p.target = false; });
+      const pool = players.filter(p => !p.isBot && p.diff !== 'bambini');
+      if (players.length < 2 || !pool.length) return;
+      const v = pool[Math.floor(Math.random() * pool.length)];
+      v.target = true;
+      const text = `Estrazione fatta: stasera ce l'ho con ${v.name.replace(' · ', ', ')}. Tutti gli altri, siete splendidi.`;
+      // un attimo di attesa: chi guarda dalla stanza online deve aver già ricevuto la partita
+      setTimeout(() => { if (!inMatch) return; showToast(text, 5000); comment(text); note('say', { text }); }, 1500);
+      return true;
+    }
     function announceTurn() {
       const p = players[currentPlayerIdx];
       if (p) try { say('yourTurn', p.name); } catch (_) {}
@@ -3622,7 +3667,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_VERSION = '16.23.0'; // scripts/set-version.mjs
+    const APP_VERSION = '16.26.0'; // scripts/set-version.mjs
     const APP_BUILD = 'v' + APP_VERSION;
     function detectDevice() {
       return detectDeviceMod();

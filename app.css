@@ -2298,3 +2298,7 @@ body .tp-board.is-3d { background: radial-gradient(ellipse at 50% 48%, #423c74 0
 [style*="color:#f8fafc"]:not(button):not(i) { text-shadow: 0 0 2px #000, 0 0 4px #000; }
 /* il pallino nero deve staccarsi anche sui temi scuri */
 .look-color:not(.on), .ol-color { box-shadow: 0 0 0 1px #ffffff80; }
+
+#quickStartBtn small { display:block; font-size:.75em; font-weight:600; opacity:.85; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+#modeGrid:not(.all-modes) .mode-alt:not(.active) { display:none; }
+#modeGrid.all-modes #moreModesBtn { display:none; }

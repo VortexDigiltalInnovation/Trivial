@@ -24,7 +24,8 @@
   /* ---------- chat: resta la stessa anche quando la schermata si ridisegna ---------- */
   const chat = document.createElement('section');
   chat.className = 'ol-chat';
-  chat.innerHTML = `<div class="ol-log" aria-live="polite"></div>
+  chat.innerHTML = `<button type="button" class="ol-toggle" aria-expanded="false">Chat<b hidden></b></button>
+    <div class="ol-log" aria-live="polite"></div>
     <form><button type="button" class="ol-emo" aria-label="Faccine" aria-expanded="false">${pic('1f600')}</button><input maxlength="200" placeholder="Scrivi un messaggio" aria-label="Messaggio" autocomplete="off" enterkeyhint="send"><button>Invia</button></form>
     <div class="ol-react" aria-label="Reazioni" hidden>${REACTIONS.map((c, i) => `<button type="button" data-r="${i}" aria-label="Reazione ${i + 1}">${pic(c)}</button>`).join('')}</div>`;
   const emoji = (show) => { chat.querySelector('.ol-react').hidden = !show; chat.querySelector('.ol-emo').setAttribute('aria-expanded', String(show)); };
@@ -34,15 +35,29 @@
     const b = e.target.closest('button');
     if (!b) return;
     window.SophiaSfx?.unlockAudio();
-    if (b.classList.contains('ol-emo')) emoji(chat.querySelector('.ol-react').hidden);
+    if (b.classList.contains('ol-toggle')) openChat(!chat.classList.contains('open'));
+    else if (b.classList.contains('ol-emo')) emoji(chat.querySelector('.ol-react').hidden);
     else if (b.dataset.r) { if (send({ t: 'react', i: Number(b.dataset.r) })) emoji(false); else toast('Sei scollegato'); }
   });
+  // sotto il tabellone la chat è chiusa: un tasto con i messaggi non letti
+  let unread = 0;
+  function openChat(open) {
+    chat.classList.toggle('open', open);
+    chat.querySelector('.ol-toggle').setAttribute('aria-expanded', String(open));
+    if (open) unread = 0;
+    badge();
+    const log = chat.querySelector('.ol-log'); log.scrollTop = log.scrollHeight;
+  }
+  function badge() {
+    const b = chat.querySelector('.ol-toggle b');
+    b.hidden = !unread; b.textContent = unread;
+  }
   // fuori dalla schermata della stanza, la chat sta subito sotto il tabellone
   function dock() {
     if (!role) return chat.remove();
     if (!root.classList.contains('hidden')) return;
     const under = document.querySelector('#boardStage .dice-panel');
-    if (under && chat.parentNode !== under) under.prepend(chat);
+    if (under && chat.parentNode !== under) { chat.classList.add('docked'); openChat(false); under.prepend(chat); }
   }
   chat.querySelector('form').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -59,7 +74,9 @@
     log.append(line);
     while (log.children.length > 50) log.firstChild.remove();
     log.scrollTop = log.scrollHeight;
-    if (!p.me && !chat.offsetParent) {
+    const hidden = !chat.offsetParent || (chat.classList.contains('docked') && !chat.classList.contains('open'));
+    if (!p.me && hidden) {
+      unread++; badge();
       toast('');
       toasts.lastChild.append(...line.cloneNode(true).childNodes);
     }
@@ -107,9 +124,7 @@
     old?.close();
     render(); connect();
   }
-  const COLORS = ['#06b6d4', '#ec4899', '#f59e0b', '#10b981', '#8b5cf6', '#f97316', '#ef4444', '#a16207', '#111827', '#f8fafc', '#2563eb', '#6b7280', '#84cc16'];
-  const COLOR_NAMES = ['azzurro', 'rosa', 'giallo', 'verde', 'viola', 'arancione', 'rosso', 'marrone', 'nero', 'bianco', 'blu', 'grigio', 'lime'];
-  const TOKENS = ['Cilindro', 'Auto', 'Speedster', 'Cane', 'Ditale', 'Razzo', 'Mago', 'Berlina', 'Moto', 'Triplano', 'Cavaliere', 'Regina', 'Soldato', 'Faraone', 'Incantatrice', 'Elfa', 'Sovrana', 'Paladino', 'Nano', 'Drago', 'Barbaro', 'Viverna', 'Demone', 'Anubi', 'Assassino', 'Veliero', 'Nave volante'];
+  const { colors: COLORS, colorNames: COLOR_NAMES, tokenNames: TOKENS, themes } = window.SOPHIA_CATALOG;
   let photos = {}; // numero di posto -> foto
   const isPhoto = (s) => typeof s === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s);
   const thumbOf = (l) => { try { return window.Board3D?.thumb(l.k, COLORS[l.c]) || ''; } catch (_) { return ''; } };
@@ -301,7 +316,7 @@
 
   const face = (p) => { const src = picture(p); return src ? `<img class="ol-face" style="--c:${COLORS[p.look?.c] || '#888'}" src="${src}" alt="">` : ''; };
 
-  const THEMES = [['Classico', [4, 0, 3, 7, 2, 1, 25]], ['Fantasy', [6, 10, 14, 15, 16, 17, 18, 19, 20, 21, 22]], ['Egitto', [11, 12, 13, 23, 24]]];
+  const THEMES = Object.values(themes);
   // il server può assegnare una pedina tolta: se ne chiede una libera
   function fixPawn() {
     const all = everyone(), me = all.find((p) => p.me);
@@ -398,7 +413,8 @@
     lastHtml = html;
     const writing = chat.contains(document.activeElement) && document.activeElement;
     root.innerHTML = `<div class="ol-box">${html}</div>`;
-    if (role) { const ring = root.querySelector('.ol-ring'); if (ring) ring.after(chat); else root.firstChild.append(chat); if (writing) writing.focus({ preventScroll: true }); }
+    if (role) { const ring = root.querySelector('.ol-ring'); if (ring) ring.after(chat); else root.firstChild.append(chat); chat.classList.remove('docked');
+    if (writing) writing.focus({ preventScroll: true }); }
     if (typed.n !== undefined && $('olName')) { $('olName').value = typed.n; $('olCode').value = typed.c; }
   }
 

@@ -87,3 +87,8 @@ body.ol-off .ol [data-ol]:not([data-ol="leave"]):not([data-ol="close"]){opacity:
 .ol-chat form .ol-emo{background:#ffffff14;padding:0 8px}
 .ol-log p{margin:0 0 4px}
 .ol-chat form{order:-1}
+
+.ol-toggle{order:-2;display:none;min-height:44px;border:0;border-radius:10px;background:#ffffff14;color:inherit;font-weight:800}
+.ol-toggle b{margin-left:8px;background:#fcd34d;color:#12102b;border-radius:99px;padding:1px 8px}
+.ol-chat.docked .ol-toggle{display:block}
+.ol-chat.docked:not(.open)>:not(.ol-toggle){display:none}
