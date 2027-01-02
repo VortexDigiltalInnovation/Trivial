@@ -50,6 +50,7 @@ const FILES = [
   'online.js',
   'mirror.js',
   'catalog.js',
+  'install.js',
   'voice.js',
   'fantasy3d.js',
   'online.css',

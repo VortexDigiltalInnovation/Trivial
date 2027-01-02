@@ -57,3 +57,14 @@ body.reduce-motion #tradingCard .tc-flipper { transition: none; }
 #cardScreen #powerRow .pwr-btn:disabled{background:#2d2866!important;color:#e9e6ff!important;border:2px dashed var(--b);box-shadow:none}
 #cardScreen #powerRow .pwr-btn:active:not(:disabled){transform:translateY(3px);box-shadow:none}
 .ol .cta[data-ol="power"]{flex:1;min-height:58px;background:#facc15;color:#17122f;border:2px solid #fff;font-size:1.05rem;font-weight:900}
+
+/* v16.28: le schermate usano tutta la larghezza e l'altezza */
+body .shell, body.is-tablet .shell, body.is-desktop .shell { max-width:none !important; padding-left:0 !important; padding-right:0 !important; }
+body .hud { margin:0 4px !important; }
+body .stage.lobby-stage, body.lobby-live .stage.lobby-stage { padding:0 !important; border:0; border-radius:0 !important; }
+body .stage.lobby-stage > .lobby-glass { border-radius:0; border-width:1px 0 0; padding:12px 8px; min-height:100%; }
+body .stage.lobby-stage:not(.hidden) { display:flex; flex-direction:column; }
+body .stage.lobby-stage > .lobby-glass { flex:1 0 auto; }
+body #step2Screen .player-row { padding-left:6px; padding-right:6px; }
+body .tabbar { left:0; right:0; max-width:none; grid-template-columns:none !important; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); }
+body .tabbar .tab-label { overflow:visible; text-overflow:clip; font-size:.72rem; }

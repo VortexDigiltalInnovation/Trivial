@@ -2302,3 +2302,11 @@ body .tp-board.is-3d { background: radial-gradient(ellipse at 50% 48%, #423c74 0
 #quickStartBtn small { display:block; font-size:.75em; font-weight:600; opacity:.85; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
 #modeGrid:not(.all-modes) .mode-alt:not(.active) { display:none; }
 #modeGrid.all-modes #moreModesBtn { display:none; }
+
+/* proposta di installazione (install.js) */
+.install-card{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9000;max-width:440px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center;padding:14px;border-radius:18px;background:#12102b;color:#f4f1ff;border:1px solid #fcd34d88;box-shadow:0 14px 40px #000a}
+.install-card img{border-radius:12px}
+.install-card p{margin:4px 0 0;font-size:14px;line-height:1.35}
+.install-actions{grid-column:1/-1;display:flex;gap:8px}
+.install-actions button{flex:1;min-height:46px;border-radius:12px;border:0;font-weight:800;font-size:15px;background:#ffffff1c;color:inherit}
+.install-actions [data-yes]{background:#fcd34d;color:#12102b}

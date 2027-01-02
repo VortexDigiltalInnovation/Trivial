@@ -3667,7 +3667,7 @@ function importQuestions(parsed, mode, packOpts = {}) {
     renderHistory();
 
     // —— Device detection · Install · Update · Cache ——
-    const APP_VERSION = '16.26.0'; // scripts/set-version.mjs
+    const APP_VERSION = '16.28.0'; // scripts/set-version.mjs
     const APP_BUILD = 'v' + APP_VERSION;
     function detectDevice() {
       return detectDeviceMod();
@@ -3691,63 +3691,12 @@ function importQuestions(parsed, mode, packOpts = {}) {
     // Adatta layout a resize/orientamento
     watchDevice(() => { renderDevicePill(); });
 
-    let deferredPrompt = null;
     let waitingWorker = null;
 
-    function showInstallButtons(show) {
-      ['installBtn', 'installBtnTop'].forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.classList.toggle('hidden', !show);
-      });
-    }
-
-    async function promptInstall() {
-      const d = detectDevice();
-      if (d.isIOS) {
-        document.getElementById('iosHint')?.classList.add('show');
-        if (typeof showToast === 'function') showToast('Su iOS: Condividi → Aggiungi a Home');
-        return;
-      }
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        const choice = await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        showInstallButtons(false);
-        if (choice.outcome === 'accepted' && typeof showToast === 'function') {
-          showToast('📲 App in installazione…');
-        }
-        return;
-      }
-      if (typeof showToast === 'function') {
-        showToast('Installazione non disponibile qui — usa il menu del browser');
-      }
-    }
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      const d = detectDevice();
-      if (!d.isStandalone) {
-        showInstallButtons(true);
-        // soft auto-prompt once per session after delay
-        if (!sessionStorage.getItem('orbita_install_asked')) {
-          sessionStorage.setItem('orbita_install_asked', '1');
-          setTimeout(() => {
-            if (deferredPrompt && !detectDevice().isStandalone) {
-              // show banner style toast instead of forced prompt (browsers block auto prompt)
-              if (typeof showToast === 'function') showToast('📲 Puoi installare Orbita Quiz come app');
-            }
-          }, 2500);
-        }
-      }
-    });
     window.addEventListener('appinstalled', () => {
-      deferredPrompt = null;
-      showInstallButtons(false);
       renderDevicePill();
-    renderCatCountStrip();
-      if (typeof showToast === 'function') showToast('✅ App installata su questo dispositivo');
+      renderCatCountStrip();
+      showToast('App installata su questo dispositivo');
     });
 
     function showUpdateBanner(show) {
@@ -4242,8 +4191,6 @@ function importQuestions(parsed, mode, packOpts = {}) {
     });
 
 
-    document.getElementById('installBtn')?.addEventListener('click', promptInstall);
-    document.getElementById('installBtnTop')?.addEventListener('click', promptInstall);
     document.getElementById('checkUpdateBtn')?.addEventListener('click', manualUpdateCheck);
     document.getElementById('clearCacheBtn')?.addEventListener('click', clearAllCaches);
     document.getElementById('resetStatsBtn')?.addEventListener('click', () => { if (confirm('Azzerare tutte le statistiche?')) resetStats(); });
