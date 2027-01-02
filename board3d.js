@@ -666,7 +666,7 @@ window.Board3D = (() => {
   function placeDice() {
     if (!diceRoot) { diceRoot = new THREE.Group(); pivot.add(diceRoot); die.forEach(d => diceRoot.add(d, d.userData.blob)); }
     const eg = worldMode === 'egypt';
-    diceRoot.scale.setScalar(eg ? .68 : 1); diceRoot.position.set(0, eg ? .09 : 0, eg ? 2.65 : 0);
+    diceRoot.scale.setScalar(eg ? .68 : worldMode === 'fantasy' ? .82 : 1); diceRoot.position.set(0, eg ? .09 : 0, eg ? 2.65 : 0);
   }
 
   // nel mondo Fantasy il disco dipinto sparisce e le pedine salgono sulle lastre
@@ -1488,7 +1488,7 @@ window.Board3D = (() => {
       if (g && g.userData.ready !== ready) { bench.remove(g); g = null; }
       if (!g) {
         g = new THREE.Group(); buildToken(id, g, enamel('#d9c9a3', scene)); Object.assign(g.userData, { key, ready });
-        g.position.set(x, TOP, z); bench.add(g);
+        g.position.set(x * 1.03, TOP, z * 1.03); g.scale.setScalar(.8); bench.add(g);
       }
       g.visible = !taken.has(id);
     });
@@ -1519,9 +1519,9 @@ window.Board3D = (() => {
       const mates = players.map((q, j) => j).filter(j => at(players[j]) === idx);
       // fino a 6 sulla stessa casella: due file affiancate
       const k = mates.indexOf(i), crowd = mates.length > 2, rows = Math.ceil(mates.length / 2);
-      const r = px(711) + (crowd ? (Math.floor(k / 2) - (rows - 1) / 2) * .34 : (k - (mates.length - 1) / 2) * .5);
+      const r = px(711) + (crowd ? (Math.floor(k / 2) - (rows - 1) / 2) * .34 : (k - (mates.length - 1) / 2) * (worldMode === 'fantasy' ? .68 : .5));
       const side = crowd ? (k % 2 ? .13 : -.13) : 0;
-      p.group.scale.setScalar((crowd ? .6 : mates.length > 1 ? .72 : .86) * (worldMode === 'fantasy' ? 1.5 : worldMode === 'egypt' ? 1.3 : 1));
+      p.group.scale.setScalar((crowd ? .6 : mates.length > 1 ? .72 : .86) * (worldMode === 'fantasy' ? 1.9 : worldMode === 'egypt' ? 1.3 : 1));
       const at2 = onTrack(a, r, side);
       const to = new THREE.Vector3(at2.x, heights[idx] + .03, at2.z);
       p.ring.visible = i === current;

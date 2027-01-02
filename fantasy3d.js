@@ -227,7 +227,7 @@
           x + between(-.3, .3) * s, y + between(.05, .35) * s, z + between(-.3, .3) * s, between(.16, .3) * s, undefined, undefined, rnd(), rnd(), rnd());
       }
     };
-    scatter(52, (x, z, i) => bush(x, z, between(.6, 1.05), ['#2f7d3c', '#1f8a74', '#6c3f9e', '#4d9a34'][i % 4]));
+    scatter(30, (x, z, i) => Math.hypot(x, z) > 6.5 && bush(x, z, between(.6, 1.05), ['#2f7d3c', '#1f8a74', '#6c3f9e', '#4d9a34'][i % 4]));
 
     // alberi antichi: tronco contorto, radici, chioma a ciuffi, frutti di luce e volto
     const limb = (points, r0, r1, m) => {
@@ -413,8 +413,8 @@
         const holder = new THREE.Group();
         m.position.set(-c.x, -box.min.y, -c.z); holder.add(m);
         const flying = file.includes('drago') || file.includes('viverna');
-        holder.scale.setScalar(size * 1.4 / (flying ? Math.max(d.x, d.z) : d.y));
-        holder.position.set(x, TOP, z); holder.rotation.y = Math.atan2(-x, -z) * .35;
+        holder.scale.setScalar(size * 1.02 / (flying ? Math.max(d.x, d.z) : d.y));
+        holder.position.set(x * 1.03, TOP, z * 1.03); holder.rotation.y = Math.atan2(-x, -z) * .35;
         holder.visible = !busy.has(id); heroes.set(id, holder); W.add(holder);
         m.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
         anim.push((t) => { holder.position.y = TOP + Math.abs(Math.sin(t * (flying ? 1.4 : .8) + i)) * (flying ? .25 : .025); });
